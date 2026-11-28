@@ -32,11 +32,12 @@ def workflow() -> dict[str, Any]:
     return loaded
 
 
-# Permissions the App has that the token step can't ask for: create-github-app-token takes no input
-# for them, and warns about and ignores one it doesn't know (#363). Every token has metadata. The
-# Variables read works without an input: the 2026-11-19 probe (auto-merge design D10) and every
-# dry-run run since read AUTO_MERGE in all three repositories.
-UNREQUESTED = {"metadata", "actions_variables"}
+# Every token has metadata, and the action takes no input for it. Every other declared permission
+# gets an input, actions_variables included: create-github-app-token's runner warns "Unexpected
+# input(s) 'permission-actions-variables'", but the action builds the token from every
+# INPUT_PERMISSION-* variable (lib/get-permissions-from-inputs.js), so the input is read.
+# Dropping it (#363, #428) made every run's read of AUTO_MERGE a 403 (#429).
+UNREQUESTED = {"metadata"}
 
 
 def declared_permissions() -> dict[str, str]:
@@ -105,6 +106,7 @@ def test_the_merge_app_is_declared_with_the_probed_permissions() -> None:
     """Queueing needs contents write (design D10's probe); nothing org-wide."""
     assert declared_permissions() == {
         "permission-actions": "read",
+        "permission-actions-variables": "read",
         "permission-checks": "read",
         "permission-contents": "write",
         "permission-issues": "read",

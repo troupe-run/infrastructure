@@ -1,8 +1,8 @@
 ## 1. The token
 
-- [ ] 1.1 Put the mapping back in `scripts/tests/test_auto_merge_workflow.py` (skip only `metadata`, with the reason, and `permission-actions-variables` in the expected list); see it fail while the input is missing
-- [ ] 1.2 Restore `permission-actions-variables: read` in `.github/workflows/auto-merge.yml`, with a comment citing `lib/get-permissions-from-inputs.js`; the test passes
-- [ ] 1.3 `uv run scripts/check.py` passes
+- [x] 1.1 Put the mapping back in `scripts/tests/test_auto_merge_workflow.py` (skip only `metadata`, with the reason, and `permission-actions-variables` in the expected list); see it fail while the input is missing
+- [x] 1.2 Restore `permission-actions-variables: read` in `.github/workflows/auto-merge.yml`, with a comment citing `lib/get-permissions-from-inputs.js`; the test passes
+- [x] 1.3 `uv run scripts/check.py` passes
 
 ## Workflow follow-up
 
