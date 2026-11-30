@@ -132,7 +132,7 @@ it, and every staged path is declared, the commit needs only what those paths ne
 #### Scenario: The check is never silent and never endless
 - **WHEN** the check, or a scope of it, runs before a commit
 - **THEN** it is announced before it starts, and its output appears as it runs
-- **AND** if it is still running after a set timeout (default 10 minutes, defined in one place), it is stopped
+- **AND** if it is still running after a set timeout (default 15 minutes, defined in one place), it is stopped
   and the commit is refused with a message naming the timeout
 
 #### Scenario: Only skipped paths are staged
