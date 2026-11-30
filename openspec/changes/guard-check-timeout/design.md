@@ -38,8 +38,8 @@ command was launched.
 
 ### D3: A test ties the doc to the constant
 
-The doc stating "10 minutes" is how the value has been told to people. A test in `scripts/tests/test_guard_commit_rules.py`
-reads `docs/development-workflow.md` and requires it to state the limit as `CHECK_TIMEOUT_SECONDS / 60` minutes, so a
+The doc stating "10 minutes" is how the value has been told to people. A test in `scripts/tests/test_guard_docs.py`
+(tagged `docs`, since it reads a file in that scope) reads `docs/development-workflow.md` and requires it to state the limit as `CHECK_TIMEOUT_SECONDS / 60` minutes, so a
 later change to either fails until both agree. The existing "defined once" test already ties `commit_checks`'s default
 to the constant. Alternative: a test that the constant equals 900 (it would only restate the line it tests).
 
