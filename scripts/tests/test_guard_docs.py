@@ -29,6 +29,14 @@ def test_the_docs_say_the_tamper_rule_can_t_be_overridden() -> None:
     assert "No override unlocks this rule" in row
 
 
+def test_the_docs_state_the_check_timeout() -> None:
+    """The doc is how people learn the limit, so it must move with it (#445)."""
+    minutes = guard.CHECK_TIMEOUT_SECONDS / 60
+    assert minutes == int(minutes), "the doc states the limit in whole minutes"
+    phrase = f"the commit refused after {int(minutes)} minutes (`CHECK_TIMEOUT_SECONDS`"
+    assert phrase in DOC.read_text(encoding="utf-8")
+
+
 def test_the_docs_example_declaration_is_one_the_guard_reads() -> None:
     text = DOC.read_text(encoding="utf-8")
     example = text.split("```toml\nversion = 1\n", 1)[1].split("```", 1)[0]

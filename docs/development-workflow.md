@@ -257,7 +257,11 @@ Before a commit, the guard runs `scripts/check.py`, the same check CI runs. Here
 minutes on macOS, nearly all of it the tests, which run in 4 worker processes (`TEST_WORKERS` in `scripts/check.py`):
 136 seconds at a load of 10-15 (measured 2026-11-16), against 564 seconds in one process. A fresh clone adds a
 one-time dependency and provider download. Whatever runs is announced before it starts, its output streams as it runs,
-and it's stopped and the commit refused after 10 minutes (`CHECK_TIMEOUT_SECONDS` in `scripts/guard.py`).
+and it's stopped and the commit refused after 15 minutes (`CHECK_TIMEOUT_SECONDS` in `scripts/guard.py`).
+
+For agents: Claude Code stops a foreground command after 600 seconds, which is shorter than the guard's limit. A
+commit whose check can take longer than that (troupe's full check takes about 10 minutes, #445) is run with
+`run_in_background`, so the tool doesn't kill the commit while its check would still pass.
 
 Here the check's gates are ruff, `ruff format --check`, `mypy --strict`, `mypy --platform win32` over the Python files
 `tofu/guard_delivery.tf` delivers (troupe's and website's checks run on Windows, and this repository's Windows legs run

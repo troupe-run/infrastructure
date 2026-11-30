@@ -25,7 +25,7 @@ separately (troupe#587). Issue #445.
 
 ## Impact
 
-- `scripts/guard.py` (delivered), `scripts/tests/test_guard_commit_rules.py`, `docs/development-workflow.md`.
+- `scripts/guard.py` (delivered), `scripts/tests/test_guard_docs.py`, `docs/development-workflow.md`.
 - No `tofu/` change, but `scripts/guard.py` is a guard file, so after the merge the `tofu` workflow plans its
   delivery to troupe and website, and the owner approves the apply. The App commits the new guard straight to their
   main branches.
