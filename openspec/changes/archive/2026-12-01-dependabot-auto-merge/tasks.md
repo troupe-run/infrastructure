@@ -27,7 +27,7 @@
 ## 5. Verify
 
 - [x] 5.1 `uv run scripts/check.py` passes
-- [ ] 5.2 Dry-run from this branch against every open pull request (`run --recorder <file> --as-if dry-run`, owner's read-only login): each Dependabot pull request's verdict listed; the minor/patch package ones with green checks qualify, website#55 refused as major, the Actions ones refused, website#171 refused for its failing check. Posted on the pull request
+- [x] 5.2 Dry-run from this branch against every open pull request (`run --recorder <file> --as-if dry-run`, owner's read-only login): each Dependabot pull request's verdict listed; the minor/patch package ones with green checks qualify, website#55 refused as major, the Actions ones refused, website#171 refused for its failing check. Posted on the pull request: https://github.com/troupe-run/infrastructure/pull/448#issuecomment-7304344671 (9 qualify; the four website minor/patch ones pass every Dependabot condition but fail `test`, as every website pull request does today)
 
 ## Workflow follow-up
 
