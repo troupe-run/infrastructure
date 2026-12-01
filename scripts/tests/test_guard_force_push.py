@@ -224,6 +224,32 @@ def test_a_branch_that_isn_t_on_github_is_refused(
 
 # The default branch and protected branches (D3)
 
+APP_RULES = {"totalCount": 2}
+"""What the 2026-12-01 read answered for a Dependabot branch (UPDATE and CREATION rules), as the
+query counts them. release-please's branches in troupe carry the same two (tofu/release.tf)."""
+
+
+@pytest.mark.parametrize(
+    "branch", ["release-please--branches--main", "dependabot/uv/hypothesis-6.170.17"]
+)
+def test_an_app_s_branch_is_refused_as_protected(
+    worker: Worker, github: GitHub, branch: str
+) -> None:
+    git(worker.path, "switch", "-q", "-c", branch)
+    git(worker.path, "update-ref", f"refs/remotes/origin/{branch}", worker.fetched)
+    found = {
+        **PAYLOAD["data"]["repository"],
+        "ref": {
+            "target": {"oid": worker.fetched},
+            "branchProtectionRule": None,
+            "rules": APP_RULES,
+        },
+    }
+    github.answers[branch] = guard._push_target(found, REPOSITORY)
+    command = f"git push --force-with-lease={branch}:{worker.fetched} origin {branch}"
+    refused = refusal(command, worker.path)
+    assert f"GitHub protects {branch}" in refused.problem
+
 
 @pytest.mark.parametrize(
     "command",
@@ -348,6 +374,7 @@ def test_an_option_added_to_the_lease_push_is_refused(
         "{lease} {branch}",
         "git push --force-with-lease={branch}:{sha} origin",
         "git push --force-with-lease={branch}:{sha} origin refs/heads/{branch}",
+        "git push --force-with-lease={branch}:{sha} -- origin {branch}",
         "git -c push.default=current push --force-with-lease={branch}:{sha} origin {branch}",
         "git --git-dir=.git push --force-with-lease={branch}:{sha} origin {branch}",
     ],
@@ -552,6 +579,26 @@ def hook(worker: Worker, command: str, tool: str = "Bash") -> dict[str, str] | N
     assert guard.run_claude_pre_tool_use(payload, stdout=out) == 0
     text = out.getvalue()
     return json.loads(text)["hookSpecificOutput"] if text else None
+
+
+@pytest.mark.parametrize(
+    "command", ["true && git push -f", "bash -c 'git push --force origin main'"]
+)
+def test_the_hook_refuses_a_force_push_inside_a_shell_line(
+    worker: Worker, github: GitHub, command: str
+) -> None:
+    said = hook(worker, command)
+    assert said is not None
+    assert said["permissionDecision"] == "deny"
+    assert "force-push" in said["permissionDecisionReason"]
+
+
+@pytest.mark.parametrize("command", ["git push", f"git push -u origin {BRANCH}"])
+def test_the_hook_answers_nothing_for_an_ordinary_push(
+    worker: Worker, github: GitHub, reviewed: None, command: str
+) -> None:
+    assert hook(worker, command) is None
+    assert github.reads == []
 
 
 def test_powershell_judges_a_force_push_as_bash_does(worker: Worker, github: GitHub) -> None:

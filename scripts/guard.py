@@ -3162,6 +3162,7 @@ def _read_push(rest: Sequence[str]) -> _PushWords:
     while index < len(rest):
         word = rest[index]
         if word == "--":
+            options.append(word)  # nothing may be added to the allowed shape, -- included (D2)
             positionals.extend(rest[index + 1 :])
             break
         if word.startswith("--"):
