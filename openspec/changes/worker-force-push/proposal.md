@@ -60,6 +60,8 @@ None.
   (as `resolveReviewThread`'s check does), and a second grant path next to `grantable`.
 - `scripts/tests/`: tests for each allowed and refused shape, with `gh` and `git ls-remote` answers stubbed.
 - `docs/development-workflow.md`: the rules table, "What the guard grants", and "Throwaway repositories".
+- `quality-gates.toml`: the `[size.allow]` ceilings for `scripts/guard.py` (256,000) and docs/development-workflow.md
+  (109,568) rise to the new size plus 16 KiB (owner, 2026-12-01). The splits stay on #350 and #354.
 - The guard is delivered to troupe-run/troupe and troupe-run/website. Each delivery is a plan the owner approves, so
   workers there get the rule once it's delivered.
 - Outside the repository (the owner's to change): `~/.claude-troupe/skills/worker/SKILL.md` and
