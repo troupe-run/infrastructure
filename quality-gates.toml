@@ -33,11 +33,13 @@ exclude = ["**/fixtures/**", "openspec/changes/archive/**", "uv.lock", "tofu/ter
 # The files over block_above on 2026-11-19, each capped at its size then plus 16 KiB. Each has an issue to split it.
 # Remove an entry once its file is under block_above: the check fails on an entry that's no longer needed.
 [size.allow]
-"scripts/guard.py" = 222208
+# Raised for worker-force-push (#452) to its new size plus 16 KiB (owner, 2026-12-01); the split stays on #350.
+"scripts/guard.py" = 256000
 "scripts/tests/test_claude_review_workflow.py" = 195584
 ".github/workflows/claude-review.yml" = 136192
 "openspec/specs/development-workflow/spec.md" = 116736
-"docs/development-workflow.md" = 90112
+# Raised for worker-force-push (#452) to its new size plus 16 KiB (owner, 2026-12-01); the split stays on #354.
+"docs/development-workflow.md" = 109568
 "scripts/tests/test_guard_dependabot.py" = 77824
 "scripts/tests/test_dependabot_issues.py" = 74752
 "openspec/specs/pr-review/spec.md" = 67584

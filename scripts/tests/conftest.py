@@ -183,3 +183,17 @@ def no_github_reads(monkeypatch: pytest.MonkeyPatch) -> None:
         raise guard.UnreadableGitHubError(f"a test read {path}, which the fake doesn't answer")
 
     monkeypatch.setattr(guard, "github_get", no_blockers)
+
+
+@pytest.fixture(autouse=True)
+def no_push_reads(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The force-push rule reads GitHub through gh. No test reaches the network: unless a test
+    passes its own reader, every read fails, so a force-push that gets that far is refused
+    (test_guard_force_push judges the rule)."""
+    import guard
+
+    def unreadable(repository: str, branch: str) -> object:
+        raise guard.PushLookupError(f"a test read {repository} {branch}, which no fake answers")
+
+    monkeypatch.setattr(guard, "read_push_target", unreadable)
+    monkeypatch.setattr(guard, "_PUSH_TARGETS", {})
