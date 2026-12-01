@@ -448,14 +448,16 @@ def versions_only_check(pr: PullRequest) -> Result:
         path = _text(file.get("filename"), "filename")
         if not rules.is_manifest(path) and not rules.is_lockfile(path):
             problems.append(f"{path} is neither a manifest nor a lockfile")
-    manifests = pr.manifests
-    problems.extend(f"{path}: {why}" for path, why in manifests.items() if why is not None)
     if problems:
         return False, "; ".join(problems[:10])
     try:
         named = describe(pr.updates)
-    except UnreadableError as error:  # a change with no manifest hasn't read it yet
+    except UnreadableError as error:
         return False, f"the update can't be read: {error}"
+    manifests = pr.manifests
+    problems.extend(f"{path}: {why}" for path, why in manifests.items() if why is not None)
+    if problems:
+        return False, "; ".join(problems[:10])
     return True, (
         f"{len(manifests)} manifest(s) changed only in the versions of {named}; "
         f"{len(pr.files) - len(manifests)} lockfile(s)"

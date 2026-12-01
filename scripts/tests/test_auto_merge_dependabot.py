@@ -149,8 +149,8 @@ def test_a_dependabot_patch_update_of_a_packages_manifest_qualifies_with_no_revi
         "started by Dependabot",
         "archived",
         "closed issues",
-        "the update",
         "dependency versions only",
+        "the update",
         "protected",
         "size",
     ]
@@ -291,7 +291,11 @@ def test_no_metadata_is_refused_as_unreadable() -> None:
     recorded = Recorded("troupe-579")
     message = recorded.commits[0]["commit"]["message"]
     recorded.commits[0]["commit"]["message"] = message.replace("updated-dependencies:", "x:")
-    refused(recorded, "the update", "can't be read: the commit has no updated-dependencies")
+    refused(
+        recorded,
+        "dependency versions only",
+        "can't be read: the commit has no updated-dependencies",
+    )
 
 
 def test_a_version_that_cant_be_compared_is_refused() -> None:
@@ -312,9 +316,10 @@ def test_two_lockfile_entries_of_one_name_are_refused() -> None:
 
 def test_an_actions_update_has_no_lockfile_versions_and_changes_workflows() -> None:
     recorded = Recorded("infrastructure-432").green()
-    refused(recorded, "the update", "astral-sh/setup-uv's versions can't be read")
-    saw = recorded.check("dependency versions only").saw
-    assert ".github/workflows/ci.yml is neither a manifest nor a lockfile" in saw
+    refused(
+        recorded, "dependency versions only", r"\.github/workflows/ci\.yml is neither a manifest"
+    )
+    assert "astral-sh/setup-uv's versions can't be read" in recorded.check("the update").saw
     assert not recorded.check("protected").ok
 
 
