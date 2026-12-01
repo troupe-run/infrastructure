@@ -58,7 +58,7 @@
 ## 4. Integration
 
 - [x] 4.1 Run `uv run scripts/check.py` (ruff, mypy --strict, the full suite) and verify it passes.
-- [ ] 4.2 Write the exact lines to change in `~/.claude-troupe/skills/worker/SKILL.md` and
+- [x] 4.2 Write the exact lines to change in `~/.claude-troupe/skills/worker/SKILL.md` and
   `~/.claude-troupe/skills/orchestrator/SKILL.md` (outside the repository) into the PR description, and send them to
   the orchestrator for the owner. Verify the message was sent.
 
