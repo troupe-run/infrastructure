@@ -20,10 +20,12 @@
 
 ## 2. Verify
 
-- [ ] 2.1 If `tofu/` changed: once the owner approves the pull request's first `plan-pr` run, read its plan comment and
+- [x] 2.1 If `tofu/` changed: once the owner approves the pull request's first `plan-pr` run, read its plan comment and
       verify it shows only `cap:config`'s description updated in place on troupe-run/troupe's `github_issue_labels`,
       and nothing else of this change's (name anything `main` has pending separately). Tick this in the same push as
-      the archive
+      the archive (plan for 52ff042,
+      run 46624013735: 0 to add, 1 to change, 0 to destroy: troupe's `github_issue_labels`, updated in place, with
+      only `cap:config`'s description different. Nothing pending from `main`)
 - [x] 2.2 Run `openspec validate record-flows-commands-spec-purposes --strict` and verify it passes (valid)
 - [x] 2.3 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes (all
       gates passed)
