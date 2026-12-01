@@ -461,6 +461,12 @@ counts. The protected list covers:
 - in troupe, credential and masking code;
 - deleting a component (a `pyproject.toml`, a `package.json` or a spec).
 
+**Dependabot's updates** (#447) are judged on their own path, chosen from the author's account. Minor and patch
+updates qualify (0.y → 0.z counts as minor); majors, Actions updates, release-please and other bots stay manual. In
+place of a person's commits, the author's push and the review: every commit is Dependabot's and GitHub-signed, the
+versions are read from the lockfiles, and only manifests and lockfiles change, each manifest only in the named
+versions, which unprotects a root manifest. Settings: `[dependabot]` in `auto-merge.toml`.
+
 **The switch.** Each repository's variable `AUTO_MERGE` is `off`, `dry-run` or `on`. Unset is `off`, and any other
 value is an error that does nothing. It's `on` in troupe, infrastructure and website, since the dry-run week ended
 (owner, 2026-11-28, #320). OpenTofu sets it, so a change is a plan the owner approves. Setting it to `off` on GitHub

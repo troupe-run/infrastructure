@@ -38,6 +38,24 @@ protected = [
   "package.json",
 ]
 
+# The Dependabot path (spec: auto-merge; dependabot-auto-merge design, #447). A pull request whose author is
+# Dependabot's account, read from the API, is judged on it: every commit Dependabot's and signed by GitHub, every run
+# for its head started by one of `pushers`, each named dependency's update in `updates` (from the lockfiles' versions,
+# agreeing with Dependabot's metadata), and only `manifests` and `lockfiles` changed, each manifest only in named
+# dependencies' version specifiers. A manifest that passes isn't protected; everything else above still is, so
+# Actions updates (.github/**) stay manual.
+# - Minor and patch qualify, majors stay manual (owner, 2026-11-28, #427: "Minor + patch; Actions stay manual").
+# - In 0.y.z a y change counts as minor and a z change as patch; 0 to 1 is major (owner, 2026-12-01, #447).
+# - On this path the diff check stands in for Claude's review, which skips bots' pull requests (owner, 2026-12-01,
+#   #447: "Mechanical diff check"). Every other condition still applies.
+# `updates = []` turns the path off without a code change.
+[dependabot]
+updates = ["minor", "patch"]
+manifests = ["**/pyproject.toml", "**/package.json"]
+lockfiles = ["**/uv.lock", "**/package-lock.json"]
+# troupe-run-dependabot links the issue by editing the body, which starts runs; it can't push (oob/README.md).
+pushers = ["dependabot[bot]", "troupe-run-dependabot[bot]"]
+
 [repositories.infrastructure]
 # Every script: the check and its tests, what runs unattended with an App's key, and the sources of
 # what's delivered, which as the source this repository has no delivered list for (owner, 2026-11-20).

@@ -23,6 +23,12 @@ complexity_exclude = ["**/tests/**"]
 languages = ["python"]
 protected = [".github/**"]
 
+[dependabot]
+updates = ["minor", "patch"]
+manifests = ["**/pyproject.toml", "**/package.json"]
+lockfiles = ["**/uv.lock", "**/package-lock.json"]
+pushers = ["dependabot[bot]"]
+
 [repositories.troupe]
 protected = ["**/*masking*.py"]
 
@@ -123,6 +129,11 @@ def test_generated_and_prose_paths_are_told_apart() -> None:
         (("max_lines = 100", "max_lines = 1.5"), "repositories.infrastructure.max_lines"),
         (("max_lines = 100", "generated = []"), "repositories.infrastructure.generated"),
         (("version = 1", "version = 2"), "version"),
+        (('updates = ["minor", "patch"]', 'updates = ["breaking"]'), "dependabot.updates"),
+        (('updates = ["minor", "patch"]', 'updates = "minor"'), "dependabot.updates"),
+        (('pushers = ["dependabot[bot]"]', 'pusher = ["dependabot[bot]"]'), "dependabot.pusher"),
+        (('pushers = ["dependabot[bot]"]\n', ""), "dependabot.pushers"),
+        (("[dependabot]\n", "[dependabot]\nreview = false\n"), "dependabot.review"),
     ],
 )
 def test_a_bad_config_fails_naming_the_key(change: tuple[str, str], named: str) -> None:
@@ -130,6 +141,33 @@ def test_a_bad_config_fails_naming_the_key(change: tuple[str, str], named: str) 
     assert old in MINIMAL
     with pytest.raises(am.AutoMergeError, match=re.escape(f"`{named}`")):
         am.parse_config(MINIMAL.replace(old, new, 1))
+
+
+@pytest.mark.auto_merge
+def test_the_committed_config_lets_dependabots_minor_and_patch_updates_through() -> None:
+    """Owner, 2026-11-28 (#427) and 2026-12-01 (#447): minor and patch, versions only."""
+    dependabot = am.read_config(REPO).dependabot
+    assert dependabot.updates == ("minor", "patch")
+    assert dependabot.pushers == ("dependabot[bot]", "troupe-run-dependabot[bot]")
+    for path in ("pyproject.toml", "plugins/runner-openai/pyproject.toml", "package.json"):
+        assert dependabot.is_manifest(path), path
+    for path in ("uv.lock", "package-lock.json", "packages/a/uv.lock"):
+        assert dependabot.is_lockfile(path), path
+    for path in (".github/workflows/ci.yml", "requirements.txt", "src/a.py"):
+        assert not dependabot.is_manifest(path), path
+        assert not dependabot.is_lockfile(path), path
+
+
+def test_a_missing_dependabot_table_is_named() -> None:
+    start = MINIMAL.index("[dependabot]")
+    end = MINIMAL.index("[repositories.troupe]")
+    with pytest.raises(am.AutoMergeError, match=re.escape("`dependabot` is required")):
+        am.parse_config(MINIMAL[:start] + MINIMAL[end:])
+
+
+def test_no_update_type_listed_turns_the_dependabot_path_off() -> None:
+    config = am.parse_config(MINIMAL.replace('updates = ["minor", "patch"]', "updates = []", 1))
+    assert config.dependabot.updates == ()
 
 
 def test_a_missing_default_is_named() -> None:

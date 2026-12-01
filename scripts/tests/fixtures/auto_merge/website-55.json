@@ -1,0 +1,598 @@
+{
+ "GET repos/troupe-run/website/actions/runs?head_sha=3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0&event=pull_request&per_page=100&page=1": {
+  "total_count": 5,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "troupe-run-dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0",
+    "id": 45638639806,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "troupe-run-dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0",
+    "id": 45609585419,
+    "name": "CI",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0",
+    "id": 45609587445,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0",
+    "id": 45609585596,
+    "name": "claude review",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0",
+    "id": 45609585446,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/website/commits/3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "failure",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45638639806/job/139290823065",
+    "id": 139290823065,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "failure",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609585419/job/139191303865",
+    "id": 139191303865,
+    "name": "test",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609585596/job/139189343788",
+    "id": 139189343788,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609585596/job/139189343766",
+    "id": 139189343766,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609585596/job/139189342991",
+    "id": 139189342991,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "failure",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609587445/job/139189342405",
+    "id": 139189342405,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609585596/job/139189342313",
+    "id": 139189342313,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609585596/job/139189341190",
+    "id": 139189341190,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609585596/job/139189341128",
+    "id": 139189341128,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609585596/job/139189341094",
+    "id": 139189341094,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609585596/job/139189340537",
+    "id": 139189340537,
+    "name": "claude review (part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609585596/job/139189339434",
+    "id": 139189339434,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609585419/job/139189336423",
+    "id": 139189336423,
+    "name": "does it need testing?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "failure",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/45609572768/job/139189302281",
+    "id": 139189302281,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 14
+ },
+ "GET repos/troupe-run/website/commits/3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0/status": {
+  "repository": {
+   "description": "The troupe.run website and landing page",
+   "fork": false,
+   "full_name": "troupe-run/website",
+   "html_url": "https://github.com/troupe-run/website",
+   "id": 1408722166,
+   "name": "website",
+   "node_id": "R_kgDOU_dk9g",
+   "owner": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/troupe-run",
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "site_admin": false,
+    "type": "Organization",
+    "url": "https://api.github.com/users/troupe-run",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "url": "https://api.github.com/repos/troupe-run/website"
+  },
+  "sha": "3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/website/commits/3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0/status"
+ },
+ "GET repos/troupe-run/website/contents/.github/guard-delivery.json?ref=main": {
+  "_links": {
+   "git": "https://api.github.com/repos/troupe-run/website/git/blobs/5f0e08242b97aed1c570e9b30382f97e285fe365",
+   "html": "https://github.com/troupe-run/website/blob/main/.github/guard-delivery.json",
+   "self": "https://api.github.com/repos/troupe-run/website/contents/.github/guard-delivery.json?ref=main"
+  },
+  "content": "eyJmaWxlcyI6WyIuY2xhdWRlL3NldHRpbmdzLmpzb24iLCIuZ2l0aG9va3Mv\nY29tbWl0LW1zZyIsIi5naXRob29rcy9wcmUtY29tbWl0IiwiLmdpdGhvb2tz\nL3ByZS1wdXNoIiwiLmdpdGh1Yi9kZXBlbmRhYm90LnltbCIsIi5naXRodWIv\nZ3VhcmQtZGVsaXZlcnkuanNvbiIsIi5naXRodWIvd29ya2Zsb3dzL2NsYXVk\nZS1yZXZpZXcueW1sIiwiLmdpdGh1Yi93b3JrZmxvd3MvZGVwZW5kYWJvdC1k\naXNwYXRjaC55bWwiLCIuZ2l0aHViL3dvcmtmbG93cy9ndWFyZC55bWwiLCJz\nY3JpcHRzL2d1YXJkLnB5Iiwic2NyaXB0cy9ndWFyZF9weXRlc3QucHkiLCJz\nY3JpcHRzL3F1YWxpdHlfYXVkaXQucHkiLCJzY3JpcHRzL3F1YWxpdHlfZ2F0\nZXMucHkiXSwic291cmNlIjoidHJvdXBlLXJ1bi9pbmZyYXN0cnVjdHVyZSJ9\nCg==\n",
+  "encoding": "base64",
+  "html_url": "https://github.com/troupe-run/website/blob/main/.github/guard-delivery.json",
+  "name": "guard-delivery.json",
+  "path": ".github/guard-delivery.json",
+  "sha": "5f0e08242b97aed1c570e9b30382f97e285fe365",
+  "size": 406,
+  "type": "file",
+  "url": "https://api.github.com/repos/troupe-run/website/contents/.github/guard-delivery.json?ref=main"
+ },
+ "GET repos/troupe-run/website/contents/openspec/changes/dependabot/npm_and_yarn/typescript-7.0.2?ref=3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/website/issues/55/comments?per_page=100&page=1": [
+  {
+   "author_association": "MEMBER",
+   "body": "@dependabot rebase",
+   "created_at": "2026-10-27T05:33:46Z",
+   "html_url": "https://github.com/troupe-run/website/pull/55#issuecomment-6434613846",
+   "id": 6434613846,
+   "minimized": null,
+   "node_id": "IC_kwDOU_dk9s8AAAABf4hqVg",
+   "performed_via_github_app": null,
+   "reactions": {
+    "+1": 1,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 1,
+    "url": "https://api.github.com/repos/troupe-run/website/issues/comments/6434613846/reactions"
+   },
+   "updated_at": "2026-10-27T05:33:46Z",
+   "url": "https://api.github.com/repos/troupe-run/website/issues/comments/6434613846",
+   "user": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/martin-at-hpsgd",
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "url": "https://api.github.com/users/martin-at-hpsgd",
+    "user_view_type": "public"
+   }
+  },
+  {
+   "author_association": "MEMBER",
+   "body": "@dependabot rebase",
+   "created_at": "2026-11-01T02:30:15Z",
+   "html_url": "https://github.com/troupe-run/website/pull/55#issuecomment-6552354576",
+   "id": 6552354576,
+   "minimized": null,
+   "node_id": "IC_kwDOU_dk9s8AAAABhoz_EA",
+   "performed_via_github_app": null,
+   "reactions": {
+    "+1": 1,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 1,
+    "url": "https://api.github.com/repos/troupe-run/website/issues/comments/6552354576/reactions"
+   },
+   "updated_at": "2026-11-01T02:30:15Z",
+   "url": "https://api.github.com/repos/troupe-run/website/issues/comments/6552354576",
+   "user": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/martin-at-hpsgd",
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "url": "https://api.github.com/users/martin-at-hpsgd",
+    "user_view_type": "public"
+   }
+  }
+ ],
+ "GET repos/troupe-run/website/issues/64": {
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "C5DEF5",
+    "default": false,
+    "description": "Agreed or deferred until a named later change",
+    "id": 12650182903,
+    "name": "parked",
+    "node_id": "LA_kwDOU_dk9s8AAAAC8gJ49w",
+    "url": "https://api.github.com/repos/troupe-run/website/labels/parked"
+   },
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "0366d6",
+    "default": false,
+    "description": "Pull requests that update a dependency file",
+    "id": 12823428725,
+    "name": "dependencies",
+    "node_id": "LA_kwDOU_dk9s8AAAAC_FX-dQ",
+    "url": "https://api.github.com/repos/troupe-run/website/labels/dependencies"
+   }
+  ],
+  "number": 64,
+  "state": "open",
+  "type": {
+   "color": "yellow",
+   "created_at": "2026-09-27T08:12:13Z",
+   "description": "A specific piece of work",
+   "id": 883401968,
+   "is_enabled": true,
+   "name": "Task",
+   "node_id": "IT_kwDOE-8w_M40p6Tw",
+   "updated_at": "2026-09-27T08:12:13Z"
+  }
+ },
+ "GET repos/troupe-run/website/issues/64/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/website/pulls/55/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/apps/dependabot",
+    "id": 49699333,
+    "login": "dependabot[bot]",
+    "node_id": "MDM6Qm90NDk2OTkzMzM=",
+    "site_admin": false,
+    "type": "Bot",
+    "url": "https://api.github.com/users/dependabot%5Bbot%5D",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-11-25T11:59:59Z",
+     "email": "49699333+dependabot[bot]@users.noreply.github.com",
+     "name": "dependabot[bot]"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-11-25T11:59:59Z",
+     "email": "noreply@github.com",
+     "name": "GitHub"
+    },
+    "message": "chore(deps-dev): Bump typescript from 6.0.3 to 7.0.2\n\nBumps [typescript](https://github.com/microsoft/TypeScript) from 6.0.3 to 7.0.2.\n- [Release notes](https://github.com/microsoft/TypeScript/releases)\n- [Commits](https://github.com/microsoft/TypeScript/compare/v6.0.3...v7.0.2)\n\n---\nupdated-dependencies:\n- dependency-name: typescript\n  dependency-version: 7.0.2\n  dependency-type: direct:development\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+    "tree": {
+     "sha": "210b00c8d2e9408b19e9652a9800fe04e52b7b02",
+     "url": "https://api.github.com/repos/troupe-run/website/git/trees/210b00c8d2e9408b19e9652a9800fe04e52b7b02"
+    },
+    "url": "https://api.github.com/repos/troupe-run/website/git/commits/3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0",
+    "verification": {
+     "payload": "tree 210b00c8d2e9408b19e9652a9800fe04e52b7b02\nparent 17e56bd5413048561b53da66e207c94843484703\nauthor dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> 1795607999 +0000\ncommitter GitHub <noreply@github.com> 1795607999 +0000\n\nchore(deps-dev): Bump typescript from 6.0.3 to 7.0.2\n\nBumps [typescript](https://github.com/microsoft/TypeScript) from 6.0.3 to 7.0.2.\n- [Release notes](https://github.com/microsoft/TypeScript/releases)\n- [Commits](https://github.com/microsoft/TypeScript/compare/v6.0.3...v7.0.2)\n\n---\nupdated-dependencies:\n- dependency-name: typescript\n  dependency-version: 7.0.2\n  dependency-type: direct:development\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrBs2/CRC1aQ7uu5UhlAAAXisQADbuPDd0DN16InSiwkaCk8R5\nBjlY1PJONZ/oXHE4dvuyfNzyIfx/779UoJqzFIArFABgLwMICLkAp9mcukZxfpNX\nKSi/QhgRo455IhCfG44+YNpJzdmA4xoJKRbtCMv9jF48jjJSjQupzgIIjIayM9Sf\nA9dtmcj2WeFBSG2vA94qdazK/lKEn/ZVPdTQo9z+/pckbl9sTTtefkc+E5vqbkYd\nPbfstyhmKVZ2a1WfiIanKHQQ1+HBYTnBOmouA3TnCYQH8EFQcEGtpalw9JZ7Cf8l\no1LA0TG4W4qN+XZaxErEOo2SQIEY486p8si2vBA/iknx7sIuwiMvgiEQbLENsYmI\n52LleNKKPeF54iOn/+J5nuLJlj7waf4bA3wG2ba3fq0/iLrJWIZuBXaX5rJhjxj3\n0e1tdgzeKTobiVRt9Rvw+QHvWfulrEFqMU6bKnbSvLog1X3u0Rr8GSAcLkgBWdjS\nHS8N01y9fmtDLTeBkR8uJ09F8HoX5nojjMkviiF0fQax+kDRzUJs+mDptz3nQjO1\n+uEUPDaDk9iJwq8GWGFlyvO61gMMUBiXVYhdljj3ugLBu6NFxcUnBUOOsPjaj6Cz\n+/alfduq7ghL8oPhWdux1Xkf8Sf4vPjk+XqBEqHESUK6xkOP582Uu5bQgYV3gtvF\nPf2mQ36eJ8HPNvkRHIav\n=i8h2\n-----END PGP SIGNATURE-----\n",
+     "verified": true,
+     "verified_at": "2026-11-25T11:59:59Z"
+    }
+   },
+   "committer": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/web-flow",
+    "id": 19864447,
+    "login": "web-flow",
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "site_admin": false,
+    "type": "User",
+    "url": "https://api.github.com/users/web-flow",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/website/commit/3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0",
+   "node_id": "C_kwDOU_dk9toAKDNiNTM2ZjRhMDdiMmMxNjM4YjJjNjlkMWU0NWYxYTczMzBkMGU0YzA",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/website/commit/17e56bd5413048561b53da66e207c94843484703",
+     "sha": "17e56bd5413048561b53da66e207c94843484703",
+     "url": "https://api.github.com/repos/troupe-run/website/commits/17e56bd5413048561b53da66e207c94843484703"
+    }
+   ],
+   "sha": "3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0",
+   "url": "https://api.github.com/repos/troupe-run/website/commits/3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0"
+  }
+ ],
+ "GET repos/troupe-run/website/pulls/55/files?per_page=100&page=1": [
+  {
+   "additions": 828,
+   "changes": 1446,
+   "deletions": 618,
+   "filename": "package-lock.json",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "package.json",
+   "status": "modified"
+  }
+ ],
+ "GET repos/troupe-run/website/rules/branches/main": [
+  {
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "test",
+      "integration_id": 15368
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 60,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 5,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GIT merge-base website 55 3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0": "17e56bd5413048561b53da66e207c94843484703",
+ "GIT show website 17e56bd5413048561b53da66e207c94843484703 package-lock.json": {
+  "__base64__": "ewogICJuYW1lIjogInRyb3VwZS1ydW4tc2l0ZSIsCiAgImxvY2tmaWxlVmVyc2lvbiI6IDMsCiAgInJlcXVpcmVzIjogdHJ1ZSwKICAicGFja2FnZXMiOiB7CiAgICAiIjogewogICAgICAibmFtZSI6ICJ0cm91cGUtcnVuLXNpdGUiLAogICAgICAiZGVwZW5kZW5jaWVzIjogewogICAgICAgICJAYXN0cm9qcy9tYXJrZG93bi1zYXR0ZXJpIjogIjAuNC4xMCIsCiAgICAgICAgIkBhc3Ryb2pzL3N0YXJsaWdodCI6ICIwLjQyLjExIiwKICAgICAgICAiQGZvbnRzb3VyY2UtdmFyaWFibGUvYnJpY29sYWdlLWdyb3Rlc3F1ZSI6ICI1LjMuMCIsCiAgICAgICAgIkBmb250c291cmNlLXZhcmlhYmxlL2RtLXNhbnMiOiAiNS4zLjAiLAogICAgICAgICJAZm9udHNvdXJjZS9kbS1tb25vIjogIjUuMy4wIiwKICAgICAgICAiYXN0cm8iOiAiNy40LjEzIiwKICAgICAgICAic3RhcmxpZ2h0LWJsb2ciOiAiMC4zMC4yIgogICAgICB9LAogICAgICAiZGV2RGVwZW5kZW5jaWVzIjogewogICAgICAgICJAYXN0cm9qcy9jaGVjayI6ICIwLjkuMTIiLAogICAgICAgICJAYXhlLWNvcmUvcGxheXdyaWdodCI6ICI0LjE0LjAiLAogICAgICAgICJAZXNsaW50L2pzIjogIjEwLjAuMSIsCiAgICAgICAgIkBwbGF5d3JpZ2h0L3Rlc3QiOiAiMS42NS4xIiwKICAgICAgICAiZXNsaW50IjogIjEwLjE1LjAiLAogICAgICAgICJlc2xpbnQtcGx1Z2luLWFzdHJvIjogIjMuMi4xIiwKICAgICAgICAiZ2xvYmFscyI6ICIxNy4xNC4wIiwKICAgICAgICAibGlua2luYXRvciI6ICI4LjEuMCIsCiAgICAgICAgInBuZy10by1pY28iOiAiMy4wLjIiLAogICAgICAgICJwcmV0dGllciI6ICIzLjEwLjEiLAogICAgICAgICJwcmV0dGllci1wbHVnaW4tYXN0cm8iOiAiMS4xLjIiLAogICAgICAgICJ0eXBlc2NyaXB0IjogIjYuMC4zIiwKICAgICAgICAidHlwZXNjcmlwdC1lc2xpbnQiOiAiOC43Mi4yIiwKICAgICAgICAidml0ZXN0IjogIjUuMS4xIiwKICAgICAgICAieWFtbCI6ICIyLjkuMSIKICAgICAgfSwKICAgICAgImVuZ2luZXMiOiB7CiAgICAgICAgIm5vZGUiOiAiPj0yNi4wLjAiCiAgICAgIH0KICAgIH0sCiAgICAibm9kZV9tb2R1bGVzL3R5cGVzY3JpcHQiOiB7CiAgICAgICJ2ZXJzaW9uIjogIjYuMC4zIiwKICAgICAgInJlc29sdmVkIjogImh0dHBzOi8vcmVnaXN0cnkubnBtanMub3JnL3R5cGVzY3JpcHQvLS90eXBlc2NyaXB0LTYuMC4zLnRneiIsCiAgICAgICJpbnRlZ3JpdHkiOiAic2hhNTEyLXkyVHZ1eFNaUER5UWFra0ZSUFpIS0ZtK0tLVnFJaXNkZzkvQ1p3bTlmdHZLWExQOE5SV2ozOC9PRGpOYnI0M1Nzb1hxTnVBaXNFZjFHZEN4cVdjZEJ3PT0iLAogICAgICAiZGV2T3B0aW9uYWwiOiB0cnVlLAogICAgICAibGljZW5zZSI6ICJBcGFjaGUtMi4wIiwKICAgICAgImJpbiI6IHsKICAgICAgICAidHNjIjogImJpbi90c2MiLAogICAgICAgICJ0c3NlcnZlciI6ICJiaW4vdHNzZXJ2ZXIiCiAgICAgIH0sCiAgICAgICJlbmdpbmVzIjogewogICAgICAgICJub2RlIjogIj49MTQuMTciCiAgICAgIH0KICAgIH0KICB9Cn0K"
+ },
+ "GIT show website 17e56bd5413048561b53da66e207c94843484703 package.json": {
+  "__base64__": "ewogICJuYW1lIjogInRyb3VwZS1ydW4tc2l0ZSIsCiAgInByaXZhdGUiOiB0cnVlLAogICJ0eXBlIjogIm1vZHVsZSIsCiAgImVuZ2luZXMiOiB7CiAgICAibm9kZSI6ICI+PTI2LjAuMCIKICB9LAogICJzY3JpcHRzIjogewogICAgImRldiI6ICJhc3RybyBkZXYiLAogICAgImRvY3M6c3luYyI6ICJub2RlIHNjcmlwdHMvdHJvdXBlLWRvY3MubWpzIiwKICAgICJidWlsZCI6ICJhc3RybyBidWlsZCIsCiAgICAiYnVpbGQ6Zml4dHVyZSI6ICJub2RlIHNjcmlwdHMvdHJvdXBlLWZpeHR1cmUubWpzIiwKICAgICJwcmV2aWV3IjogImFzdHJvIHByZXZpZXcgLS1wb3J0IDQzMjEiLAogICAgImNoZWNrIjogImFzdHJvIGNoZWNrIiwKICAgICJsaW50IjogImVzbGludCAuIiwKICAgICJmb3JtYXQ6Y2hlY2siOiAicHJldHRpZXIgLS1jaGVjayBcIioqLyoue3RzLG10cyxtanMsanMsYXN0cm8sY3NzfVwiIiwKICAgICJ0eXBlY2hlY2siOiAidHNjIC0tbm9FbWl0IC1wIHRzY29uZmlnLmpzb24iLAogICAgInRlc3Q6dW5pdCI6ICJ2aXRlc3QgcnVuIiwKICAgICJ0ZXN0OmUyZSI6ICJwbGF5d3JpZ2h0IHRlc3QiLAogICAgImFzc2V0czpyZW5kZXIiOiAibm9kZSBzY3JpcHRzL3JlbmRlci1hc3NldHMubWpzIiwKICAgICJhc3NldHM6dmVyaWZ5IjogIm5vZGUgc2NyaXB0cy92ZXJpZnktYXNzZXRzLm1qcyIsCiAgICAibGlua2NoZWNrIjogIm5vZGUgc2NyaXB0cy9saW5rY2hlY2subWpzIiwKICAgICJsaW5rY2hlY2s6ZXh0ZXJuYWwiOiAibm9kZSBzY3JpcHRzL2xpbmtjaGVjay1leHRlcm5hbC5tanMiLAogICAgInRlc3Q6cmVidWlsZCI6ICJub2RlIHNjcmlwdHMvcmVidWlsZC10ZXN0Lm1qcyIKICB9LAogICJkZXBlbmRlbmNpZXMiOiB7CiAgICAiQGFzdHJvanMvbWFya2Rvd24tc2F0dGVyaSI6ICIwLjQuMTAiLAogICAgIkBhc3Ryb2pzL3N0YXJsaWdodCI6ICIwLjQyLjExIiwKICAgICJAZm9udHNvdXJjZS12YXJpYWJsZS9icmljb2xhZ2UtZ3JvdGVzcXVlIjogIjUuMy4wIiwKICAgICJAZm9udHNvdXJjZS12YXJpYWJsZS9kbS1zYW5zIjogIjUuMy4wIiwKICAgICJAZm9udHNvdXJjZS9kbS1tb25vIjogIjUuMy4wIiwKICAgICJhc3RybyI6ICI3LjQuMTMiLAogICAgInN0YXJsaWdodC1ibG9nIjogIjAuMzAuMiIKICB9LAogICJkZXZEZXBlbmRlbmNpZXMiOiB7CiAgICAiQGFzdHJvanMvY2hlY2siOiAiMC45LjEyIiwKICAgICJAYXhlLWNvcmUvcGxheXdyaWdodCI6ICI0LjE0LjAiLAogICAgIkBlc2xpbnQvanMiOiAiMTAuMC4xIiwKICAgICJAcGxheXdyaWdodC90ZXN0IjogIjEuNjUuMSIsCiAgICAiZXNsaW50IjogIjEwLjE1LjAiLAogICAgImVzbGludC1wbHVnaW4tYXN0cm8iOiAiMy4yLjEiLAogICAgImdsb2JhbHMiOiAiMTcuMTQuMCIsCiAgICAibGlua2luYXRvciI6ICI4LjEuMCIsCiAgICAicG5nLXRvLWljbyI6ICIzLjAuMiIsCiAgICAicHJldHRpZXIiOiAiMy4xMC4xIiwKICAgICJwcmV0dGllci1wbHVnaW4tYXN0cm8iOiAiMS4xLjIiLAogICAgInR5cGVzY3JpcHQiOiAiNi4wLjMiLAogICAgInR5cGVzY3JpcHQtZXNsaW50IjogIjguNzIuMiIsCiAgICAidml0ZXN0IjogIjUuMS4xIiwKICAgICJ5YW1sIjogIjIuOS4xIgogIH0sCiAgIm92ZXJyaWRlcyI6IHsKICAgICJsaW5raW5hdG9yIjogewogICAgICAiZ2xvYiI6ICJeMTQuMC4yIgogICAgfSwKICAgICJAdHlwZXNjcmlwdC1lc2xpbnQvdHlwZXNjcmlwdC1lc3RyZWUiOiB7CiAgICAgICJtaW5pbWF0Y2giOiAiXjExLjAuMSIKICAgIH0KICB9Cn0K"
+ },
+ "GIT show website 3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0 package-lock.json": {
+  "__base64__": "ewogICJuYW1lIjogInRyb3VwZS1ydW4tc2l0ZSIsCiAgImxvY2tmaWxlVmVyc2lvbiI6IDMsCiAgInJlcXVpcmVzIjogdHJ1ZSwKICAicGFja2FnZXMiOiB7CiAgICAiIjogewogICAgICAibmFtZSI6ICJ0cm91cGUtcnVuLXNpdGUiLAogICAgICAiZGVwZW5kZW5jaWVzIjogewogICAgICAgICJAYXN0cm9qcy9tYXJrZG93bi1zYXR0ZXJpIjogIjAuNC4xMCIsCiAgICAgICAgIkBhc3Ryb2pzL3N0YXJsaWdodCI6ICIwLjQyLjExIiwKICAgICAgICAiQGZvbnRzb3VyY2UtdmFyaWFibGUvYnJpY29sYWdlLWdyb3Rlc3F1ZSI6ICI1LjMuMCIsCiAgICAgICAgIkBmb250c291cmNlLXZhcmlhYmxlL2RtLXNhbnMiOiAiNS4zLjAiLAogICAgICAgICJAZm9udHNvdXJjZS9kbS1tb25vIjogIjUuMy4wIiwKICAgICAgICAiYXN0cm8iOiAiNy40LjEzIiwKICAgICAgICAic3RhcmxpZ2h0LWJsb2ciOiAiMC4zMC4yIgogICAgICB9LAogICAgICAiZGV2RGVwZW5kZW5jaWVzIjogewogICAgICAgICJAYXN0cm9qcy9jaGVjayI6ICIwLjkuMTIiLAogICAgICAgICJAYXhlLWNvcmUvcGxheXdyaWdodCI6ICI0LjE0LjAiLAogICAgICAgICJAZXNsaW50L2pzIjogIjEwLjAuMSIsCiAgICAgICAgIkBwbGF5d3JpZ2h0L3Rlc3QiOiAiMS42NS4xIiwKICAgICAgICAiZXNsaW50IjogIjEwLjE1LjAiLAogICAgICAgICJlc2xpbnQtcGx1Z2luLWFzdHJvIjogIjMuMi4xIiwKICAgICAgICAiZ2xvYmFscyI6ICIxNy4xNC4wIiwKICAgICAgICAibGlua2luYXRvciI6ICI4LjEuMCIsCiAgICAgICAgInBuZy10by1pY28iOiAiMy4wLjIiLAogICAgICAgICJwcmV0dGllciI6ICIzLjEwLjEiLAogICAgICAgICJwcmV0dGllci1wbHVnaW4tYXN0cm8iOiAiMS4xLjIiLAogICAgICAgICJ0eXBlc2NyaXB0IjogIjcuMC4yIiwKICAgICAgICAidHlwZXNjcmlwdC1lc2xpbnQiOiAiOC43Mi4yIiwKICAgICAgICAidml0ZXN0IjogIjUuMS4xIiwKICAgICAgICAieWFtbCI6ICIyLjkuMSIKICAgICAgfSwKICAgICAgImVuZ2luZXMiOiB7CiAgICAgICAgIm5vZGUiOiAiPj0yNi4wLjAiCiAgICAgIH0KICAgIH0sCiAgICAibm9kZV9tb2R1bGVzL3R5cGVzY3JpcHQiOiB7CiAgICAgICJ2ZXJzaW9uIjogIjcuMC4yIiwKICAgICAgInJlc29sdmVkIjogImh0dHBzOi8vcmVnaXN0cnkubnBtanMub3JnL3R5cGVzY3JpcHQvLS90eXBlc2NyaXB0LTcuMC4yLnRneiIsCiAgICAgICJpbnRlZ3JpdHkiOiAic2hhNTEyLThGWWF1OTZvM05LT2hiaktpL3FOdkcvVzVqaHp4a2JkbTVzajlBYlovNVQ1c1dxbjNoSmdMZkd4MjdzUktaV1R2eXpDUDhkTFJCVGY1dEJUU1JWVU5BPT0iLAogICAgICAiZGV2T3B0aW9uYWwiOiB0cnVlLAogICAgICAibGljZW5zZSI6ICJBcGFjaGUtMi4wIiwKICAgICAgImJpbiI6IHsKICAgICAgICAidHNjIjogImJpbi90c2MiCiAgICAgIH0sCiAgICAgICJlbmdpbmVzIjogewogICAgICAgICJub2RlIjogIj49MTYuMjAuMCIKICAgICAgfSwKICAgICAgIm9wdGlvbmFsRGVwZW5kZW5jaWVzIjogewogICAgICAgICJAdHlwZXNjcmlwdC90eXBlc2NyaXB0LWFpeC1wcGM2NCI6ICI3LjAuMiIsCiAgICAgICAgIkB0eXBlc2NyaXB0L3R5cGVzY3JpcHQtZGFyd2luLWFybTY0IjogIjcuMC4yIiwKICAgICAgICAiQHR5cGVzY3JpcHQvdHlwZXNjcmlwdC1kYXJ3aW4teDY0IjogIjcuMC4yIiwKICAgICAgICAiQHR5cGVzY3JpcHQvdHlwZXNjcmlwdC1mcmVlYnNkLWFybTY0IjogIjcuMC4yIiwKICAgICAgICAiQHR5cGVzY3JpcHQvdHlwZXNjcmlwdC1mcmVlYnNkLXg2NCI6ICI3LjAuMiIsCiAgICAgICAgIkB0eXBlc2NyaXB0L3R5cGVzY3JpcHQtbGludXgtYXJtIjogIjcuMC4yIiwKICAgICAgICAiQHR5cGVzY3JpcHQvdHlwZXNjcmlwdC1saW51eC1hcm02NCI6ICI3LjAuMiIsCiAgICAgICAgIkB0eXBlc2NyaXB0L3R5cGVzY3JpcHQtbGludXgtbG9vbmc2NCI6ICI3LjAuMiIsCiAgICAgICAgIkB0eXBlc2NyaXB0L3R5cGVzY3JpcHQtbGludXgtbWlwczY0ZWwiOiAiNy4wLjIiLAogICAgICAgICJAdHlwZXNjcmlwdC90eXBlc2NyaXB0LWxpbnV4LXBwYzY0IjogIjcuMC4yIiwKICAgICAgICAiQHR5cGVzY3JpcHQvdHlwZXNjcmlwdC1saW51eC1yaXNjdjY0IjogIjcuMC4yIiwKICAgICAgICAiQHR5cGVzY3JpcHQvdHlwZXNjcmlwdC1saW51eC1zMzkweCI6ICI3LjAuMiIsCiAgICAgICAgIkB0eXBlc2NyaXB0L3R5cGVzY3JpcHQtbGludXgteDY0IjogIjcuMC4yIiwKICAgICAgICAiQHR5cGVzY3JpcHQvdHlwZXNjcmlwdC1uZXRic2QtYXJtNjQiOiAiNy4wLjIiLAogICAgICAgICJAdHlwZXNjcmlwdC90eXBlc2NyaXB0LW5ldGJzZC14NjQiOiAiNy4wLjIiLAogICAgICAgICJAdHlwZXNjcmlwdC90eXBlc2NyaXB0LW9wZW5ic2QtYXJtNjQiOiAiNy4wLjIiLAogICAgICAgICJAdHlwZXNjcmlwdC90eXBlc2NyaXB0LW9wZW5ic2QteDY0IjogIjcuMC4yIiwKICAgICAgICAiQHR5cGVzY3JpcHQvdHlwZXNjcmlwdC1zdW5vcy14NjQiOiAiNy4wLjIiLAogICAgICAgICJAdHlwZXNjcmlwdC90eXBlc2NyaXB0LXdpbjMyLWFybTY0IjogIjcuMC4yIiwKICAgICAgICAiQHR5cGVzY3JpcHQvdHlwZXNjcmlwdC13aW4zMi14NjQiOiAiNy4wLjIiCiAgICAgIH0KICAgIH0KICB9Cn0K"
+ },
+ "GIT show website 3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0 package.json": {
+  "__base64__": "ewogICJuYW1lIjogInRyb3VwZS1ydW4tc2l0ZSIsCiAgInByaXZhdGUiOiB0cnVlLAogICJ0eXBlIjogIm1vZHVsZSIsCiAgImVuZ2luZXMiOiB7CiAgICAibm9kZSI6ICI+PTI2LjAuMCIKICB9LAogICJzY3JpcHRzIjogewogICAgImRldiI6ICJhc3RybyBkZXYiLAogICAgImRvY3M6c3luYyI6ICJub2RlIHNjcmlwdHMvdHJvdXBlLWRvY3MubWpzIiwKICAgICJidWlsZCI6ICJhc3RybyBidWlsZCIsCiAgICAiYnVpbGQ6Zml4dHVyZSI6ICJub2RlIHNjcmlwdHMvdHJvdXBlLWZpeHR1cmUubWpzIiwKICAgICJwcmV2aWV3IjogImFzdHJvIHByZXZpZXcgLS1wb3J0IDQzMjEiLAogICAgImNoZWNrIjogImFzdHJvIGNoZWNrIiwKICAgICJsaW50IjogImVzbGludCAuIiwKICAgICJmb3JtYXQ6Y2hlY2siOiAicHJldHRpZXIgLS1jaGVjayBcIioqLyoue3RzLG10cyxtanMsanMsYXN0cm8sY3NzfVwiIiwKICAgICJ0eXBlY2hlY2siOiAidHNjIC0tbm9FbWl0IC1wIHRzY29uZmlnLmpzb24iLAogICAgInRlc3Q6dW5pdCI6ICJ2aXRlc3QgcnVuIiwKICAgICJ0ZXN0OmUyZSI6ICJwbGF5d3JpZ2h0IHRlc3QiLAogICAgImFzc2V0czpyZW5kZXIiOiAibm9kZSBzY3JpcHRzL3JlbmRlci1hc3NldHMubWpzIiwKICAgICJhc3NldHM6dmVyaWZ5IjogIm5vZGUgc2NyaXB0cy92ZXJpZnktYXNzZXRzLm1qcyIsCiAgICAibGlua2NoZWNrIjogIm5vZGUgc2NyaXB0cy9saW5rY2hlY2subWpzIiwKICAgICJsaW5rY2hlY2s6ZXh0ZXJuYWwiOiAibm9kZSBzY3JpcHRzL2xpbmtjaGVjay1leHRlcm5hbC5tanMiLAogICAgInRlc3Q6cmVidWlsZCI6ICJub2RlIHNjcmlwdHMvcmVidWlsZC10ZXN0Lm1qcyIKICB9LAogICJkZXBlbmRlbmNpZXMiOiB7CiAgICAiQGFzdHJvanMvbWFya2Rvd24tc2F0dGVyaSI6ICIwLjQuMTAiLAogICAgIkBhc3Ryb2pzL3N0YXJsaWdodCI6ICIwLjQyLjExIiwKICAgICJAZm9udHNvdXJjZS12YXJpYWJsZS9icmljb2xhZ2UtZ3JvdGVzcXVlIjogIjUuMy4wIiwKICAgICJAZm9udHNvdXJjZS12YXJpYWJsZS9kbS1zYW5zIjogIjUuMy4wIiwKICAgICJAZm9udHNvdXJjZS9kbS1tb25vIjogIjUuMy4wIiwKICAgICJhc3RybyI6ICI3LjQuMTMiLAogICAgInN0YXJsaWdodC1ibG9nIjogIjAuMzAuMiIKICB9LAogICJkZXZEZXBlbmRlbmNpZXMiOiB7CiAgICAiQGFzdHJvanMvY2hlY2siOiAiMC45LjEyIiwKICAgICJAYXhlLWNvcmUvcGxheXdyaWdodCI6ICI0LjE0LjAiLAogICAgIkBlc2xpbnQvanMiOiAiMTAuMC4xIiwKICAgICJAcGxheXdyaWdodC90ZXN0IjogIjEuNjUuMSIsCiAgICAiZXNsaW50IjogIjEwLjE1LjAiLAogICAgImVzbGludC1wbHVnaW4tYXN0cm8iOiAiMy4yLjEiLAogICAgImdsb2JhbHMiOiAiMTcuMTQuMCIsCiAgICAibGlua2luYXRvciI6ICI4LjEuMCIsCiAgICAicG5nLXRvLWljbyI6ICIzLjAuMiIsCiAgICAicHJldHRpZXIiOiAiMy4xMC4xIiwKICAgICJwcmV0dGllci1wbHVnaW4tYXN0cm8iOiAiMS4xLjIiLAogICAgInR5cGVzY3JpcHQiOiAiNy4wLjIiLAogICAgInR5cGVzY3JpcHQtZXNsaW50IjogIjguNzIuMiIsCiAgICAidml0ZXN0IjogIjUuMS4xIiwKICAgICJ5YW1sIjogIjIuOS4xIgogIH0sCiAgIm92ZXJyaWRlcyI6IHsKICAgICJsaW5raW5hdG9yIjogewogICAgICAiZ2xvYiI6ICJeMTQuMC4yIgogICAgfSwKICAgICJAdHlwZXNjcmlwdC1lc2xpbnQvdHlwZXNjcmlwdC1lc3RyZWUiOiB7CiAgICAgICJtaW5pbWF0Y2giOiAiXjExLjAuMSIKICAgIH0KICB9Cn0K"
+ },
+ "GRAPHQL {\"after\": null, \"name\": \"website\", \"number\": 55, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "Bot",
+     "databaseId": 49699333,
+     "login": "dependabot"
+    },
+    "baseRefName": "main",
+    "body": "Bumps [typescript](https://github.com/microsoft/TypeScript) from 6.0.3 to 7.0.2.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/microsoft/TypeScript/releases\">typescript's releases</a>.</em></p>\n<blockquote>\n<h2>TypeScript 7.0.2</h2>\n<p><a href=\"https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/\">https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/</a></p>\n<p>This tag was originally released at: <a href=\"https://github.com/microsoft/typescript-go/releases/tag/typescript%2Fv7.0.2\">https://github.com/microsoft/typescript-go/releases/tag/typescript%2Fv7.0.2</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/microsoft/TypeScript/commit/1e4744d68260a7cb91b62b12edc3f6a2187faaf1\"><code>1e4744d</code></a> Merge branch 'main' into ts7-release</li>\n<li><a href=\"https://github.com/microsoft/TypeScript/commit/a5a219c3b5da0db4fa0ecf6c0b1f588c9af9c669\"><code>a5a219c</code></a><code>microsoft/typescript-go#4558</code></li>\n<li><a href=\"https://github.com/microsoft/TypeScript/commit/ecfe30dce91368d52c9a49b6095bb0b673a238f8\"><code>ecfe30d</code></a> Update status localization</li>\n<li><a href=\"https://github.com/microsoft/TypeScript/commit/5de25b5f8fec2ca35eadaed041f1f06d2e214895\"><code>5de25b5</code></a> Hide executable name in TypeScript status</li>\n<li><a href=\"https://github.com/microsoft/TypeScript/commit/d7ce74a75da2b80e8201506a1599c06549432b93\"><code>d7ce74a</code></a> Show bundled TypeScript version for packaged servers</li>\n<li><a href=\"https://github.com/microsoft/TypeScript/commit/29be66a607707f90d7a53103a4469bb3015a4d54\"><code>29be66a</code></a> Correct TS 7 release version to 7.0.2</li>\n<li><a href=\"https://github.com/microsoft/TypeScript/commit/ed2bd1bfa4aac5211ce4bc58fcd1313c7eddc8ff\"><code>ed2bd1b</code></a> Merge branch 'main' into ts7-release</li>\n<li><a href=\"https://github.com/microsoft/TypeScript/commit/887307575c58ea640dbeba3b4e8fdb6347cd3044\"><code>8873075</code></a> Bump the github-actions group across 1 directory with 3 updates (microsoft/ty...</li>\n<li><a href=\"https://github.com/microsoft/TypeScript/commit/9427131ae2d4e230a90ee8a09daac4e75da3e311\"><code>9427131</code></a> Set up stable / nightly extension split, other prep (microsoft/typescript-go#...</li>\n<li><a href=\"https://github.com/microsoft/TypeScript/commit/d4eaca5460a1f5f02a829e62706794b0a6fb903e\"><code>d4eaca5</code></a><code>microsoft/typescript-go#4549</code></li>\n<li>Additional commits viewable in <a href=\"https://github.com/microsoft/TypeScript/compare/v6.0.3...v7.0.2\">compare view</a></li>\n</ul>\n</details>\n<details>\n<summary>Maintainer changes</summary>\n<p>This version was pushed to npm by <a href=\"https://www.npmjs.com/~microsoft1es\">microsoft1es</a>, a new releaser for typescript since your current version.</p>\n</details>\n<br />\n\nCloses #64",
+    "changedFiles": 2,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 64,
+       "repository": {
+        "nameWithOwner": "troupe-run/website"
+       }
+      }
+     ]
+    },
+    "headRefName": "dependabot/npm_and_yarn/typescript-7.0.2",
+    "headRefOid": "3b536f4a07b2c1638b2c69d1e45f1a7330d0e4c0",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/website"
+    },
+    "id": "PR_kwDOU_dk9s8AAAABK5OIIg",
+    "isDraft": false,
+    "labels": {
+     "nodes": [
+      {
+       "name": "dependencies"
+      },
+      {
+       "name": "javascript"
+      }
+     ]
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "MERGEABLE",
+    "number": 55,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "OPEN",
+    "title": "chore(deps-dev): Bump typescript from 6.0.3 to 7.0.2"
+   }
+  }
+ }
+}

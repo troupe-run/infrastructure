@@ -21,7 +21,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 import tomllib
@@ -30,31 +29,56 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
+from typing import Protocol
 
+import auto_merge_dependabot as dependabot
+from auto_merge_dependabot import (
+    DEPENDABOT_ID,
+    UPDATE_TYPES,
+    DependabotRules,
+    UnreadableError,
+    Update,
+)
+from auto_merge_git import OWNER, Clones, changed_paths, complexity
 from auto_merge_github import (
     AutoMergeError,
     GhCli,
     GitHub,
+    GitTape,
     NotFoundError,
     Recorder,
     Replay,
+    ReplayGit,
     Tape,
     _dict,
     _list,
     _text,
     get_all,
 )
-from quality_gates import LANGUAGES, Function, GateError, excluded, lizard_functions
+from quality_gates import LANGUAGES, excluded
 
 CONFIG_NAME = "auto-merge.toml"
-OWNER = "troupe-run"
 REPOSITORIES = ("troupe", "infrastructure", "website")
 """The governed repositories auto-merge judges, each needing its own table in the config."""
-__all__ = ["AutoMergeError", "NotFoundError", "Recorder", "Replay", "Tape", "get_all"]
+__all__ = [
+    "AutoMergeError",
+    "Clones",
+    "DependabotRules",
+    "GitTape",
+    "NotFoundError",
+    "Recorder",
+    "Replay",
+    "ReplayGit",
+    "Tape",
+    "changed_paths",
+    "complexity",
+    "get_all",
+]
 """Re-exported from auto_merge_github, where the transport lives."""
 
 LIMIT_KEYS = ("max_lines", "max_files", "max_function_complexity", "max_complexity_increase")
 LIST_KEYS = ("generated", "prose", "complexity_exclude", "languages", "protected")
+DEPENDABOT_KEYS = ("updates", "manifests", "lockfiles", "pushers")
 
 
 # --- Config (design D4) ---------------------------------------------------------------------------
@@ -78,6 +102,7 @@ class Rules:
     complexity_exclude: tuple[str, ...]
     languages: tuple[str, ...]
     protected: tuple[str, ...]
+    dependabot: DependabotRules
 
     def is_generated(self, path: str) -> bool:
         return excluded(path, self.generated)
@@ -92,6 +117,7 @@ class Rules:
 @dataclass(frozen=True)
 class Config:
     repositories: Mapping[str, Rules]
+    dependabot: DependabotRules
 
 
 def _where(table: str, key: str) -> str:
@@ -150,9 +176,8 @@ def parse_config(text: str) -> Config:
         data = tomllib.loads(text)
     except tomllib.TOMLDecodeError as error:
         raise AutoMergeError(f"{CONFIG_NAME} isn't valid TOML: {error}.") from error
-    _keys(
-        data, "", ("version", "defaults", "repositories"), ("version", "defaults", "repositories")
-    )
+    tables = ("version", "defaults", "dependabot", "repositories")
+    _keys(data, "", tables, tables)
     if data["version"] != 1:
         raise AutoMergeError(f"{CONFIG_NAME}: `version` must be 1, not {data['version']!r}.")
 
@@ -160,6 +185,15 @@ def parse_config(text: str) -> Config:
     _keys(defaults, "defaults", (*LIMIT_KEYS, *LIST_KEYS), (*LIMIT_KEYS, *LIST_KEYS))
     base_limits = {key: _limit(defaults, "defaults", key) for key in LIMIT_KEYS}
     languages = _strings(defaults, "defaults", "languages", tuple(LANGUAGES))
+
+    bot = _table(data, "", "dependabot")
+    _keys(bot, "dependabot", DEPENDABOT_KEYS, DEPENDABOT_KEYS)
+    dependabot = DependabotRules(
+        updates=_strings(bot, "dependabot", "updates", UPDATE_TYPES),
+        manifests=_strings(bot, "dependabot", "manifests"),
+        lockfiles=_strings(bot, "dependabot", "lockfiles"),
+        pushers=_strings(bot, "dependabot", "pushers"),
+    )
 
     repositories = _table(data, "", "repositories")
     unknown = sorted(set(repositories) - set(REPOSITORIES))
@@ -189,8 +223,9 @@ def parse_config(text: str) -> Config:
             complexity_exclude=_strings(defaults, "defaults", "complexity_exclude"),
             languages=languages,
             protected=(*_strings(defaults, "defaults", "protected"), *extra),
+            dependabot=dependabot,
         )
-    return Config(rules)
+    return Config(rules, dependabot)
 
 
 def read_config(root: Path) -> Config:
@@ -235,7 +270,7 @@ query($owner: String!, $name: String!, $number: Int!, $after: String) {
     pullRequest(number: $number) {
       id number title body state isDraft baseRefName headRefName headRefOid changedFiles mergeable
       reviewDecision
-      author { login }
+      author { __typename login ... on Bot { databaseId } }
       headRepository { nameWithOwner }
       mergeQueueEntry { id }
       labels(first: 100) { nodes { name } }
@@ -259,6 +294,14 @@ class Check:
     saw: str
 
 
+class GitData(Protocol):
+    """A repository's files as git data, read from a clone (dependabot-auto-merge design D6)."""
+
+    def merge_base(self, repository: str, number: int, head: str) -> str: ...
+
+    def show(self, repository: str, revision: str, path: str) -> bytes | None: ...
+
+
 class PullRequest:
     """One open pull request in a governed repository, read lazily through the API."""
 
@@ -269,6 +312,7 @@ class PullRequest:
         number: int,
         rules: Rules,
         measure: Callable[[PullRequest], tuple[int, int]] | None = None,
+        git: GitData | None = None,
     ) -> None:
         self.gh = gh
         self.repository = repository
@@ -276,6 +320,7 @@ class PullRequest:
         self.number = number
         self.rules = rules
         self.measure = measure
+        self.git = git
 
     # The pull request itself ------------------------------------------------------------------
 
@@ -307,6 +352,13 @@ class PullRequest:
     @property
     def author(self) -> str:
         return _text(_dict(self.data.get("author"), "author").get("login"), "author.login")
+
+    @property
+    def dependabot(self) -> bool:
+        """Whether GitHub says Dependabot's account opened it: the account's id decides, never a
+        login, title or branch name (dependabot-auto-merge design D1)."""
+        author = _dict(self.data.get("author"), "author")
+        return author.get("__typename") == "Bot" and author.get("databaseId") == DEPENDABOT_ID
 
     @property
     def labels(self) -> set[str]:
@@ -354,6 +406,32 @@ class PullRequest:
             _dict(item, "commit")
             for item in get_all(self.gh, f"repos/{self.full}/pulls/{self.number}/commits")
         ]
+
+    # Git data, for the Dependabot path (dependabot-auto-merge design D6) -----------------------
+
+    @cached_property
+    def base(self) -> str:
+        if self.git is None:
+            raise AutoMergeError("no way to read git data was given")
+        return self.git.merge_base(self.repository, self.number, self.head)
+
+    def show(self, revision: str, path: str) -> bytes | None:
+        if self.git is None:
+            raise AutoMergeError("no way to read git data was given")
+        return self.git.show(self.repository, revision, path)
+
+    @cached_property
+    def updates(self) -> list[Update]:
+        """What Dependabot's commits say they update. Raises UnreadableError."""
+        return dependabot.updates_of(
+            str(_dict(item.get("commit"), "commit.commit").get("message") or "")
+            for item in self.commits
+        )
+
+    @cached_property
+    def manifests(self) -> dict[str, str | None]:
+        """Each changed manifest, and why it's more than named versions, or None (design D5)."""
+        return dependabot.manifest_results(self)
 
 
 # --- The conditions, cheapest first (design D3) ---------------------------------------------------
@@ -553,6 +631,41 @@ def pushed_by_author(pr: PullRequest) -> Check:
     )
 
 
+# --- The Dependabot path's conditions, in auto_merge_dependabot (dependabot-auto-merge D2-D5) -----
+
+
+def dependabot_commits(pr: PullRequest) -> Check:
+    """Each commit authored by Dependabot's account, committed and signed by GitHub, signed off."""
+    problems = []
+    for item in pr.commits:
+        commit = item.get("commit")
+        message = commit.get("message") if isinstance(commit, dict) else None
+        if not SIGNED_OFF.search(str(message or "")):
+            problems.append(f"{str(item.get('sha', '?'))[:7]} has no Signed-off-by")
+        problems.extend(dependabot.commit_problems(item))
+    if not pr.commits:
+        problems.append("it has no commits")
+    if problems:
+        return Check("Dependabot's commits", False, "; ".join(problems))
+    return Check(
+        "Dependabot's commits",
+        True,
+        f"{len(pr.commits)} commit(s), each Dependabot's, signed by GitHub and signed off",
+    )
+
+
+def started_by_dependabot(pr: PullRequest) -> Check:
+    return Check("started by Dependabot", *dependabot.started(pr))
+
+
+def dependency_update(pr: PullRequest) -> Check:
+    return Check("the update", *dependabot.update(pr))
+
+
+def dependency_versions_only(pr: PullRequest) -> Check:
+    return Check("dependency versions only", *dependabot.versions_only_check(pr))
+
+
 def archived(pr: PullRequest) -> Check:
     branch = _text(pr.data.get("headRefName"), "headRefName")
     try:
@@ -631,19 +744,27 @@ def delivered(pr: PullRequest) -> frozenset[str]:
 
 def protected(pr: PullRequest) -> Check:
     shipped = delivered(pr)
+    # On the Dependabot path, a manifest proved to change only named versions isn't a hit (D7).
+    proven: set[str] = set()
+    if pr.dependabot:
+        proven = {path for path, why in pr.manifests.items() if why is None}
     hits = []
     for file in pr.files:
         paths = [_text(file.get("filename"), "filename")]
         if isinstance(file.get("previous_filename"), str):
             paths.append(str(file["previous_filename"]))
         for path in paths:
+            if path in proven and file.get("status") == "modified":
+                continue
             if pr.rules.is_protected(path) or path in shipped:
                 hits.append(path)
             elif file.get("status") == "removed" and COMPONENT.search(path):
                 hits.append(f"{path} (deletes a component)")
     if hits:
         return Check("protected", False, "changes " + ", ".join(sorted(set(hits))[:10]))
-    return Check("protected", True, f"none of its {len(pr.files)} files is protected")
+    exempt = sorted(path for path in proven if pr.rules.is_protected(path))
+    via = f" ({', '.join(exempt)} changing only dependency versions)" if exempt else ""
+    return Check("protected", True, f"none of its {len(pr.files)} files is protected{via}")
 
 
 def size(pr: PullRequest) -> Check:
@@ -759,6 +880,27 @@ CONDITIONS: tuple[Callable[[PullRequest], Check], ...] = (
 )
 """In order, cheapest first (design D3): the first that fails ends the judging."""
 
+DEPENDABOT_CONDITIONS: tuple[Callable[[PullRequest], Check], ...] = (
+    ready,
+    not_queued_before,
+    required_checks,
+    conversations,
+    dependabot_commits,
+    started_by_dependabot,
+    archived,
+    issues,
+    dependency_update,
+    dependency_versions_only,
+    protected,
+    size,
+)
+"""The Dependabot path (dependabot-auto-merge design D1): its own commit, starter, update and diff
+conditions, and no review, which its diff check stands in for (owner, 2026-12-01, #447)."""
+
+
+def conditions(pr: PullRequest) -> tuple[Callable[[PullRequest], Check], ...]:
+    return DEPENDABOT_CONDITIONS if pr.dependabot else CONDITIONS
+
 
 @dataclass
 class Verdict:
@@ -779,10 +921,14 @@ def judge_every(pr: PullRequest) -> Verdict:
     """Every condition's result, failures and errors included: for reading a pull request, never
     for deciding (the run uses judge)."""
     verdict = Verdict(True)
-    for condition in CONDITIONS:
+    try:
+        chosen = conditions(pr)
+    except AutoMergeError as error:
+        return Verdict(False, error=str(error))
+    for condition in chosen:
         try:
             check = condition(pr)
-        except AutoMergeError as error:
+        except (AutoMergeError, UnreadableError) as error:
             check = Check(condition.__name__, False, f"error: {error}")
         verdict.checks.append(check)
         verdict.qualified = verdict.qualified and check.ok
@@ -792,7 +938,7 @@ def judge_every(pr: PullRequest) -> Verdict:
 def judge(pr: PullRequest) -> Verdict:
     verdict = Verdict(False)
     try:
-        for condition in CONDITIONS:
+        for condition in conditions(pr):
             check = condition(pr)
             verdict.checks.append(check)
             if not check.ok:
@@ -802,113 +948,6 @@ def judge(pr: PullRequest) -> Verdict:
         return verdict
     verdict.qualified = True
     return verdict
-
-
-# --- Complexity, from git data: nothing of the pull request's is run (design D2) ------------------
-
-
-def _git(where: Path, *args: str) -> str:
-    done = subprocess.run(
-        ["git", "-C", str(where), *args], capture_output=True, text=True, check=False
-    )
-    if done.returncode != 0:
-        raise AutoMergeError(f"git {' '.join(args[:2])} failed: {done.stderr.strip()[-300:]}")
-    return done.stdout
-
-
-def changed_paths(clone: Path, base: str, head: str) -> list[str]:
-    """Each file there at ``head`` that changed since ``base``, read NUL-separated, so a name git
-    would quote (non-ASCII, a quote, a backslash) comes through as it is (#359's review)."""
-    names = _git(
-        clone, "diff", "--name-only", "-z", "--no-renames", "--diff-filter=d", base, head, "--"
-    )
-    return [name for name in names.split("\0") if name]
-
-
-def _copies(clone: Path, revision: str, paths: Iterable[str], into: Path) -> list[str]:
-    present = []
-    for path in paths:
-        shown = subprocess.run(
-            ["git", "-C", str(clone), "show", f"{revision}:{path}"],
-            capture_output=True,
-            check=False,
-        )
-        if shown.returncode != 0:
-            continue  # not there at this revision
-        target = into / path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(shown.stdout)
-        present.append(path)
-    return present
-
-
-def _by_name(functions: Iterable[Function]) -> dict[tuple[str, str], int]:
-    """Each function's complexity, keyed by its file and name, not its signature: a function whose
-    parameters change is edited, not new. Two of one name in a file count as their highest."""
-    found: dict[tuple[str, str], int] = {}
-    for function in functions:
-        key = (function.path, function.name)
-        found[key] = max(found.get(key, 0), function.complexity)
-    return found
-
-
-def complexity(clone: Path, base: str, head: str, rules: Rules, lizard: str) -> tuple[int, int]:
-    """Over the functions that are new, or whose cyclomatic complexity rose (owner, 2026-11-19: the
-    calibration's measure), the highest complexity and the sum of the rises, a new function
-    counting whole. Measured with lizard on copies of the changed files at the base and the head;
-    functions are matched by file and name. A refactor that lowers complexity, or an edit that adds
-    no branching, counts for nothing."""
-    extensions = tuple(ext for language in rules.languages for ext in LANGUAGES[language])
-    changes = [
-        path
-        for path in changed_paths(clone, base, head)
-        if path.endswith(extensions) and not excluded(path, rules.complexity_exclude)
-    ]
-    if not changes:
-        return 0, 0
-    with tempfile.TemporaryDirectory() as scratch:
-        before_dir, after_dir = Path(scratch, "base"), Path(scratch, "head")
-        try:
-            before = _by_name(
-                lizard_functions(lizard, before_dir, _copies(clone, base, changes, before_dir))
-            )
-            after = _by_name(
-                lizard_functions(lizard, after_dir, _copies(clone, head, changes, after_dir))
-            )
-        except GateError as error:
-            raise AutoMergeError(str(error)) from error
-    rose = [
-        (value, before.get(key, 0)) for key, value in after.items() if value > before.get(key, 0)
-    ]
-    highest = max((value for value, _ in rose), default=0)
-    return highest, sum(value - old for value, old in rose)
-
-
-class Clones:
-    """One blobless bare clone per repository, fetched per pull request (design D2)."""
-
-    def __init__(self, root: Path, lizard: str) -> None:
-        self.root = root
-        self.lizard = lizard
-
-    def clone(self, repository: str) -> Path:
-        where = self.root / f"{repository}.git"
-        if not where.exists():
-            done = subprocess.run(
-                ["git", "clone", "-q", "--bare", "--filter=blob:none", "--no-tags",
-                 f"https://github.com/{OWNER}/{repository}.git", str(where)],
-                capture_output=True, text=True, check=False,
-            )  # fmt: skip
-            if done.returncode != 0:
-                raise AutoMergeError(f"couldn't clone {repository}: {done.stderr.strip()[-300:]}")
-        return where
-
-    def measure(self, pr: PullRequest) -> tuple[int, int]:
-        where = self.clone(pr.repository)
-        pull = f"+refs/pull/{pr.number}/head:refs/pr/{pr.number}"
-        _git(where, "fetch", "-q", "--no-tags", "origin", pull, "+refs/heads/main:refs/heads/main")
-        base = _git(where, "merge-base", "main", pr.head).strip()
-        return complexity(where, base, pr.head, pr.rules, self.lizard)
 
 
 # --- Acting on the verdict (design D5) ------------------------------------------------------------
@@ -926,12 +965,13 @@ DOCS = (
 
 def comment_body(pr: PullRequest, verdict: Verdict, kind: str) -> str:
     """The record of what each condition saw (spec: "A queued pull request records why")."""
+    rule = f"{RULE}, on the Dependabot path" if pr.dependabot else RULE
     if kind == "queued":
-        title = f"**Queued by auto-merge** at `{pr.head}`, under the {RULE}."
+        title = f"**Queued by auto-merge** at `{pr.head}`, under the {rule}."
         after = "To stop it, add the `hold` label: the App takes it out of the queue."
     else:
         title = (
-            f"**Auto-merge would have queued this** at `{pr.head}`, under the {RULE}. "
+            f"**Auto-merge would have queued this** at `{pr.head}`, under the {rule}. "
             "It's in dry-run here, so nothing was queued."
         )
         after = "This is a record only; queue it by hand as usual."
@@ -993,6 +1033,7 @@ def run(
     measure: Callable[[PullRequest], tuple[int, int]],
     say: Callable[[str], None] = print,
     as_if: str | None = None,
+    git: GitData | None = None,
 ) -> int:
     """Judge every open pull request of the governed repositories. 1 if anything couldn't be
     judged or done, so the run shows red; 0 otherwise."""
@@ -1017,7 +1058,7 @@ def run(
         say(f"- {full} ({mode}): {len(open_prs)} open pull request(s)")
         for item in open_prs:
             number = int(str(_dict(item, "pull request").get("number")))
-            pr = PullRequest(gh, repository, number, config.repositories[repository], measure)
+            pr = PullRequest(gh, repository, number, config.repositories[repository], measure, git)
             try:
                 line = act(pr, mode)
             except AutoMergeError as error:
@@ -1072,12 +1113,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "judge":
         tape = Tape(gh)
         with tempfile.TemporaryDirectory() as scratch:
+            clones = Clones(Path(scratch), lizard)
+            git_tape = GitTape(clones)
             pr = PullRequest(
                 tape,
                 args.repository,
                 args.number,
                 config.repositories[args.repository],
-                Clones(Path(scratch), lizard).measure,
+                clones.measure,
+                git_tape,
             )
             verdict = judge_every(pr) if args.every else judge(pr)
         for check in verdict.checks:
@@ -1085,7 +1129,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(verdict.line())
         if args.tape:
             args.tape.write_text(
-                json.dumps(tape.reads, indent=1, sort_keys=True) + "\n", encoding="utf-8"
+                json.dumps({**tape.reads, **git_tape.reads}, indent=1, sort_keys=True) + "\n",
+                encoding="utf-8",
             )
         return 0
     if args.as_if and not args.recorder:
@@ -1099,7 +1144,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     with tempfile.TemporaryDirectory() as scratch:
         clones = Clones(args.clones or Path(scratch), lizard)
-        status = run(recorder or gh, config, clones.measure, say, as_if=args.as_if)
+        status = run(recorder or gh, config, clones.measure, say, as_if=args.as_if, git=clones)
     if recorder is not None:
         args.recorder.write_text(json.dumps(recorder.writes, indent=2) + "\n", encoding="utf-8")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

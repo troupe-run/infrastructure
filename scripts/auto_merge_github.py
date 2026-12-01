@@ -181,6 +181,58 @@ class Replay:
         return None
 
 
+class _Git(Protocol):
+    def merge_base(self, repository: str, number: int, head: str) -> str: ...
+
+    def show(self, repository: str, revision: str, path: str) -> bytes | None: ...
+
+
+def _git_key(kind: str, *parts: object) -> str:
+    return f"GIT {kind} " + " ".join(str(part) for part in parts)
+
+
+class GitTape:
+    """Git data passed through and kept, beside a Tape's reads, for test fixtures
+    (dependabot-auto-merge design D6)."""
+
+    def __init__(self, inner: _Git) -> None:
+        self.inner = inner
+        self.reads: dict[str, object] = {}
+
+    def merge_base(self, repository: str, number: int, head: str) -> str:
+        answer = self.inner.merge_base(repository, number, head)
+        self.reads[_git_key("merge-base", repository, number, head)] = answer
+        return answer
+
+    def show(self, repository: str, revision: str, path: str) -> bytes | None:
+        answer = self.inner.show(repository, revision, path)
+        self.reads[_git_key("show", repository, revision, path)] = (
+            None if answer is None else {"__base64__": base64.b64encode(answer).decode()}
+        )
+        return answer
+
+
+class ReplayGit:
+    """Git data answered from a tape; a read it doesn't hold fails."""
+
+    def __init__(self, reads: Mapping[str, object]) -> None:
+        self.reads = reads
+
+    def _answer(self, key: str) -> object:
+        if key not in self.reads:
+            raise AutoMergeError(f"the tape has no answer for {key}")
+        return self.reads[key]
+
+    def merge_base(self, repository: str, number: int, head: str) -> str:
+        return _text(self._answer(_git_key("merge-base", repository, number, head)), "merge-base")
+
+    def show(self, repository: str, revision: str, path: str) -> bytes | None:
+        answer = self._answer(_git_key("show", repository, revision, path))
+        if answer is None:
+            return None
+        return base64.b64decode(_text(_dict(answer, path).get("__base64__"), path))
+
+
 def _dict(value: object, what: str) -> Mapping[str, object]:
     if not isinstance(value, dict):
         raise AutoMergeError(f"{what} isn't an object")

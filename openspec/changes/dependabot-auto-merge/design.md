@@ -124,7 +124,9 @@ manifest only if this condition proved it version-only, even when `judge_every` 
 `PullRequest` takes a `git` reader beside `measure`: `merge_base(pr)` and `show(pr, revision, path) -> bytes | None`.
 `Clones` implements it with the clone it already fetches per pull request (`merge-base main <head>`, `git show`), so
 lockfiles over the contents API's 1 MB limit read the same way and nothing new is called on GitHub. Tests pass a
-reader backed by recorded files.
+reader backed by recorded files (`GitTape` records them beside the API reads in `judge --tape`; `ReplayGit`
+answers from them). The clone and complexity code moves, unchanged, to `scripts/auto_merge_git.py`, which keeps
+`auto_merge.py` under the size gate's 48 KiB limit; `auto_merge` re-exports what tests and callers used.
 
 ### D7. Protected, on the Dependabot path
 
