@@ -461,11 +461,11 @@ counts. The protected list covers:
 - in troupe, credential and masking code;
 - deleting a component (a `pyproject.toml`, a `package.json` or a spec).
 
-**Dependabot's updates** (#447) take their own path, chosen from the author's account. Minor and patch updates
-qualify (0.y → 0.z is minor); majors, Actions, release-please and other bots stay manual. For a person's commits, the
-author's push and the review it checks: every commit is Dependabot's and GitHub-signed, versions come from the
-lockfiles, and only manifests and lockfiles change, each manifest only in named versions, which unprotects a root
-manifest. Settings: `[dependabot]` in `auto-merge.toml`.
+**Dependabot's updates** (#447) take their own path, chosen from the author's account, where three conditions above
+are swapped: a person's commits, the author's push and the review become Dependabot's GitHub-signed commits, runs it
+started, and a diff of only manifests and lockfiles, each manifest only in named versions (a root one is then not
+protected). Minor and patch updates qualify, by lockfile versions (0.42 to 0.43 is minor). Majors, Actions bumps,
+release-please and other bots stay manual. Settings: `[dependabot]` in `auto-merge.toml`.
 
 **The switch.** Each repository's variable `AUTO_MERGE` is `off`, `dry-run` or `on`. Unset is `off`, and any other
 value is an error that does nothing. It's `on` in troupe, infrastructure and website, since the dry-run week ended
@@ -662,7 +662,7 @@ In a governed repository (troupe, infrastructure, website), a Dependabot pull re
   `6.0.12.20261030` is a patch. Raising a cap a minor step (`<0.20` to `<0.21`)
   counts as minor, as the bump to `0.20.0` would; what a cap protects is guarded by the product's tests. Every other
   check still applies, and its description closes its issue through the line `dependabot-issues` adds. A green
-  minor or patch one is queued by auto-merge; any other waits for your merge.
+  minor or patch one of manifests and lockfiles is queued by auto-merge; others wait for your merge.
 - **Anything else takes an OpenSpec change**: a major update (including a range that admits a new major, such as
   `<5` to `<6`), one whose versions can't be read (a requirement line that changes more than version numbers, lowers
   a version, or names another dependency; or a `Bump X` subject with fewer than two readings of its versions, or
@@ -878,8 +878,8 @@ troupe's release ruleset, is different: getting past it takes the App's key (#47
   exemption applies nowhere else: not in this repository, which has no such ruleset, and not to a fork's branch,
   which troupe's ruleset doesn't cover. A test fails if an exempt repository loses its declared ruleset, or the
   ruleset stops reserving creation or update.
-- **A major security fix waits for a person.** A major update takes an OpenSpec change, so a fix for a vulnerable
-  dependency that needs one lands only once someone takes it into a change. The alert is emailed to the owner and stays
+- **Some security fixes wait for a person.** A major update takes an OpenSpec change and an Actions bump your merge,
+  so such a fix lands only once someone takes it. The alert is emailed to the owner and stays
   open until the vulnerable version is gone from `main`.
 - **Overrides are local.** The `guard` check on GitHub ignores them, so nothing granted on one machine excuses a
   commit on `main`.
