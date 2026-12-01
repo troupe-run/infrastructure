@@ -2,19 +2,21 @@
 
 ## 1. Record the Purposes and the description
 
-- [ ] 1.1 Read the `commands`, `flows` and `performances` Purposes through `scripts/oob.py`'s `purpose()` from troupe's
+- [x] 1.1 Read the `commands`, `flows` and `performances` Purposes through `scripts/oob.py`'s `purpose()` from troupe's
       `main`, and record them in `oob/troupe-spec-purposes.json` where design D1 says. Verify the file has 41 entries,
       its keys are sorted, the entries match design's quotes, and `git diff` shows only two added lines and
-      `performances`' changed one
-- [ ] 1.2 Set `cap:config`'s description in `tofu/labels/troupe.json` to design D2's text (the owner's choice, A).
+      `performances`' changed one (troupe `main` 3876e20: 41 entries,
+      sorted, the design's quotes, two lines added and one changed)
+- [x] 1.2 Set `cap:config`'s description in `tofu/labels/troupe.json` to design D2's text (the owner's choice, A).
       Verify the file still holds 36 labels, `git diff tofu/labels/` shows only that description,
-      it is at most 100 characters, and `scripts/tests/test_labels.py` passes
-- [ ] 1.3 Check the other labels the three specs name against their Purposes (design D2), and leave them unchanged.
-      Verify `git diff tofu/labels/` changes no other label
-- [ ] 1.4 Fast-forward onto `origin/main` and run `uv run scripts/oob.py`. Verify it reports nothing about troupe's
+      it is at most 100 characters, and `scripts/tests/test_labels.py` passes (36 labels, one description
+      changed, 97 characters, 24 passed)
+- [x] 1.3 Check the other labels the three specs name against their Purposes (design D2), and leave them unchanged.
+      Verify `git diff tofu/labels/` changes no other label (only `cap:config`)
+- [x] 1.4 Fast-forward onto `origin/main` and run `uv run scripts/oob.py`. Verify it reports nothing about troupe's
       specs or Purposes, and nothing else of this change's but the board's `config` option if its description
       changed (design D3). Keep the output for the pull request. Stop and revise the change if it reports anything
-      else
+      else (0 behind `origin/main` d42a025: exactly the board's `config` option, "oob: 1 difference(s)")
 
 ## 2. Verify
 
@@ -22,8 +24,9 @@
       verify it shows only `cap:config`'s description updated in place on troupe-run/troupe's `github_issue_labels`,
       and nothing else of this change's (name anything `main` has pending separately). Tick this in the same push as
       the archive
-- [ ] 2.2 Run `openspec validate record-flows-commands-spec-purposes --strict` and verify it passes
-- [ ] 2.3 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes
+- [x] 2.2 Run `openspec validate record-flows-commands-spec-purposes --strict` and verify it passes (valid)
+- [x] 2.3 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes (all
+      gates passed)
 
 ## Workflow follow-up
 
