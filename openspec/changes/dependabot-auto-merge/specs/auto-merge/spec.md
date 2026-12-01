@@ -118,6 +118,23 @@ path's commit, update and diff conditions, with every required check green, stan
 - **WHEN** a Dependabot patch update's review result says coverage `unknown`, and every other condition holds
 - **THEN** it's queued
 
+### Requirement: On the Dependabot path a version-only manifest isn't protected by a manifest entry
+On the Dependabot path, a manifest the diff condition proved to change only named dependencies' version specifiers
+SHALL NOT count as protected by a protected entry that is itself a manifest name, such as the root `pyproject.toml`.
+Any other protected entry that matches it, and a delivered file, SHALL still count. Off the path, nothing changes.
+
+#### Scenario: Dependabot's version change to a root manifest
+- **WHEN** a Dependabot minor update changes only `vitest`'s version range in website's root `package.json`
+- **THEN** the root manifest doesn't count as protected
+
+#### Scenario: A version-only manifest under another protected entry
+- **WHEN** a Dependabot patch update changes only a version in infrastructure's `scripts/tool/pyproject.toml`
+- **THEN** it isn't queued, because `scripts/**` still protects it
+
+#### Scenario: A person's change to a root manifest
+- **WHEN** a person's pull request changes only a dependency's version in the root `package.json`
+- **THEN** it isn't queued
+
 ## MODIFIED Requirements
 
 ### Requirement: Claude's review read everything
@@ -163,36 +180,6 @@ fail the condition.
 #### Scenario: The pusher can't be read
 - **WHEN** listing the head's workflow runs fails, or finds none from a pull request event
 - **THEN** it isn't queued, and the run's summary says the pusher couldn't be read
-
-### Requirement: Nothing protected changes
-A pull request SHALL qualify only when no changed path matches its repository's protected list and it deletes no
-component. Deleting any `pyproject.toml`, any `package.json`, or any `openspec/specs/*/spec.md` SHALL count as
-deleting a component. Every path in the repository's `.github/guard-delivery.json` SHALL be protected. On the
-Dependabot path, a manifest whose only change is dependency version specifiers SHALL NOT count as protected.
-
-#### Scenario: A workflow
-- **WHEN** a website pull request changes `.github/workflows/deploy.yml`
-- **THEN** it isn't queued
-
-#### Scenario: Masking code
-- **WHEN** a troupe pull request changes `packages/troupe/src/troupe/core/masking.py`
-- **THEN** it isn't queued
-
-#### Scenario: A deleted plugin
-- **WHEN** a troupe pull request deletes `plugins/runner-foo/pyproject.toml` with the rest of that plugin
-- **THEN** it isn't queued
-
-#### Scenario: The rule's own files
-- **WHEN** an infrastructure pull request changes `auto-merge.toml`, `scripts/auto_merge.py` or `oob/`
-- **THEN** it isn't queued
-
-#### Scenario: A person's change to a root manifest
-- **WHEN** a person's pull request changes only a dependency's version in the root `package.json`
-- **THEN** it isn't queued
-
-#### Scenario: Dependabot's version change to a root manifest
-- **WHEN** a Dependabot minor update changes only `vitest`'s version range in website's root `package.json`
-- **THEN** the root manifest doesn't count as protected
 
 ### Requirement: The rule's settings live in one config file
 The protected list, the line and file exclusions, the four limits and the Dependabot path's settings SHALL be read

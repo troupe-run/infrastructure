@@ -744,26 +744,30 @@ def delivered(pr: PullRequest) -> frozenset[str]:
 
 def protected(pr: PullRequest) -> Check:
     shipped = delivered(pr)
-    # On the Dependabot path, a manifest proved to change only named versions isn't a hit (D7).
+    # On the Dependabot path, a manifest proved to change only named versions isn't a hit for the
+    # protected entries that are themselves manifests (the root ones); any other entry, or a
+    # delivered file, still is (dependabot-auto-merge design D7).
     proven: set[str] = set()
     if pr.dependabot:
         proven = {path for path, why in pr.manifests.items() if why is None}
-    hits = []
+    others = tuple(p for p in pr.rules.protected if not pr.rules.dependabot.is_manifest(p))
+    hits, exempt = [], []
     for file in pr.files:
         paths = [_text(file.get("filename"), "filename")]
         if isinstance(file.get("previous_filename"), str):
             paths.append(str(file["previous_filename"]))
         for path in paths:
-            if path in proven and file.get("status") == "modified":
-                continue
-            if pr.rules.is_protected(path) or path in shipped:
+            unprotected = path in proven and file.get("status") == "modified"
+            if unprotected and not excluded(path, others) and path not in shipped:
+                if pr.rules.is_protected(path):
+                    exempt.append(path)
+            elif pr.rules.is_protected(path) or path in shipped:
                 hits.append(path)
             elif file.get("status") == "removed" and COMPONENT.search(path):
                 hits.append(f"{path} (deletes a component)")
     if hits:
         return Check("protected", False, "changes " + ", ".join(sorted(set(hits))[:10]))
-    exempt = sorted(path for path in proven if pr.rules.is_protected(path))
-    via = f" ({', '.join(exempt)} changing only dependency versions)" if exempt else ""
+    via = f" ({', '.join(sorted(exempt))} changing only dependency versions)" if exempt else ""
     return Check("protected", True, f"none of its {len(pr.files)} files is protected{via}")
 
 
