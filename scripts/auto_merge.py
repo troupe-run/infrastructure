@@ -889,8 +889,8 @@ DEPENDABOT_CONDITIONS: tuple[Callable[[PullRequest], Check], ...] = (
     started_by_dependabot,
     archived,
     issues,
-    dependency_update,
     dependency_versions_only,
+    dependency_update,
     protected,
     size,
 )

@@ -55,7 +55,8 @@ databaseId }` to `author`. A login alone isn't enough: logins are reused across 
 `DEPENDABOT_CONDITIONS`:
 
 ready → queued once per head → required checks → conversations → **Dependabot's commits** → **started by Dependabot**
-→ archived → closed issues → **the update** → **dependency versions only** → protected → size.
+→ archived → closed issues → **dependency versions only** → **the update** → protected → size. The diff comes
+before the update so an Actions bump is refused naming the workflow it changes.
 
 No review condition on this path (owner, 2026-12-01). Release-please and every other bot stay on the usual path, where
 `commits` refuses them, unchanged.
