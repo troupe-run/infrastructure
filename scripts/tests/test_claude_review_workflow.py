@@ -4034,7 +4034,8 @@ def test_the_review_result_is_what_auto_merge_reads(
         }
     )
     # The review condition reads no setting; these keep the test off auto-merge.toml.
-    rules = auto_merge.Rules(auto_merge.Limits(800, 30, 15, 40), (), (), (), ("python",), ())
+    off = auto_merge.DependabotRules(updates=(), manifests=(), lockfiles=(), pushers=())
+    rules = auto_merge.Rules(auto_merge.Limits(800, 30, 15, 40), (), (), (), ("python",), (), off)
     pr = auto_merge.PullRequest(replay, "infrastructure", 1, rules)
     pr.data = {"headRefOid": sha}
     check = auto_merge.review(pr)

@@ -1,0 +1,787 @@
+{
+ "GET repos/troupe-run/infrastructure/actions/runs?head_sha=2fbf02dbd688e0ce8066d9d49a55101ca03be20a&event=pull_request&per_page=100&page=1": {
+  "total_count": 6,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "troupe-run-dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "2fbf02dbd688e0ce8066d9d49a55101ca03be20a",
+    "id": 46330901922,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "troupe-run-dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "2fbf02dbd688e0ce8066d9d49a55101ca03be20a",
+    "id": 46328458611,
+    "name": "claude review",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "2fbf02dbd688e0ce8066d9d49a55101ca03be20a",
+    "id": 46328458587,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "2fbf02dbd688e0ce8066d9d49a55101ca03be20a",
+    "id": 46328458625,
+    "name": "tofu",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "2fbf02dbd688e0ce8066d9d49a55101ca03be20a",
+    "id": 46328458735,
+    "name": "mutation-pr",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "2fbf02dbd688e0ce8066d9d49a55101ca03be20a",
+    "id": 46328458638,
+    "name": "CI",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/infrastructure/commits/2fbf02dbd688e0ce8066d9d49a55101ca03be20a/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141582757756",
+    "id": 141582757756,
+    "name": "guard tests",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46330901922/job/141560215163",
+    "id": 141560215163,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458625/job/141558099063",
+    "id": 141558099063,
+    "name": "plan (pull request)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141557642744",
+    "id": 141557642744,
+    "name": "guard tests (windows-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141557642741",
+    "id": 141557642741,
+    "name": "guard tests (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141557642716",
+    "id": 141557642716,
+    "name": "guard tests (ubuntu-latest, Python 3.13)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141557642703",
+    "id": 141557642703,
+    "name": "guard tests (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141557642679",
+    "id": 141557642679,
+    "name": "guard tests (windows-latest, Python 3.12)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141557642669",
+    "id": 141557642669,
+    "name": "guard tests (windows-latest, Python 3.13)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141557642646",
+    "id": 141557642646,
+    "name": "guard tests (ubuntu-latest, Python 3.12)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141557642645",
+    "id": 141557642645,
+    "name": "guard tests (windows-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141557642635",
+    "id": 141557642635,
+    "name": "guard tests (macos-latest, Python 3.12)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141557642634",
+    "id": 141557642634,
+    "name": "guard tests (macos-latest, Python 3.13)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141557642622",
+    "id": 141557642622,
+    "name": "guard tests (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141557642491",
+    "id": 141557642491,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458735/job/141555663715",
+    "id": 141555663715,
+    "name": "mutate the changes",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458735/job/141555663367",
+    "id": 141555663367,
+    "name": "report on the pull request",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458611/job/141552592425",
+    "id": 141552592425,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328459699/job/141552584447",
+    "id": 141552584447,
+    "name": "start dependabot-issues",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328459699/job/141552581984",
+    "id": 141552581984,
+    "name": "start auto-merge",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328459226/job/141552550619",
+    "id": 141552550619,
+    "name": "start dependabot-issues",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328459226/job/141552550255",
+    "id": 141552550255,
+    "name": "start auto-merge",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458611/job/141552548253",
+    "id": 141552548253,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458611/job/141552548209",
+    "id": 141552548209,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458611/job/141552547301",
+    "id": 141552547301,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458611/job/141552547131",
+    "id": 141552547131,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458611/job/141552546915",
+    "id": 141552546915,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458611/job/141552546665",
+    "id": 141552546665,
+    "name": "claude review (part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458611/job/141552546546",
+    "id": 141552546546,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458625/job/141552546024",
+    "id": 141552546024,
+    "name": "board descriptions (main)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458625/job/141552545900",
+    "id": 141552545900,
+    "name": "drift (out of band)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458625/job/141552545682",
+    "id": 141552545682,
+    "name": "apply (main)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458611/job/141552545675",
+    "id": 141552545675,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458625/job/141552545663",
+    "id": 141552545663,
+    "name": "plan (main)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458735/job/141552545338",
+    "id": 141552545338,
+    "name": "is this repository mutation tested?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458638/job/141552544639",
+    "id": 141552544639,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "failure",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458587/job/141552544290",
+    "id": 141552544290,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328458625/job/141552544129",
+    "id": 141552544129,
+    "name": "does it need a plan?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 1861
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/runs/141552532063",
+    "id": 141552532063,
+    "name": "DCO",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/46328450724/job/141552519863",
+    "id": 141552519863,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 40
+ },
+ "GET repos/troupe-run/infrastructure/commits/2fbf02dbd688e0ce8066d9d49a55101ca03be20a/status": {
+  "repository": {
+   "description": "How the troupe-run org builds software: the org as code (OpenTofu), the development workflow and its guardrails",
+   "fork": false,
+   "full_name": "troupe-run/infrastructure",
+   "html_url": "https://github.com/troupe-run/infrastructure",
+   "id": 1414209818,
+   "name": "infrastructure",
+   "node_id": "R_kgDOVEshGg",
+   "owner": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/troupe-run",
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "site_admin": false,
+    "type": "Organization",
+    "url": "https://api.github.com/users/troupe-run",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "url": "https://api.github.com/repos/troupe-run/infrastructure"
+  },
+  "sha": "2fbf02dbd688e0ce8066d9d49a55101ca03be20a",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/2fbf02dbd688e0ce8066d9d49a55101ca03be20a/status"
+ },
+ "GET repos/troupe-run/infrastructure/contents/.github/guard-delivery.json?ref=main": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/infrastructure/contents/openspec/changes/dependabot/uv/coverage-7.17.5?ref=2fbf02dbd688e0ce8066d9d49a55101ca03be20a": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/infrastructure/issues/440/comments?per_page=100&page=1": [],
+ "GET repos/troupe-run/infrastructure/issues/444": {
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "0366d6",
+    "default": false,
+    "description": "Pull requests that update a dependency file",
+    "id": 12827579711,
+    "name": "dependencies",
+    "node_id": "LA_kwDOVEshGs8AAAAC_JVVPw",
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/labels/dependencies"
+   }
+  ],
+  "number": 444,
+  "state": "open",
+  "type": {
+   "color": "yellow",
+   "created_at": "2026-09-27T08:12:13Z",
+   "description": "A specific piece of work",
+   "id": 883401968,
+   "is_enabled": true,
+   "name": "Task",
+   "node_id": "IT_kwDOE-8w_M40p6Tw",
+   "updated_at": "2026-09-27T08:12:13Z"
+  }
+ },
+ "GET repos/troupe-run/infrastructure/issues/444/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/infrastructure/pulls/440/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/apps/dependabot",
+    "id": 49699333,
+    "login": "dependabot[bot]",
+    "node_id": "MDM6Qm90NDk2OTkzMzM=",
+    "site_admin": false,
+    "type": "Bot",
+    "url": "https://api.github.com/users/dependabot%5Bbot%5D",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-11-30T00:21:52Z",
+     "email": "49699333+dependabot[bot]@users.noreply.github.com",
+     "name": "dependabot[bot]"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-11-30T00:21:52Z",
+     "email": "noreply@github.com",
+     "name": "GitHub"
+    },
+    "message": "chore(deps-dev): Bump coverage from 7.17.3 to 7.17.5\n\nBumps [coverage](https://github.com/coveragepy/coveragepy) from 7.17.3 to 7.17.5.\n- [Release notes](https://github.com/coveragepy/coveragepy/releases)\n- [Changelog](https://github.com/coveragepy/coveragepy/blob/main/CHANGES.rst)\n- [Commits](https://github.com/coveragepy/coveragepy/compare/7.17.3...7.17.5)\n\n---\nupdated-dependencies:\n- dependency-name: coverage\n  dependency-version: 7.17.5\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+    "tree": {
+     "sha": "4dbcd07d5fd84bb1120b3bd66cbbbddf261b2646",
+     "url": "https://api.github.com/repos/troupe-run/infrastructure/git/trees/4dbcd07d5fd84bb1120b3bd66cbbbddf261b2646"
+    },
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/git/commits/2fbf02dbd688e0ce8066d9d49a55101ca03be20a",
+    "verification": {
+     "payload": "tree 4dbcd07d5fd84bb1120b3bd66cbbbddf261b2646\nparent 0500b1ecc781a248219ebf13232c563bd67f4271\nauthor dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> 1795998112 +0000\ncommitter GitHub <noreply@github.com> 1795998112 +0000\n\nchore(deps-dev): Bump coverage from 7.17.3 to 7.17.5\n\nBumps [coverage](https://github.com/coveragepy/coveragepy) from 7.17.3 to 7.17.5.\n- [Release notes](https://github.com/coveragepy/coveragepy/releases)\n- [Changelog](https://github.com/coveragepy/coveragepy/blob/main/CHANGES.rst)\n- [Commits](https://github.com/coveragepy/coveragepy/compare/7.17.3...7.17.5)\n\n---\nupdated-dependencies:\n- dependency-name: coverage\n  dependency-version: 7.17.5\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrDMGhCRC1aQ7uu5UhlAAAOHgQAGCc84xlq/syZOIMj6i7hGnM\nzHeZoV9QOLyWP4iP/3WU2jCak/x9Q6uGwKcsfzjNXo8Ju/O/fF7ch6rWuuxi/P2L\ngBEBzU5LTqY411NSKunliEDvVNRJGdwJdn2lclWwGLF8uEzlbypydHsg+hDFCJvC\n4DXLmdQo3N4y5ql0Zx4TpRVHP0vSwWC+Jgn7CuQQYb+BslGziBD8gPC3SPpPHtfD\nBsBE9euaCzRi0DppDXV6r1QBIQACq1hGS5ddDd6bgevMayL0/ASYtGk0bb8vZnRo\n7JxHySJERmbAi8As/MjU2iTMBkaJK5lHYlwWJPZJk0aeWIZv2kheevmNe7dmeFd+\negNTyTedhRmgzReKJ6G47aZeT4eDgOS7d6PC3kVUcFC6zsIxqktiO4gM5Pm6ksRM\nUTxea5WYBdYzsZQiGKrUdhvMJMA9s27Xk/8l/WBZInAjVUITvxc+3w0QdgHL8x9m\nJGlI3zP+DnVTVHATAhjLFpXcASQqt3kddi+Y35ilF3efCNfVXb75ZloCJaHa78K1\nK4nmC/ef3mPmLdIFVY5TVAn2UjipNxldu2CI7X8PKjnk/lsC9/pHr3KMV1U5Jf4S\nIqzZhB2sv/6euZd3VViIFoquHVE5WK2C2k2Q0x3p3QC6YWmhRecfbQZm+brWzsO0\nAod79M7FykIUC1ZikTO2\n=frs4\n-----END PGP SIGNATURE-----\n",
+     "verified": true,
+     "verified_at": "2026-11-30T00:21:53Z"
+    }
+   },
+   "committer": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/web-flow",
+    "id": 19864447,
+    "login": "web-flow",
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "site_admin": false,
+    "type": "User",
+    "url": "https://api.github.com/users/web-flow",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/infrastructure/commit/2fbf02dbd688e0ce8066d9d49a55101ca03be20a",
+   "node_id": "C_kwDOVEshGtoAKDJmYmYwMmRiZDY4OGUwY2U4MDY2ZDlkNDlhNTUxMDFjYTAzYmUyMGE",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/infrastructure/commit/0500b1ecc781a248219ebf13232c563bd67f4271",
+     "sha": "0500b1ecc781a248219ebf13232c563bd67f4271",
+     "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/0500b1ecc781a248219ebf13232c563bd67f4271"
+    }
+   ],
+   "sha": "2fbf02dbd688e0ce8066d9d49a55101ca03be20a",
+   "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/2fbf02dbd688e0ce8066d9d49a55101ca03be20a"
+  }
+ ],
+ "GET repos/troupe-run/infrastructure/pulls/440/files?per_page=100&page=1": [
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 106,
+   "changes": 212,
+   "deletions": 106,
+   "filename": "uv.lock",
+   "status": "modified"
+  }
+ ],
+ "GET repos/troupe-run/infrastructure/rules/branches/main": [
+  {
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "guard tests",
+      "integration_id": 15368
+     },
+     {
+      "context": "plan (pull request)",
+      "integration_id": 15368
+     },
+     {
+      "context": "check",
+      "integration_id": 15368
+     },
+     {
+      "context": "DCO",
+      "integration_id": 1861
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 120,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 2,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GIT merge-base infrastructure 440 2fbf02dbd688e0ce8066d9d49a55101ca03be20a": "0500b1ecc781a248219ebf13232c563bd67f4271",
+ "GIT show infrastructure 0500b1ecc781a248219ebf13232c563bd67f4271 pyproject.toml": {
+  "__base64__": "IyBSZXBvc2l0b3J5IHRvb2xpbmcgb25seTogdGhlIE9wZW5Ub2Z1IHdyYXBwZXIsIHRoZSBvdXQtb2YtYmFuZCBkcmlmdCBjaGVja3MgYW5kIHNjcmlwdHMvY2hlY2sucHkuCiMgTm90IGEgZGlzdHJpYnV0YWJsZSBwYWNrYWdlLiBTZWUgb3BlbnNwZWMvY2hhbmdlcy9hcmNoaXZlLzIwMjYtMTAtMTEtYWRvcHQtb3JnL2Rlc2lnbi5tZCAoRDQsIEQ2LCBEOCkuCltwcm9qZWN0XQpuYW1lID0gInRyb3VwZS1pbmZyYXN0cnVjdHVyZSIKdmVyc2lvbiA9ICIwIgpyZXF1aXJlcy1weXRob24gPSAiPj0zLjEyIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiXQoKW3Rvb2wudXZdCnBhY2thZ2UgPSBmYWxzZQoKW2RlcGVuZGVuY3ktZ3JvdXBzXQpkZXYgPSBbCiAgICAicnVmZj49MC4xNy42IiwKICAgICJteXB5Pj0yLjQuMSIsCiAgICAicHl0ZXN0Pj05LjIuMCIsCiAgICAiaHlwb3RoZXNpcz49Ni4xNzAuMTYiLAogICAgInB5eWFtbD49Ni4wLjMiLAogICAgInR5cGVzLXB5eWFtbD49Ni4wLjEyLjIwMjYxMTEzIiwKICAgICJweXRlc3QteGRpc3Q+PTMuOCIsCiAgICAibGl6YXJkPj0xLjI2LjEiLAogICAgImNvdmVyYWdlPj03LjE3LjMiLAogICAgInB5dGVzdC1jb3Y+PTcuMS4wIiwKICAgICJwaXAtYXVkaXQ+PTIuMTAuMSIsCl0KClt0b29sLnJ1ZmZdCmxpbmUtbGVuZ3RoID0gMTAwCnRhcmdldC12ZXJzaW9uID0gInB5MzEyIgpzcmMgPSBbInNjcmlwdHMiXQojIHJ1ZmYgZm9ybWF0cyB0aGUgUHl0aG9uIGluIE1hcmtkb3duIHRvby4gc2NyaXB0cy9jaGVjay1wYXRocy50b21sIHNraXBzIG9wZW5zcGVjLyBiZWNhdXNlIG5vIGdhdGUgcmVhZHMgaXQsIGFuZCBDSQojIHNraXBzIHRoZSBjaGVjayBmb3IgYSBwdWxsIHJlcXVlc3QgdGhhdCBjaGFuZ2VzIG9ubHkgb3BlbnNwZWMvLCBzbyBydWZmIG11c3RuJ3QgcmVhZCBpdCBlaXRoZXIgKHJ1bi1jaGVja3MtYnktcGF0aCkuCmV4dGVuZC1leGNsdWRlID0gWyJvcGVuc3BlYyJdCgpbdG9vbC5ydWZmLmxpbnRdCnNlbGVjdCA9IFsiRSIsICJXIiwgIkYiLCAiSSIsICJVUCIsICJCIiwgIlNJTSIsICJSVUYiLCAiUFQiLCAiTiIsICJBTk4iLCAiUyJdCgpbdG9vbC5ydWZmLmxpbnQucGVyLWZpbGUtaWdub3Jlc10KIyBUZXN0cyBhc3NlcnQsIGFuZCBkcml2ZSB0aGUgc2NyaXB0cyB0aHJvdWdoIHN1YnByb2Nlc3Mgd2l0aCB0cnVzdGVkIGFyZ3VtZW50cy4KInNjcmlwdHMvdGVzdHMvKioiID0gWyJTMTAxIiwgIlM2MDMiLCAiUzYwNyJdCiMgUmVwb3NpdG9yeSBzY3JpcHRzIHJ1biBmaXhlZCB0b29scyAodG9mdSwgb3AsIGdoLCB1dikgZnJvbSBQQVRILgoic2NyaXB0cy8qKiIgPSBbIlM2MDMiLCAiUzYwNyJdCgpbdG9vbC5teXB5XQpzdHJpY3QgPSB0cnVlCnB5dGhvbl92ZXJzaW9uID0gIjMuMTIiCmZpbGVzID0gWyJzY3JpcHRzIl0KZXhwbGljaXRfcGFja2FnZV9iYXNlcyA9IHRydWUKbXlweV9wYXRoID0gWyJzY3JpcHRzIiwgInNjcmlwdHMvdGVzdHMiXQoKW3Rvb2wucHl0ZXN0LmluaV9vcHRpb25zXQp0ZXN0cGF0aHMgPSBbInNjcmlwdHMvdGVzdHMiXQpweXRob25wYXRoID0gWyJzY3JpcHRzIl0KIyBndWFyZF9weXRlc3QgY2hlY2tzIGVhY2ggdGVzdCdzIG1hcmtlcnMgYWdhaW5zdCB3aGF0IGl0IHJlYWRzIChzY3JpcHRzL2NoZWNrLXBhdGhzLnRvbWwpLgphZGRvcHRzID0gWyItcmEiLCAiLS1zdHJpY3QtbWFya2VycyIsICItLXN0cmljdC1jb25maWciLCAiLXAiLCAiZ3VhcmRfcHl0ZXN0Il0KeGZhaWxfc3RyaWN0ID0gdHJ1ZQoKIyBIb3cgQ0kncyBjb3ZlcmFnZSBsZWcgbWVhc3VyZXMgKHNwZWM6IHF1YWxpdHktZ2F0ZXM7IHF1YWxpdHktZ2F0ZXMgZGVzaWduIEQzKS4gSXRzIHRocmVzaG9sZHMgYXJlIGluCiMgcXVhbGl0eS1nYXRlcy50b21sLiBwYXRjaCA9IHN1YnByb2Nlc3MgbWVhc3VyZXMgdGhlIHNjcmlwdHMgdGhlIHRlc3RzIHJ1biBhcyBwcm9jZXNzZXMuClt0b29sLmNvdmVyYWdlLnJ1bl0KYnJhbmNoID0gdHJ1ZQpwYXRjaCA9IFsic3VicHJvY2VzcyJdCnNvdXJjZSA9IFsic2NyaXB0cyJdCm9taXQgPSBbInNjcmlwdHMvdGVzdHMvKiJdCg=="
+ },
+ "GIT show infrastructure 0500b1ecc781a248219ebf13232c563bd67f4271 uv.lock": {
+  "__base64__": "dmVyc2lvbiA9IDEKCltbcGFja2FnZV1dCm5hbWUgPSAiY292ZXJhZ2UiCnZlcnNpb24gPSAiNy4xNy4zIgo="
+ },
+ "GIT show infrastructure 2fbf02dbd688e0ce8066d9d49a55101ca03be20a pyproject.toml": {
+  "__base64__": "IyBSZXBvc2l0b3J5IHRvb2xpbmcgb25seTogdGhlIE9wZW5Ub2Z1IHdyYXBwZXIsIHRoZSBvdXQtb2YtYmFuZCBkcmlmdCBjaGVja3MgYW5kIHNjcmlwdHMvY2hlY2sucHkuCiMgTm90IGEgZGlzdHJpYnV0YWJsZSBwYWNrYWdlLiBTZWUgb3BlbnNwZWMvY2hhbmdlcy9hcmNoaXZlLzIwMjYtMTAtMTEtYWRvcHQtb3JnL2Rlc2lnbi5tZCAoRDQsIEQ2LCBEOCkuCltwcm9qZWN0XQpuYW1lID0gInRyb3VwZS1pbmZyYXN0cnVjdHVyZSIKdmVyc2lvbiA9ICIwIgpyZXF1aXJlcy1weXRob24gPSAiPj0zLjEyIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiXQoKW3Rvb2wudXZdCnBhY2thZ2UgPSBmYWxzZQoKW2RlcGVuZGVuY3ktZ3JvdXBzXQpkZXYgPSBbCiAgICAicnVmZj49MC4xNy42IiwKICAgICJteXB5Pj0yLjQuMSIsCiAgICAicHl0ZXN0Pj05LjIuMCIsCiAgICAiaHlwb3RoZXNpcz49Ni4xNzAuMTYiLAogICAgInB5eWFtbD49Ni4wLjMiLAogICAgInR5cGVzLXB5eWFtbD49Ni4wLjEyLjIwMjYxMTEzIiwKICAgICJweXRlc3QteGRpc3Q+PTMuOCIsCiAgICAibGl6YXJkPj0xLjI2LjEiLAogICAgImNvdmVyYWdlPj03LjE3LjUiLAogICAgInB5dGVzdC1jb3Y+PTcuMS4wIiwKICAgICJwaXAtYXVkaXQ+PTIuMTAuMSIsCl0KClt0b29sLnJ1ZmZdCmxpbmUtbGVuZ3RoID0gMTAwCnRhcmdldC12ZXJzaW9uID0gInB5MzEyIgpzcmMgPSBbInNjcmlwdHMiXQojIHJ1ZmYgZm9ybWF0cyB0aGUgUHl0aG9uIGluIE1hcmtkb3duIHRvby4gc2NyaXB0cy9jaGVjay1wYXRocy50b21sIHNraXBzIG9wZW5zcGVjLyBiZWNhdXNlIG5vIGdhdGUgcmVhZHMgaXQsIGFuZCBDSQojIHNraXBzIHRoZSBjaGVjayBmb3IgYSBwdWxsIHJlcXVlc3QgdGhhdCBjaGFuZ2VzIG9ubHkgb3BlbnNwZWMvLCBzbyBydWZmIG11c3RuJ3QgcmVhZCBpdCBlaXRoZXIgKHJ1bi1jaGVja3MtYnktcGF0aCkuCmV4dGVuZC1leGNsdWRlID0gWyJvcGVuc3BlYyJdCgpbdG9vbC5ydWZmLmxpbnRdCnNlbGVjdCA9IFsiRSIsICJXIiwgIkYiLCAiSSIsICJVUCIsICJCIiwgIlNJTSIsICJSVUYiLCAiUFQiLCAiTiIsICJBTk4iLCAiUyJdCgpbdG9vbC5ydWZmLmxpbnQucGVyLWZpbGUtaWdub3Jlc10KIyBUZXN0cyBhc3NlcnQsIGFuZCBkcml2ZSB0aGUgc2NyaXB0cyB0aHJvdWdoIHN1YnByb2Nlc3Mgd2l0aCB0cnVzdGVkIGFyZ3VtZW50cy4KInNjcmlwdHMvdGVzdHMvKioiID0gWyJTMTAxIiwgIlM2MDMiLCAiUzYwNyJdCiMgUmVwb3NpdG9yeSBzY3JpcHRzIHJ1biBmaXhlZCB0b29scyAodG9mdSwgb3AsIGdoLCB1dikgZnJvbSBQQVRILgoic2NyaXB0cy8qKiIgPSBbIlM2MDMiLCAiUzYwNyJdCgpbdG9vbC5teXB5XQpzdHJpY3QgPSB0cnVlCnB5dGhvbl92ZXJzaW9uID0gIjMuMTIiCmZpbGVzID0gWyJzY3JpcHRzIl0KZXhwbGljaXRfcGFja2FnZV9iYXNlcyA9IHRydWUKbXlweV9wYXRoID0gWyJzY3JpcHRzIiwgInNjcmlwdHMvdGVzdHMiXQoKW3Rvb2wucHl0ZXN0LmluaV9vcHRpb25zXQp0ZXN0cGF0aHMgPSBbInNjcmlwdHMvdGVzdHMiXQpweXRob25wYXRoID0gWyJzY3JpcHRzIl0KIyBndWFyZF9weXRlc3QgY2hlY2tzIGVhY2ggdGVzdCdzIG1hcmtlcnMgYWdhaW5zdCB3aGF0IGl0IHJlYWRzIChzY3JpcHRzL2NoZWNrLXBhdGhzLnRvbWwpLgphZGRvcHRzID0gWyItcmEiLCAiLS1zdHJpY3QtbWFya2VycyIsICItLXN0cmljdC1jb25maWciLCAiLXAiLCAiZ3VhcmRfcHl0ZXN0Il0KeGZhaWxfc3RyaWN0ID0gdHJ1ZQoKIyBIb3cgQ0kncyBjb3ZlcmFnZSBsZWcgbWVhc3VyZXMgKHNwZWM6IHF1YWxpdHktZ2F0ZXM7IHF1YWxpdHktZ2F0ZXMgZGVzaWduIEQzKS4gSXRzIHRocmVzaG9sZHMgYXJlIGluCiMgcXVhbGl0eS1nYXRlcy50b21sLiBwYXRjaCA9IHN1YnByb2Nlc3MgbWVhc3VyZXMgdGhlIHNjcmlwdHMgdGhlIHRlc3RzIHJ1biBhcyBwcm9jZXNzZXMuClt0b29sLmNvdmVyYWdlLnJ1bl0KYnJhbmNoID0gdHJ1ZQpwYXRjaCA9IFsic3VicHJvY2VzcyJdCnNvdXJjZSA9IFsic2NyaXB0cyJdCm9taXQgPSBbInNjcmlwdHMvdGVzdHMvKiJdCg=="
+ },
+ "GIT show infrastructure 2fbf02dbd688e0ce8066d9d49a55101ca03be20a uv.lock": {
+  "__base64__": "dmVyc2lvbiA9IDEKCltbcGFja2FnZV1dCm5hbWUgPSAiY292ZXJhZ2UiCnZlcnNpb24gPSAiNy4xNy41Igo="
+ },
+ "GRAPHQL {\"after\": null, \"name\": \"infrastructure\", \"number\": 440, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "Bot",
+     "databaseId": 49699333,
+     "login": "dependabot"
+    },
+    "baseRefName": "main",
+    "body": "Bumps [coverage](https://github.com/coveragepy/coveragepy) from 7.17.3 to 7.17.5.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/coveragepy/coveragepy/releases\">coverage's releases</a>.</em></p>\n<blockquote>\n<h2>7.17.5</h2>\n<h2>Version 7.17.5 \u2014 2026-11-23</h2>\n<ul>\n<li>Fix: the reporting commands (<code>report</code>, <code>html</code>, <code>xml</code>, <code>json</code>, <code>lcov</code>, and <code>annotate</code>) used to put the current directory first on <code>sys.path</code>, to let plugins import local files. Now the current directory is added only if plugins are configured, and at the end of <code>sys.path</code>, so local files can\u2019t replace other modules.</li>\n<li>Fix: local plugins interfered with <code>erase</code> and <code>combine</code> as reported in <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/1726\">issue 1726</a> and <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/1979\">issue 1979</a>. This is now fixed (<a href=\"https://redirect.github.com/coveragepy/coveragepy/pull/2253\">pull 2253</a>).</li>\n<li>Fix: with the sysmon core on Python 3.14, starting and stopping a second Coverage object stopped the first one from measuring code it had already run. Closes <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/2302\">issue 2302</a>.</li>\n<li>Fix: combining data files failed with \u201cConflicting file tracer name\u201d when one data file only listed a file without measuring it (as unexecuted source files are) and another measured the same file with a plugin. This happened in pytest-cov\u2019s distributed testing. Now a file with no measurements doesn\u2019t conflict with a plugin\u2019s measurements. Fixes <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/2358\">issue 2358</a>.</li>\n<li>Fix: saving data while another thread started measuring a new file handled by a plugin could fail with \u201cdictionary changed size during iteration\u201d. Fixed in <a href=\"https://redirect.github.com/coveragepy/coveragepy/pull/2382\">pull 2382</a>.</li>\n<li>Fix: a keyboard interrupt at just the wrong moment could leave a lock locked and prevent saving data, as reported in <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/2383\">issue 2383</a>. This is now fixed (<a href=\"https://redirect.github.com/coveragepy/coveragepy/pull/2396\">pull 2396</a>).</li>\n</ul>\n<p>:arrow_right:\u00a0 PyPI page: <a href=\"https://pypi.org/project/coverage/7.17.5\">coverage 7.17.5</a>.\n:arrow_right:\u00a0 To install: <code>python3 -m pip install coverage==7.17.5</code></p>\n<h2>7.17.4</h2>\n<h2>Version 7.17.4 \u2014 2026-11-20</h2>\n<ul>\n<li>Fix: since 7.13.1, a parallel data file could be named with the hash of different data than it held, for example when nbval records a notebook\u2019s coverage into pytest-cov\u2019s data file. Combining could then skip it as a duplicate and lose its data. Now the hash comes from the data in the file when it is saved. Fixes <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/2370\">issue 2370</a> with <a href=\"https://redirect.github.com/coveragepy/coveragepy/pull/2387\">pull 2387</a>.</li>\n<li>Fix: lines or arcs recorded by other threads while data was being flushed (for example during <code>Coverage.get_data()</code>, <code>Coverage.save()</code>, or dynamic context switches) could be lost. This is now fixed, closing <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/2384\">issue 2384</a>.</li>\n<li>Fix: on Python 3.14 with the pure-Python tracer (<code>COVERAGE_CORE=pytrace</code>) and branch measurement, a function that returned right after an <code>except*</code> handler recorded an arc with no line number. Reporting on the data then failed with a <code>TypeError</code>. Now that arc is not recorded. <a href=\"https://redirect.github.com/coveragepy/coveragepy/pull/2403\">pull 2403</a>.</li>\n<li>Fix: in the JSON report with <code>show_contexts</code>, each function and class had the contexts for every line in the file. Now they only have the contexts for their own lines. Closes <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/2374\">issue 2374</a>.</li>\n<li>The first entry in a <code>[paths]</code> list is the result path, and must be an actual file path. If it contained wildcards, the rule could never be used and was silently ignored. It is now reported as a configuration error. Closes <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/1531\">issue 1531</a>.</li>\n<li>Fix: a configuration file (<code>.coveragerc</code>, <code>setup.cfg</code>, <code>tox.ini</code> or <code>pyproject.toml</code>) saved with a UTF-8 byte order mark couldn\u2019t be read. Now a leading BOM is ignored. <a href=\"https://redirect.github.com/coveragepy/coveragepy/pull/2388\">pull 2388</a>.</li>\n</ul>\n<p>:arrow_right:\u00a0 PyPI page: <a href=\"https://pypi.org/project/coverage/7.17.4\">coverage 7.17.4</a>.\n:arrow_right:\u00a0 To install: <code>python3 -m pip install coverage==7.17.4</code></p>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/coveragepy/coveragepy/blob/main/CHANGES.rst\">coverage's changelog</a>.</em></p>\n<blockquote>\n<h2>Version 7.17.5 \u2014 2026-11-23</h2>\n<ul>\n<li>\n<p>Fix: the reporting commands (<code>report</code>, <code>html</code>, <code>xml</code>, <code>json</code>,\n<code>lcov</code>, and <code>annotate</code>) used to put the current directory first on\n<code>sys.path</code>, to let plugins import local files.  Now the current directory\nis added only if plugins are configured, and at the end of <code>sys.path</code>, so\nlocal files can't replace other modules.</p>\n</li>\n<li>\n<p>Fix: local plugins interfered with <code>erase</code> and <code>combine</code> as reported in\n<code>issue 1726</code>_ and <code>issue 1979</code><em>. This is now fixed (<code>pull 2253</code></em>).</p>\n</li>\n<li>\n<p>Fix: with the sysmon core on Python 3.14, starting and stopping a second\nCoverage object stopped the first one from measuring code it had already\nrun. Closes <code>issue 2302</code>_.</p>\n</li>\n<li>\n<p>Fix: combining data files failed with &quot;Conflicting file tracer name&quot; when\none data file only listed a file without measuring it (as unexecuted source\nfiles are) and another measured the same file with a plugin. This happened\nin pytest-cov's distributed testing.  Now a file with no measurements doesn't\nconflict with a plugin's measurements.  Fixes <code>issue 2358</code>_.</p>\n</li>\n<li>\n<p>Fix: saving data while another thread started measuring a new file handled\nby a plugin could fail with &quot;dictionary changed size during iteration&quot;.\nFixed in <code>pull 2382</code>_.</p>\n</li>\n<li>\n<p>Fix: a keyboard interrupt at just the wrong moment could leave a lock locked\nand prevent saving data, as reported in <code>issue 2383</code><em>. This is now fixed\n(<code>pull 2396</code></em>).</p>\n</li>\n</ul>\n<p>.. _issue 1726: <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/1726\">coveragepy/coveragepy#1726</a>\n.. _issue 1979: <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/1979\">coveragepy/coveragepy#1979</a>\n.. _pull 2253: <a href=\"https://redirect.github.com/coveragepy/coveragepy/pull/2253\">coveragepy/coveragepy#2253</a>\n.. _issue 2302: <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/2302\">coveragepy/coveragepy#2302</a>\n.. _issue 2358: <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/2358\">coveragepy/coveragepy#2358</a>\n.. _pull 2382: <a href=\"https://redirect.github.com/coveragepy/coveragepy/pull/2382\">coveragepy/coveragepy#2382</a>\n.. _issue 2383: <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/2383\">coveragepy/coveragepy#2383</a>\n.. _pull 2396: <a href=\"https://redirect.github.com/coveragepy/coveragepy/pull/2396\">coveragepy/coveragepy#2396</a></p>\n<p>.. _changelog-7.17.4:</p>\n<h2>Version 7.17.4 \u2014 2026-11-20</h2>\n<ul>\n<li>Fix: since 7.13.1, a parallel data file could be named with the hash of\ndifferent data than it held, for example when nbval records a notebook's\ncoverage into pytest-cov's data file. Combining could then skip it as a\nduplicate and lose its data. Now the hash comes from the data in the file\nwhen it is saved. Fixes <code>issue 2370</code>_ with <code>pull 2387</code>_.</li>\n</ul>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/coveragepy/coveragepy/commit/f1a83cfad76a17d72b0fc44d46815ae96ac3ebf6\"><code>f1a83cf</code></a> docs: sample HTML for 7.17.5</li>\n<li><a href=\"https://github.com/coveragepy/coveragepy/commit/fb2a44710c2c452d60ae0eef3cb145bceabd4dbd\"><code>fb2a447</code></a> docs: prep for 7.17.5</li>\n<li><a href=\"https://github.com/coveragepy/coveragepy/commit/bde95fa6b438365125bda5a300020305c09833bd\"><code>bde95fa</code></a> fix: prevent a metacov deadlock</li>\n<li><a href=\"https://github.com/coveragepy/coveragepy/commit/0d6501edfb1e809aa8b39a49a23c6faaa22f207f\"><code>0d6501e</code></a> ci: always measure metacov in the testsuite, drop metacov as separate jobs</li>\n<li><a href=\"https://github.com/coveragepy/coveragepy/commit/bc42cc34c6cfb9ef78d4a46cd0ab4d5746a58aa1\"><code>bc42cc3</code></a> Fix: local plugins are importable for erase and combine <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/1726\">#1726</a> (<a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/2253\">#2253</a>)</li>\n<li><a href=\"https://github.com/coveragepy/coveragepy/commit/2e689bacb9c35c85c266c0852f7e1cbe505c4ac0\"><code>2e689ba</code></a> fix: plugins should have the current dir at the end of sys.path</li>\n<li><a href=\"https://github.com/coveragepy/coveragepy/commit/f521f630a85b28ef89129b0104496bc0d5f658c6\"><code>f521f63</code></a> build: misc action cleanups</li>\n<li><a href=\"https://github.com/coveragepy/coveragepy/commit/e3e2646068b4743eddb010cb9af7e8f94de8ef3d\"><code>e3e2646</code></a> build: a final step in coverage.yml to require</li>\n<li><a href=\"https://github.com/coveragepy/coveragepy/commit/ae0735c6048b41f419ee35b23051e563c31101ad\"><code>ae0735c</code></a> fix: keep measuring seen code after a nested sysmon Coverage stops <a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/2302\">#2302</a> (<a href=\"https://redirect.github.com/coveragepy/coveragepy/issues/2410\">#2410</a>)</li>\n<li><a href=\"https://github.com/coveragepy/coveragepy/commit/a538aa9f34e3a94ba504505c70c0256974086102\"><code>a538aa9</code></a> test: replace two slow tests with a focused mocking test</li>\n<li>Additional commits viewable in <a href=\"https://github.com/coveragepy/coveragepy/compare/7.17.3...7.17.5\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=coverage&package-manager=uv&previous-version=7.17.3&new-version=7.17.5)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\n\n\n</details>\n\nCloses #444",
+    "changedFiles": 2,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 444,
+       "repository": {
+        "nameWithOwner": "troupe-run/infrastructure"
+       }
+      }
+     ]
+    },
+    "headRefName": "dependabot/uv/coverage-7.17.5",
+    "headRefOid": "2fbf02dbd688e0ce8066d9d49a55101ca03be20a",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/infrastructure"
+    },
+    "id": "PR_kwDOVEshGs8AAAABSzVyUg",
+    "isDraft": false,
+    "labels": {
+     "nodes": [
+      {
+       "name": "dependencies"
+      },
+      {
+       "name": "python:uv"
+      }
+     ]
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "MERGEABLE",
+    "number": 440,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "OPEN",
+    "title": "chore(deps-dev): Bump coverage from 7.17.3 to 7.17.5"
+   }
+  }
+ }
+}

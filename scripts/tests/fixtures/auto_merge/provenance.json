@@ -1,5 +1,43 @@
 {
- "source": "https://github.com/troupe-run/troupe/pull/467",
- "recorded": "2026-11-19",
- "how": "uv run scripts/auto_merge.py judge troupe 467 --every --tape <file>, as the owner's read-only login; patch bodies and account URL fields removed to keep it small. The pull request had merged, so tests set it open and mergeable; no review-result artifact existed yet (design D6 adds it), so tests add one in the shape claude-review.yml writes."
+ "troupe-467.json": {
+  "source": "https://github.com/troupe-run/troupe/pull/467",
+  "recorded": "2026-11-19",
+  "how": "uv run scripts/auto_merge.py judge troupe 467 --every --tape <file>, as the owner's read-only login; patch bodies and account URL fields removed to keep it small. The pull request had merged, so tests set it open and mergeable; no review-result artifact existed yet (design D6 adds it), so tests add one in the shape claude-review.yml writes."
+ },
+ "troupe-579.json": {
+  "source": "https://github.com/troupe-run/troupe/pull/579",
+  "recorded": "2026-12-01",
+  "what": "a patch, a package's manifest; qualifies as recorded",
+  "how": "uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>, from the dependabot-auto-merge branch, as the owner's read-only login, then trimmed: patch bodies, account URL fields, check-run output and workflow-run fields other than id, name, event, head_sha and the actors removed; each lockfile cut down to the entries of the dependencies Dependabot names (and package-lock.json's root entry). GIT keys are the clone's merge base and files (dependabot-auto-merge design D6)."
+ },
+ "infrastructure-440.json": {
+  "source": "https://github.com/troupe-run/infrastructure/pull/440",
+  "recorded": "2026-12-01",
+  "what": "a patch, the root pyproject.toml; qualifies as recorded",
+  "how": "uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>, from the dependabot-auto-merge branch, as the owner's read-only login, then trimmed: patch bodies, account URL fields, check-run output and workflow-run fields other than id, name, event, head_sha and the actors removed; each lockfile cut down to the entries of the dependencies Dependabot names (and package-lock.json's root entry). GIT keys are the clone's merge base and files (dependabot-auto-merge design D6)."
+ },
+ "website-168.json": {
+  "source": "https://github.com/troupe-run/website/pull/168",
+  "recorded": "2026-12-01",
+  "what": "a 0.y minor, the root package.json; its test check had failed",
+  "how": "uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>, from the dependabot-auto-merge branch, as the owner's read-only login, then trimmed: patch bodies, account URL fields, check-run output and workflow-run fields other than id, name, event, head_sha and the actors removed; each lockfile cut down to the entries of the dependencies Dependabot names (and package-lock.json's root entry). GIT keys are the clone's merge base and files (dependabot-auto-merge design D6)."
+ },
+ "website-55.json": {
+  "source": "https://github.com/troupe-run/website/pull/55",
+  "recorded": "2026-12-01",
+  "what": "a major (typescript 6 to 7); its test and guard checks had failed",
+  "how": "uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>, from the dependabot-auto-merge branch, as the owner's read-only login, then trimmed: patch bodies, account URL fields, check-run output and workflow-run fields other than id, name, event, head_sha and the actors removed; each lockfile cut down to the entries of the dependencies Dependabot names (and package-lock.json's root entry). GIT keys are the clone's merge base and files (dependabot-auto-merge design D6)."
+ },
+ "infrastructure-432.json": {
+  "source": "https://github.com/troupe-run/infrastructure/pull/432",
+  "recorded": "2026-12-01",
+  "what": "an Actions update (astral-sh/setup-uv); plan (pull request) still waiting",
+  "how": "uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>, from the dependabot-auto-merge branch, as the owner's read-only login, then trimmed: patch bodies, account URL fields, check-run output and workflow-run fields other than id, name, event, head_sha and the actors removed; each lockfile cut down to the entries of the dependencies Dependabot names (and package-lock.json's root entry). GIT keys are the clone's merge base and files (dependabot-auto-merge design D6)."
+ },
+ "troupe-541.json": {
+  "source": "https://github.com/troupe-run/troupe/pull/541",
+  "recorded": "2026-12-01",
+  "what": "a release-please pull request, merged; tests set it open",
+  "how": "uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>, from the dependabot-auto-merge branch, as the owner's read-only login, then trimmed: patch bodies, account URL fields, check-run output and workflow-run fields other than id, name, event, head_sha and the actors removed; each lockfile cut down to the entries of the dependencies Dependabot names (and package-lock.json's root entry). GIT keys are the clone's merge base and files (dependabot-auto-merge design D6)."
+ }
 }

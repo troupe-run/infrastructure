@@ -1,0 +1,544 @@
+{
+ "GET repos/troupe-run/website/actions/runs?head_sha=d76073b29af4ed7d91949feff96233469057506c&event=pull_request&per_page=100&page=1": {
+  "total_count": 4,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "troupe-run-dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "d76073b29af4ed7d91949feff96233469057506c",
+    "id": 46330929798,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "troupe-run-dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "d76073b29af4ed7d91949feff96233469057506c",
+    "id": 46328370259,
+    "name": "CI",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "d76073b29af4ed7d91949feff96233469057506c",
+    "id": 46328370441,
+    "name": "claude review",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "d76073b29af4ed7d91949feff96233469057506c",
+    "id": 46328370283,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/website/commits/d76073b29af4ed7d91949feff96233469057506c/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46330929798/job/141560305814",
+    "id": 141560305814,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "failure",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370259/job/141554830075",
+    "id": 141554830075,
+    "name": "test",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370441/job/141552319333",
+    "id": 141552319333,
+    "name": "claude review (part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370441/job/141552319280",
+    "id": 141552319280,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370441/job/141552315258",
+    "id": 141552315258,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370441/job/141552299705",
+    "id": 141552299705,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370647/job/141552271674",
+    "id": 141552271674,
+    "name": "start dependabot-issues",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370288/job/141552271573",
+    "id": 141552271573,
+    "name": "start dependabot-issues",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370647/job/141552270218",
+    "id": 141552270218,
+    "name": "start auto-merge",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370441/job/141552269854",
+    "id": 141552269854,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370441/job/141552269675",
+    "id": 141552269675,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370441/job/141552269397",
+    "id": 141552269397,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370288/job/141552269136",
+    "id": 141552269136,
+    "name": "start auto-merge",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370441/job/141552268886",
+    "id": 141552268886,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370441/job/141552268723",
+    "id": 141552268723,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "failure",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370283/job/141552266319",
+    "id": 141552266319,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328370259/job/141552265754",
+    "id": 141552265754,
+    "name": "does it need testing?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/46328361586/job/141552238927",
+    "id": 141552238927,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 18
+ },
+ "GET repos/troupe-run/website/commits/d76073b29af4ed7d91949feff96233469057506c/status": {
+  "repository": {
+   "description": "The troupe.run website and landing page",
+   "fork": false,
+   "full_name": "troupe-run/website",
+   "html_url": "https://github.com/troupe-run/website",
+   "id": 1408722166,
+   "name": "website",
+   "node_id": "R_kgDOU_dk9g",
+   "owner": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/troupe-run",
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "site_admin": false,
+    "type": "Organization",
+    "url": "https://api.github.com/users/troupe-run",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "url": "https://api.github.com/repos/troupe-run/website"
+  },
+  "sha": "d76073b29af4ed7d91949feff96233469057506c",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/website/commits/d76073b29af4ed7d91949feff96233469057506c/status"
+ },
+ "GET repos/troupe-run/website/contents/.github/guard-delivery.json?ref=main": {
+  "_links": {
+   "git": "https://api.github.com/repos/troupe-run/website/git/blobs/5f0e08242b97aed1c570e9b30382f97e285fe365",
+   "html": "https://github.com/troupe-run/website/blob/main/.github/guard-delivery.json",
+   "self": "https://api.github.com/repos/troupe-run/website/contents/.github/guard-delivery.json?ref=main"
+  },
+  "content": "eyJmaWxlcyI6WyIuY2xhdWRlL3NldHRpbmdzLmpzb24iLCIuZ2l0aG9va3Mv\nY29tbWl0LW1zZyIsIi5naXRob29rcy9wcmUtY29tbWl0IiwiLmdpdGhvb2tz\nL3ByZS1wdXNoIiwiLmdpdGh1Yi9kZXBlbmRhYm90LnltbCIsIi5naXRodWIv\nZ3VhcmQtZGVsaXZlcnkuanNvbiIsIi5naXRodWIvd29ya2Zsb3dzL2NsYXVk\nZS1yZXZpZXcueW1sIiwiLmdpdGh1Yi93b3JrZmxvd3MvZGVwZW5kYWJvdC1k\naXNwYXRjaC55bWwiLCIuZ2l0aHViL3dvcmtmbG93cy9ndWFyZC55bWwiLCJz\nY3JpcHRzL2d1YXJkLnB5Iiwic2NyaXB0cy9ndWFyZF9weXRlc3QucHkiLCJz\nY3JpcHRzL3F1YWxpdHlfYXVkaXQucHkiLCJzY3JpcHRzL3F1YWxpdHlfZ2F0\nZXMucHkiXSwic291cmNlIjoidHJvdXBlLXJ1bi9pbmZyYXN0cnVjdHVyZSJ9\nCg==\n",
+  "encoding": "base64",
+  "html_url": "https://github.com/troupe-run/website/blob/main/.github/guard-delivery.json",
+  "name": "guard-delivery.json",
+  "path": ".github/guard-delivery.json",
+  "sha": "5f0e08242b97aed1c570e9b30382f97e285fe365",
+  "size": 406,
+  "type": "file",
+  "url": "https://api.github.com/repos/troupe-run/website/contents/.github/guard-delivery.json?ref=main"
+ },
+ "GET repos/troupe-run/website/contents/openspec/changes/dependabot/npm_and_yarn/astrojs/starlight-0.43.1?ref=d76073b29af4ed7d91949feff96233469057506c": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/website/issues/168/comments?per_page=100&page=1": [],
+ "GET repos/troupe-run/website/issues/172": {
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "0366d6",
+    "default": false,
+    "description": "Pull requests that update a dependency file",
+    "id": 12823428725,
+    "name": "dependencies",
+    "node_id": "LA_kwDOU_dk9s8AAAAC_FX-dQ",
+    "url": "https://api.github.com/repos/troupe-run/website/labels/dependencies"
+   }
+  ],
+  "number": 172,
+  "state": "open",
+  "type": {
+   "color": "yellow",
+   "created_at": "2026-09-27T08:12:13Z",
+   "description": "A specific piece of work",
+   "id": 883401968,
+   "is_enabled": true,
+   "name": "Task",
+   "node_id": "IT_kwDOE-8w_M40p6Tw",
+   "updated_at": "2026-09-27T08:12:13Z"
+  }
+ },
+ "GET repos/troupe-run/website/issues/172/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/website/pulls/168/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/apps/dependabot",
+    "id": 49699333,
+    "login": "dependabot[bot]",
+    "node_id": "MDM6Qm90NDk2OTkzMzM=",
+    "site_admin": false,
+    "type": "Bot",
+    "url": "https://api.github.com/users/dependabot%5Bbot%5D",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-11-30T00:20:58Z",
+     "email": "49699333+dependabot[bot]@users.noreply.github.com",
+     "name": "dependabot[bot]"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-11-30T00:20:58Z",
+     "email": "noreply@github.com",
+     "name": "GitHub"
+    },
+    "message": "chore(deps): Bump @astrojs/starlight from 0.42.11 to 0.43.1\n\nBumps [@astrojs/starlight](https://github.com/withastro/starlight/tree/HEAD/packages/starlight) from 0.42.11 to 0.43.1.\n- [Release notes](https://github.com/withastro/starlight/releases)\n- [Changelog](https://github.com/withastro/starlight/blob/main/packages/starlight/CHANGELOG.md)\n- [Commits](https://github.com/withastro/starlight/commits/@astrojs/starlight@0.43.1/packages/starlight)\n\n---\nupdated-dependencies:\n- dependency-name: \"@astrojs/starlight\"\n  dependency-version: 0.43.1\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+    "tree": {
+     "sha": "6c3a9bcf9041a72695332ca93b59e1bae7bff50b",
+     "url": "https://api.github.com/repos/troupe-run/website/git/trees/6c3a9bcf9041a72695332ca93b59e1bae7bff50b"
+    },
+    "url": "https://api.github.com/repos/troupe-run/website/git/commits/d76073b29af4ed7d91949feff96233469057506c",
+    "verification": {
+     "payload": "tree 6c3a9bcf9041a72695332ca93b59e1bae7bff50b\nparent 3826a39219ada871f6bd3d8a41f0ce963d82dc8b\nauthor dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> 1795998058 +0000\ncommitter GitHub <noreply@github.com> 1795998058 +0000\n\nchore(deps): Bump @astrojs/starlight from 0.42.11 to 0.43.1\n\nBumps [@astrojs/starlight](https://github.com/withastro/starlight/tree/HEAD/packages/starlight) from 0.42.11 to 0.43.1.\n- [Release notes](https://github.com/withastro/starlight/releases)\n- [Changelog](https://github.com/withastro/starlight/blob/main/packages/starlight/CHANGELOG.md)\n- [Commits](https://github.com/withastro/starlight/commits/@astrojs/starlight@0.43.1/packages/starlight)\n\n---\nupdated-dependencies:\n- dependency-name: \"@astrojs/starlight\"\n  dependency-version: 0.43.1\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrDMFqCRC1aQ7uu5UhlAAAeQIQAFnGXhyFDJ7LQAtsATAiS/RG\nEbD+cNwBfY8P1okxSAOpr/I/tsJhl5xxgt51gwf+9QOV5Ye32aSgLe8nSuk6u4N6\nbs6O1HlaGURGjyvp7zA4fBfkzAgFURE8VMN2qS5jli2Dec+KlrL1N5VpejMhsUHn\nnHnWLN5BmPCO7I2Q8n9HsaFjVlrJ4U/yVrZ9UEWAMHkgFSzET/XfgVYOu4b4y9qB\nPrSLgTd+HrVTFCPkcx2tay1/ewKSvi6bjyy3RCijD9rBUJLvs2nWQgXvdB6CAxeu\ngI00BJzhKWUneSrfHZN44kHxyzZcF9ZZHJcLiox51zG/i1OZzqH6xwz6/Lk5xfYq\nRDBtu7gx7AV4ToABoiUqqyRCKi9yQSGD2oRTp7wHF1fnwl73NFA1xlncN79xPnnI\nbm2T+UIwbKsai9PHjnisODPa5ZSIeYzVCffO8cJwuCpGWI7m1EyJ2i3Vo/pM7CL5\nYl10kUl/HD3ydQjoo4juRw/PLYOMoCvc7ViGZGawfREnX/vc+gQUnUaEFevdRU0+\nB+WowBz57+W3eUHr8csSaGNSZLNrU17kBTUqu24h6ELLBMzzHiYoT6wu5UXuXX7K\nhKmLZgYCYt2SrSKsmrfJ9SI2LIZqOk2Ar1FAcbafIzxZwOzzg7lLGorfTLJaXQyy\nUm3PccrVUsre1on5Myjl\n=LUlD\n-----END PGP SIGNATURE-----\n",
+     "verified": true,
+     "verified_at": "2026-11-30T00:20:59Z"
+    }
+   },
+   "committer": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/web-flow",
+    "id": 19864447,
+    "login": "web-flow",
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "site_admin": false,
+    "type": "User",
+    "url": "https://api.github.com/users/web-flow",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/website/commit/d76073b29af4ed7d91949feff96233469057506c",
+   "node_id": "C_kwDOU_dk9toAKGQ3NjA3M2IyOWFmNGVkN2Q5MTk0OWZlZmY5NjIzMzQ2OTA1NzUwNmM",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/website/commit/3826a39219ada871f6bd3d8a41f0ce963d82dc8b",
+     "sha": "3826a39219ada871f6bd3d8a41f0ce963d82dc8b",
+     "url": "https://api.github.com/repos/troupe-run/website/commits/3826a39219ada871f6bd3d8a41f0ce963d82dc8b"
+    }
+   ],
+   "sha": "d76073b29af4ed7d91949feff96233469057506c",
+   "url": "https://api.github.com/repos/troupe-run/website/commits/d76073b29af4ed7d91949feff96233469057506c"
+  }
+ ],
+ "GET repos/troupe-run/website/pulls/168/files?per_page=100&page=1": [
+  {
+   "additions": 11,
+   "changes": 19,
+   "deletions": 8,
+   "filename": "package-lock.json",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "package.json",
+   "status": "modified"
+  }
+ ],
+ "GET repos/troupe-run/website/rules/branches/main": [
+  {
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "test",
+      "integration_id": 15368
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 60,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 5,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GIT merge-base website 168 d76073b29af4ed7d91949feff96233469057506c": "3826a39219ada871f6bd3d8a41f0ce963d82dc8b",
+ "GIT show website 3826a39219ada871f6bd3d8a41f0ce963d82dc8b package-lock.json": {
+  "__base64__": "ewogICJuYW1lIjogInRyb3VwZS1ydW4tc2l0ZSIsCiAgImxvY2tmaWxlVmVyc2lvbiI6IDMsCiAgInJlcXVpcmVzIjogdHJ1ZSwKICAicGFja2FnZXMiOiB7CiAgICAiIjogewogICAgICAibmFtZSI6ICJ0cm91cGUtcnVuLXNpdGUiLAogICAgICAiZGVwZW5kZW5jaWVzIjogewogICAgICAgICJAYXN0cm9qcy9tYXJrZG93bi1zYXR0ZXJpIjogIjAuNC4xMCIsCiAgICAgICAgIkBhc3Ryb2pzL3N0YXJsaWdodCI6ICIwLjQyLjExIiwKICAgICAgICAiQGZvbnRzb3VyY2UtdmFyaWFibGUvYnJpY29sYWdlLWdyb3Rlc3F1ZSI6ICI1LjMuMCIsCiAgICAgICAgIkBmb250c291cmNlLXZhcmlhYmxlL2RtLXNhbnMiOiAiNS4zLjAiLAogICAgICAgICJAZm9udHNvdXJjZS9kbS1tb25vIjogIjUuMy4wIiwKICAgICAgICAiYXN0cm8iOiAiNy40LjEzIiwKICAgICAgICAic3RhcmxpZ2h0LWJsb2ciOiAiMC4zMC4yIgogICAgICB9LAogICAgICAiZGV2RGVwZW5kZW5jaWVzIjogewogICAgICAgICJAYXN0cm9qcy9jaGVjayI6ICIwLjkuMTIiLAogICAgICAgICJAYXhlLWNvcmUvcGxheXdyaWdodCI6ICI0LjE0LjAiLAogICAgICAgICJAZXNsaW50L2pzIjogIjEwLjAuMSIsCiAgICAgICAgIkBwbGF5d3JpZ2h0L3Rlc3QiOiAiMS42NS4xIiwKICAgICAgICAiZXNsaW50IjogIjEwLjE1LjAiLAogICAgICAgICJlc2xpbnQtcGx1Z2luLWFzdHJvIjogIjMuMi4xIiwKICAgICAgICAiZ2xvYmFscyI6ICIxNy4xNC4wIiwKICAgICAgICAibGlua2luYXRvciI6ICI4LjEuMCIsCiAgICAgICAgInBuZy10by1pY28iOiAiMy4wLjIiLAogICAgICAgICJwcmV0dGllciI6ICIzLjEwLjEiLAogICAgICAgICJwcmV0dGllci1wbHVnaW4tYXN0cm8iOiAiMS4xLjIiLAogICAgICAgICJ0eXBlc2NyaXB0IjogIjYuMC4zIiwKICAgICAgICAidHlwZXNjcmlwdC1lc2xpbnQiOiAiOC43Mi4yIiwKICAgICAgICAidml0ZXN0IjogIjUuMS4xIiwKICAgICAgICAieWFtbCI6ICIyLjkuMSIKICAgICAgfSwKICAgICAgImVuZ2luZXMiOiB7CiAgICAgICAgIm5vZGUiOiAiPj0yNi4wLjAiCiAgICAgIH0KICAgIH0sCiAgICAibm9kZV9tb2R1bGVzL0Bhc3Ryb2pzL3N0YXJsaWdodCI6IHsKICAgICAgInZlcnNpb24iOiAiMC40Mi4xMSIsCiAgICAgICJyZXNvbHZlZCI6ICJodHRwczovL3JlZ2lzdHJ5Lm5wbWpzLm9yZy9AYXN0cm9qcy9zdGFybGlnaHQvLS9zdGFybGlnaHQtMC40Mi4xMS50Z3oiLAogICAgICAiaW50ZWdyaXR5IjogInNoYTUxMi16NWtOS0Y3SFI1TWEwRFFrUk5ndi82dm1jb2RML2Q1TFRVVEZmdW9ZUkxnU25vb3pzUm91ZEJsbVRya2QrL0d6cUJ3c0lTdFBjU3F0cEs5R1pmU1V3QT09IiwKICAgICAgImxpY2Vuc2UiOiAiTUlUIiwKICAgICAgImRlcGVuZGVuY2llcyI6IHsKICAgICAgICAiQGFzdHJvanMvbWFya2Rvd24tc2F0dGVyaSI6ICJeMC40LjMiLAogICAgICAgICJAYXN0cm9qcy9tZHgiOiAiXjguMC4zIiwKICAgICAgICAiQGFzdHJvanMvc2l0ZW1hcCI6ICJeMy43LjQiLAogICAgICAgICJAcGFnZWZpbmQvZGVmYXVsdC11aSI6ICJeMS4zLjAiLAogICAgICAgICJAdHlwZXMvaGFzdCI6ICJeMy4wLjUiLAogICAgICAgICJAdHlwZXMvbWRhc3QiOiAiXjQuMC40IiwKICAgICAgICAiYXN0cm8tZXhwcmVzc2l2ZS1jb2RlIjogIl4wLjQ0LjAiLAogICAgICAgICJiY3AtNDciOiAiXjIuMS4wIiwKICAgICAgICAiaGFzdC11dGlsLWZvcm1hdCI6ICJeMS4xLjAiLAogICAgICAgICJoYXN0LXV0aWwtc2VsZWN0IjogIl42LjAuNCIsCiAgICAgICAgImhhc3QtdXRpbC10by1odG1sIjogIl45LjAuNSIsCiAgICAgICAgImhhc3QtdXRpbC10by1zdHJpbmciOiAiXjMuMC4xIiwKICAgICAgICAiaGFzdHNjcmlwdCI6ICJeOS4wLjEiLAogICAgICAgICJpMThuZXh0IjogIl4yNi4wLjciLAogICAgICAgICJrbG9uYSI6ICJeMi4wLjYiLAogICAgICAgICJtYWdpYy1zdHJpbmciOiAiXjEuMi4zIiwKICAgICAgICAibWRhc3QtdXRpbC1kaXJlY3RpdmUiOiAiXjMuMS4wIiwKICAgICAgICAibWRhc3QtdXRpbC10by1tYXJrZG93biI6ICJeMi4xLjIiLAogICAgICAgICJtZGFzdC11dGlsLXRvLXN0cmluZyI6ICJeNC4wLjAiLAogICAgICAgICJwYWdlZmluZCI6ICJeMS41LjIiLAogICAgICAgICJyZW1hcmstZGlyZWN0aXZlIjogIl40LjAuMCIsCiAgICAgICAgInNhdHRlcmkiOiAiXjAuMTAuMyIsCiAgICAgICAgInVsdHJhaHRtbCI6ICJeMS42LjAiLAogICAgICAgICJ1bmlmaWVkIjogIl4xMS4wLjUiLAogICAgICAgICJ1bmlzdC11dGlsLXZpc2l0IjogIl41LjEuMCIsCiAgICAgICAgInZmaWxlIjogIl42LjAuMyIsCiAgICAgICAgInlhbWwiOiAiXjIuOS4xIgogICAgICB9LAogICAgICAicGVlckRlcGVuZGVuY2llcyI6IHsKICAgICAgICAiQGFzdHJvanMvbWFya2Rvd24tcmVtYXJrIjogIl43LjMuMCIsCiAgICAgICAgImFzdHJvIjogIl43LjIuMTAiCiAgICAgIH0sCiAgICAgICJwZWVyRGVwZW5kZW5jaWVzTWV0YSI6IHsKICAgICAgICAiQGFzdHJvanMvbWFya2Rvd24tcmVtYXJrIjogewogICAgICAgICAgIm9wdGlvbmFsIjogdHJ1ZQogICAgICAgIH0KICAgICAgfQogICAgfQogIH0KfQo="
+ },
+ "GIT show website 3826a39219ada871f6bd3d8a41f0ce963d82dc8b package.json": {
+  "__base64__": "ewogICJuYW1lIjogInRyb3VwZS1ydW4tc2l0ZSIsCiAgInByaXZhdGUiOiB0cnVlLAogICJ0eXBlIjogIm1vZHVsZSIsCiAgImVuZ2luZXMiOiB7CiAgICAibm9kZSI6ICI+PTI2LjAuMCIKICB9LAogICJzY3JpcHRzIjogewogICAgImRldiI6ICJhc3RybyBkZXYiLAogICAgImRvY3M6c3luYyI6ICJub2RlIHNjcmlwdHMvdHJvdXBlLWRvY3MubWpzIiwKICAgICJidWlsZCI6ICJhc3RybyBidWlsZCIsCiAgICAiYnVpbGQ6Zml4dHVyZSI6ICJub2RlIHNjcmlwdHMvdHJvdXBlLWZpeHR1cmUubWpzIiwKICAgICJwcmV2aWV3IjogImFzdHJvIHByZXZpZXcgLS1wb3J0IDQzMjEiLAogICAgImNoZWNrIjogImFzdHJvIGNoZWNrIiwKICAgICJsaW50IjogImVzbGludCAuIiwKICAgICJmb3JtYXQ6Y2hlY2siOiAicHJldHRpZXIgLS1jaGVjayBcIioqLyoue3RzLG10cyxtanMsanMsYXN0cm8sY3NzfVwiIiwKICAgICJ0eXBlY2hlY2siOiAidHNjIC0tbm9FbWl0IC1wIHRzY29uZmlnLmpzb24iLAogICAgInRlc3Q6dW5pdCI6ICJ2aXRlc3QgcnVuIiwKICAgICJ0ZXN0OmUyZSI6ICJwbGF5d3JpZ2h0IHRlc3QiLAogICAgImFzc2V0czpyZW5kZXIiOiAibm9kZSBzY3JpcHRzL3JlbmRlci1hc3NldHMubWpzIiwKICAgICJhc3NldHM6dmVyaWZ5IjogIm5vZGUgc2NyaXB0cy92ZXJpZnktYXNzZXRzLm1qcyIsCiAgICAibGlua2NoZWNrIjogIm5vZGUgc2NyaXB0cy9saW5rY2hlY2subWpzIiwKICAgICJsaW5rY2hlY2s6ZXh0ZXJuYWwiOiAibm9kZSBzY3JpcHRzL2xpbmtjaGVjay1leHRlcm5hbC5tanMiLAogICAgInRlc3Q6cmVidWlsZCI6ICJub2RlIHNjcmlwdHMvcmVidWlsZC10ZXN0Lm1qcyIKICB9LAogICJkZXBlbmRlbmNpZXMiOiB7CiAgICAiQGFzdHJvanMvbWFya2Rvd24tc2F0dGVyaSI6ICIwLjQuMTAiLAogICAgIkBhc3Ryb2pzL3N0YXJsaWdodCI6ICIwLjQyLjExIiwKICAgICJAZm9udHNvdXJjZS12YXJpYWJsZS9icmljb2xhZ2UtZ3JvdGVzcXVlIjogIjUuMy4wIiwKICAgICJAZm9udHNvdXJjZS12YXJpYWJsZS9kbS1zYW5zIjogIjUuMy4wIiwKICAgICJAZm9udHNvdXJjZS9kbS1tb25vIjogIjUuMy4wIiwKICAgICJhc3RybyI6ICI3LjQuMTMiLAogICAgInN0YXJsaWdodC1ibG9nIjogIjAuMzAuMiIKICB9LAogICJkZXZEZXBlbmRlbmNpZXMiOiB7CiAgICAiQGFzdHJvanMvY2hlY2siOiAiMC45LjEyIiwKICAgICJAYXhlLWNvcmUvcGxheXdyaWdodCI6ICI0LjE0LjAiLAogICAgIkBlc2xpbnQvanMiOiAiMTAuMC4xIiwKICAgICJAcGxheXdyaWdodC90ZXN0IjogIjEuNjUuMSIsCiAgICAiZXNsaW50IjogIjEwLjE1LjAiLAogICAgImVzbGludC1wbHVnaW4tYXN0cm8iOiAiMy4yLjEiLAogICAgImdsb2JhbHMiOiAiMTcuMTQuMCIsCiAgICAibGlua2luYXRvciI6ICI4LjEuMCIsCiAgICAicG5nLXRvLWljbyI6ICIzLjAuMiIsCiAgICAicHJldHRpZXIiOiAiMy4xMC4xIiwKICAgICJwcmV0dGllci1wbHVnaW4tYXN0cm8iOiAiMS4xLjIiLAogICAgInR5cGVzY3JpcHQiOiAiNi4wLjMiLAogICAgInR5cGVzY3JpcHQtZXNsaW50IjogIjguNzIuMiIsCiAgICAidml0ZXN0IjogIjUuMS4xIiwKICAgICJ5YW1sIjogIjIuOS4xIgogIH0sCiAgIm92ZXJyaWRlcyI6IHsKICAgICJsaW5raW5hdG9yIjogewogICAgICAiZ2xvYiI6ICJeMTQuMC4yIgogICAgfSwKICAgICJAdHlwZXNjcmlwdC1lc2xpbnQvdHlwZXNjcmlwdC1lc3RyZWUiOiB7CiAgICAgICJtaW5pbWF0Y2giOiAiXjExLjAuMSIKICAgIH0KICB9Cn0K"
+ },
+ "GIT show website d76073b29af4ed7d91949feff96233469057506c package-lock.json": {
+  "__base64__": "ewogICJuYW1lIjogInRyb3VwZS1ydW4tc2l0ZSIsCiAgImxvY2tmaWxlVmVyc2lvbiI6IDMsCiAgInJlcXVpcmVzIjogdHJ1ZSwKICAicGFja2FnZXMiOiB7CiAgICAiIjogewogICAgICAibmFtZSI6ICJ0cm91cGUtcnVuLXNpdGUiLAogICAgICAiZGVwZW5kZW5jaWVzIjogewogICAgICAgICJAYXN0cm9qcy9tYXJrZG93bi1zYXR0ZXJpIjogIjAuNC4xMCIsCiAgICAgICAgIkBhc3Ryb2pzL3N0YXJsaWdodCI6ICIwLjQzLjEiLAogICAgICAgICJAZm9udHNvdXJjZS12YXJpYWJsZS9icmljb2xhZ2UtZ3JvdGVzcXVlIjogIjUuMy4wIiwKICAgICAgICAiQGZvbnRzb3VyY2UtdmFyaWFibGUvZG0tc2FucyI6ICI1LjMuMCIsCiAgICAgICAgIkBmb250c291cmNlL2RtLW1vbm8iOiAiNS4zLjAiLAogICAgICAgICJhc3RybyI6ICI3LjQuMTMiLAogICAgICAgICJzdGFybGlnaHQtYmxvZyI6ICIwLjMwLjIiCiAgICAgIH0sCiAgICAgICJkZXZEZXBlbmRlbmNpZXMiOiB7CiAgICAgICAgIkBhc3Ryb2pzL2NoZWNrIjogIjAuOS4xMiIsCiAgICAgICAgIkBheGUtY29yZS9wbGF5d3JpZ2h0IjogIjQuMTQuMCIsCiAgICAgICAgIkBlc2xpbnQvanMiOiAiMTAuMC4xIiwKICAgICAgICAiQHBsYXl3cmlnaHQvdGVzdCI6ICIxLjY1LjEiLAogICAgICAgICJlc2xpbnQiOiAiMTAuMTUuMCIsCiAgICAgICAgImVzbGludC1wbHVnaW4tYXN0cm8iOiAiMy4yLjEiLAogICAgICAgICJnbG9iYWxzIjogIjE3LjE0LjAiLAogICAgICAgICJsaW5raW5hdG9yIjogIjguMS4wIiwKICAgICAgICAicG5nLXRvLWljbyI6ICIzLjAuMiIsCiAgICAgICAgInByZXR0aWVyIjogIjMuMTAuMSIsCiAgICAgICAgInByZXR0aWVyLXBsdWdpbi1hc3RybyI6ICIxLjEuMiIsCiAgICAgICAgInR5cGVzY3JpcHQiOiAiNi4wLjMiLAogICAgICAgICJ0eXBlc2NyaXB0LWVzbGludCI6ICI4LjcyLjIiLAogICAgICAgICJ2aXRlc3QiOiAiNS4xLjEiLAogICAgICAgICJ5YW1sIjogIjIuOS4xIgogICAgICB9LAogICAgICAiZW5naW5lcyI6IHsKICAgICAgICAibm9kZSI6ICI+PTI2LjAuMCIKICAgICAgfQogICAgfSwKICAgICJub2RlX21vZHVsZXMvQGFzdHJvanMvc3RhcmxpZ2h0IjogewogICAgICAidmVyc2lvbiI6ICIwLjQzLjEiLAogICAgICAicmVzb2x2ZWQiOiAiaHR0cHM6Ly9yZWdpc3RyeS5ucG1qcy5vcmcvQGFzdHJvanMvc3RhcmxpZ2h0Ly0vc3RhcmxpZ2h0LTAuNDMuMS50Z3oiLAogICAgICAiaW50ZWdyaXR5IjogInNoYTUxMi1HaFRLKzkzVU5lam9RVGhuWWJFa0pBbFJKaU90Y3R4T0NuRnRMY1VNU1RyYVQ3NXZ6UzFFODl4ZE10S09kS2NVREQyd3grdGFKeHNmckEzVUJzMFFnUT09IiwKICAgICAgImxpY2Vuc2UiOiAiTUlUIiwKICAgICAgImRlcGVuZGVuY2llcyI6IHsKICAgICAgICAiQGFzdHJvanMvbWFya2Rvd24tc2F0dGVyaSI6ICJeMC40LjMiLAogICAgICAgICJAYXN0cm9qcy9tZHgiOiAiXjguMC4zIiwKICAgICAgICAiQGFzdHJvanMvc2l0ZW1hcCI6ICJeMy43LjQiLAogICAgICAgICJAcGFnZWZpbmQvZGVmYXVsdC11aSI6ICJeMS4zLjAiLAogICAgICAgICJAdHlwZXMvaGFzdCI6ICJeMy4wLjUiLAogICAgICAgICJAdHlwZXMvbWRhc3QiOiAiXjQuMC40IiwKICAgICAgICAiYXN0cm8tZXhwcmVzc2l2ZS1jb2RlIjogIl4wLjQ0LjAiLAogICAgICAgICJiY3AtNDciOiAiXjIuMS4wIiwKICAgICAgICAiaGFzdC11dGlsLWZvcm1hdCI6ICJeMS4xLjAiLAogICAgICAgICJoYXN0LXV0aWwtc2VsZWN0IjogIl42LjAuNCIsCiAgICAgICAgImhhc3QtdXRpbC10by1odG1sIjogIl45LjAuNSIsCiAgICAgICAgImhhc3QtdXRpbC10by1zdHJpbmciOiAiXjMuMC4xIiwKICAgICAgICAiaGFzdHNjcmlwdCI6ICJeOS4wLjEiLAogICAgICAgICJpMThuZXh0IjogIl4yNy4wLjEiLAogICAgICAgICJrbG9uYSI6ICJeMi4wLjYiLAogICAgICAgICJtYWdpYy1zdHJpbmciOiAiXjEuMi4zIiwKICAgICAgICAibWRhc3QtdXRpbC1kaXJlY3RpdmUiOiAiXjMuMS4wIiwKICAgICAgICAibWRhc3QtdXRpbC10by1tYXJrZG93biI6ICJeMi4xLjIiLAogICAgICAgICJtZGFzdC11dGlsLXRvLXN0cmluZyI6ICJeNC4wLjAiLAogICAgICAgICJwYWdlZmluZCI6ICJeMS41LjIiLAogICAgICAgICJyZW1hcmstZGlyZWN0aXZlIjogIl40LjAuMCIsCiAgICAgICAgInNhdHRlcmkiOiAiXjAuMTAuMyIsCiAgICAgICAgInVsdHJhaHRtbCI6ICJeMS42LjAiLAogICAgICAgICJ1bmlmaWVkIjogIl4xMS4wLjUiLAogICAgICAgICJ1bmlzdC11dGlsLXZpc2l0IjogIl41LjEuMCIsCiAgICAgICAgInZmaWxlIjogIl42LjAuMyIsCiAgICAgICAgInlhbWwiOiAiXjIuOS4xIgogICAgICB9LAogICAgICAicGVlckRlcGVuZGVuY2llcyI6IHsKICAgICAgICAiQGFzdHJvanMvbWFya2Rvd24tcmVtYXJrIjogIl43LjMuMCIsCiAgICAgICAgImFzdHJvIjogIl43LjIuMTAiCiAgICAgIH0sCiAgICAgICJwZWVyRGVwZW5kZW5jaWVzTWV0YSI6IHsKICAgICAgICAiQGFzdHJvanMvbWFya2Rvd24tcmVtYXJrIjogewogICAgICAgICAgIm9wdGlvbmFsIjogdHJ1ZQogICAgICAgIH0KICAgICAgfQogICAgfQogIH0KfQo="
+ },
+ "GIT show website d76073b29af4ed7d91949feff96233469057506c package.json": {
+  "__base64__": "ewogICJuYW1lIjogInRyb3VwZS1ydW4tc2l0ZSIsCiAgInByaXZhdGUiOiB0cnVlLAogICJ0eXBlIjogIm1vZHVsZSIsCiAgImVuZ2luZXMiOiB7CiAgICAibm9kZSI6ICI+PTI2LjAuMCIKICB9LAogICJzY3JpcHRzIjogewogICAgImRldiI6ICJhc3RybyBkZXYiLAogICAgImRvY3M6c3luYyI6ICJub2RlIHNjcmlwdHMvdHJvdXBlLWRvY3MubWpzIiwKICAgICJidWlsZCI6ICJhc3RybyBidWlsZCIsCiAgICAiYnVpbGQ6Zml4dHVyZSI6ICJub2RlIHNjcmlwdHMvdHJvdXBlLWZpeHR1cmUubWpzIiwKICAgICJwcmV2aWV3IjogImFzdHJvIHByZXZpZXcgLS1wb3J0IDQzMjEiLAogICAgImNoZWNrIjogImFzdHJvIGNoZWNrIiwKICAgICJsaW50IjogImVzbGludCAuIiwKICAgICJmb3JtYXQ6Y2hlY2siOiAicHJldHRpZXIgLS1jaGVjayBcIioqLyoue3RzLG10cyxtanMsanMsYXN0cm8sY3NzfVwiIiwKICAgICJ0eXBlY2hlY2siOiAidHNjIC0tbm9FbWl0IC1wIHRzY29uZmlnLmpzb24iLAogICAgInRlc3Q6dW5pdCI6ICJ2aXRlc3QgcnVuIiwKICAgICJ0ZXN0OmUyZSI6ICJwbGF5d3JpZ2h0IHRlc3QiLAogICAgImFzc2V0czpyZW5kZXIiOiAibm9kZSBzY3JpcHRzL3JlbmRlci1hc3NldHMubWpzIiwKICAgICJhc3NldHM6dmVyaWZ5IjogIm5vZGUgc2NyaXB0cy92ZXJpZnktYXNzZXRzLm1qcyIsCiAgICAibGlua2NoZWNrIjogIm5vZGUgc2NyaXB0cy9saW5rY2hlY2subWpzIiwKICAgICJsaW5rY2hlY2s6ZXh0ZXJuYWwiOiAibm9kZSBzY3JpcHRzL2xpbmtjaGVjay1leHRlcm5hbC5tanMiLAogICAgInRlc3Q6cmVidWlsZCI6ICJub2RlIHNjcmlwdHMvcmVidWlsZC10ZXN0Lm1qcyIKICB9LAogICJkZXBlbmRlbmNpZXMiOiB7CiAgICAiQGFzdHJvanMvbWFya2Rvd24tc2F0dGVyaSI6ICIwLjQuMTAiLAogICAgIkBhc3Ryb2pzL3N0YXJsaWdodCI6ICIwLjQzLjEiLAogICAgIkBmb250c291cmNlLXZhcmlhYmxlL2JyaWNvbGFnZS1ncm90ZXNxdWUiOiAiNS4zLjAiLAogICAgIkBmb250c291cmNlLXZhcmlhYmxlL2RtLXNhbnMiOiAiNS4zLjAiLAogICAgIkBmb250c291cmNlL2RtLW1vbm8iOiAiNS4zLjAiLAogICAgImFzdHJvIjogIjcuNC4xMyIsCiAgICAic3RhcmxpZ2h0LWJsb2ciOiAiMC4zMC4yIgogIH0sCiAgImRldkRlcGVuZGVuY2llcyI6IHsKICAgICJAYXN0cm9qcy9jaGVjayI6ICIwLjkuMTIiLAogICAgIkBheGUtY29yZS9wbGF5d3JpZ2h0IjogIjQuMTQuMCIsCiAgICAiQGVzbGludC9qcyI6ICIxMC4wLjEiLAogICAgIkBwbGF5d3JpZ2h0L3Rlc3QiOiAiMS42NS4xIiwKICAgICJlc2xpbnQiOiAiMTAuMTUuMCIsCiAgICAiZXNsaW50LXBsdWdpbi1hc3RybyI6ICIzLjIuMSIsCiAgICAiZ2xvYmFscyI6ICIxNy4xNC4wIiwKICAgICJsaW5raW5hdG9yIjogIjguMS4wIiwKICAgICJwbmctdG8taWNvIjogIjMuMC4yIiwKICAgICJwcmV0dGllciI6ICIzLjEwLjEiLAogICAgInByZXR0aWVyLXBsdWdpbi1hc3RybyI6ICIxLjEuMiIsCiAgICAidHlwZXNjcmlwdCI6ICI2LjAuMyIsCiAgICAidHlwZXNjcmlwdC1lc2xpbnQiOiAiOC43Mi4yIiwKICAgICJ2aXRlc3QiOiAiNS4xLjEiLAogICAgInlhbWwiOiAiMi45LjEiCiAgfSwKICAib3ZlcnJpZGVzIjogewogICAgImxpbmtpbmF0b3IiOiB7CiAgICAgICJnbG9iIjogIl4xNC4wLjIiCiAgICB9LAogICAgIkB0eXBlc2NyaXB0LWVzbGludC90eXBlc2NyaXB0LWVzdHJlZSI6IHsKICAgICAgIm1pbmltYXRjaCI6ICJeMTEuMC4xIgogICAgfQogIH0KfQo="
+ },
+ "GRAPHQL {\"after\": null, \"name\": \"website\", \"number\": 168, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "Bot",
+     "databaseId": 49699333,
+     "login": "dependabot"
+    },
+    "baseRefName": "main",
+    "body": "Bumps [@astrojs/starlight](https://github.com/withastro/starlight/tree/HEAD/packages/starlight) from 0.42.11 to 0.43.1.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/withastro/starlight/releases\">@\u200bastrojs/starlight's releases</a>.</em></p>\n<blockquote>\n<h2><code>@\u200bastrojs/starlight</code><a href=\"https://github.com/0\"><code>@\u200b0</code></a>.43.1</h2>\n<h3>Patch Changes</h3>\n<ul>\n<li><a href=\"https://redirect.github.com/withastro/starlight/pull/4396\">#4396</a> <a href=\"https://github.com/withastro/starlight/commit/46a5020d0e0e2ebf2ad35e065f7716b6032c04ce\"><code>46a5020</code></a> Thanks <a href=\"https://github.com/trueberryless\"><code>@\u200btrueberryless</code></a>! - Fixes a regression where the icon of the <code>&lt;Aside&gt;</code> component was rendered smaller than the icon of Markdown asides.</li>\n</ul>\n<h2><code>@\u200bastrojs/starlight</code><a href=\"https://github.com/0\"><code>@\u200b0</code></a>.43.0</h2>\n<h3>Minor Changes</h3>\n<ul>\n<li>\n<p><a href=\"https://redirect.github.com/withastro/starlight/pull/4190\">#4190</a> <a href=\"https://github.com/withastro/starlight/commit/3f2336bb893a8dc0e3dacf5386e067d5c15374b8\"><code>3f2336b</code></a> Thanks <a href=\"https://github.com/delucis\"><code>@\u200bdelucis</code></a>! - \u26a0\ufe0f <strong>BREAKING CHANGE:</strong> Adds support for any Astro <a href=\"https://docs.astro.build/en/reference/configuration-reference/#scopedstylestrategy\"><code>scopedStyleStrategy</code></a> configuration.</p>\n<p>Previously, Starlight forced the <code>&quot;where&quot;</code> strategy, resulting in CSS selectors like <code>:where(.astro-HASH)</code>. Starlight now respects the strategy set in <code>astro.config.mjs</code> and will default to Astro\u2019s default <code>&quot;attribute&quot;</code> strategy, resulting in attribute selectors like <code>[data-astro-cid-HASH]</code>.</p>\n<p>The new default can change some styling behaviour, so we recommend checking for visual changes in your site when updating. In particular, note the following:</p>\n<ul>\n<li>\n<p>Attribute selectors have a higher specificity than <code>:where()</code> selectors. Check to ensure styles still apply and no CSS changes are needed to ensure the relative specificity of declarations remains the same.</p>\n</li>\n<li>\n<p>Astro\u2019s <code>&quot;attribute&quot;</code> strategy does not automatically pass along a parent component\u2019s scope when passing a <code>class</code> down to a child component. If you have components that depended on this, you will need to update the child component to spread the parent\u2019s data attribute where you are reusing the class name, for example:</p>\n<pre lang=\"astro\"><code>---\n// Parent.astro\n---\n<p>&lt;Child class=&quot;special-case&quot; /&gt;</p>\n<p>&lt;style&gt;\n.special-case {\n--accent-color: red;\n}\n&lt;/style&gt;\n</code></pre></p>\n<pre lang=\"diff\"><code>---\n// Child.astro\n-const { class: className } = Astro.props;\n+const { class: className, ...attributes } = Astro.props;\n---\n\n-&lt;div class={className}&gt;\n+&lt;div class={className} {...attributes}&gt;\n  &lt;!-- ... --&gt;\n&lt;/div&gt;\n</code></pre>\n<p>See <a href=\"https://docs.astro.build/en/guides/styling/#passing-a-class-to-a-child-component\">\u201cPassing a <code>class</code> to a child component\u201d</a> in the Astro docs for more details.</p>\n</li>\n</ul>\n<p>Alternatively, if you wish to continue using the previous scoping strategy in your site, set it explicitly in your Astro configuration file:</p>\n<pre lang=\"diff\"><code>// astro.config.mjs\n</code></pre>\n</li>\n</ul>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/withastro/starlight/blob/main/packages/starlight/CHANGELOG.md\">@\u200bastrojs/starlight's changelog</a>.</em></p>\n<blockquote>\n<h2>0.43.1</h2>\n<h3>Patch Changes</h3>\n<ul>\n<li><a href=\"https://redirect.github.com/withastro/starlight/pull/4396\">#4396</a> <a href=\"https://github.com/withastro/starlight/commit/46a5020d0e0e2ebf2ad35e065f7716b6032c04ce\"><code>46a5020</code></a> Thanks <a href=\"https://github.com/trueberryless\"><code>@\u200btrueberryless</code></a>! - Fixes a regression where the icon of the <code>&lt;Aside&gt;</code> component was rendered smaller than the icon of Markdown asides.</li>\n</ul>\n<h2>0.43.0</h2>\n<h3>Minor Changes</h3>\n<ul>\n<li>\n<p><a href=\"https://redirect.github.com/withastro/starlight/pull/4190\">#4190</a> <a href=\"https://github.com/withastro/starlight/commit/3f2336bb893a8dc0e3dacf5386e067d5c15374b8\"><code>3f2336b</code></a> Thanks <a href=\"https://github.com/delucis\"><code>@\u200bdelucis</code></a>! - \u26a0\ufe0f <strong>BREAKING CHANGE:</strong> Adds support for any Astro <a href=\"https://docs.astro.build/en/reference/configuration-reference/#scopedstylestrategy\"><code>scopedStyleStrategy</code></a> configuration.</p>\n<p>Previously, Starlight forced the <code>&quot;where&quot;</code> strategy, resulting in CSS selectors like <code>:where(.astro-HASH)</code>. Starlight now respects the strategy set in <code>astro.config.mjs</code> and will default to Astro\u2019s default <code>&quot;attribute&quot;</code> strategy, resulting in attribute selectors like <code>[data-astro-cid-HASH]</code>.</p>\n<p>The new default can change some styling behaviour, so we recommend checking for visual changes in your site when updating. In particular, note the following:</p>\n<ul>\n<li>\n<p>Attribute selectors have a higher specificity than <code>:where()</code> selectors. Check to ensure styles still apply and no CSS changes are needed to ensure the relative specificity of declarations remains the same.</p>\n</li>\n<li>\n<p>Astro\u2019s <code>&quot;attribute&quot;</code> strategy does not automatically pass along a parent component\u2019s scope when passing a <code>class</code> down to a child component. If you have components that depended on this, you will need to update the child component to spread the parent\u2019s data attribute where you are reusing the class name, for example:</p>\n<pre lang=\"astro\"><code>---\n// Parent.astro\n---\n<p>&lt;Child class=&quot;special-case&quot; /&gt;</p>\n<p>&lt;style&gt;\n.special-case {\n--accent-color: red;\n}\n&lt;/style&gt;\n</code></pre></p>\n<pre lang=\"diff\"><code>---\n// Child.astro\n-const { class: className } = Astro.props;\n+const { class: className, ...attributes } = Astro.props;\n---\n\n-&lt;div class={className}&gt;\n+&lt;div class={className} {...attributes}&gt;\n  &lt;!-- ... --&gt;\n&lt;/div&gt;\n</code></pre>\n<p>See <a href=\"https://docs.astro.build/en/guides/styling/#passing-a-class-to-a-child-component\">\u201cPassing a <code>class</code> to a child component\u201d</a> in the Astro docs for more details.</p>\n</li>\n</ul>\n<p>Alternatively, if you wish to continue using the previous scoping strategy in your site, set it explicitly in your Astro configuration file:</p>\n</li>\n</ul>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/withastro/starlight/commit/62821331b95d55e9346ca34ebacc676d7be1f26b\"><code>6282133</code></a> [ci] release (<a href=\"https://github.com/withastro/starlight/tree/HEAD/packages/starlight/issues/4398\">#4398</a>)</li>\n<li><a href=\"https://github.com/withastro/starlight/commit/46a5020d0e0e2ebf2ad35e065f7716b6032c04ce\"><code>46a5020</code></a> fix: restore aside component icon size (<a href=\"https://github.com/withastro/starlight/tree/HEAD/packages/starlight/issues/4396\">#4396</a>)</li>\n<li><a href=\"https://github.com/withastro/starlight/commit/01f8863abd7431c678280481f60e3eb6ae87c6f0\"><code>01f8863</code></a> [ci] release (<a href=\"https://github.com/withastro/starlight/tree/HEAD/packages/starlight/issues/4391\">#4391</a>)</li>\n<li><a href=\"https://github.com/withastro/starlight/commit/993ac275ed6f70a8ad5bc42fad950b44bb320113\"><code>993ac27</code></a> Allow passing user options to <code>pagefind.createIndex</code> (<a href=\"https://github.com/withastro/starlight/tree/HEAD/packages/starlight/issues/3674\">#3674</a>)</li>\n<li><a href=\"https://github.com/withastro/starlight/commit/35abe4f7f6e0d2ced0a4d10c01cb1abbe1afc736\"><code>35abe4f</code></a> Refactor <code>ThemeSelect</code> to use CSS instead of JS for icon updates (<a href=\"https://github.com/withastro/starlight/tree/HEAD/packages/starlight/issues/4219\">#4219</a>)</li>\n<li><a href=\"https://github.com/withastro/starlight/commit/3f2336bb893a8dc0e3dacf5386e067d5c15374b8\"><code>3f2336b</code></a> Support any <code>scopedStyleStrategy</code> (<a href=\"https://github.com/withastro/starlight/tree/HEAD/packages/starlight/issues/4190\">#4190</a>)</li>\n<li><a href=\"https://github.com/withastro/starlight/commit/c130349fe1659f3ab5874a096402ac873b835982\"><code>c130349</code></a> Update i18next to v27 (<a href=\"https://github.com/withastro/starlight/tree/HEAD/packages/starlight/issues/4385\">#4385</a>)</li>\n<li><a href=\"https://github.com/withastro/starlight/commit/f8b072a770701b5f84411a5fdec9994a97900869\"><code>f8b072a</code></a> Fix asides accepting Object.prototype property names as custom icons (<a href=\"https://github.com/withastro/starlight/tree/HEAD/packages/starlight/issues/4390\">#4390</a>)</li>\n<li>See full diff in <a href=\"https://github.com/withastro/starlight/commits/@astrojs/starlight@0.43.1/packages/starlight\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=@astrojs/starlight&package-manager=npm_and_yarn&previous-version=0.42.11&new-version=0.43.1)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\n\n\n</details>\n\nCloses #172",
+    "changedFiles": 2,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 172,
+       "repository": {
+        "nameWithOwner": "troupe-run/website"
+       }
+      }
+     ]
+    },
+    "headRefName": "dependabot/npm_and_yarn/astrojs/starlight-0.43.1",
+    "headRefOid": "d76073b29af4ed7d91949feff96233469057506c",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/website"
+    },
+    "id": "PR_kwDOU_dk9s8AAAABSzVRqA",
+    "isDraft": false,
+    "labels": {
+     "nodes": [
+      {
+       "name": "dependencies"
+      },
+      {
+       "name": "javascript"
+      }
+     ]
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "MERGEABLE",
+    "number": 168,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "OPEN",
+    "title": "chore(deps): Bump @astrojs/starlight from 0.42.11 to 0.43.1"
+   }
+  }
+ }
+}

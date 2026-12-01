@@ -1,0 +1,462 @@
+"""The safe-PR rule's Dependabot path (spec: auto-merge, "A Dependabot pull request is judged on
+the Dependabot path"; dependabot-auto-merge design D2-D5, D8): its settings, the readers of
+Dependabot's metadata, versions, lockfiles and manifests, and its conditions' logic, which
+auto_merge.py names and records. Split from auto_merge.py to keep each file one review's read.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import tomllib
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import PurePosixPath
+from typing import TYPE_CHECKING
+
+from auto_merge_github import _dict, _text, get_all
+from quality_gates import excluded
+
+if TYPE_CHECKING:  # auto_merge imports this module, so its types are read for checking only
+    from auto_merge import PullRequest
+
+Result = tuple[bool, str]
+"""A condition's result as auto_merge.Check takes it after its name: whether it holds, and what it
+saw."""
+
+DEPENDABOT_ID = 49699333
+"""Dependabot's GitHub account (`dependabot[bot]`): GitHub's, not a policy, so not in the config."""
+WEB_FLOW_ID = 19864447
+"""`web-flow`, the committer GitHub gives the commits it makes and signs, Dependabot's included."""
+UPDATE_TYPES = ("major", "minor", "patch")
+
+
+class UnreadableError(Exception):
+    """Something the Dependabot path reads isn't in the shape it expects, so it can't qualify."""
+
+
+# --- Settings (design D8) -------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class DependabotRules:
+    """`[dependabot]` in auto-merge.toml: one table for every governed repository."""
+
+    updates: tuple[str, ...]
+    manifests: tuple[str, ...]
+    lockfiles: tuple[str, ...]
+    pushers: tuple[str, ...]
+
+    def is_manifest(self, path: str) -> bool:
+        return excluded(path, self.manifests)
+
+    def is_lockfile(self, path: str) -> bool:
+        return excluded(path, self.lockfiles)
+
+
+# --- Dependabot's metadata (design D4) ------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Update:
+    """One dependency a Dependabot commit says it updates."""
+
+    name: str
+    version: str
+    kind: str
+    """Dependabot's own `update-type`, as `major`, `minor` or `patch`."""
+
+
+_FIELD = re.compile(r"(?P<key>[a-z-]+):\s*(?P<value>.*?)\s*\Z")
+_UPDATE_TYPE = re.compile(r"version-update:semver-(?P<kind>major|minor|patch)\Z")
+
+
+def _value(text: str) -> str:
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in "\"'":
+        return text[1:-1]
+    return text
+
+
+def _update(fields: Mapping[str, str]) -> Update:
+    missing = [
+        k for k in ("dependency-name", "dependency-version", "update-type") if not fields.get(k)
+    ]
+    if missing:
+        raise UnreadableError(f"an updated dependency has no {missing[0]}")
+    kind = _UPDATE_TYPE.match(fields["update-type"])
+    if kind is None:
+        raise UnreadableError(f"update-type {fields['update-type']!r} isn't a semver update type")
+    return Update(fields["dependency-name"], fields["dependency-version"], kind.group("kind"))
+
+
+def updates_in(message: str) -> list[Update]:
+    """The `updated-dependencies` block of one Dependabot commit message, read strictly: a list of
+    `- dependency-name:` items with indented `key: value` lines, ending at `...`."""
+    lines = message.splitlines()
+    try:
+        start = lines.index("updated-dependencies:")
+    except ValueError:
+        raise UnreadableError("the commit has no updated-dependencies block") from None
+    found: list[Update] = []
+    fields: dict[str, str] | None = None
+    for line in lines[start + 1 :]:
+        if line == "...":
+            break
+        if line.startswith("- "):
+            if fields is not None:
+                found.append(_update(fields))
+            fields, line = {}, line[2:]
+        elif not line.startswith("  ") or fields is None:
+            raise UnreadableError(
+                f"the updated-dependencies block has a line it can't read: {line!r}"
+            )
+        match = _FIELD.match(line.strip())
+        if match is None:
+            raise UnreadableError(
+                f"the updated-dependencies block has a line it can't read: {line!r}"
+            )
+        fields[match.group("key")] = _value(match.group("value"))
+    else:
+        raise UnreadableError("the updated-dependencies block doesn't end with `...`")
+    if fields is None:
+        raise UnreadableError("the updated-dependencies block names no dependency")
+    found.append(_update(fields))
+    return found
+
+
+def updates_of(messages: Iterable[str]) -> list[Update]:
+    """Every commit's updates, each dependency once; two commits disagreeing about one is
+    unreadable."""
+    seen: dict[str, Update] = {}
+    for message in messages:
+        for update in updates_in(message):
+            if seen.get(update.name, update) != update:
+                raise UnreadableError(f"the commits disagree about {update.name}")
+            seen[update.name] = update
+    if not seen:
+        raise UnreadableError("no commit names an updated dependency")
+    return list(seen.values())
+
+
+# --- Versions (design D4) -------------------------------------------------------------------------
+
+_VERSION = re.compile(r"\d+(?:\.\d+)*\Z")
+
+
+def update_kind(old: str, new: str) -> str:
+    """`major`, `minor` or `patch`, from the first of the versions' leading numbers that differs. A
+    0.y.z version is read the same way, so a y change is minor (owner, 2026-12-01)."""
+    for version in (old, new):
+        if not _VERSION.match(version):
+            raise UnreadableError(
+                f"version {version!r} can't be compared (only numbers and dots can)"
+            )
+    before = [int(part) for part in old.split(".")]
+    after = [int(part) for part in new.split(".")]
+    width = max(len(before), len(after))
+    before += [0] * (width - len(before))
+    after += [0] * (width - len(after))
+    if after <= before:
+        raise UnreadableError(f"{old} to {new} isn't an upgrade")
+    index = next(i for i, (a, b) in enumerate(zip(before, after, strict=True)) if a != b)
+    return UPDATE_TYPES[min(index, 2)]
+
+
+def normalise(name: str) -> str:
+    """A Python distribution name as PEP 503 compares it."""
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def lockfile_version(path: str, text: bytes | None, name: str) -> str | None:
+    """The version a lockfile pins ``name`` to, or None when it doesn't list it (or isn't there)."""
+    if text is None:
+        return None
+    base = PurePosixPath(path).name
+    try:
+        if base == "uv.lock":
+            packages = tomllib.loads(text.decode()).get("package", [])
+            if not isinstance(packages, list):
+                raise UnreadableError(f"{path} has no package list")
+            versions = [
+                p.get("version")
+                for p in packages
+                if isinstance(p, dict) and normalise(str(p.get("name", ""))) == normalise(name)
+            ]
+            if len(versions) > 1:
+                raise UnreadableError(f"{path} lists {name} {len(versions)} times")
+            version = versions[0] if versions else None
+        elif base == "package-lock.json":
+            packages = json.loads(text).get("packages", {})
+            entry = packages.get(f"node_modules/{name}") if isinstance(packages, dict) else None
+            version = entry.get("version") if isinstance(entry, dict) else None
+        else:
+            raise UnreadableError(f"{path} isn't a lockfile the rule can read")
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError, json.JSONDecodeError, AttributeError) as e:
+        raise UnreadableError(f"{path} can't be parsed: {e}") from e
+    if version is not None and not isinstance(version, str):
+        raise UnreadableError(f"{path}'s version of {name} isn't text")
+    return version
+
+
+# --- Manifests (design D5) ------------------------------------------------------------------------
+
+_REQUIREMENT = re.compile(
+    r"\s*(?P<name>[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)\s*(?P<extras>\[[^\]]*\])?"
+    r"\s*(?P<spec>[^;@]*?)\s*(?P<marker>;.*)?\Z"
+)
+_PYTHON_SPECIFIER = re.compile(r"[0-9A-Za-z.*<>=!~, +]*\Z")
+_NPM_RANGE = re.compile(r"[0-9A-Za-z.*^~<>=| +-]*\Z")
+_NPM_SECTIONS = ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies")
+
+
+def _requirement(entry: str) -> tuple[str, str, str, str]:
+    match = _REQUIREMENT.match(entry)
+    if match is None:
+        raise UnreadableError(f"{entry!r} isn't a name and a version specifier")
+    marker = re.sub(r"\s+", " ", match.group("marker") or "")
+    return normalise(match.group("name")), match.group("extras") or "", match.group("spec"), marker
+
+
+def _python_entry(before: object, after: object, named: set[str]) -> None:
+    if before == after:
+        return
+    if not isinstance(before, str) or not isinstance(after, str):
+        raise UnreadableError(f"{after!r} isn't a requirement string")
+    old, new = _requirement(before), _requirement(after)
+    if (old[0], old[1], old[3]) != (new[0], new[1], new[3]):
+        raise UnreadableError(f"{before!r} became {after!r}: more than its version changed")
+    if new[0] not in named:
+        raise UnreadableError(f"{new[0]}'s version changed, but Dependabot doesn't name it")
+    if not _PYTHON_SPECIFIER.match(new[2]):
+        raise UnreadableError(f"{after!r} isn't a version specifier")
+
+
+def _python_lists(document: dict[str, object]) -> dict[str, object]:
+    """Take the dependency lists out of a parsed pyproject.toml, keyed by where they were."""
+    lists: dict[str, object] = {}
+    project = document.get("project")
+    if isinstance(project, dict):
+        if "dependencies" in project:
+            lists["project.dependencies"] = project.pop("dependencies")
+        optional = project.get("optional-dependencies")
+        if isinstance(optional, dict):
+            for extra in list(optional):
+                lists[f"project.optional-dependencies.{extra}"] = optional.pop(extra)
+    groups = document.get("dependency-groups")
+    if isinstance(groups, dict):
+        for group in list(groups):
+            lists[f"dependency-groups.{group}"] = groups.pop(group)
+    return lists
+
+
+def _pyproject(before: bytes, after: bytes, named: set[str]) -> None:
+    try:
+        old, new = tomllib.loads(before.decode()), tomllib.loads(after.decode())
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
+        raise UnreadableError(f"it can't be parsed: {error}") from error
+    old_lists, new_lists = _python_lists(old), _python_lists(new)
+    if old != new:
+        raise UnreadableError("more than its dependency lists changed")
+    if set(old_lists) != set(new_lists):
+        raise UnreadableError("a dependency list was added or removed")
+    python_named = {normalise(name) for name in named}
+    for where, old_list in old_lists.items():
+        new_list = new_lists[where]
+        if not isinstance(old_list, list) or not isinstance(new_list, list):
+            raise UnreadableError(f"{where} isn't a list")
+        if len(old_list) != len(new_list):
+            raise UnreadableError(f"{where} gained or lost a dependency")
+        for a, b in zip(old_list, new_list, strict=True):
+            _python_entry(a, b, python_named)
+
+
+def _package_json(before: bytes, after: bytes, named: set[str]) -> None:
+    try:
+        old, new = json.loads(before), json.loads(after)
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise UnreadableError(f"it can't be parsed: {error}") from error
+    if not isinstance(old, dict) or not isinstance(new, dict):
+        raise UnreadableError("it isn't an object")
+    old_sections = {s: old.pop(s) for s in _NPM_SECTIONS if s in old}
+    new_sections = {s: new.pop(s) for s in _NPM_SECTIONS if s in new}
+    if old != new:
+        raise UnreadableError("more than its dependencies changed")
+    if set(old_sections) != set(new_sections):
+        raise UnreadableError("a dependency section was added or removed")
+    for section, old_deps in old_sections.items():
+        new_deps = new_sections[section]
+        if not isinstance(old_deps, dict) or not isinstance(new_deps, dict):
+            raise UnreadableError(f"{section} isn't an object")
+        if set(old_deps) != set(new_deps):
+            raise UnreadableError(f"{section} gained or lost a dependency")
+        for name, value in new_deps.items():
+            if old_deps[name] == value:
+                continue
+            if name not in named:
+                raise UnreadableError(f"{name}'s version changed, but Dependabot doesn't name it")
+            if not isinstance(value, str) or not _NPM_RANGE.match(value):
+                raise UnreadableError(f"{name}'s new value {value!r} isn't a version range")
+
+
+def versions_only(path: str, before: bytes, after: bytes, named: Iterable[str]) -> None:
+    """Raise UnreadableError unless the manifest's only change is named dependencies' versions."""
+    names = set(named)
+    base = PurePosixPath(path).name
+    if base == "pyproject.toml":
+        _pyproject(before, after, names)
+    elif base == "package.json":
+        _package_json(before, after, names)
+    else:
+        raise UnreadableError("the rule has no parser for this manifest")
+
+
+def describe(updates: Sequence[Update]) -> str:
+    return ", ".join(f"{u.name} {u.version} ({u.kind})" for u in updates)
+
+
+# --- The conditions' logic, over a pull request auto_merge.py reads (design D2-D5) ----------------
+
+
+def _account(user: object) -> tuple[object, object, object]:
+    if not isinstance(user, dict):
+        return None, None, None
+    return user.get("login"), user.get("id"), user.get("type")
+
+
+def commit_problems(item: Mapping[str, object]) -> list[str]:
+    """What makes one commit other than Dependabot's, committed and signed by GitHub (D2). Its
+    sign-off is auto_merge.py's to read, as on every path."""
+    sha = str(item.get("sha", "?"))[:7]
+    problems = []
+    login, number, kind = _account(item.get("author"))
+    if number != DEPENDABOT_ID or kind != "Bot":
+        problems.append(f"{sha}'s author is {login or 'unreadable'}, not Dependabot")
+    login, number, _ = _account(item.get("committer"))
+    if number != WEB_FLOW_ID:
+        problems.append(f"{sha}'s committer is {login or 'unreadable'}, not GitHub (web-flow)")
+    commit = item.get("commit")
+    verification = commit.get("verification") if isinstance(commit, dict) else None
+    if not isinstance(verification, dict) or verification.get("verified") is not True:
+        problems.append(f"{sha} isn't verified as signed by GitHub")
+    return problems
+
+
+def started(pr: PullRequest) -> Result:
+    """Every pull_request run for the head started by an account `dependabot.pushers` lists (D3)."""
+    runs = get_all(
+        pr.gh,
+        f"repos/{pr.full}/actions/runs?head_sha={pr.head}&event=pull_request",
+        "workflow_runs",
+    )
+    if not runs:
+        return False, (
+            f"no workflow ran for {pr.head[:7]} from a pull request event, so who started it "
+            "can't be read"
+        )
+    allowed = pr.rules.dependabot.pushers
+    others = set()
+    for run in runs:
+        run = _dict(run, "workflow run")
+        for role in ("actor", "triggering_actor"):
+            who = run.get(role)
+            login = who.get("login") if isinstance(who, dict) else None
+            if login not in allowed:
+                others.add(str(login))
+    if others:
+        return False, (
+            f"runs for {pr.head[:7]} were started by {', '.join(sorted(others))}, not only "
+            f"{', '.join(allowed)}"
+        )
+    return True, f"all {len(runs)} run(s) for {pr.head[:7]} started by Dependabot"
+
+
+def _versions(pr: PullRequest, name: str) -> tuple[str, str]:
+    """The version ``name`` moves from and to, read from the changed lockfiles (D4)."""
+    found: set[tuple[str, str]] = set()
+    for file in pr.files:
+        path = _text(file.get("filename"), "filename")
+        if not pr.rules.dependabot.is_lockfile(path):
+            continue
+        old = lockfile_version(path, pr.show(pr.base, path), name)
+        new = lockfile_version(path, pr.show(pr.head, path), name)
+        if old is not None and new is not None and old != new:
+            found.add((old, new))
+    if len(found) != 1:
+        raise UnreadableError(
+            f"{name}'s versions can't be read from a changed lockfile"
+            if not found
+            else f"the lockfiles move {name} differently: {sorted(found)}"
+        )
+    return found.pop()
+
+
+def update(pr: PullRequest) -> Result:
+    """Every named dependency's update is one `dependabot.updates` lists, by its lockfile versions,
+    and agrees with Dependabot's own update type (D4; owner, 2026-12-01: 0.y = minor)."""
+    allowed = pr.rules.dependabot.updates
+    seen, problems = [], []
+    try:
+        for named in pr.updates:
+            old, new = _versions(pr, named.name)
+            kind = update_kind(old, new)
+            seen.append(f"{named.name} {old} to {new} ({kind})")
+            if new != named.version:
+                problems.append(
+                    f"{named.name}: the lockfile says {new}, Dependabot says {named.version}"
+                )
+            elif kind != named.kind:
+                problems.append(
+                    f"{named.name} {old} to {new} is {kind}, Dependabot says {named.kind}"
+                )
+            elif kind not in allowed:
+                problems.append(f"{named.name} {old} to {new} is a {kind} update")
+    except UnreadableError as error:
+        return False, f"the update can't be read: {error}"
+    if problems:
+        return False, "; ".join(problems)
+    return True, "; ".join(seen) + f" (allowed: {', '.join(allowed) or 'none'})"
+
+
+def manifest_results(pr: PullRequest) -> dict[str, str | None]:
+    """Each changed manifest, and why it's more than named dependencies' versions, or None (D5).
+    Kept on the pull request, so `protected` exempts only a manifest this proved (D7)."""
+    found: dict[str, str | None] = {}
+    for file in pr.files:
+        path = _text(file.get("filename"), "filename")
+        if not pr.rules.dependabot.is_manifest(path):
+            continue
+        if file.get("status") != "modified":
+            found[path] = f"it's {file.get('status')}, not modified"
+            continue
+        try:
+            before, after = pr.show(pr.base, path), pr.show(pr.head, path)
+            if before is None or after is None:
+                raise UnreadableError("it isn't there at both the merge base and the head")
+            versions_only(path, before, after, (u.name for u in pr.updates))
+        except UnreadableError as error:
+            found[path] = str(error)
+        else:
+            found[path] = None
+    return found
+
+
+def versions_only_check(pr: PullRequest) -> Result:
+    """Only manifests and lockfiles change, each manifest only in named versions (D5)."""
+    rules = pr.rules.dependabot
+    problems = []
+    for file in pr.files:
+        path = _text(file.get("filename"), "filename")
+        if not rules.is_manifest(path) and not rules.is_lockfile(path):
+            problems.append(f"{path} is neither a manifest nor a lockfile")
+    manifests = pr.manifests
+    problems.extend(f"{path}: {why}" for path, why in manifests.items() if why is not None)
+    if problems:
+        return False, "; ".join(problems[:10])
+    try:
+        named = describe(pr.updates)
+    except UnreadableError as error:  # a change with no manifest hasn't read it yet
+        return False, f"the update can't be read: {error}"
+    return True, (
+        f"{len(manifests)} manifest(s) changed only in the versions of {named}; "
+        f"{len(pr.files) - len(manifests)} lockfile(s)"
+    )

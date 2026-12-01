@@ -1,0 +1,925 @@
+{
+ "GET repos/troupe-run/troupe/actions/runs/45944204978/artifacts": {
+  "artifacts": [
+   {
+    "created_at": "2026-11-27T05:10:40Z",
+    "digest": "sha256:90d94f20c1fb368bff631a3c2a96d9a3f4d3c7c91aa21dc860756366acf4fba8",
+    "expired": false,
+    "expires_at": "2026-12-27T05:10:39Z",
+    "id": 15174640344,
+    "name": "review-result",
+    "node_id": "MDg6QXJ0aWZhY3QxNTE3NDY0MDM0NA==",
+    "size_in_bytes": 227,
+    "updated_at": "2026-11-27T05:10:40Z",
+    "url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/15174640344",
+    "workflow_run": {
+     "head_branch": "release-please--branches--main",
+     "head_repository_id": 1413896926,
+     "head_sha": "c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+     "id": 45944204978,
+     "repository_id": 1413896926
+    }
+   }
+  ],
+  "total_count": 1
+ },
+ "GET repos/troupe-run/troupe/actions/runs?head_sha=c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002&event=pull_request&per_page=100&page=1": {
+  "total_count": 4,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "troupe-run-release[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+    "id": 45944204978,
+    "name": "claude review",
+    "triggering_actor": {
+     "login": "troupe-run-release[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "troupe-run-release[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+    "id": 45944205067,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "troupe-run-release[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "troupe-run-release[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+    "id": 45944204973,
+    "name": "mutation-pr",
+    "triggering_actor": {
+     "login": "troupe-run-release[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "troupe-run-release[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+    "id": 45944204899,
+    "name": "CI",
+    "triggering_actor": {
+     "login": "troupe-run-release[bot]"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/actions/workflows/claude-review.yml/runs?head_sha=c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002&event=pull_request&per_page=100&page=1": {
+  "total_count": 1,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "troupe-run-release[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+    "id": 45944204978,
+    "name": "claude review",
+    "triggering_actor": {
+     "login": "troupe-run-release[bot]"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/commits/c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002": {
+  "author": {
+   "gravatar_id": "",
+   "html_url": "https://github.com/apps/troupe-run-release",
+   "id": 341990208,
+   "login": "troupe-run-release[bot]",
+   "node_id": "BOT_kgDOFGJbQA",
+   "site_admin": false,
+   "type": "Bot",
+   "url": "https://api.github.com/users/troupe-run-release%5Bbot%5D",
+   "user_view_type": "public"
+  },
+  "commit": {
+   "author": {
+    "date": "2026-11-27T05:10:27Z",
+    "email": "341990208+troupe-run-release[bot]@users.noreply.github.com",
+    "name": "troupe-run-release[bot]"
+   },
+   "comment_count": 0,
+   "committer": {
+    "date": "2026-11-27T05:10:27Z",
+    "email": "noreply@github.com",
+    "name": "GitHub"
+   },
+   "message": "chore: release main\n\nSigned-off-by: troupe-run-release[bot] <341990208+troupe-run-release[bot]@users.noreply.github.com>",
+   "tree": {
+    "sha": "01fbbc9bffadb308416d7220f65f3a130b38da6e",
+    "url": "https://api.github.com/repos/troupe-run/troupe/git/trees/01fbbc9bffadb308416d7220f65f3a130b38da6e"
+   },
+   "url": "https://api.github.com/repos/troupe-run/troupe/git/commits/c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+   "verification": {
+    "payload": "tree 01fbbc9bffadb308416d7220f65f3a130b38da6e\nparent afbf970615b85f00c5472d15b5d744022a5fb11a\nauthor troupe-run-release[bot] <341990208+troupe-run-release[bot]@users.noreply.github.com> 1795756227 +0000\ncommitter GitHub <noreply@github.com> 1795756227 +0000\n\nchore: release main\n\nSigned-off-by: troupe-run-release[bot] <341990208+troupe-run-release[bot]@users.noreply.github.com>",
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrCRDDCRC1aQ7uu5UhlAAA1PYQAB8dr0WtUcVeUOdMVL8n3NE9\n8fi7Z2y9uT0CTaJQUWfZLfsLi8pRlVdZeYTRcBlILAT8LG6iqwFYtqrTuxqfcXax\nBAPZSNcz2jpKacwYqWE219zCzigbI5Cm+3Cq4XpNvU4MROq4SIda53R+s0HVTYjI\nG7XWk2g3Y6uOFx3TSkGD+4JOsZthj9z+y9V67oDnD63K0vLF0cAwhiQMvQaYSSa/\n6/XqDYxV4Swpr1BC+9SGrmKqAWzAZjd9OAE1aX7dN/qu6mBPxQDovUx1How2Y5Uf\nOKTnOWumIRdzFz3AqQjdjy8F44/ZQHLIY0O9JMXQOXnhyziyEiffkEGZgLkKw3BC\nWjToUDrPoacgofAw+BaeVhrYAX2YxNVOi2zYFe1Mplm9rvWGu1hwEm6qpGJABW8a\njakcxoOEa3/uhA/fL01dS8vlwHu8ibzX6ZhaKdVd6t5NZmBnFnJhV2V/AnjybNs9\n5kHDRz7OHxH43KX+nRF9xlCLRMKV9E5OrUxmub1/H51LAlmxBm5vNUaxX4ohh1vI\nUxFpkwW2XrQ22+d9yHPmhWPQIGEr/sNsluqQM+DvlLPHTcP2rrGpU9VxITxlpcKL\n3QMQnpO7RDiZgZfvjgR9cELBbholC1z92j7gyATj/CkEf4FInA+4+v8iBZSsxX0u\nSocfjyw0drvyP7dc4Yo1\n=uk05\n-----END PGP SIGNATURE-----\n",
+    "verified": true,
+    "verified_at": "2026-11-27T05:10:28Z"
+   }
+  },
+  "committer": {
+   "gravatar_id": "",
+   "html_url": "https://github.com/web-flow",
+   "id": 19864447,
+   "login": "web-flow",
+   "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+   "site_admin": false,
+   "type": "User",
+   "url": "https://api.github.com/users/web-flow",
+   "user_view_type": "public"
+  },
+  "files": [
+   {
+    "additions": 1,
+    "changes": 2,
+    "deletions": 1,
+    "filename": ".release-please-manifest.json",
+    "patch": "@@ -3,7 +3,7 @@\n   \"packages/troupe-artifacts-local\": \"0.1.0\",\n   \"packages/troupe-identity-local\": \"0.1.0\",\n   \"packages/troupe-plugin-sdk\": \"0.2.0\",\n-  \"packages/troupe-run\": \"0.3.0\",\n+  \"packages/troupe-run\": \"0.4.0\",\n   \"packages/troupe-stage-local\": \"0.2.0\",\n   \"packages/troupe-store-text\": \"0.2.0\",\n   \"packages/troupe-vcs-files\": \"0.2.0\",",
+    "sha": "e127258020d0ca8d1d9021ad6ef5c551a8fc0ead",
+    "status": "modified"
+   },
+   {
+    "additions": 1,
+    "changes": 2,
+    "deletions": 1,
+    "filename": "README.md",
+    "patch": "@@ -16,7 +16,7 @@ downloads one for it if you don't have one. This installs the latest release:\n \n <!-- x-release-please-start-version -->\n ```sh\n-uv tool install --no-sources \"git+https://github.com/troupe-run/troupe@troupe-run-v0.3.0#subdirectory=packages/troupe-run\"\n+uv tool install --no-sources \"git+https://github.com/troupe-run/troupe@troupe-run-v0.4.0#subdirectory=packages/troupe-run\"\n ```\n <!-- x-release-please-end -->\n ",
+    "sha": "320f00003f53db3d1bce1cef8fbe93006d646bf1",
+    "status": "modified"
+   },
+   {
+    "additions": 2,
+    "changes": 4,
+    "deletions": 2,
+    "filename": "docs/opening-night/install.md",
+    "patch": "@@ -18,7 +18,7 @@ Then install troupe:\n \n <!-- x-release-please-start-version -->\n ```sh\n-uv tool install --no-sources \"git+https://github.com/troupe-run/troupe@troupe-run-v0.3.0#subdirectory=packages/troupe-run\"\n+uv tool install --no-sources \"git+https://github.com/troupe-run/troupe@troupe-run-v0.4.0#subdirectory=packages/troupe-run\"\n ```\n <!-- x-release-please-end -->\n \n@@ -42,7 +42,7 @@ add a runner that comes as an extra, give its name in brackets, or `all` for eve\n \n <!-- x-release-please-start-version -->\n ```sh\n-uv tool install --no-sources \"troupe-run[all] @ git+https://github.com/troupe-run/troupe@troupe-run-v0.3.0#subdirectory=packages/troupe-run\"\n+uv tool install --no-sources \"troupe-run[all] @ git+https://github.com/troupe-run/troupe@troupe-run-v0.4.0#subdirectory=packages/troupe-run\"\n ```\n <!-- x-release-please-end -->\n ",
+    "sha": "89e0daf4de1d6767b43611c79b48c7249d50f267",
+    "status": "modified"
+   },
+   {
+    "additions": 7,
+    "changes": 7,
+    "deletions": 0,
+    "filename": "packages/troupe-run/CHANGELOG.md",
+    "patch": "@@ -1,5 +1,12 @@\n # Changelog\n \n+## [0.4.0](https://github.com/troupe-run/troupe/compare/troupe-run-v0.3.0...troupe-run-v0.4.0) (2026-11-27)\n+\n+\n+### Features\n+\n+* **bundle:** ship troupe 0.4.0 ([afbf970](https://github.com/troupe-run/troupe/commit/afbf970615b85f00c5472d15b5d744022a5fb11a))\n+\n ## [0.3.0](https://github.com/troupe-run/troupe/compare/troupe-run-v0.2.0...troupe-run-v0.3.0) (2026-11-24)\n \n ",
+    "sha": "a078b71c871bb83fa375228a2427a9327a0c645c",
+    "status": "modified"
+   },
+   {
+    "additions": 1,
+    "changes": 2,
+    "deletions": 1,
+    "filename": "packages/troupe-run/pyproject.toml",
+    "patch": "@@ -1,6 +1,6 @@\n [project]\n name = \"troupe-run\"\n-version = \"0.3.0\"\n+version = \"0.4.0\"\n description = \"troupe, with its adapters, the Claude Code and scripted runners, and the other runners as extras: what you install to run troupe.\"\n readme = \"README.md\"\n license = \"Apache-2.0\"",
+    "sha": "d45a4686b92587888c1e91de50914d559f8b7ebb",
+    "status": "modified"
+   },
+   {
+    "additions": 1,
+    "changes": 2,
+    "deletions": 1,
+    "filename": "uv.lock",
+    "patch": "@@ -2151,7 +2151,7 @@ source = { editable = \"packages/troupe-plugin-sdk\" }\n \n [[package]]\n name = \"troupe-run\"\n-version = \"0.3.0\"\n+version = \"0.4.0\"\n source = { editable = \"packages/troupe-run\" }\n dependencies = [\n     { name = \"troupe\" },",
+    "sha": "e4ed2b66b1e76cce47e63e7173546aec4858ac41",
+    "status": "modified"
+   }
+  ],
+  "html_url": "https://github.com/troupe-run/troupe/commit/c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+  "node_id": "C_kwDOVEZa3toAKGM1ZDJkMmRmNmM3M2NkNTdlY2RiNzJlMjJiY2RjYmI3YjY1NTIwMDI",
+  "parents": [
+   {
+    "html_url": "https://github.com/troupe-run/troupe/commit/afbf970615b85f00c5472d15b5d744022a5fb11a",
+    "sha": "afbf970615b85f00c5472d15b5d744022a5fb11a",
+    "url": "https://api.github.com/repos/troupe-run/troupe/commits/afbf970615b85f00c5472d15b5d744022a5fb11a"
+   }
+  ],
+  "sha": "c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+  "stats": {
+   "additions": 13,
+   "deletions": 6,
+   "total": 19
+  },
+  "url": "https://api.github.com/repos/troupe-run/troupe/commits/c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002"
+ },
+ "GET repos/troupe-run/troupe/commits/c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45948653801/job/140339113542",
+    "id": 140339113542,
+    "name": "start dependabot-issues",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45948653801/job/140339112407",
+    "id": 140339112407,
+    "name": "start auto-merge",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45948651688/job/140339106692",
+    "id": 140339106692,
+    "name": "start dependabot-issues",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45948651688/job/140339105094",
+    "id": 140339105094,
+    "name": "start auto-merge",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140332124558",
+    "id": 140332124558,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204973/job/140325281624",
+    "id": 140325281624,
+    "name": "report on the pull request",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325138581",
+    "id": 140325138581,
+    "name": "check (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325138531",
+    "id": 140325138531,
+    "name": "check (ubuntu-latest, Python 3.12)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325138488",
+    "id": 140325138488,
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325138477",
+    "id": 140325138477,
+    "name": "check (windows-latest, Python 3.12)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325138472",
+    "id": 140325138472,
+    "name": "check (macos-latest, Python 3.12)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325138469",
+    "id": 140325138469,
+    "name": "check (windows-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325138465",
+    "id": 140325138465,
+    "name": "check (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325138464",
+    "id": 140325138464,
+    "name": "check (windows-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325138434",
+    "id": 140325138434,
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325138433",
+    "id": 140325138433,
+    "name": "check (ubuntu-latest, Python 3.13)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325138417",
+    "id": 140325138417,
+    "name": "check (windows-latest, Python 3.13)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325138405",
+    "id": 140325138405,
+    "name": "check (macos-latest, Python 3.13)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204973/job/140325112989",
+    "id": 140325112989,
+    "name": "mutate the changes",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944207547/job/140325081034",
+    "id": 140325081034,
+    "name": "start dependabot-issues",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944207547/job/140325079178",
+    "id": 140325079178,
+    "name": "start auto-merge",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944203591/job/140325079072",
+    "id": 140325079072,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204978/job/140325072851",
+    "id": 140325072851,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204978/job/140325072642",
+    "id": 140325072642,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204978/job/140325072637",
+    "id": 140325072637,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204978/job/140325072130",
+    "id": 140325072130,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204978/job/140325071650",
+    "id": 140325071650,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204978/job/140325071579",
+    "id": 140325071579,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204978/job/140325071486",
+    "id": 140325071486,
+    "name": "claude review (part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204978/job/140325071325",
+    "id": 140325071325,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204978/job/140325070747",
+    "id": 140325070747,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944205067/job/140325068903",
+    "id": 140325068903,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204973/job/140325068301",
+    "id": 140325068301,
+    "name": "is this repository mutation tested?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/45944204899/job/140325068059",
+    "id": 140325068059,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 1861
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/runs/140325064159",
+    "id": 140325064159,
+    "name": "DCO",
+    "status": "completed"
+   }
+  ],
+  "total_count": 35
+ },
+ "GET repos/troupe-run/troupe/commits/c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002/status": {
+  "repository": {
+   "description": "Your agents need a director. troupe runs your development process with a team of agents, asking only when it needs you.",
+   "fork": false,
+   "full_name": "troupe-run/troupe",
+   "html_url": "https://github.com/troupe-run/troupe",
+   "id": 1413896926,
+   "name": "troupe",
+   "node_id": "R_kgDOVEZa3g",
+   "owner": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/troupe-run",
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "site_admin": false,
+    "type": "Organization",
+    "url": "https://api.github.com/users/troupe-run",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "url": "https://api.github.com/repos/troupe-run/troupe"
+  },
+  "sha": "c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/troupe/commits/c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002/status"
+ },
+ "GET repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main": {
+  "_links": {
+   "git": "https://api.github.com/repos/troupe-run/troupe/git/blobs/80343efd72c25cca24f2a2b1bb5999bb8e4ca7d8",
+   "html": "https://github.com/troupe-run/troupe/blob/main/.github/guard-delivery.json",
+   "self": "https://api.github.com/repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main"
+  },
+  "content": "eyJmaWxlcyI6WyIuY2xhdWRlL3NldHRpbmdzLmpzb24iLCIuZ2l0aG9va3Mv\nY29tbWl0LW1zZyIsIi5naXRob29rcy9wcmUtY29tbWl0IiwiLmdpdGhvb2tz\nL3ByZS1wdXNoIiwiLmdpdGh1Yi9kZXBlbmRhYm90LnltbCIsIi5naXRodWIv\nZ3VhcmQtZGVsaXZlcnkuanNvbiIsIi5naXRodWIvd29ya2Zsb3dzL2NsYXVk\nZS1yZXZpZXcueW1sIiwiLmdpdGh1Yi93b3JrZmxvd3MvZGVwZW5kYWJvdC1k\naXNwYXRjaC55bWwiLCIuZ2l0aHViL3dvcmtmbG93cy9ndWFyZC55bWwiLCIu\nZ2l0aHViL3dvcmtmbG93cy9tdXRhdGlvbi1wci55bWwiLCJzY3JpcHRzL2d1\nYXJkLnB5Iiwic2NyaXB0cy9ndWFyZF9weXRlc3QucHkiLCJzY3JpcHRzL211\ndGF0aW9uLmpzb24iLCJzY3JpcHRzL211dGF0aW9uX2NoaWxkcmVuLnB5Iiwi\nc2NyaXB0cy9tdXRhdGlvbl9wci5weSIsInNjcmlwdHMvbXV0YXRpb25fcmVw\nb3J0LnB5Iiwic2NyaXB0cy9tdXRhdGlvbl9ydW4ucHkiLCJzY3JpcHRzL211\ndGF0aW9uX3NldHRpbmdzLnB5Iiwic2NyaXB0cy9tdXRhdGlvbl9zaG93LnB5\nIiwic2NyaXB0cy9tdXRhdGlvbl9zdGF0ZS5weSIsInNjcmlwdHMvcXVhbGl0\neV9hdWRpdC5weSIsInNjcmlwdHMvcXVhbGl0eV9nYXRlcy5weSJdLCJzb3Vy\nY2UiOiJ0cm91cGUtcnVuL2luZnJhc3RydWN0dXJlIn0K\n",
+  "encoding": "base64",
+  "html_url": "https://github.com/troupe-run/troupe/blob/main/.github/guard-delivery.json",
+  "name": "guard-delivery.json",
+  "path": ".github/guard-delivery.json",
+  "sha": "80343efd72c25cca24f2a2b1bb5999bb8e4ca7d8",
+  "size": 663,
+  "type": "file",
+  "url": "https://api.github.com/repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main"
+ },
+ "GET repos/troupe-run/troupe/contents/openspec/changes/release-please--branches--main?ref=c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/troupe/issues/541/comments?per_page=100&page=1": [
+  {
+   "author_association": "CONTRIBUTOR",
+   "body": "\ud83e\udd16 Created releases:\n\n- [troupe-run-v0.4.0](https://github.com/troupe-run/troupe/releases/tag/troupe-run-v0.4.0)\n\n:sunflower:",
+   "created_at": "2026-11-27T05:55:21Z",
+   "html_url": "https://github.com/troupe-run/troupe/pull/541#issuecomment-7211060545",
+   "id": 7211060545,
+   "minimized": null,
+   "node_id": "IC_kwDOVEZa3s8AAAABrdANQQ",
+   "performed_via_github_app": {
+    "client_id": "Iv23liPmD0ygDtxCbwVX",
+    "created_at": "2026-10-13T12:36:54Z",
+    "description": "",
+    "events": [],
+    "html_url": "https://github.com/apps/troupe-run-release",
+    "id": 5300488,
+    "name": "troupe-run-release",
+    "node_id": "A_kwHOE-8w_M4AUOEI",
+    "owner": {
+     "gravatar_id": "",
+     "html_url": "https://github.com/troupe-run",
+     "id": 334442748,
+     "login": "troupe-run",
+     "node_id": "O_kgDOE-8w_A",
+     "site_admin": false,
+     "type": "Organization",
+     "url": "https://api.github.com/users/troupe-run",
+     "user_view_type": "public"
+    },
+    "permissions": {
+     "contents": "write",
+     "issues": "write",
+     "metadata": "read",
+     "pull_requests": "write"
+    },
+    "slug": "troupe-run-release",
+    "updated_at": "2026-11-01T11:50:23Z"
+   },
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/troupe-run/troupe/issues/comments/7211060545/reactions"
+   },
+   "updated_at": "2026-11-27T05:55:21Z",
+   "url": "https://api.github.com/repos/troupe-run/troupe/issues/comments/7211060545",
+   "user": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/apps/troupe-run-release",
+    "id": 341990208,
+    "login": "troupe-run-release[bot]",
+    "node_id": "BOT_kgDOFGJbQA",
+    "site_admin": false,
+    "type": "Bot",
+    "url": "https://api.github.com/users/troupe-run-release%5Bbot%5D",
+    "user_view_type": "public"
+   }
+  }
+ ],
+ "GET repos/troupe-run/troupe/pulls/541/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/apps/troupe-run-release",
+    "id": 341990208,
+    "login": "troupe-run-release[bot]",
+    "node_id": "BOT_kgDOFGJbQA",
+    "site_admin": false,
+    "type": "Bot",
+    "url": "https://api.github.com/users/troupe-run-release%5Bbot%5D",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-11-27T05:10:27Z",
+     "email": "341990208+troupe-run-release[bot]@users.noreply.github.com",
+     "name": "troupe-run-release[bot]"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-11-27T05:10:27Z",
+     "email": "noreply@github.com",
+     "name": "GitHub"
+    },
+    "message": "chore: release main\n\nSigned-off-by: troupe-run-release[bot] <341990208+troupe-run-release[bot]@users.noreply.github.com>",
+    "tree": {
+     "sha": "01fbbc9bffadb308416d7220f65f3a130b38da6e",
+     "url": "https://api.github.com/repos/troupe-run/troupe/git/trees/01fbbc9bffadb308416d7220f65f3a130b38da6e"
+    },
+    "url": "https://api.github.com/repos/troupe-run/troupe/git/commits/c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+    "verification": {
+     "payload": "tree 01fbbc9bffadb308416d7220f65f3a130b38da6e\nparent afbf970615b85f00c5472d15b5d744022a5fb11a\nauthor troupe-run-release[bot] <341990208+troupe-run-release[bot]@users.noreply.github.com> 1795756227 +0000\ncommitter GitHub <noreply@github.com> 1795756227 +0000\n\nchore: release main\n\nSigned-off-by: troupe-run-release[bot] <341990208+troupe-run-release[bot]@users.noreply.github.com>",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrCRDDCRC1aQ7uu5UhlAAA1PYQAB8dr0WtUcVeUOdMVL8n3NE9\n8fi7Z2y9uT0CTaJQUWfZLfsLi8pRlVdZeYTRcBlILAT8LG6iqwFYtqrTuxqfcXax\nBAPZSNcz2jpKacwYqWE219zCzigbI5Cm+3Cq4XpNvU4MROq4SIda53R+s0HVTYjI\nG7XWk2g3Y6uOFx3TSkGD+4JOsZthj9z+y9V67oDnD63K0vLF0cAwhiQMvQaYSSa/\n6/XqDYxV4Swpr1BC+9SGrmKqAWzAZjd9OAE1aX7dN/qu6mBPxQDovUx1How2Y5Uf\nOKTnOWumIRdzFz3AqQjdjy8F44/ZQHLIY0O9JMXQOXnhyziyEiffkEGZgLkKw3BC\nWjToUDrPoacgofAw+BaeVhrYAX2YxNVOi2zYFe1Mplm9rvWGu1hwEm6qpGJABW8a\njakcxoOEa3/uhA/fL01dS8vlwHu8ibzX6ZhaKdVd6t5NZmBnFnJhV2V/AnjybNs9\n5kHDRz7OHxH43KX+nRF9xlCLRMKV9E5OrUxmub1/H51LAlmxBm5vNUaxX4ohh1vI\nUxFpkwW2XrQ22+d9yHPmhWPQIGEr/sNsluqQM+DvlLPHTcP2rrGpU9VxITxlpcKL\n3QMQnpO7RDiZgZfvjgR9cELBbholC1z92j7gyATj/CkEf4FInA+4+v8iBZSsxX0u\nSocfjyw0drvyP7dc4Yo1\n=uk05\n-----END PGP SIGNATURE-----\n",
+     "verified": true,
+     "verified_at": "2026-11-27T05:10:28Z"
+    }
+   },
+   "committer": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/web-flow",
+    "id": 19864447,
+    "login": "web-flow",
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "site_admin": false,
+    "type": "User",
+    "url": "https://api.github.com/users/web-flow",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/troupe/commit/c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+   "node_id": "C_kwDOVEZa3toAKGM1ZDJkMmRmNmM3M2NkNTdlY2RiNzJlMjJiY2RjYmI3YjY1NTIwMDI",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/troupe/commit/afbf970615b85f00c5472d15b5d744022a5fb11a",
+     "sha": "afbf970615b85f00c5472d15b5d744022a5fb11a",
+     "url": "https://api.github.com/repos/troupe-run/troupe/commits/afbf970615b85f00c5472d15b5d744022a5fb11a"
+    }
+   ],
+   "sha": "c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+   "url": "https://api.github.com/repos/troupe-run/troupe/commits/c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002"
+  }
+ ],
+ "GET repos/troupe-run/troupe/pulls/541/files?per_page=100&page=1": [
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": ".release-please-manifest.json",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "README.md",
+   "status": "modified"
+  },
+  {
+   "additions": 2,
+   "changes": 4,
+   "deletions": 2,
+   "filename": "docs/opening-night/install.md",
+   "status": "modified"
+  },
+  {
+   "additions": 7,
+   "changes": 7,
+   "deletions": 0,
+   "filename": "packages/troupe-run/CHANGELOG.md",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "packages/troupe-run/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "uv.lock",
+   "status": "modified"
+  }
+ ],
+ "GET repos/troupe-run/troupe/rules/branches/main": [
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "check",
+      "integration_id": 15368
+     },
+     {
+      "context": "DCO",
+      "integration_id": 1861
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 120,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 2,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GRAPHQL {\"after\": null, \"name\": \"troupe\", \"number\": 541, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "Bot",
+     "databaseId": 341990208,
+     "login": "troupe-run-release"
+    },
+    "baseRefName": "main",
+    "body": ":robot: I have created a release *beep* *boop*\n---\n\n\n<details><summary>troupe-run: 0.4.0</summary>\n\n## [0.4.0](https://github.com/troupe-run/troupe/compare/troupe-run-v0.3.0...troupe-run-v0.4.0) (2026-11-27)\n\n\n### Features\n\n* **bundle:** ship troupe 0.4.0 ([afbf970](https://github.com/troupe-run/troupe/commit/afbf970615b85f00c5472d15b5d744022a5fb11a))\n</details>\n\n---\nThis PR was generated with [Release Please](https://github.com/googleapis/release-please). See [documentation](https://github.com/googleapis/release-please#release-please).",
+    "changedFiles": 6,
+    "closingIssuesReferences": {
+     "nodes": []
+    },
+    "headRefName": "release-please--branches--main",
+    "headRefOid": "c5d2d2df6c73cd57ecdb72e22bcdcbb7b6552002",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/troupe"
+    },
+    "id": "PR_kwDOVEZa3s8AAAABSRw47g",
+    "isDraft": false,
+    "labels": {
+     "nodes": [
+      {
+       "name": "autorelease: tagged"
+      }
+     ]
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "UNKNOWN",
+    "number": 541,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "MERGED",
+    "title": "chore: release main"
+   }
+  }
+ },
+ "RAW repos/troupe-run/troupe/actions/artifacts/15174640344/zip": {
+  "__base64__": "UEsDBBQACAAIAFMpe10AAAAAAAAAAAAAAAASAAAAcmV2aWV3LXJlc3VsdC5qc29uVcsxCoAwDAXQq0hmhxJJA96myY8KQguCOoh3F3FyffAuWqKAxo5cwGBM2XVwiIbDlIPZHG6mlkU4Jaa+I29HbGWO9+11re2sH+NH9wNQSwcIxozlhE0AAABeAAAAUEsBAi0DFAAIAAgAUyl7XcaM5YRNAAAAXgAAABIAAAAAAAAAAAAgAKSBAAAAAHJldmlldy1yZXN1bHQuanNvblBLBQYAAAAAAQABAEAAAACNAAAAAAA="
+ }
+}

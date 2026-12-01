@@ -23,6 +23,7 @@ RULES = am.Rules(
     complexity_exclude=("**/tests/**",),
     languages=("python", "typescript"),
     protected=(),
+    dependabot=am.DependabotRules(updates=(), manifests=(), lockfiles=(), pushers=()),
 )
 
 

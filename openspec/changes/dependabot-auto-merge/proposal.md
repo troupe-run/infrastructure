@@ -48,7 +48,8 @@ versions and the review). Issue #447, split from #427.
 ## Impact
 
 - `scripts/auto_merge.py` (the path choice, the GraphQL author fields), a new `scripts/auto_merge_dependabot.py` (the
-  path's conditions and the manifest parsers), `auto-merge.toml`, their tests and recorded fixtures of real
+  path's conditions and the manifest parsers), and `scripts/auto_merge_git.py` (the clone and complexity code, moved
+  unchanged from `auto_merge.py` to keep it under the size gate), `auto-merge.toml`, their tests and recorded fixtures of real
   Dependabot pull requests, `docs/development-workflow.md`. No `tofu/` change, so no plan.
 - `auto-merge.toml` and `scripts/**` are protected, so the owner merges this one.
 - After the merge, the next run queues the open Dependabot minor and patch updates whose checks are green. Its

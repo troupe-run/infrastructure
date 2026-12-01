@@ -1,0 +1,720 @@
+{
+ "GET repos/troupe-run/troupe/actions/runs?head_sha=5ea718d79885724878eedd4e2fc08fc99ed75039&event=pull_request&per_page=100&page=1": {
+  "total_count": 5,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "troupe-run-dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "5ea718d79885724878eedd4e2fc08fc99ed75039",
+    "id": 46330915682,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "troupe-run-dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "5ea718d79885724878eedd4e2fc08fc99ed75039",
+    "id": 46328394307,
+    "name": "mutation-pr",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "5ea718d79885724878eedd4e2fc08fc99ed75039",
+    "id": 46328394274,
+    "name": "CI",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "5ea718d79885724878eedd4e2fc08fc99ed75039",
+    "id": 46328394244,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "5ea718d79885724878eedd4e2fc08fc99ed75039",
+    "id": 46328394338,
+    "name": "claude review",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/commits/5ea718d79885724878eedd4e2fc08fc99ed75039/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141577114610",
+    "id": 141577114610,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46330915682/job/141560258932",
+    "id": 141560258932,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394307/job/141559031602",
+    "id": 141559031602,
+    "name": "report on the pull request",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141554893690",
+    "id": 141554893690,
+    "name": "check (windows-latest, Python 3.13)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141554893671",
+    "id": 141554893671,
+    "name": "check (ubuntu-latest, Python 3.12)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141554893633",
+    "id": 141554893633,
+    "name": "check (windows-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141554893628",
+    "id": 141554893628,
+    "name": "check (windows-latest, Python 3.12)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141554893627",
+    "id": 141554893627,
+    "name": "check (windows-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141554893622",
+    "id": 141554893622,
+    "name": "check (ubuntu-latest, Python 3.13)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141554893597",
+    "id": 141554893597,
+    "name": "check (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141554893596",
+    "id": 141554893596,
+    "name": "check (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141554893594",
+    "id": 141554893594,
+    "name": "check (macos-latest, Python 3.12)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141554893591",
+    "id": 141554893591,
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141554893574",
+    "id": 141554893574,
+    "name": "check (macos-latest, Python 3.13)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141554893568",
+    "id": 141554893568,
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394307/job/141554538493",
+    "id": 141554538493,
+    "name": "mutate the changes",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394338/job/141552385859",
+    "id": 141552385859,
+    "name": "claude review (part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328395575/job/141552348657",
+    "id": 141552348657,
+    "name": "start dependabot-issues",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328395612/job/141552347542",
+    "id": 141552347542,
+    "name": "start dependabot-issues",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328395575/job/141552346722",
+    "id": 141552346722,
+    "name": "start auto-merge",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328395612/job/141552346321",
+    "id": 141552346321,
+    "name": "start auto-merge",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394338/job/141552344668",
+    "id": 141552344668,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394338/job/141552344025",
+    "id": 141552344025,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394338/job/141552343786",
+    "id": 141552343786,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394338/job/141552343449",
+    "id": 141552343449,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394338/job/141552343169",
+    "id": 141552343169,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394338/job/141552342790",
+    "id": 141552342790,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394338/job/141552342112",
+    "id": 141552342112,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394338/job/141552341526",
+    "id": 141552341526,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394274/job/141552339372",
+    "id": 141552339372,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "failure",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394244/job/141552339266",
+    "id": 141552339266,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328394307/job/141552339152",
+    "id": 141552339152,
+    "name": "is this repository mutation tested?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 1861
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/runs/141552327015",
+    "id": 141552327015,
+    "name": "DCO",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/46328386383/job/141552315214",
+    "id": 141552315214,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 34
+ },
+ "GET repos/troupe-run/troupe/commits/5ea718d79885724878eedd4e2fc08fc99ed75039/status": {
+  "repository": {
+   "description": "Your agents need a director. troupe runs your development process with a team of agents, asking only when it needs you.",
+   "fork": false,
+   "full_name": "troupe-run/troupe",
+   "html_url": "https://github.com/troupe-run/troupe",
+   "id": 1413896926,
+   "name": "troupe",
+   "node_id": "R_kgDOVEZa3g",
+   "owner": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/troupe-run",
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "site_admin": false,
+    "type": "Organization",
+    "url": "https://api.github.com/users/troupe-run",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "url": "https://api.github.com/repos/troupe-run/troupe"
+  },
+  "sha": "5ea718d79885724878eedd4e2fc08fc99ed75039",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/troupe/commits/5ea718d79885724878eedd4e2fc08fc99ed75039/status"
+ },
+ "GET repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main": {
+  "_links": {
+   "git": "https://api.github.com/repos/troupe-run/troupe/git/blobs/80343efd72c25cca24f2a2b1bb5999bb8e4ca7d8",
+   "html": "https://github.com/troupe-run/troupe/blob/main/.github/guard-delivery.json",
+   "self": "https://api.github.com/repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main"
+  },
+  "content": "eyJmaWxlcyI6WyIuY2xhdWRlL3NldHRpbmdzLmpzb24iLCIuZ2l0aG9va3Mv\nY29tbWl0LW1zZyIsIi5naXRob29rcy9wcmUtY29tbWl0IiwiLmdpdGhvb2tz\nL3ByZS1wdXNoIiwiLmdpdGh1Yi9kZXBlbmRhYm90LnltbCIsIi5naXRodWIv\nZ3VhcmQtZGVsaXZlcnkuanNvbiIsIi5naXRodWIvd29ya2Zsb3dzL2NsYXVk\nZS1yZXZpZXcueW1sIiwiLmdpdGh1Yi93b3JrZmxvd3MvZGVwZW5kYWJvdC1k\naXNwYXRjaC55bWwiLCIuZ2l0aHViL3dvcmtmbG93cy9ndWFyZC55bWwiLCIu\nZ2l0aHViL3dvcmtmbG93cy9tdXRhdGlvbi1wci55bWwiLCJzY3JpcHRzL2d1\nYXJkLnB5Iiwic2NyaXB0cy9ndWFyZF9weXRlc3QucHkiLCJzY3JpcHRzL211\ndGF0aW9uLmpzb24iLCJzY3JpcHRzL211dGF0aW9uX2NoaWxkcmVuLnB5Iiwi\nc2NyaXB0cy9tdXRhdGlvbl9wci5weSIsInNjcmlwdHMvbXV0YXRpb25fcmVw\nb3J0LnB5Iiwic2NyaXB0cy9tdXRhdGlvbl9ydW4ucHkiLCJzY3JpcHRzL211\ndGF0aW9uX3NldHRpbmdzLnB5Iiwic2NyaXB0cy9tdXRhdGlvbl9zaG93LnB5\nIiwic2NyaXB0cy9tdXRhdGlvbl9zdGF0ZS5weSIsInNjcmlwdHMvcXVhbGl0\neV9hdWRpdC5weSIsInNjcmlwdHMvcXVhbGl0eV9nYXRlcy5weSJdLCJzb3Vy\nY2UiOiJ0cm91cGUtcnVuL2luZnJhc3RydWN0dXJlIn0K\n",
+  "encoding": "base64",
+  "html_url": "https://github.com/troupe-run/troupe/blob/main/.github/guard-delivery.json",
+  "name": "guard-delivery.json",
+  "path": ".github/guard-delivery.json",
+  "sha": "80343efd72c25cca24f2a2b1bb5999bb8e4ca7d8",
+  "size": 663,
+  "type": "file",
+  "url": "https://api.github.com/repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main"
+ },
+ "GET repos/troupe-run/troupe/contents/openspec/changes/dependabot/uv/pydantic-2.14.4?ref=5ea718d79885724878eedd4e2fc08fc99ed75039": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/troupe/issues/579/comments?per_page=100&page=1": [],
+ "GET repos/troupe-run/troupe/issues/584": {
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "0366d6",
+    "default": false,
+    "description": "Pull requests that update a dependency file",
+    "id": 12827580288,
+    "name": "dependencies",
+    "node_id": "LA_kwDOVEZa3s8AAAAC_JVXgA",
+    "url": "https://api.github.com/repos/troupe-run/troupe/labels/dependencies"
+   }
+  ],
+  "number": 584,
+  "state": "open",
+  "type": {
+   "color": "yellow",
+   "created_at": "2026-09-27T08:12:13Z",
+   "description": "A specific piece of work",
+   "id": 883401968,
+   "is_enabled": true,
+   "name": "Task",
+   "node_id": "IT_kwDOE-8w_M40p6Tw",
+   "updated_at": "2026-09-27T08:12:13Z"
+  }
+ },
+ "GET repos/troupe-run/troupe/issues/584/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/troupe/pulls/579/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/apps/dependabot",
+    "id": 49699333,
+    "login": "dependabot[bot]",
+    "node_id": "MDM6Qm90NDk2OTkzMzM=",
+    "site_admin": false,
+    "type": "Bot",
+    "url": "https://api.github.com/users/dependabot%5Bbot%5D",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-11-30T00:21:13Z",
+     "email": "49699333+dependabot[bot]@users.noreply.github.com",
+     "name": "dependabot[bot]"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-11-30T00:21:13Z",
+     "email": "noreply@github.com",
+     "name": "GitHub"
+    },
+    "message": "chore(deps): Bump pydantic from 2.14.3 to 2.14.4\n\nBumps [pydantic](https://github.com/pydantic/pydantic) from 2.14.3 to 2.14.4.\n- [Release notes](https://github.com/pydantic/pydantic/releases)\n- [Changelog](https://github.com/pydantic/pydantic/blob/main/HISTORY.md)\n- [Commits](https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4)\n\n---\nupdated-dependencies:\n- dependency-name: pydantic\n  dependency-version: 2.14.4\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+    "tree": {
+     "sha": "2d539a0e9c4466d861504f8097ec634e0fb77868",
+     "url": "https://api.github.com/repos/troupe-run/troupe/git/trees/2d539a0e9c4466d861504f8097ec634e0fb77868"
+    },
+    "url": "https://api.github.com/repos/troupe-run/troupe/git/commits/5ea718d79885724878eedd4e2fc08fc99ed75039",
+    "verification": {
+     "payload": "tree 2d539a0e9c4466d861504f8097ec634e0fb77868\nparent 13fc4fd6d94b9c4db3a9d2f201e0eb4df9cd7da8\nauthor dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> 1795998073 +0000\ncommitter GitHub <noreply@github.com> 1795998073 +0000\n\nchore(deps): Bump pydantic from 2.14.3 to 2.14.4\n\nBumps [pydantic](https://github.com/pydantic/pydantic) from 2.14.3 to 2.14.4.\n- [Release notes](https://github.com/pydantic/pydantic/releases)\n- [Changelog](https://github.com/pydantic/pydantic/blob/main/HISTORY.md)\n- [Commits](https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4)\n\n---\nupdated-dependencies:\n- dependency-name: pydantic\n  dependency-version: 2.14.4\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrDMF5CRC1aQ7uu5UhlAAAFNEQAGgN/KvZvmvOLtngSCyo2lVC\nL7s3J+Coi6T/Z2ovkFsiP4f3mpZKDdp8P7zu+hJU6ztip8Ejl9UMtEB1Xdy5LMlr\nh/f798y4/cmqd24UvE6qjSPGByVdweWt/m1nVCWNm1cK/5CPQWc4Swkul6OH1S2p\nHgMqsmXuPsapvFHX9zV8yFuQ25V/ZurILrXVirNumMkDWYH7DQ4uTGVAolmo4kSF\nORZLRqfqRRIntLf/2cG0MAdJ9TIHkCEX0yOQcDBuPl5TLS66x1tsLGRLxpxp/VGM\nxOSHq60l5wQAzQpzo/d9F7a3rTnrcOBsyaDNR6ATI6saZHoVkVxYRuQGbWu/1y5i\ndp0HNxPLIYxzJhvTzmUQGUqAqXq1Xha++5Yz+EwwOJ0zXWm/LK+4GcpY1XlhavvC\nwYigae+Pd+OP05WgIu0Ya6THqAYJ4zNRHYIFCcjURT05IEfQJkoNMukVzQTMDy8Y\ne4xCALp8gRVB0I+bE3Xmq3/DBJ58TZUvEyYStjrDjxcGxtoZOlfa3/lKCEXjNjCG\ngJLO9jhazuJaaIFUiYITeNqwUz1LkAQlj0GtzessK4WvWkLkRYoin+JgxCpd52FV\naHNV8AQ7oRV+H0NkNPORVb5/WWeysRQGMzm9wgJhrxHdm8ZITvUoThA+0Ha/qk/3\nBC7NQ/BG/bZ2syY0Av1/\n=CLYZ\n-----END PGP SIGNATURE-----\n",
+     "verified": true,
+     "verified_at": "2026-11-30T00:21:14Z"
+    }
+   },
+   "committer": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/web-flow",
+    "id": 19864447,
+    "login": "web-flow",
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "site_admin": false,
+    "type": "User",
+    "url": "https://api.github.com/users/web-flow",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/troupe/commit/5ea718d79885724878eedd4e2fc08fc99ed75039",
+   "node_id": "C_kwDOVEZa3toAKDVlYTcxOGQ3OTg4NTcyNDg3OGVlZGQ0ZTJmYzA4ZmM5OWVkNzUwMzk",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/troupe/commit/13fc4fd6d94b9c4db3a9d2f201e0eb4df9cd7da8",
+     "sha": "13fc4fd6d94b9c4db3a9d2f201e0eb4df9cd7da8",
+     "url": "https://api.github.com/repos/troupe-run/troupe/commits/13fc4fd6d94b9c4db3a9d2f201e0eb4df9cd7da8"
+    }
+   ],
+   "sha": "5ea718d79885724878eedd4e2fc08fc99ed75039",
+   "url": "https://api.github.com/repos/troupe-run/troupe/commits/5ea718d79885724878eedd4e2fc08fc99ed75039"
+  }
+ ],
+ "GET repos/troupe-run/troupe/pulls/579/files?per_page=100&page=1": [
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "packages/troupe/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 105,
+   "changes": 210,
+   "deletions": 105,
+   "filename": "uv.lock",
+   "status": "modified"
+  }
+ ],
+ "GET repos/troupe-run/troupe/rules/branches/main": [
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "check",
+      "integration_id": 15368
+     },
+     {
+      "context": "DCO",
+      "integration_id": 1861
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 120,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 2,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GIT merge-base troupe 579 5ea718d79885724878eedd4e2fc08fc99ed75039": "13fc4fd6d94b9c4db3a9d2f201e0eb4df9cd7da8",
+ "GIT show troupe 13fc4fd6d94b9c4db3a9d2f201e0eb4df9cd7da8 packages/troupe/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlIgp2ZXJzaW9uID0gIjAuNC4wIgpkZXNjcmlwdGlvbiA9ICJSdW4geW91ciBkZXZlbG9wbWVudCBwcm9jZXNzIHdpdGggYSB0ZWFtIG9mIGFnZW50cywgYXNraW5nIG9ubHkgd2hlbiBpdCBuZWVkcyB5b3UuIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjEyLDwzLjE2IgpkZXBlbmRlbmNpZXMgPSBbCiAgICAiZXZlbnRzb3VyY2luZz49OS41LjYsPDkuNiIsCiAgICAjIENoZWNrcyBhbiBhY3RvcidzIG9wdGlvbnMgYWdhaW5zdCBpdHMgcnVubmVyJ3MgcHVibGlzaGVkIG9wdGlvbnMgc2NoZW1hLCB3aGljaCBjb3JlIGNhbid0IGdlbmVyYXRlIHR5cGVzIGZvcgogICAgIyAoY29uZmlnLW1vZGVsIGRlc2lnbiBENikuCiAgICAianNvbnNjaGVtYT49NC4yNiw8NSIsCiAgICAjIENvbmZpZydzIHR5cGVzLCBnZW5lcmF0ZWQgZnJvbSBwcm90b2NvbC9zY2hlbWFzL2NvbmZpZy8gKGNvbmZpZy1tb2RlbCBkZXNpZ24gRDExKS4KICAgICJweWRhbnRpYz49Mi4xNC4zLDwzIiwKICAgICMgV3JpdGVzIGNvbmZpZyBmaWxlcy4gUGlubmVkIHRvIGEgbWlub3IgdmVyc2lvbjogYW4gdXBncmFkZSB0aGF0IHJlbmRlcnMgZGlmZmVyZW50bHkgY2hhbmdlcyBmaWxlcycgaGFzaGVzCiAgICAjIChjb25maWctbW9kZWwgZGVzaWduIEQ4KS4KICAgICJydWFtZWwueWFtbD49MC4xOS4xLDwwLjIwIiwKICAgICMgVGhlIHJ1bm5lciBjb250cmFjdCdzIHR5cGVzIGFuZCB0aGUgc3RyaWN0IG1lc3NhZ2UgYmFzZSwgZGVmaW5lZCBvbmNlIGZvciBjb3JlIGFuZCB0aGUgcGx1Z2lucyAoc3BlYzoKICAgICMgcGx1Z2luLXNkaykuIEJhcmUsIGxpa2UgYW4gYWRhcHRlcidzIGRlcGVuZGVuY3kgb24gdHJvdXBlOiB0aGUgYnVuZGxlIHBpbnMgaXQgKHJ1bm5lci1zZGsgZGVzaWduIEQxMikuCiAgICAidHJvdXBlLXBsdWdpbi1zZGsiLApdCgpbcHJvamVjdC51cmxzXQpIb21lcGFnZSA9ICJodHRwczovL3Ryb3VwZS5ydW4iClJlcG9zaXRvcnkgPSAiaHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlIgoKW3Byb2plY3Quc2NyaXB0c10KdHJvdXBlID0gInRyb3VwZS5jbGk6bWFpbiIKCltidWlsZC1zeXN0ZW1dCnJlcXVpcmVzID0gWyJ1dl9idWlsZD49MC4xMy44LDwwLjE0Il0KYnVpbGQtYmFja2VuZCA9ICJ1dl9idWlsZCIK"
+ },
+ "GIT show troupe 13fc4fd6d94b9c4db3a9d2f201e0eb4df9cd7da8 uv.lock": {
+  "__base64__": "dmVyc2lvbiA9IDEKCltbcGFja2FnZV1dCm5hbWUgPSAicHlkYW50aWMiCnZlcnNpb24gPSAiMi4xNC4zIgo="
+ },
+ "GIT show troupe 5ea718d79885724878eedd4e2fc08fc99ed75039 packages/troupe/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlIgp2ZXJzaW9uID0gIjAuNC4wIgpkZXNjcmlwdGlvbiA9ICJSdW4geW91ciBkZXZlbG9wbWVudCBwcm9jZXNzIHdpdGggYSB0ZWFtIG9mIGFnZW50cywgYXNraW5nIG9ubHkgd2hlbiBpdCBuZWVkcyB5b3UuIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjEyLDwzLjE2IgpkZXBlbmRlbmNpZXMgPSBbCiAgICAiZXZlbnRzb3VyY2luZz49OS41LjYsPDkuNiIsCiAgICAjIENoZWNrcyBhbiBhY3RvcidzIG9wdGlvbnMgYWdhaW5zdCBpdHMgcnVubmVyJ3MgcHVibGlzaGVkIG9wdGlvbnMgc2NoZW1hLCB3aGljaCBjb3JlIGNhbid0IGdlbmVyYXRlIHR5cGVzIGZvcgogICAgIyAoY29uZmlnLW1vZGVsIGRlc2lnbiBENikuCiAgICAianNvbnNjaGVtYT49NC4yNiw8NSIsCiAgICAjIENvbmZpZydzIHR5cGVzLCBnZW5lcmF0ZWQgZnJvbSBwcm90b2NvbC9zY2hlbWFzL2NvbmZpZy8gKGNvbmZpZy1tb2RlbCBkZXNpZ24gRDExKS4KICAgICJweWRhbnRpYz49Mi4xNC40LDwzIiwKICAgICMgV3JpdGVzIGNvbmZpZyBmaWxlcy4gUGlubmVkIHRvIGEgbWlub3IgdmVyc2lvbjogYW4gdXBncmFkZSB0aGF0IHJlbmRlcnMgZGlmZmVyZW50bHkgY2hhbmdlcyBmaWxlcycgaGFzaGVzCiAgICAjIChjb25maWctbW9kZWwgZGVzaWduIEQ4KS4KICAgICJydWFtZWwueWFtbD49MC4xOS4xLDwwLjIwIiwKICAgICMgVGhlIHJ1bm5lciBjb250cmFjdCdzIHR5cGVzIGFuZCB0aGUgc3RyaWN0IG1lc3NhZ2UgYmFzZSwgZGVmaW5lZCBvbmNlIGZvciBjb3JlIGFuZCB0aGUgcGx1Z2lucyAoc3BlYzoKICAgICMgcGx1Z2luLXNkaykuIEJhcmUsIGxpa2UgYW4gYWRhcHRlcidzIGRlcGVuZGVuY3kgb24gdHJvdXBlOiB0aGUgYnVuZGxlIHBpbnMgaXQgKHJ1bm5lci1zZGsgZGVzaWduIEQxMikuCiAgICAidHJvdXBlLXBsdWdpbi1zZGsiLApdCgpbcHJvamVjdC51cmxzXQpIb21lcGFnZSA9ICJodHRwczovL3Ryb3VwZS5ydW4iClJlcG9zaXRvcnkgPSAiaHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlIgoKW3Byb2plY3Quc2NyaXB0c10KdHJvdXBlID0gInRyb3VwZS5jbGk6bWFpbiIKCltidWlsZC1zeXN0ZW1dCnJlcXVpcmVzID0gWyJ1dl9idWlsZD49MC4xMy44LDwwLjE0Il0KYnVpbGQtYmFja2VuZCA9ICJ1dl9idWlsZCIK"
+ },
+ "GIT show troupe 5ea718d79885724878eedd4e2fc08fc99ed75039 uv.lock": {
+  "__base64__": "dmVyc2lvbiA9IDEKCltbcGFja2FnZV1dCm5hbWUgPSAicHlkYW50aWMiCnZlcnNpb24gPSAiMi4xNC40Igo="
+ },
+ "GRAPHQL {\"after\": null, \"name\": \"troupe\", \"number\": 579, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "Bot",
+     "databaseId": 49699333,
+     "login": "dependabot"
+    },
+    "baseRefName": "main",
+    "body": "Bumps [pydantic](https://github.com/pydantic/pydantic) from 2.14.3 to 2.14.4.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/pydantic/pydantic/releases\">pydantic's releases</a>.</em></p>\n<blockquote>\n<h2>v2.14.4 2026-11-19</h2>\n<h2>v2.14.4 (2026-11-19)</h2>\n<h3>What's Changed</h3>\n<h4>Packaging</h4>\n<ul>\n<li>Bump jiter to v0.19.0 by <a href=\"https://github.com/Viicos\"><code>@\u200bViicos</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14247\">#14247</a>.\nThis addresses memory issues introduced by the previous jiter release.</li>\n</ul>\n<h4>Changes</h4>\n<ul>\n<li>Don't mark subclasses of <code>@deprecated</code> classes as deprecated in JSON Schema by <a href=\"https://github.com/Viicos\"><code>@\u200bViicos</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14325\">#14325</a></li>\n</ul>\n<h4>Performance</h4>\n<ul>\n<li>Cache UTC <code>TzInfo</code> instance by <a href=\"https://github.com/Viicos\"><code>@\u200bViicos</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14256\">#14256</a></li>\n<li>Skip schema deduplication for alternatives with a single schema by <a href=\"https://github.com/fredheir\"><code>@\u200bfredheir</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14274\">#14274</a></li>\n</ul>\n<h4>Fixes</h4>\n<ul>\n<li>Exclude <code>InitVar</code> fields from the serialization JSON schema by <a href=\"https://github.com/Alvi-Rahman\"><code>@\u200bAlvi-Rahman</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14223\">#14223</a></li>\n<li>Fix more issues about GC tracking in <code>pydantic-core</code> by <a href=\"https://github.com/Viicos\"><code>@\u200bViicos</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14253\">#14253</a></li>\n<li>Fix validation constraints leaking into the <code>Decimal</code> JSON Schema by <a href=\"https://github.com/aidxhxr\"><code>@\u200baidxhxr</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14254\">#14254</a></li>\n<li>Fix model signature when a field alias is the name used for extra kwargs by <a href=\"https://github.com/aidxhxr\"><code>@\u200baidxhxr</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14255\">#14255</a></li>\n<li>Fix display of <code>Callable</code> parameters in type representations by <a href=\"https://github.com/aidxhxr\"><code>@\u200baidxhxr</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14261\">#14261</a></li>\n<li>Respect validation-time <code>strict=True</code> for <code>complex</code> by <a href=\"https://github.com/Viicos\"><code>@\u200bViicos</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14293\">#14293</a></li>\n<li>Fill missing type alias arguments from type parameter defaults by <a href=\"https://github.com/Viicos\"><code>@\u200bViicos</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14324\">#14324</a></li>\n</ul>\n<h3>New Contributors</h3>\n<ul>\n<li><a href=\"https://github.com/Alvi-Rahman\"><code>@\u200bAlvi-Rahman</code></a> made their first contribution in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14223\">#14223</a></li>\n<li><a href=\"https://github.com/aidxhxr\"><code>@\u200baidxhxr</code></a> made their first contribution in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14254\">#14254</a></li>\n<li><a href=\"https://github.com/fredheir\"><code>@\u200bfredheir</code></a> made their first contribution in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14274\">#14274</a></li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/pydantic/pydantic/blob/main/HISTORY.md\">pydantic's changelog</a>.</em></p>\n<blockquote>\n<h2>v2.14.4 (2026-11-19)</h2>\n<p><a href=\"https://github.com/pydantic/pydantic/releases/tag/v2.14.4\">GitHub release</a></p>\n<h3>What's Changed</h3>\n<h4>Packaging</h4>\n<ul>\n<li>Bump jiter to v0.19.0 by <a href=\"https://github.com/Viicos\"><code>@\u200bViicos</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14247\">#14247</a>.\nThis addresses memory issues introduced by the previous jiter release.</li>\n</ul>\n<h4>Changes</h4>\n<ul>\n<li>Don't mark subclasses of <code>@deprecated</code> classes as deprecated in JSON Schema by <a href=\"https://github.com/Viicos\"><code>@\u200bViicos</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14325\">#14325</a></li>\n</ul>\n<h4>Performance</h4>\n<ul>\n<li>Cache UTC <code>TzInfo</code> instance by <a href=\"https://github.com/Viicos\"><code>@\u200bViicos</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14256\">#14256</a></li>\n<li>Skip schema deduplication for alternatives with a single schema by <a href=\"https://github.com/fredheir\"><code>@\u200bfredheir</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14274\">#14274</a></li>\n</ul>\n<h4>Fixes</h4>\n<ul>\n<li>Exclude <code>InitVar</code> fields from the serialization JSON schema by <a href=\"https://github.com/Alvi-Rahman\"><code>@\u200bAlvi-Rahman</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14223\">#14223</a></li>\n<li>Fix more issues about GC tracking in <code>pydantic-core</code> by <a href=\"https://github.com/Viicos\"><code>@\u200bViicos</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14253\">#14253</a></li>\n<li>Fix validation constraints leaking into the <code>Decimal</code> JSON Schema by <a href=\"https://github.com/aidxhxr\"><code>@\u200baidxhxr</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14254\">#14254</a></li>\n<li>Fix model signature when a field alias is the name used for extra kwargs by <a href=\"https://github.com/aidxhxr\"><code>@\u200baidxhxr</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14255\">#14255</a></li>\n<li>Fix display of <code>Callable</code> parameters in type representations by <a href=\"https://github.com/aidxhxr\"><code>@\u200baidxhxr</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14261\">#14261</a></li>\n<li>Respect validation-time <code>strict=True</code> for <code>complex</code> by <a href=\"https://github.com/Viicos\"><code>@\u200bViicos</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14293\">#14293</a></li>\n<li>Fill missing type alias arguments from type parameter defaults by <a href=\"https://github.com/Viicos\"><code>@\u200bViicos</code></a> in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14324\">#14324</a></li>\n</ul>\n<h3>New Contributors</h3>\n<ul>\n<li><a href=\"https://github.com/Alvi-Rahman\"><code>@\u200bAlvi-Rahman</code></a> made their first contribution in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14223\">#14223</a></li>\n<li><a href=\"https://github.com/aidxhxr\"><code>@\u200baidxhxr</code></a> made their first contribution in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14254\">#14254</a></li>\n<li><a href=\"https://github.com/fredheir\"><code>@\u200bfredheir</code></a> made their first contribution in <a href=\"https://redirect.github.com/pydantic/pydantic/pull/14274\">#14274</a></li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/pydantic/pydantic/commit/1642a816171707dd8c58da6fff8061a59348402c\"><code>1642a81</code></a> Prepare release v2.14.4</li>\n<li><a href=\"https://github.com/pydantic/pydantic/commit/09d8ad4e221152853c30c56bc554e4f7d8dfb1f3\"><code>09d8ad4</code></a> Fix DNS issue in CI</li>\n<li><a href=\"https://github.com/pydantic/pydantic/commit/012c3722f7abbe5dd8103a0dca7dbbd86b7a71ae\"><code>012c372</code></a> Don't mark subclasses of <code>@deprecated</code> classes as deprecated in JSON Schema</li>\n<li><a href=\"https://github.com/pydantic/pydantic/commit/9c64ee500c799e4df66b8e27450d1b4f18c64ebe\"><code>9c64ee5</code></a> Correct docs citing <code>model_dump_json()</code> for <code>ref_template</code> and <code>by_alias</code></li>\n<li><a href=\"https://github.com/pydantic/pydantic/commit/000da9c5f1fc525ea472a8fbc6085fc1ef7bb05e\"><code>000da9c</code></a> Fill missing type alias arguments from type parameter defaults</li>\n<li><a href=\"https://github.com/pydantic/pydantic/commit/b7137ddb49d38fd0e33e42268e8db1bf72671b96\"><code>b7137dd</code></a> Skip schema deduplication for alternatives with a single schema</li>\n<li><a href=\"https://github.com/pydantic/pydantic/commit/efd1e473abb59e74bb1f6bf50014d1caf7396899\"><code>efd1e47</code></a> Fix the documented JSON Schema for <code>Json</code></li>\n<li><a href=\"https://github.com/pydantic/pydantic/commit/e5cb930327d79d47cbb3cb237694fdea935a3499\"><code>e5cb930</code></a> Use <code>prefixItems</code> in the documented JSON Schema for <code>Tuple[str, int]</code></li>\n<li><a href=\"https://github.com/pydantic/pydantic/commit/16dccf0188761d9cc7fe18b8665d357fae2d3546\"><code>16dccf0</code></a> Fix the documented JSON Schema for <code>Decimal</code></li>\n<li><a href=\"https://github.com/pydantic/pydantic/commit/622b4597c962806eb4da4002df950613372325f3\"><code>622b459</code></a> Add the <code>password</code> format to the documented JSON Schema for secret types</li>\n<li>Additional commits viewable in <a href=\"https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=pydantic&package-manager=uv&previous-version=2.14.3&new-version=2.14.4)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\n\n\n</details>\n\nCloses #584",
+    "changedFiles": 2,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 584,
+       "repository": {
+        "nameWithOwner": "troupe-run/troupe"
+       }
+      }
+     ]
+    },
+    "headRefName": "dependabot/uv/pydantic-2.14.4",
+    "headRefOid": "5ea718d79885724878eedd4e2fc08fc99ed75039",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/troupe"
+    },
+    "id": "PR_kwDOVEZa3s8AAAABSzVaeg",
+    "isDraft": false,
+    "labels": {
+     "nodes": [
+      {
+       "name": "dependencies"
+      },
+      {
+       "name": "python:uv"
+      }
+     ]
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "MERGEABLE",
+    "number": 579,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "OPEN",
+    "title": "chore(deps): Bump pydantic from 2.14.3 to 2.14.4"
+   }
+  }
+ }
+}
