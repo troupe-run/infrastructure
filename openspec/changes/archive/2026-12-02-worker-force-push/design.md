@@ -13,18 +13,21 @@ release-please's and Dependabot's branches to their Apps with `creation`/`update
 no rule. This GraphQL query, run 2026-12-01, returned everything the rule needs in one read:
 
 ```graphql
-repository(owner, name) {
+repository(owner: $owner, name: $name) {
   defaultBranchRef { name }
   ref(qualifiedName: "refs/heads/<branch>") {
     target { oid }
     branchProtectionRule { pattern }
-    rules(first: 20) { nodes { type } }
+    rules(first: 1) { totalCount }
   }
-  pullRequests(headRefName: "<branch>", states: OPEN, first: 10) {
+  pullRequests(headRefName: "<branch>", states: OPEN, first: 20) {
     nodes { number headRepository { nameWithOwner } }
   }
 }
 ```
+
+That's `PUSH_TARGET_QUERY` in `scripts/guard.py`. The probe on 2026-12-01 listed the rules' `type`s, and the guard asks
+only for their count, since any rule makes the branch protected.
 
 troupe's `python-current-minus-one` came back with no rules, no protection rule and one open pull request from
 `troupe-run/troupe`. infrastructure's `main` came back with six rules, and a Dependabot branch with `UPDATE` and
