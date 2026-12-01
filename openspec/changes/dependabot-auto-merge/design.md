@@ -131,8 +131,9 @@ answers from them). The clone and complexity code moves, unchanged, to `scripts/
 
 ### D7. Protected, on the Dependabot path
 
-`protected` runs unchanged except that a manifest D5 proved version-only isn't a hit. Every other protected path
-(`.github/**`, delivered files, `scripts/**` in infrastructure, a deleted component) still is. In practice D5 already
+`protected` runs unchanged except that a manifest D5 proved version-only isn't a hit for the protected entries that
+are themselves manifest names (the root `pyproject.toml` and `package.json`). Any other entry that matches it
+(`.github/**`, `scripts/**` in infrastructure), a delivered file and a deleted component still are (#448's review). In practice D5 already
 refuses anything that isn't a manifest or lockfile, so this condition only matters for the root manifests.
 
 ### D8. `auto-merge.toml`'s `[dependabot]` table

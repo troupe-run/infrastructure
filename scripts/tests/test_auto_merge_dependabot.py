@@ -470,6 +470,19 @@ def test_a_manifest_that_isnt_modified_is_refused() -> None:
     refused(recorded, "dependency versions only", "it's added, not modified")
 
 
+@pytest.mark.parametrize("path", ["scripts/tool/pyproject.toml", ".github/x/pyproject.toml"])
+def test_a_version_only_manifest_under_another_protected_entry_stays_protected(path: str) -> None:
+    """Only the root-manifest entries are lifted: `scripts/**` and `.github/**` still protect."""
+    recorded = Recorded("infrastructure-440")
+    files = recorded.tape[recorded._key("GET", "/pulls/440/files")]
+    manifest = next(f for f in files if f["filename"] == "pyproject.toml")
+    manifest["filename"] = path
+    for revision in (recorded.base, recorded.head):
+        recorded.set_file(revision, path, recorded.file(revision, "pyproject.toml"))
+    assert recorded.check("dependency versions only").ok
+    refused(recorded, "protected", re.escape(f"changes {path}"))
+
+
 def test_a_person_changing_only_a_version_in_the_root_manifest_is_protected() -> None:
     recorded = Recorded("infrastructure-440")
     recorded.pull["author"] = {"__typename": "User", "login": "martin-at-hpsgd"}
