@@ -53,5 +53,8 @@
       'import sys; print(sys.version)'` prints 3.14, and a commit's hooks pass.
 - [x] 6.3 The PR's CI: every guard-tests leg (3.14, 3.15; 3.14 on Linux) and Claude's review's jobs run green with
       the uv shells, and the PR plan shows only the expected deliveries. Verify: the run's links in the PR.
+      Done on 7f48f77: CI (check and all five guard legs) https://github.com/troupe-run/infrastructure/actions/runs/46815518895,
+      Claude's review https://github.com/troupe-run/infrastructure/actions/runs/46815518921, and the plan (0 to add,
+      21 to change, 0 to destroy: the 21 guard file deliveries) https://github.com/troupe-run/infrastructure/actions/runs/46815518985.
 - [x] 6.4 Report the follow-ups to the orchestrator: troupe's `ci.yml`, `release.yml`, `release-install-check.yml`
       and agreement check (design D7); website's `ci.yml` and `dependency-report.yml`.

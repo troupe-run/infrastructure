@@ -2,9 +2,11 @@
 
 Usage (in .github/workflows/tofu.yml):
     # GH_TOKEN: any token that can read the org's projects
-    uv run --no-project scripts/board_options.py plan --ci --out board-plan.json --summary board.md
+    uv run --no-config --no-project --python 3.14 scripts/board_options.py \
+        plan --ci --out board-plan.json --summary board.md
     # GH_TOKEN: the troupe-run-board App's, with Projects: write
-    uv run --no-project scripts/board_options.py apply --board-plan board-plan.json
+    uv run --no-config --no-project --python 3.14 scripts/board_options.py \
+        apply --board-plan board-plan.json
 
 Spec: labels ("An approved apply gives the board's options their labels' descriptions", "The board's
 options are never sent without their identity"); design: board-capability-descriptions.

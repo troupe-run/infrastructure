@@ -2,7 +2,8 @@
 
 Usage (in .github/workflows/tofu.yml):
     tofu show -json main.tfplan > plan.json
-    uv run --no-project scripts/plan_checks.py --plan-json plan.json --summary checks.md
+    uv run --no-config --no-project --python 3.14 scripts/plan_checks.py \
+        --plan-json plan.json --summary checks.md
 
 Spec: dns ("A record added outside OpenTofu is reported", "An inactive zone is reported");
 design: manage-dns-as-code D5. A failing check block is only a warning, so it never stops a plan,

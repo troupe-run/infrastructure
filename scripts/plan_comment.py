@@ -1,7 +1,8 @@
 """Show a plan within a size limit: whole when it fits, otherwise cut on purpose, never silently.
 
 Usage (in .github/workflows/tofu.yml):
-    uv run --no-project scripts/plan_comment.py --target comment --head head.md \
+    uv run --no-config --no-project --python 3.14 scripts/plan_comment.py \
+        --target comment --head head.md \
         --plan plan.txt --plan-url "$PLAN_URL" --out comment.md
 
 Spec: ci-apply ("A plan too long to show is cut on purpose, never silently"); design:

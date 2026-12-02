@@ -1,7 +1,8 @@
 """Commit the state to a branch through GitHub's contents API, after a CI apply.
 
 Usage (in .github/workflows/tofu.yml, with the App's token in GH_TOKEN):
-    uv run --no-project scripts/commit_state.py --repo troupe-run/infrastructure --branch main \
+    uv run --no-config --no-project --python 3.14 scripts/commit_state.py \
+        --repo troupe-run/infrastructure --branch main \
         --path tofu/terraform.tfstate --planned <sha> --run-url <url>
 
 Spec: ci-apply ("The new state reaches main after every apply"); design D1 of fix-state-commit.
