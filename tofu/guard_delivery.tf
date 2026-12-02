@@ -31,6 +31,11 @@ locals {
     # Starts infrastructure's dependabot-issues when Dependabot acts there (spec:
     # dependency-updates; dependabot-issues-on-events design D2).
     ".github/workflows/dependabot-dispatch.yml",
+    # Re-runs a run whose only failures are jobs GitHub couldn't get a runner for, and the script
+    # that tells such a job from a failure, which aggregate checks call too (spec:
+    # runner-capacity; rerun-never-started-jobs design D7).
+    ".github/workflows/rerun-capacity.yml",
+    "scripts/runner_capacity.py",
   ])
 
   # Mutation testing of each ready pull request's changes, as a report that never blocks (spec:

@@ -39,6 +39,10 @@ DEPENDS_ON = (
     ".github/workflows/claude-review.yml",
     # The same, for the dispatcher that starts dependabot-issues (spec: dependency-updates).
     ".github/workflows/dependabot-dispatch.yml",
+    # The same, for the runner-capacity re-run and the script aggregates call (spec:
+    # runner-capacity).
+    ".github/workflows/rerun-capacity.yml",
+    "scripts/runner_capacity.py",
     # The merge gates' measures, delivered too and run in troupe's check on every OS (spec:
     # quality-gates), and the real tool output its tests read.
     "scripts/quality_gates.py",
@@ -89,6 +93,12 @@ def result_problem(legs: str, changes: str, guard: str) -> str | None:
         return (
             f"the legs were skipped, but `changes` was {changes or 'not run'} and answered "
             f"guard={guard or '(nothing)'}, so nothing said they weren't needed"
+        )
+    if legs == "cancelled":
+        return (
+            'the legs\' result is cancelled: a leg named above as "no runner (GitHub capacity)" '
+            "never got a runner and isn't a test failure (spec: runner-capacity); any other leg's "
+            "own check names what went wrong"
         )
     return f"the legs' result is {legs or '(none)'}; each leg's own check names what went wrong"
 

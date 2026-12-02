@@ -370,13 +370,40 @@ GATE_OUTPUTS = {"review": "${{ steps.gate.outputs.review }}"}
 GATE_TOKEN_INPUTS = {**TOKEN_INPUTS, "permission-pull-requests": "read"}
 # The required check that the review of the head completed (review-completed-check design D2 to
 # D5): after every other job, whatever became of them, on pull request events only, since GitHub
-# ignores a comment's run for a pull request (Probe results). No token, no secret, no checkout,
-# and outside every concurrency group, so a newer review can't cancel it.
+# ignores a comment's run for a pull request (Probe results). No secret, and outside every
+# concurrency group, so a newer review can't cancel it. Its token reads only (owner, 2026-12-02,
+# #454): its one checkout is the capacity script from the base, never the pull request's code,
+# and that step and the one running it continue on error, so neither can change the verdict
+# (rerun-never-started-jobs design D8).
 COMPLETED_NAME = "claude review completed"
 COMPLETED_NEEDS = ["gate", "plan", "review", "follow-1", "review-2", "follow-2", "review-3",
                    "resolve"]  # fmt: skip
 COMPLETED_IF = "always() && github.event_name == 'pull_request'"
 COMPLETED_STEP_NAME = "Did the review of this head complete?"
+COMPLETED_PERMISSIONS = {"actions": "read", "checks": "read", "contents": "read"}
+CAPACITY_IF = "contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')"
+CAPACITY_CHECKOUT_NAME = "Check out the capacity script from the base"
+CAPACITY_CHECKOUT = {
+    "if": CAPACITY_IF,
+    "continue-on-error": True,
+    "with": {
+        "ref": "${{ github.event.pull_request.base.sha }}",
+        "persist-credentials": False,
+        "sparse-checkout": "scripts/runner_capacity.py",
+        "sparse-checkout-cone-mode": False,
+    },
+}
+CAPACITY_STEP_NAME = "Which jobs never got a runner"
+CAPACITY_STEP = {
+    "if": CAPACITY_IF,
+    "continue-on-error": True,
+    "env": {"GH_TOKEN": "${{ github.token }}", "HEAD_BRANCH": "${{ github.head_ref }}"},
+}
+CAPACITY_COMMAND = (
+    "uv run --no-config --no-project --python 3.14 scripts/runner_capacity.py legs "
+    '--repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" '
+    '--attempt "$GITHUB_RUN_ATTEMPT" --event pull_request --head-branch "$HEAD_BRANCH"'
+)
 COMPLETED_STEP = {
     "shell": SHELL,
     "env": {
@@ -800,23 +827,52 @@ def completed_job_problems(job: dict[str, Any]) -> list[str]:
             f"completed runs when {job.get('if')!r}, not {COMPLETED_IF!r}: after a cancelled "
             "review too, and never for a comment's run or a merge group"
         )
-    found += job_problems("completed", job, permissions={})
+    found += job_problems("completed", job, permissions=COMPLETED_PERMISSIONS)
     steps = job.get("steps") or []
     shape = [label(step) for step in steps]
-    if shape != ["uv", RESULT_STEP_NAME, "upload", COMPLETED_STEP_NAME] or "uses" in steps[3]:
+    wanted = ["uv", RESULT_STEP_NAME, "upload", "checkout", CAPACITY_STEP_NAME, COMPLETED_STEP_NAME]
+    if shape != wanted or "uses" in steps[4] or "uses" in steps[5]:
         return [
             *found,
-            f"completed's steps are {shape}, not uv, the record, its upload and "
-            f"{COMPLETED_STEP_NAME!r}",
+            f"completed's steps are {shape}, not uv, the record, its upload, the capacity "
+            f"script's checkout, {CAPACITY_STEP_NAME!r} and {COMPLETED_STEP_NAME!r}",
         ]
-    uv, record, upload, check = steps
+    uv, record, upload, checkout, capacity, check = steps
     found += used_step_problems(uv, {}, "completed's uv")
+    found += capacity_problems(checkout, capacity)
     found += own_step_problems(record, RESULT_STEP, RESULT_SHA256, repr(RESULT_STEP_NAME))
     if upload.get("with") != RESULT_UPLOAD:
         found.append(f"the review result's upload is given {upload.get('with')!r}")
     if upload.get("continue-on-error") is not True:
         found.append("the review result's upload can fail the check: it needs continue-on-error")
     found += own_step_problems(check, COMPLETED_STEP, COMPLETED_SHA256, repr(COMPLETED_STEP_NAME))
+    return found
+
+
+def capacity_problems(checkout: dict[str, Any], capacity: dict[str, Any]) -> list[str]:
+    """The two capacity steps: the base's script only, read-only, and unable to change the verdict
+    (runner-capacity; owner, 2026-12-02, #454)."""
+    found = []
+    given = {key: checkout.get(key) for key in CAPACITY_CHECKOUT}
+    if given != CAPACITY_CHECKOUT or checkout.get("name") != CAPACITY_CHECKOUT_NAME:
+        found.append(
+            f"the capacity script's checkout is given {given!r}, not {CAPACITY_CHECKOUT!r}"
+        )
+    if not PINNED.match(str(checkout.get("uses"))):
+        found.append(
+            f"the capacity script's checkout uses {checkout.get('uses')!r}, not a full SHA"
+        )
+    if sorted(set(checkout) - {*CAPACITY_CHECKOUT, "name", "uses"}):
+        found.append(f"the capacity script's checkout also has {sorted(checkout)}")
+    given = {key: capacity.get(key) for key in CAPACITY_STEP}
+    if given != CAPACITY_STEP:
+        found.append(f"{CAPACITY_STEP_NAME!r} is given {given!r}, not {CAPACITY_STEP!r}")
+    if sorted(set(capacity) - {*CAPACITY_STEP, "name", "run"}):
+        found.append(f"{CAPACITY_STEP_NAME!r} also has {sorted(capacity)}")
+    if " ".join(str(capacity.get("run", "")).split()) != CAPACITY_COMMAND:
+        found.append(
+            f"{CAPACITY_STEP_NAME!r} runs {capacity.get('run')!r}, not {CAPACITY_COMMAND!r}"
+        )
     return found
 
 
@@ -981,7 +1037,15 @@ def completed_job(w: dict[str, Any]) -> dict[str, Any]:
 
 
 def completed(w: dict[str, Any]) -> dict[str, Any]:
+    return completed_job(w)["steps"][5]  # type: ignore[no-any-return]
+
+
+def capacity_checkout(w: dict[str, Any]) -> dict[str, Any]:
     return completed_job(w)["steps"][3]  # type: ignore[no-any-return]
+
+
+def capacity_step(w: dict[str, Any]) -> dict[str, Any]:
+    return completed_job(w)["steps"][4]  # type: ignore[no-any-return]
 
 
 def result_step(w: dict[str, Any]) -> dict[str, Any]:
@@ -1484,6 +1548,48 @@ CASES: list[tuple[Change, str]] = [
         lambda w: completed_job(w).update({"permissions": {"actions": "read"}}),
         "completed's GITHUB_TOKEN permissions",
     ),
+    (
+        lambda w: completed_job(w)["permissions"].update({"actions": "write"}),
+        "completed's GITHUB_TOKEN permissions",
+    ),
+    (
+        lambda w: completed_job(w)["permissions"].update({"pull-requests": "read"}),
+        "completed's GITHUB_TOKEN permissions",
+    ),
+    # The capacity steps: the base's script only, and unable to change the verdict (#454).
+    (
+        lambda w: capacity_checkout(w)["with"].update(
+            {"ref": "${{ github.event.pull_request.head.sha }}"}
+        ),
+        "the capacity script's checkout is given",
+    ),
+    (lambda w: capacity_checkout(w)["with"].pop("ref"), "the capacity script's checkout is given"),
+    (
+        lambda w: capacity_checkout(w)["with"].update({"sparse-checkout": "scripts/"}),
+        "the capacity script's checkout is given",
+    ),
+    (
+        lambda w: capacity_checkout(w)["with"].update({"persist-credentials": True}),
+        "the capacity script's checkout is given",
+    ),
+    (
+        lambda w: capacity_checkout(w).pop("continue-on-error"),
+        "the capacity script's checkout is given",
+    ),
+    (lambda w: capacity_checkout(w).update({"uses": "actions/checkout@v7"}), "not a full SHA"),
+    (lambda w: capacity_step(w).pop("continue-on-error"), f"{CAPACITY_STEP_NAME!r} is given"),
+    (lambda w: capacity_step(w).update({"if": "always()"}), f"{CAPACITY_STEP_NAME!r} is given"),
+    (
+        lambda w: capacity_step(w)["env"].update(
+            {"TOKEN": "${{ secrets.REVIEW_APP_PRIVATE_KEY }}"}
+        ),
+        f"{CAPACITY_STEP_NAME!r} is given",
+    ),
+    (
+        lambda w: capacity_step(w).update({"run": "python3 scripts/other.py"}),
+        f"{CAPACITY_STEP_NAME!r} runs",
+    ),
+    (lambda w: capacity_step(w).update({"id": "capacity"}), f"{CAPACITY_STEP_NAME!r} also has"),
     (lambda w: completed_job(w).pop("permissions"), "completed's GITHUB_TOKEN permissions"),
     (
         lambda w: completed_job(w).update({"concurrency": copy.deepcopy(job(w)["concurrency"])}),

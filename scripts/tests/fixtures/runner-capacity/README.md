@@ -1,0 +1,36 @@
+# runner-capacity fixtures
+
+These payloads were read from GitHub's API on 2026-12-02 (rerun-never-started-jobs, task 1.1), for
+`scripts/tests/test_runner_capacity.py`. Each one is cut down to the fields `scripts/runner_capacity.py` reads. A test
+that needs another value (a later attempt, another event, a real failure) changes that one field, so every shape is
+GitHub's own.
+
+Each run was read with:
+
+```
+gh api repos/troupe-run/<repo>/actions/runs/<id> \
+  --jq '{id,name,event,status,conclusion,run_attempt,run_number,workflow_id,head_branch,html_url}'
+```
+
+Its first attempt's jobs were read with:
+
+```
+gh api "repos/troupe-run/<repo>/actions/runs/<id>/attempts/1/jobs?per_page=100" \
+  --jq '{total_count,jobs:[.jobs[]|{id,name,status,conclusion,runner_id,runner_name,labels,steps:[(.steps // [])[]|{name,conclusion}]}]}'
+```
+
+Each `<repo>-annotations-<job id>.json` file was read with:
+
+```
+gh api repos/troupe-run/<repo>/check-runs/<job id>/annotations --jq '[.[]|{annotation_level,message}]'
+```
+
+| Run | What it shows |
+|---|---|
+| `infrastructure-46762302993` | infra#453's merge-queue run. `guard tests (macos-latest, Python 3.13)` never got a runner (job 143053795588: "not acquired by Runner"), and `guard tests` failed for it (143062860489) |
+| `troupe-46865431013` | troupe#608's merge-queue run (`gh-readonly-queue/main/pr-608-…`). `check (macos-latest, Python 3.14)` never got a runner (143405431483), and `check` failed for it (143426897481) |
+| `infrastructure-44533777339` | a pull request run superseded by a newer push. Its macOS legs were cancelled with no runner, but carry "Canceling since a higher priority waiting request" (135593999561 and others). The Windows legs were cancelled after getting a runner |
+| `troupe-45962557872` | a push to main cancelled before its matrix expanded. `check (${{ matrix.os }}, …)` has no runner, no steps and no annotations (140383576014). `what does it need?` was cancelled by a newer run (140383557152) |
+
+The annotation of the job that never started reads, in full: "The job was not acquired by Runner of type hosted even
+after multiple attempts".
