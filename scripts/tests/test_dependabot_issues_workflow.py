@@ -121,7 +121,7 @@ def url_pattern(job: dict[str, Any]) -> str | None:
 TRIGGERS = {"workflow_run", "schedule", "workflow_dispatch"}
 DEPENDABOT_RUNS = {"workflows": ["Dependabot Updates"], "types": ["completed"]}
 DAILY = re.compile(r"\d{1,2} \d{1,2} \* \* \*")
-COMMAND = "uv run --no-project scripts/dependabot_issues.py"
+COMMAND = "uv run --no-config --no-project --python 3.14 scripts/dependabot_issues.py"
 
 
 def problems(w: dict[str, Any], declared: list[dict[str, Any]] | None = None) -> list[str]:

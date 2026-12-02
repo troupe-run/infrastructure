@@ -754,7 +754,7 @@ def repositories(text: str) -> list[str]:
     """The repositories with Dependabot ecosystems, in the labels file's order."""
     try:
         declared = json.loads(text)["repositories"]
-    except (json.JSONDecodeError, KeyError, TypeError):
+    except json.JSONDecodeError, KeyError, TypeError:
         raise StartError("tofu/labels/dependabot.json has no repositories object") from None
     if not isinstance(declared, dict):
         raise StartError("tofu/labels/dependabot.json's repositories isn't an object")
@@ -765,7 +765,7 @@ def release_in_progress(text: str) -> str:
     """The open declared milestone with the lowest version (design D5)."""
     try:
         declared = json.loads(text)["milestones"]
-    except (json.JSONDecodeError, KeyError, TypeError):
+    except json.JSONDecodeError, KeyError, TypeError:
         raise StartError("tofu/milestones.json has no milestones array") from None
     if not isinstance(declared, list):
         raise StartError("tofu/milestones.json's milestones isn't an array")

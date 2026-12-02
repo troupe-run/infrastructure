@@ -57,9 +57,8 @@ pair.
 ### D3: Inline Python uses uv as its shell
 
 GitHub accepts any command as a step's `shell` if it contains `{0}`, the path of the step's script. The 15 inline
-steps in `claude-review.yml` become `shell: uv run --no-project --python 3.14 python {0}`, and each of the five jobs
-that has one (`gate`, `plan`, `review`, `resolve`, `completed`, and the follow-up job at line ~1156) sets up uv
-before its first such step. The steps use only the standard library, so `--no-project` needs no install. setup-uv
+steps in `claude-review.yml` become `shell: uv run --no-config --no-project --python 3.14 python {0}`, and each job
+that has one (`gate`, `plan`, the session and follow-up jobs, `resolve`, `completed`) sets up uv as its first step. The steps use only the standard library, so `--no-project` needs no install. setup-uv
 adds a few seconds a job; uv downloads 3.14 if the runner's tool cache lacks it, which the cache step of setup-uv
 keeps quick.
 
@@ -68,8 +67,19 @@ A step that ran `python3 scripts/x.py` in a job without uv (`ci.yml`'s `changes`
 jobs) gets a setup-uv step first, without `python-version`, since the step names its own.
 
 `run_contained` (the mutation runs' containment) restores the step's exported environment inside, so
-`run_contained uv run --no-project --python 3.14 python scripts/mutation_pr.py ...` finds uv on `PATH` as the
+`run_contained uv run --no-config --no-project --python 3.14 scripts/mutation_pr.py ...` finds uv on `PATH` as the
 `python3` call did.
+
+### D3a: A workflow's uv reads nothing from the checkout
+
+`python3 {0}` read nothing from the working directory. uv does: `--no-project` skips `pyproject.toml` and
+`.python-version`, but uv still discovers a `uv.toml` in the working directory and its parents, where a pull request
+could set `python-install-mirror`, an index or `python-preference` for steps that hold the review App's tokens (the
+`resolve` job's can write contents). So every `uv run --no-project` in a workflow also passes `--no-config`, and
+`scripts/python_pin.py` requires it there. In `claude-review.yml` uv is set up before anything is checked out, so
+setup-uv's own reading of a `pyproject.toml` or `uv.toml` (for a `required-version`) finds nothing from the pull
+request. The hooks keep reading uv's configuration: they run on the contributor's machine, whose uv settings (a
+mirror behind a firewall, say) are theirs (found by Claude's review of ece7994).
 
 ### D4: The hooks pin too, and fail rather than fall back
 
@@ -88,7 +98,7 @@ and what it needs. It checks:
 1. `requires-python` is `>=3.X` (any other form is a problem, not a guess); ruff's `target-version` is `py3X`;
    mypy's `python_version` is `3.X`.
 2. In every workflow, hook and `.claude/settings.json`: each `--python <v>` names `3.X`, and each
-   `uv run ... --no-project` names `--python`.
+   `uv run ... --no-project` names `--python`; in a workflow, it names `--no-config` too (D3a).
 3. No workflow line runs bare `python3` (as a command or a `shell:`), so nothing runs the runner's interpreter.
 4. `ci.yml`'s guard-tests matrix is exactly two versions, `3.X` and `3.(X+1)` (troupe's "current − 1" window), and
    every setup-uv `python-version` literal in a workflow is one of them (a `${{ matrix.python }}` expression is the
@@ -126,5 +136,9 @@ fail between the two merges.
 
 ## Migration Plan
 
-One pull request here; the owner approves its plan and the apply delivers the files. Then troupe's and website's
-follow-ups (proposal, Impact) land in any order, since nothing here depends on them.
+One pull request here; the owner approves its plan and the apply delivers the files. **The apply waits for
+troupe#602's first part to be on troupe's `main`**: with the py314 target, `ruff format` here rewrites
+`except (A, B):` as `except A, B:` (PEP 758, 3.14 only) in delivered files such as `guard.py` and
+`mutation_state.py`, and troupe still lints the delivered files with a per-file `py312` target, so the delivery would
+turn troupe's `main` red. troupe#602 first stops linting the delivered files under that target (they're linted at their
+source, here). The rest of troupe's and website's follow-ups (proposal, Impact) land in any order.

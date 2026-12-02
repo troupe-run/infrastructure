@@ -42,12 +42,13 @@ that closes the issue. Specs live in `openspec/specs/`.
 | `.github/workflows/mutation-pr.yml`, `scripts/mutation_pr.py`, `scripts/mutation_run.py`, `scripts/mutation_report.py`, `scripts/mutation_settings.py`, `scripts/mutation_children.py`, `scripts/mutation.json` | The pull request report: on each ready pull request, the changed functions or lines are mutated, and one comment lists the survivors on changed lines with the runtime. It's a report, not a gate. Delivered with the guard's files, only to the repositories `mutation.json` lists. `mutation.json` holds every setting both runs judge by, and its `repositories` is the one list of repositories that get coverage and mutation testing (#332) |
 | `.github/workflows/auto-merge.yml`, `scripts/auto_merge.py`, `scripts/auto_merge_github.py`, `auto-merge.toml`, `tofu/auto_merge.tf` | Auto-merge (spec: auto-merge, merge-credentials; #319, #320): on `main` only, every 15 minutes and whenever a pull request's checks or labels change in any of the three repositories, it judges each open pull request against the safe-PR rule and, as that repository's `AUTO_MERGE` variable says, queues it as the `troupe-run-merge` App (`on`, as it is in all three since #320), comments that it would have (`dry-run`), or does nothing (`off`). It never runs a pull request's code. `auto-merge.toml` holds the protected list and the limits. `tofu/auto_merge.tf` declares the main-only `auto-merge` environment that holds the App's key, and each repository's switch. The App is set up by hand ([oob/README.md](oob/README.md#the-merge-app-set-up-by-hand)). See "Auto-merge" in [docs/development-workflow.md](docs/development-workflow.md#auto-merge) |
 | `tofu/test_quality.tf` | What the weekly mutation run needs to file its issues: the `mutation-issues` environment on infrastructure, limited to `main`, and the `troupe-run-test-quality` App's client ID. The App and its key are set up by hand ([oob/README.md](oob/README.md#the-test-quality-app-set-up-by-hand)) |
-| `scripts/` | `tofu.py` (the only way to run `tofu`), `oob.py` (drift checks), `plan_checks.py` (a plan's failed check blocks as warnings on the run), `milestone_review.py` (the open issues with no milestone, on a plan that closes a milestone), `plan_secrets.py` (fails a plan job if any rendering of the plan holds a key), `check.py` (the repo's check), `check-paths.toml` (what a change to each path needs from the check), `guard.py` |
+| `scripts/` | `tofu.py` (the only way to run `tofu`), `oob.py` (drift checks), `plan_checks.py` (a plan's failed check blocks as warnings on the run), `milestone_review.py` (the open issues with no milestone, on a plan that closes a milestone), `plan_secrets.py` (fails a plan job if any rendering of the plan holds a key), `check.py` (the repo's check), `python_pin.py` (every place a script runs names the supported Python; spec: python-pin), `check-paths.toml` (what a change to each path needs from the check), `guard.py` |
 
 ## Setup
 
 You need:
-- [uv](https://docs.astral.sh/uv/);
+- [uv](https://docs.astral.sh/uv/), which fetches the Python the scripts and hooks run on (the lower bound of
+  `requires-python` in `pyproject.toml`; spec: python-pin) when it's missing;
 - OpenTofu 1.8 or later (`brew install opentofu`);
 - optionally, TFLint at the version `.tflint.hcl` names (`go install github.com/terraform-linters/tflint@<version>`; the
   check's skip notice prints the exact command).
@@ -249,7 +250,7 @@ Every other managed repository has a ruleset named "protect main" on its default
 - **A pull request merges only when its required checks pass.** Each repository's checks are listed in
   `tofu/required-checks.json`, as GitHub names them (`guard (workflow rules)`, not the workflow's job id `guard`), each
   pinned to the App that posts it, so a status of the same name posted by anything else doesn't count. A skipped job
-  counts as passed. Here, the guard's eleven OS and Python legs report through one `guard tests` job, and in troupe its
+  counts as passed. Here, the guard's five OS and Python legs report through one `guard tests` job, and in troupe its
   twelve legs report through one `check` job: they run only when a pull request changes what they test, and a skipped
   matrix job reports under its unexpanded name, which no required check could match. A test checks this repository's list against its workflows; when you rename a job or
   change a matrix in troupe or the website, change the list here too, or their pull requests wait for a check that

@@ -225,7 +225,7 @@ def test_the_repositorys_baselines_are_kept_before_the_run_whatever_it_exits() -
     the baselines too: copied before the run, or a below-baseline issue is closed (#380)."""
     script = weekly_step("Mutate")["run"]
     assert script.index('cp quality-gates.toml "../out/quality-gates-$REPOSITORY.toml"') < (
-        script.index("run_contained python3")
+        script.index("run_contained uv run --no-config --no-project")
     )
 
 
@@ -462,11 +462,13 @@ def test_the_weekly_run_keeps_its_readings_with_its_report_whatever_the_outcome(
 
 RUNS = {
     (WEEKLY, "Mutate"): (
-        'python3 ../infra/scripts/mutation_run.py "${args[@]}"',
+        "uv run --no-config --no-project --python 3.14 ../infra/scripts/mutation_run.py "
+        '"${args[@]}"',
         'uv run --no-sync python ../infra/scripts/mutation_run.py "${args[@]}"',
     ),
     (PR, "Mutate what changed"): (
-        'python3 scripts/mutation_pr.py run "$BASE" "$HEAD" out/pr-report.json',
+        'uv run --no-config --no-project --python 3.14 scripts/mutation_pr.py run "$BASE" "$HEAD" '
+        "out/pr-report.json",
         'uv run --no-sync python scripts/mutation_pr.py run "$BASE" "$HEAD" out/pr-report.json',
     ),
 }
@@ -954,9 +956,20 @@ def fake_gh(tmp_path: Path, script: str) -> dict[str, str]:
     gh = bin_dir / "gh"
     gh.write_text("#!/bin/sh\n" + script, encoding="utf-8")
     gh.chmod(0o755)
-    # This interpreter's directory before the system's, so python3 is 3.12+ as on the runner.
-    python = Path(sys.executable).parent
-    return {"PATH": f"{bin_dir}:{python}:/usr/bin:/bin:/opt/homebrew/bin", "HOME": str(tmp_path)}
+    # The steps run their scripts with uv on the supported Python (spec: python-pin), so uv's
+    # directory is on the PATH, and uv keeps using the real cache and Pythons: HOME here is a
+    # scratch directory, where uv would otherwise fetch the supported Python again.
+    uv = shutil.which("uv")
+    assert uv is not None, "uv isn't on the PATH: these steps run their scripts with it"
+    dirs = {
+        name: subprocess.run([uv, *args], capture_output=True, text=True, check=True).stdout.strip()
+        for name, args in (
+            ("UV_CACHE_DIR", ["cache", "dir"]),
+            ("UV_PYTHON_INSTALL_DIR", ["python", "dir"]),
+        )
+    }
+    path = f"{bin_dir}:{Path(uv).parent}:/usr/bin:/bin:/opt/homebrew/bin"
+    return {"PATH": path, "HOME": str(tmp_path), **dirs}
 
 
 def test_a_previous_run_that_skipped_the_repository_calls_nothing_new_and_doesnt_fail(

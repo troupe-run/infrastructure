@@ -316,7 +316,8 @@ and its out-of-band declarations (`oob`).
 **CI gets the same answer from the same code.** A workflow pipes the changed paths into `check-scope`:
 
 ```bash
-git diff --name-only --no-renames "$BASE...$HEAD" | uv run --no-project scripts/guard.py check-scope >> "$GITHUB_OUTPUT"
+git diff --name-only --no-renames "$BASE...$HEAD" \
+  | uv run --no-config --no-project --python 3.14 scripts/guard.py check-scope >> "$GITHUB_OUTPUT"
 ```
 
 It prints two lines:
@@ -572,6 +573,24 @@ The CLI runs on the Node of the repository's `.nvmrc`, where it has one. That ke
 place. Where there's no `.nvmrc`, the workflow writes its own pin (`NODE_VERSION`) to one in the run's checkout, and
 never commits it. No step names a Node version as an input, because website's test refuses any workflow that does
 (troupe-run/website#4, #155). `scripts/tests/test_guard_workflow.py` holds `guard.yml` to that rule.
+
+### The guard's Python version
+
+Every script here, and every script and inline step delivered from here, runs on one Python: the supported Python,
+the lower bound of this repository's `requires-python` (3.14 today; spec: python-pin). Nothing runs on the runner's own
+`python3`, or on whatever interpreter uv finds first: the hooks, `.claude/settings.json` and every workflow step name
+it, as `uv run --no-project --python 3.14 ...`, or as a step's `shell`. A workflow's call adds `--no-config`, so it
+reads no `uv.toml` a pull request might add; a hook keeps the contributor's own uv settings. So a contributor needs that Python available to
+uv. uv downloads it when it's missing; offline, a hook fails with uv's error naming the version until it's installed
+(`uv python install 3.14`). `scripts/python_pin.py`, run by the check, fails on any pin that differs from
+`requires-python`, any `uv run --no-project` that names no Python (or, in a workflow, no `--no-config`), any bare `python3` in a workflow, and a guard-test
+matrix that isn't troupe's two supported versions starting at the supported Python.
+
+The supported versions are troupe's to decide (troupe's `contributing/releasing.md`, "Supported Python versions"):
+the current CPython release and the one before it. Each October, when troupe adds the new release and drops the
+oldest, this repository moves first: its `requires-python`, the pins and the guard-test matrix move to troupe's current
+highest version and the new one, and the delivery lands. troupe's own check accepts a delivered pin that is one of its
+supported versions, so it stays green, and troupe then drops its oldest.
 
 ## Where the templates come from
 

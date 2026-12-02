@@ -1,7 +1,8 @@
 """Decide which commit a run on main plans, so every plan reads main's current state.
 
 Usage (in .github/workflows/tofu.yml's `plan` job, after a checkout of main with full history):
-    python3 scripts/plan_target.py --event "$EVENT" --commit "$COMMIT" \
+    uv run --no-config --no-project --python 3.14 scripts/plan_target.py \
+        --event "$EVENT" --commit "$COMMIT" \
         --state-author "$STATE_AUTHOR" --main origin/main --summary "$GITHUB_STEP_SUMMARY" \
         >> "$GITHUB_OUTPUT"
 
@@ -20,7 +21,8 @@ changes again (#167). So:
 - The App's own state commit is never planned after CI; CI doesn't run on it anyway.
 An unknown event, a commit that isn't a full sha, or one main doesn't contain, is refused.
 
-Standard library and git only: the job runs it with the runner's python3, before uv is set up.
+Standard library and git only: the job runs it without installing the project, on the
+supported Python (spec: python-pin).
 """
 
 import argparse

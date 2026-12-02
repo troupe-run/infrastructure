@@ -1,7 +1,8 @@
 """Wait for CI on main before a scheduled or manual run plans it, and fail when CI isn't green.
 
 Usage (in .github/workflows/tofu.yml's `plan` job, after a checkout of main with full history):
-    python3 scripts/main_ci.py --main origin/main --repository "$GITHUB_REPOSITORY" \
+    uv run --no-config --no-project --python 3.14 scripts/main_ci.py \
+        --main origin/main --repository "$GITHUB_REPOSITORY" \
         --summary "$GITHUB_STEP_SUMMARY"
 
 Prints `superseded=true` or `superseded=false` on stdout, for "$GITHUB_OUTPUT". Exits 0 once CI
@@ -28,7 +29,8 @@ more than the state file: superseded, and the newer merge's own run plans main; 
 the newest such commit, read from GitHub. Identical, ahead only by state commits, any other answer,
 or a read that fails: red, as for any other conclusion.
 
-Standard library, git and gh only: the job runs it with the runner's python3, before uv is set up.
+Standard library, git and gh only: the job runs it without installing the project, on the
+supported Python (spec: python-pin).
 """
 
 import argparse

@@ -79,7 +79,7 @@ class Recorded:
             "__base64__": base64.b64encode(text.encode()).decode()
         }
 
-    def green(self) -> "Recorded":
+    def green(self) -> Recorded:
         """Every required check passed on the head, as it would once CI is green."""
         runs = self.tape[self._key("GET", f"/commits/{self.head}/check-runs")]["check_runs"]
         for run in runs:

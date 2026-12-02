@@ -20,8 +20,9 @@ never gets a runner), and a delivered script can use the standard library of the
   Python for every script here and every script it delivers. ruff's `target-version` (`py314`) and mypy's
   `python_version` (`3.14`) name it too.
 - **Workflows:** no step runs Python with the runner's own `python3`. A step that did sets up uv first and runs
-  `uv run --no-project --python 3.14 scripts/...`; each inline Python step in `claude-review.yml` uses
-  `shell: uv run --no-project --python 3.14 python {0}`, with uv set up in its job. Every `uv run --no-project` in a
+  `uv run --no-config --no-project --python 3.14 scripts/...`, so it reads no uv settings from the checkout; each
+  inline Python step in `claude-review.yml` uses `shell: uv run --no-config --no-project --python 3.14 python {0}`,
+  with uv set up first in its job. Every `uv run --no-project` in a
   workflow names `--python 3.14`. setup-uv pins that said `3.12` say `3.14`. This covers the delivered workflows
   (`claude-review.yml`, `mutation-pr.yml`, `guard.yml`) and this repository's own (`ci.yml`, `tofu.yml`,
   `mutation.yml`, `schedules.yml`, `auto-merge.yml`, `dependabot-issues.yml`).

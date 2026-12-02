@@ -86,13 +86,16 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
+      # uv runs the script on the supported Python, never the runner's own (spec: python-pin).
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        if: ${{ !github.event.pull_request.draft }}
       - name: The pull request's changed paths
         id: paths
         if: ${{ !github.event.pull_request.draft }}
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
-        run: git diff --name-only "$BASE...$HEAD" | python3 scripts/plan_needed.py >> "$GITHUB_OUTPUT"
+        run: git diff --name-only "$BASE...$HEAD" | uv run --no-config --no-project --python 3.14 scripts/plan_needed.py >> "$GITHUB_OUTPUT"
 
   pr-plan:
     name: plan (pull request)
@@ -133,7 +136,7 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         if: steps.secrets.outputs.available == 'true'
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
         if: steps.secrets.outputs.available == 'true'
         with:
@@ -142,16 +145,16 @@ jobs:
       - name: Plan
         if: steps.secrets.outputs.available == 'true'
         run: |
-          uv run --no-project scripts/tofu.py init -input=false -no-color
-          uv run --no-project scripts/tofu.py plan -input=false -no-color -lock=false -out=pr.tfplan
-          uv run --no-project scripts/tofu.py show -no-color pr.tfplan > "$RUNNER_TEMP/plan.txt"
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py init -input=false -no-color
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py plan -input=false -no-color -lock=false -out=pr.tfplan
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py show -no-color pr.tfplan > "$RUNNER_TEMP/plan.txt"
       # No rendering of the plan holds a key: the App's, the DNS token or the state passphrase
       # (spec: state-and-apply; ephemeral-state-passphrase D2). Before anything else reads plan.json.
       - name: The plan holds no key
         if: steps.secrets.outputs.available == 'true'
         run: |
-          uv run --no-project scripts/tofu.py show -json pr.tfplan > "$RUNNER_TEMP/plan.json"
-          uv run --no-project scripts/plan_secrets.py "$RUNNER_TEMP/plan.txt" "$RUNNER_TEMP/plan.json"
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py show -json pr.tfplan > "$RUNNER_TEMP/plan.json"
+          uv run --no-config --no-project --python 3.14 scripts/plan_secrets.py "$RUNNER_TEMP/plan.txt" "$RUNNER_TEMP/plan.json"
       # The whole plan, which the comment links to when it's too long to show (spec: ci-apply;
       # truncate-long-plans D5). Unzipped, so the artifact is plan.txt itself. Only after the check above.
       - name: Keep the full plan
@@ -169,14 +172,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          uv run --no-project scripts/hook_modes.py plan --plan-json "$RUNNER_TEMP/plan.json" \
+          uv run --no-config --no-project --python 3.14 scripts/hook_modes.py plan --plan-json "$RUNNER_TEMP/plan.json" \
             --out "$RUNNER_TEMP/mode-plan.json" --summary "$RUNNER_TEMP/modes.md"
       # A failed check block is only a warning, and `tofu show` leaves it out of plan.txt (spec: dns;
       # manage-dns-as-code design D5). Annotate the run with each one, and summarise them below.
       - name: Check warnings
         if: steps.secrets.outputs.available == 'true'
         run: |
-          uv run --no-project scripts/plan_checks.py --plan-json "$RUNNER_TEMP/plan.json" \
+          uv run --no-config --no-project --python 3.14 scripts/plan_checks.py --plan-json "$RUNNER_TEMP/plan.json" \
             --summary "$RUNNER_TEMP/checks.md"
       # A plan that closes a milestone lists the open issues with no milestone, so each gets an
       # outcome before the release closes (spec: milestones; needed-for-milestones design D4). It
@@ -201,7 +204,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.issues-token.outputs.token }}
         run: |
-          uv run --no-project scripts/milestone_review.py --plan-json "$RUNNER_TEMP/plan.json" \
+          uv run --no-config --no-project --python 3.14 scripts/milestone_review.py --plan-json "$RUNNER_TEMP/plan.json" \
             --summary "$RUNNER_TEMP/review.md"
       - name: Post the plan on the pull request
         if: steps.secrets.outputs.available == 'true'
@@ -230,7 +233,7 @@ jobs:
           } > "$head"
           # Whole if it fits in a comment, otherwise cut at a line with a note and a link to the full
           # plan, every resource change kept (spec: ci-apply; truncate-long-plans D1-D4).
-          uv run --no-project scripts/plan_comment.py --target comment --head "$head" \
+          uv run --no-config --no-project --python 3.14 scripts/plan_comment.py --target comment --head "$head" \
             --plan "$RUNNER_TEMP/plan.txt" --plan-url "$PLAN_URL" --out "$body"
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body-file "$body"
 
@@ -266,6 +269,10 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      # uv, before the first script: every one runs on the supported Python (spec: python-pin).
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          python-version: "3.14"
       # The commit with this run's declaration and main's current state, or none (#167): main's
       # head for a daily or manual run; after CI, the merge or the App's state commit after it. It
       # never plans the App's own state commit after CI, and says in the summary what it chose and
@@ -276,7 +283,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: >-
-          python3 scripts/plan_target.py --event "$EVENT" --commit "$COMMIT"
+          uv run --no-config --no-project --python 3.14 scripts/plan_target.py --event "$EVENT" --commit "$COMMIT"
           --state-author "$STATE_AUTHOR" --main origin/main --summary "$GITHUB_STEP_SUMMARY"
           >> "$GITHUB_OUTPUT"
       - name: Check out that commit
@@ -296,7 +303,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
-          python3 scripts/main_ci.py --main origin/main --repository "$GITHUB_REPOSITORY"
+          uv run --no-config --no-project --python 3.14 scripts/main_ci.py --main origin/main --repository "$GITHUB_REPOSITORY"
           --summary "$GITHUB_STEP_SUMMARY" >> "$GITHUB_OUTPUT"
       - name: Wait for the guard check on this commit
         if: steps.target.outputs.plan == 'true' && steps.ci.outputs.superseded != 'true'
@@ -319,10 +326,6 @@ jobs:
           done
           echo "::error::guard didn't finish on $SHA within 10 minutes."
           exit 1
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        if: steps.target.outputs.plan == 'true' && steps.ci.outputs.superseded != 'true'
-        with:
-          python-version: "3.12"
       - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
         if: steps.target.outputs.plan == 'true' && steps.ci.outputs.superseded != 'true'
         with:
@@ -332,9 +335,9 @@ jobs:
         id: plan
         if: steps.target.outputs.plan == 'true' && steps.ci.outputs.superseded != 'true'
         run: |
-          uv run --no-project scripts/tofu.py init -input=false -no-color
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py init -input=false -no-color
           set +e
-          uv run --no-project scripts/tofu.py plan -input=false -no-color -detailed-exitcode -out=main.tfplan
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py plan -input=false -no-color -detailed-exitcode -out=main.tfplan
           code=$?
           set -e
           case $code in
@@ -342,14 +345,14 @@ jobs:
             2) echo "changes=true" >> "$GITHUB_OUTPUT" ;;
             *) exit "$code" ;;
           esac
-          uv run --no-project scripts/tofu.py show -no-color main.tfplan > "$RUNNER_TEMP/plan.txt"
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py show -no-color main.tfplan > "$RUNNER_TEMP/plan.txt"
       # No rendering of the plan holds a key: the App's, the DNS token or the state passphrase
       # (spec: state-and-apply; ephemeral-state-passphrase D2). Before anything else reads plan.json.
       - name: The plan holds no key
         if: steps.target.outputs.plan == 'true' && steps.ci.outputs.superseded != 'true'
         run: |
-          uv run --no-project scripts/tofu.py show -json main.tfplan > "$RUNNER_TEMP/plan.json"
-          uv run --no-project scripts/plan_secrets.py "$RUNNER_TEMP/plan.txt" "$RUNNER_TEMP/plan.json"
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py show -json main.tfplan > "$RUNNER_TEMP/plan.json"
+          uv run --no-config --no-project --python 3.14 scripts/plan_secrets.py "$RUNNER_TEMP/plan.txt" "$RUNNER_TEMP/plan.json"
       # As in pr-plan: the whole plan, linked from the summary when it's too long to show.
       - name: Keep the full plan
         id: full-plan
@@ -367,7 +370,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          uv run --no-project scripts/hook_modes.py plan --plan-json "$RUNNER_TEMP/plan.json" \
+          uv run --no-config --no-project --python 3.14 scripts/hook_modes.py plan --plan-json "$RUNNER_TEMP/plan.json" \
             --out tofu/mode-plan.json --summary "$RUNNER_TEMP/modes.md"
           repositories=$(jq -r '[.entries[].repository] | unique | join(",")' tofu/mode-plan.json)
           echo "repositories=$repositories" >> "$GITHUB_OUTPUT"
@@ -398,7 +401,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.board-token.outputs.token }}
         run: |
-          uv run --no-project scripts/board_options.py plan --ci --out tofu/board-plan.json \
+          uv run --no-config --no-project --python 3.14 scripts/board_options.py plan --ci --out tofu/board-plan.json \
             --summary "$RUNNER_TEMP/board.md"
           # No board plan when the board couldn't be read: nothing to set.
           if [ -f tofu/board-plan.json ] && [ "$(jq '.changes | length' tofu/board-plan.json)" != "0" ]; then
@@ -410,7 +413,7 @@ jobs:
       - name: Check warnings
         if: steps.target.outputs.plan == 'true' && steps.ci.outputs.superseded != 'true'
         run: |
-          uv run --no-project scripts/plan_checks.py --plan-json "$RUNNER_TEMP/plan.json" \
+          uv run --no-config --no-project --python 3.14 scripts/plan_checks.py --plan-json "$RUNNER_TEMP/plan.json" \
             --summary "$RUNNER_TEMP/checks.md"
       # As in pr-plan: the issues with no milestone, when this plan closes one, as they are now,
       # read with the same App token.
@@ -430,7 +433,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.issues-token.outputs.token }}
         run: |
-          uv run --no-project scripts/milestone_review.py --plan-json "$RUNNER_TEMP/plan.json" \
+          uv run --no-config --no-project --python 3.14 scripts/milestone_review.py --plan-json "$RUNNER_TEMP/plan.json" \
             --summary "$RUNNER_TEMP/review.md"
       - name: Show the plan for approval
         if: steps.target.outputs.plan == 'true' && steps.ci.outputs.superseded != 'true'
@@ -463,7 +466,7 @@ jobs:
             echo
           } > "$head"
           # Whole if it fits in a step summary, otherwise cut as on a pull request (truncate-long-plans D1-D4).
-          uv run --no-project scripts/plan_comment.py --target summary --head "$head" \
+          uv run --no-config --no-project --python 3.14 scripts/plan_comment.py --target summary --head "$head" \
             --plan "$RUNNER_TEMP/plan.txt" --plan-url "$PLAN_URL" --out "$RUNNER_TEMP/summary.md"
           cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the saved plan for the apply job
@@ -510,7 +513,7 @@ jobs:
           ref: ${{ steps.sha.outputs.sha }}
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       # Only reads, whatever the App may do: GitHub grants the token exactly these (design D2). The
       # action passes every permission-* input to GitHub, so permission-issue-types works though it
       # isn't one of the action's declared inputs, and the runner warns "Unexpected input".
@@ -531,7 +534,7 @@ jobs:
       - name: Check what OpenTofu can't manage
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
-        run: uv run --no-project scripts/oob.py --ci
+        run: uv run --no-config --no-project --python 3.14 scripts/oob.py --ci
 
   apply:
     name: apply (main)
@@ -554,7 +557,7 @@ jobs:
           ref: ${{ needs.plan.outputs.sha }}
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
         with:
           tofu_version: ${{ env.OPENTOFU_VERSION }}
@@ -566,8 +569,8 @@ jobs:
       - name: Apply the approved plan
         id: apply
         run: |
-          uv run --no-project scripts/tofu.py init -input=false -no-color
-          uv run --no-project scripts/tofu.py apply -input=false -no-color main.tfplan
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py init -input=false -no-color
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py apply -input=false -no-color main.tfplan
       # Only after an apply that succeeded: a failed one's modes stay for the next plan
       # (executable-hooks design D4). The token reaches only the repositories the plan named.
       - name: Token for setting modes
@@ -584,7 +587,7 @@ jobs:
         if: steps.apply.outcome == 'success' && needs.plan.outputs.mode_repositories != ''
         env:
           GH_TOKEN: ${{ steps.mode-token.outputs.token }}
-        run: uv run --no-project scripts/hook_modes.py apply --mode-plan tofu/mode-plan.json
+        run: uv run --no-config --no-project --python 3.14 scripts/hook_modes.py apply --mode-plan tofu/mode-plan.json
       # From here on, run even when the apply failed part way: its state is still the truth.
       - name: Keep the state
         if: always() && steps.apply.outcome != 'skipped'
@@ -612,7 +615,7 @@ jobs:
         # above (ci-apply design D4). The request is built in memory: the state is too big for one
         # command-line argument (fix-state-commit).
         run: >-
-          uv run --no-project scripts/commit_state.py --repo "$GITHUB_REPOSITORY" --branch main
+          uv run --no-config --no-project --python 3.14 scripts/commit_state.py --repo "$GITHUB_REPOSITORY" --branch main
           --path tofu/terraform.tfstate --planned "$SHA" --run-url "$RUN_URL"
 
   # The board's descriptions the approved plan listed, set with the troupe-run-board App's token,
@@ -637,7 +640,7 @@ jobs:
           ref: ${{ needs.plan.outputs.sha }}
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: main-tfplan
@@ -653,4 +656,4 @@ jobs:
       - name: Set the board's descriptions as the board App
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
-        run: uv run --no-project scripts/board_options.py apply --board-plan tofu/board-plan.json
+        run: uv run --no-config --no-project --python 3.14 scripts/board_options.py apply --board-plan tofu/board-plan.json

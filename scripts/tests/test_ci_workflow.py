@@ -268,7 +268,10 @@ def test_the_leg_fetches_history_and_passes_each_events_base() -> None:
     assert env["BEFORE"] == "${{ github.event.before }}"
 
 
-def test_the_guard_legs_still_test_linux_on_python_3_12() -> None:
+def test_the_guard_legs_test_linux_on_the_supported_python_and_nothing_older() -> None:
+    import python_pin
+
+    supported = python_pin.supported(REPO)
     matrix = ci()["jobs"]["guard-tests"]["strategy"]["matrix"]
     legs = {
         (os, python)
@@ -276,9 +279,10 @@ def test_the_guard_legs_still_test_linux_on_python_3_12() -> None:
         for python in matrix["python"]
         if {"os": os, "python": python} not in matrix.get("exclude", [])
     }
-    assert ("ubuntu-latest", "3.12") in legs
+    assert ("ubuntu-latest", supported) in legs
     assert ("ubuntu-latest", "3.15") not in legs  # the check job runs the guard's tests there
-    assert len(legs) == 11
+    assert {python for _, python in legs} == {"3.14", "3.15"}
+    assert len(legs) == 5
 
 
 # tflint (lint-mutation design D1, D2)
