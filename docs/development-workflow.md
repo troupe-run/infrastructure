@@ -393,6 +393,43 @@ by hand, and its comment in `scripts/check-paths.toml` should say so.
 The rule itself is `guard.tag_violations`, which takes plain data: a test's id, its tags and the files it read.
 Another runner, such as vitest, follows the same contract with its own adapter that collects that data.
 
+## A job that never got a runner
+
+Sometimes GitHub can't get a hosted runner for a job. It then cancels the job after 15 minutes or more, with the
+annotation "The job was not acquired by Runner of type hosted even after multiple attempts". The job's run turns red
+as if a test had failed. So far this has happened on macOS, but the rule below applies to every OS and every workflow
+in every governed repository (spec: runner-capacity; #454).
+
+A job counts as **never started** only when all four of these hold:
+
+- it's cancelled;
+- it has no runner;
+- it ran no steps;
+- it carries that annotation.
+
+A job cancelled by a newer push ("Canceling since a higher priority waiting request") also has no runner and no
+steps, but doesn't count. Nor does a run cancelled before its matrix expanded. `scripts/runner_capacity.py` holds the
+rule, and is delivered with the guard.
+
+- **Checks that judge other jobs name it.** Such a check calls `runner_capacity.py legs` before deciding (here,
+  `guard tests`). The check prints "<job>: no runner (GitHub capacity), not a test failure", and says what happens
+  next. It still fails, because the job wasn't tested.
+- **The run is re-run automatically.** `.github/workflows/rerun-capacity.yml`, also delivered, judges every other
+  workflow's run that didn't pass. It re-runs the failed jobs when all of these hold:
+  - every failure in the run is a job that never started, or a check that named one;
+  - the run is on attempt 1 or 2. That makes 3 attempts in all, so a third failure needs
+    `gh run rerun <id> -R <repo> --failed` by hand;
+  - no newer run of that workflow exists for the branch.
+
+  Its job summary says what it decided, and why. A run Dependabot started is skipped: GitHub gives this workflow a
+  read-only token for one, so it's re-run by hand. A check that failed without naming the job, such as an aggregate
+  that doesn't call `legs` yet, blocks the re-run, so the run stays red as before.
+- **The merge queue isn't re-run.** By the time a merge-queue run fails, GitHub has already removed the pull request
+  from the queue, and re-running the run doesn't put it back. When a queue run's only failures are jobs that never
+  started, the pull request gets a comment saying it was dropped for runner capacity, not a test failure, and giving
+  `gh pr merge <n> -R <repo> --auto --rebase`. Re-queuing it stays the owner's act: nothing enqueues a pull request
+  automatically.
+
 ## The merge gates
 
 Besides its linters and tests, every governed repository's check runs four gates, decided in #321 and #271 and

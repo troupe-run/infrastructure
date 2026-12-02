@@ -161,3 +161,11 @@ def test_the_result_mode_exits_with_the_verdict() -> None:
     assert failed.returncode == 1
     assert "guard tests: the legs' result is failure" in failed.stderr
     assert run("success", "success").returncode == 2
+
+
+def test_a_cancelled_leg_points_at_the_capacity_lines_not_only_at_the_legs_own_checks() -> None:
+    """A leg that never got a runner has no check of its own to read (spec: runner-capacity)."""
+    problem = guard_tests_needed.result_problem("cancelled", "success", "true")
+    assert problem is not None
+    assert 'named above as "no runner (GitHub capacity)"' in problem
+    assert "isn't a test failure" in problem

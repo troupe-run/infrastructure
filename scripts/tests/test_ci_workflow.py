@@ -104,6 +104,46 @@ def problems(workflow: dict[str, Any]) -> list[str]:
         found.append("the legs' result must need changes and the legs, and always run")
     if "guard_tests_needed.py --result" not in runs(result):
         found.append("the legs' result isn't judged by guard_tests_needed.py --result")
+    return found + capacity_problems(result)
+
+
+CAPACITY_IF = "needs.guard-tests.result != 'success' && needs.guard-tests.result != 'skipped'"
+# The merge-queue message names the pull request from the branch, so the branch is pinned too.
+CAPACITY_ENV = {
+    "GH_TOKEN": "${{ github.token }}",
+    "EVENT": "${{ github.event_name }}",
+    "HEAD_BRANCH": "${{ github.head_ref || github.ref_name }}",
+}
+
+
+def capacity_problems(result: dict[str, Any]) -> list[str]:
+    """`guard tests` names a leg that never got a runner before it decides (spec: runner-capacity;
+    rerun-never-started-jobs design D6)."""
+    found = []
+    names = [str(each.get("name", "")) for each in result["steps"]]
+    capacity = step(result, "capacity")
+    if not capacity or names.index(str(capacity.get("name"))) >= names.index("The legs' result"):
+        found.append("`guard tests` doesn't name never-started legs before it decides")
+        return found
+    if condition(capacity) != CAPACITY_IF:
+        found.append(f"the capacity step runs on {condition(capacity)!r}, not {CAPACITY_IF!r}")
+    command = " ".join(str(capacity.get("run", "")).split())
+    for piece in (
+        "runner_capacity.py legs",
+        '--run-id "$GITHUB_RUN_ID"',
+        '--attempt "$GITHUB_RUN_ATTEMPT"',
+    ):
+        if piece not in command:
+            found.append(f"the capacity step doesn't run {piece!r}")
+    if capacity.get("env") != CAPACITY_ENV:
+        found.append(f"the capacity step runs with {capacity.get('env')!r}, not {CAPACITY_ENV!r}")
+    if "${{" in command:
+        found.append(
+            "an expression is written into the capacity step's command; pass it through env"
+        )
+    granted = result.get("permissions") or {}
+    if granted.get("actions") != "read" or granted.get("checks") != "read":
+        found.append(f"`guard tests` can't read the run's jobs and annotations: {granted!r}")
     return found
 
 
@@ -141,6 +181,11 @@ def mutated(path: list[str], value: object) -> dict[str, Any]:
         (["jobs", "guard-tests", "if"], "needs.changes.outputs.guard == 'true'", "the legs run"),
         (["jobs", "guard-tests-result", "if"], "success()", "always run"),
         (["jobs", "guard-tests-result", "name"], "guard tests (all)", "named"),
+        (
+            ["jobs", "guard-tests-result", "permissions"],
+            {"contents": "read"},
+            "can't read the run's",
+        ),
     ],
 )
 def test_a_changed_condition_is_named(path: list[str], value: object, named: str) -> None:
@@ -305,3 +350,57 @@ def test_the_check_job_installs_the_tflint_version_the_rules_name() -> None:
     )
     names = [step.get("name") for step in steps]
     assert steps.index(setup[0]) < names.index("Check (the same script as local runs)")
+
+
+@pytest.mark.parametrize(
+    ("change", "named"),
+    [
+        (
+            lambda steps: steps.remove(next(s for s in steps if s.get("id") == "capacity")),
+            "before it decides",
+        ),
+        (
+            lambda steps: steps.append(
+                steps.pop(next(i for i, s in enumerate(steps) if s.get("id") == "capacity"))
+            ),
+            "before it decides",
+        ),
+        (
+            lambda steps: next(s for s in steps if s.get("id") == "capacity").update(
+                {"if": "always()"}
+            ),
+            "the capacity step runs on",
+        ),
+        (
+            lambda steps: next(s for s in steps if s.get("id") == "capacity").update(
+                {"run": "true"}
+            ),
+            "doesn't run",
+        ),
+        (
+            lambda steps: next(s for s in steps if s.get("id") == "capacity")["env"].pop(
+                "HEAD_BRANCH"
+            ),
+            "the capacity step runs with",
+        ),
+        (
+            lambda steps: next(s for s in steps if s.get("id") == "capacity")["env"].update(
+                {"HEAD_BRANCH": "${{ github.ref_name }}"}
+            ),
+            "the capacity step runs with",
+        ),
+        (
+            lambda steps: next(s for s in steps if s.get("id") == "capacity").update(
+                {
+                    "run": 'python3 scripts/runner_capacity.py legs --run-id "$GITHUB_RUN_ID" '
+                    '--attempt "$GITHUB_RUN_ATTEMPT" --event ${{ github.event_name }}'
+                }
+            ),
+            "pass it through env",
+        ),
+    ],
+)
+def test_a_changed_capacity_step_is_named(change: Any, named: str) -> None:  # noqa: ANN401 (a lambda)
+    workflow = copy.deepcopy(ci())
+    change(workflow["jobs"]["guard-tests-result"]["steps"])
+    assert any(named in problem for problem in problems(workflow)), problems(workflow)
