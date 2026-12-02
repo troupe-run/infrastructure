@@ -226,9 +226,23 @@ def test_a_workflow_uv_run_without_no_config_is_a_problem(tmp_path: Path) -> Non
     )
 
 
-def test_hooks_keep_the_contributors_uv_config(tmp_path: Path) -> None:
-    """A hook runs on the contributor's machine, whose uv settings (a mirror, an index) it
-    honours: only a workflow, in a pull request's checkout, must ignore them."""
+def test_a_hook_or_settings_call_without_no_config_isnt_a_problem(tmp_path: Path) -> None:
+    """Only a workflow, in a pull request's checkout, must ignore uv's configuration files."""
     root = tree(tmp_path)
-    assert "--no-config" not in (root / ".githooks" / "pre-commit").read_text(encoding="utf-8")
+    write(
+        root, ".githooks/pre-push", "exec uv run --quiet --no-project --python 3.14 python g.py\n"
+    )
+    write(
+        root, ".claude/settings.json", '{"command": "uv run --no-project --python 3.14 python g"}\n'
+    )
     assert python_pin.problems(root) == []
+
+
+def test_the_repositorys_hooks_keep_the_contributors_uv_config() -> None:
+    """A hook runs on the contributor's machine, whose uv settings (a mirror, an index) it
+    honours, on the supported Python (design D3a)."""
+    files = [*sorted((REPO / ".githooks").iterdir()), REPO / ".claude" / "settings.json"]
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        assert "--no-project --python 3.14 python" in text, path
+        assert "--no-config" not in text, path
