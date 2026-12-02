@@ -1,0 +1,126 @@
+# runner-capacity Specification
+
+## Purpose
+
+How a CI job that never got a runner is told apart from a job that ran and failed, re-run without anyone acting, and
+reported as GitHub's capacity rather than as a test failure, in every workflow of every governed repository.
+
+## Requirements
+
+### Requirement: A job never started only when GitHub says it couldn't get a runner
+A job SHALL count as never-started when, and only when, its conclusion is `cancelled`, it has no runner (`runner_id`
+0 or absent), it ran no steps, and its check run carries GitHub's annotation saying the job "was not acquired by
+Runner". Any other job SHALL NOT count, whatever else it shares with one, and nor SHALL a job whose annotations can't
+be read. The rule SHALL be the same for every OS.
+
+#### Scenario: A macOS leg that never got a runner
+- **WHEN** a job is cancelled with no runner and no steps, and its check run's annotations include "The job was not
+  acquired by Runner of type hosted even after multiple attempts" (infrastructure run 46762302993)
+- **THEN** it counts as never-started
+
+#### Scenario: A job cancelled by a newer push
+- **WHEN** a job is cancelled with no runner and no steps, and its only annotation is "Canceling since a higher
+  priority waiting request for ... exists"
+- **THEN** it doesn't count as never-started
+
+#### Scenario: A run cancelled before its matrix expanded
+- **WHEN** a job is cancelled with no runner, no steps and no annotations
+- **THEN** it doesn't count as never-started
+
+#### Scenario: Annotations that can't be read
+- **WHEN** reading a cancelled, runnerless job's annotations fails
+- **THEN** it doesn't count as never-started, and the output says the annotations couldn't be read
+
+#### Scenario: A job on any OS
+- **WHEN** a Linux or Windows job meets all four conditions
+- **THEN** it counts as never-started, as a macOS job would
+
+### Requirement: A run whose only failures never started is re-run
+When a workflow run completes in a governed repository, its failed jobs SHALL be re-run automatically when at least
+one job in that attempt never started, and every other job that didn't pass or skip is a check that named those jobs
+as runner capacity. This SHALL hold for every workflow, OS and event, except `merge_group`, a run Dependabot
+started, and the re-running workflow itself. A run with any other failure SHALL NOT be re-run. The summary SHALL say what was decided and why.
+
+#### Scenario: A pull request's run with one never-started leg
+- **WHEN** a pull request's CI run, attempt 1, fails only because one leg never started
+- **THEN** its failed jobs are re-run as attempt 2, and the summary says "no runner (GitHub capacity): re-ran 1 job,
+  attempt 2 of 3"
+
+#### Scenario: An aggregate that failed because of the leg
+- **WHEN** a run's only failures are a never-started leg and `guard tests`, whose output named that leg as "no
+  runner (GitHub capacity), not a test failure"
+- **THEN** it's re-run
+
+#### Scenario: An aggregate that doesn't say why it failed
+- **WHEN** a run's only failures are a never-started leg and an aggregate whose output doesn't name it as capacity
+- **THEN** it isn't re-run, since nothing shows the aggregate failed only because of the leg
+
+#### Scenario: A real failure beside a never-started leg
+- **WHEN** a run has one leg that never started and one whose tests failed
+- **THEN** it isn't re-run, and the summary names the failed leg as the reason
+
+#### Scenario: Another workflow
+- **WHEN** a run of `guard`, `claude review` or any other workflow fails only because a job never started
+- **THEN** it's re-run under the same conditions
+
+#### Scenario: A run Dependabot started
+- **WHEN** a Dependabot pull request's CI run fails only because a leg never started
+- **THEN** it isn't judged, since GitHub gives the re-running workflow a read-only token for it, and it's re-run by
+  hand
+
+#### Scenario: The re-running workflow's own run
+- **WHEN** the re-running workflow's own run completes
+- **THEN** it doesn't judge or re-run itself
+
+### Requirement: A run is re-run at most to its third attempt, and only while it's the newest
+A run SHALL NOT be re-run for capacity once it has reached attempt 3, or when a newer run of the same workflow exists
+for the same branch and event. When the attempts are used up, the summary SHALL give the command to re-run it by
+hand.
+
+#### Scenario: The third attempt
+- **WHEN** attempt 3 of a run fails only because a leg never started
+- **THEN** it isn't re-run, and the summary says the attempts are used up and gives
+  `gh run rerun <id> -R <repo> --failed`
+
+#### Scenario: A superseded run
+- **WHEN** a pull request's run fails only because a leg never started, but a newer run of that workflow exists for
+  the same branch
+- **THEN** it isn't re-run
+
+#### Scenario: Main's push run
+- **WHEN** CI's run of a push to main fails only because a leg never started, and it's main's newest CI run
+- **THEN** it's re-run
+
+### Requirement: A merge-queue entry dropped for runner capacity is reported on its pull request
+A `merge_group` run SHALL NOT be re-run. When every job in it that didn't pass or skip never started, the pull request
+it tested SHALL get one comment saying it was dropped for runner capacity, not a test failure, with the command to
+re-queue it: `gh pr merge <n> -R <repo> --auto --rebase`. Nothing SHALL put the pull request back in the queue.
+
+#### Scenario: A queue run that lost a leg to capacity
+- **WHEN** troupe's merge-queue run for #608 fails only because its macOS leg never started
+- **THEN** it isn't re-run, #608 gets a comment "Dropped from the merge queue for runner capacity, not a test
+  failure", naming the leg and giving `gh pr merge 608 -R troupe-run/troupe --auto --rebase`, and #608 stays out of
+  the queue
+
+#### Scenario: A queue run with a real failure
+- **WHEN** a merge-queue run fails because a test failed
+- **THEN** no comment is posted
+
+### Requirement: A check that judges other jobs names a never-started job as capacity
+A check that passes or fails on other jobs' results SHALL name each of those jobs that never started as "no runner
+(GitHub capacity), not a test failure", with what happens next: an automatic re-run and its attempt, the command to
+re-run by hand once the attempts are used up, or, in a merge group, how to re-queue. The check SHALL still fail. A
+job that failed for any other reason SHALL be reported as before.
+
+#### Scenario: `guard tests` after a macOS leg never started
+- **WHEN** one of the guard's test legs never started in a pull request's run, attempt 1
+- **THEN** `guard tests` fails, and its output names that leg as "no runner (GitHub capacity), not a test failure"
+  and says it's re-run automatically (attempt 2 of 3)
+
+#### Scenario: `claude review completed` after a session never started
+- **WHEN** a review session job never started
+- **THEN** `claude review completed` fails, naming that job as runner capacity
+
+#### Scenario: A leg that failed its tests
+- **WHEN** a guard test leg ran and failed
+- **THEN** `guard tests` doesn't mention capacity
