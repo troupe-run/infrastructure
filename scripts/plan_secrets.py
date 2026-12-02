@@ -2,7 +2,7 @@
 
 Usage (in .github/workflows/tofu.yml, with the keys in the environment):
     tofu show -json main.tfplan > plan.json
-    uv run --no-project scripts/plan_secrets.py plan.txt plan.json
+    uv run --no-config --no-project --python 3.14 scripts/plan_secrets.py plan.txt plan.json
 
 Spec: state-and-apply ("A saved plan holds no key"); design: ephemeral-state-passphrase D2. Each
 key in tofu.KEYS is an ephemeral variable, so no plan should hold one. This checks each file for
