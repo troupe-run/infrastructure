@@ -563,8 +563,8 @@ supports.
 - **THEN** they pass on each
 
 #### Scenario: The guardrail tests on each supported Python version
-- **WHEN** the guardrail tests run on each Python version troupe supports (3.12 to 3.15 today), on each of Linux,
-  macOS and Windows
+- **WHEN** the guardrail tests run on each Python version troupe supports (troupe's `contributing/releasing.md`,
+  "Supported Python versions"; spec: python-pin), on each of Linux, macOS and Windows
 - **THEN** they pass on each, and a pull request here can't merge until every one of those runs has passed
 
 ### Requirement: Agents don't act as the owner
