@@ -595,25 +595,6 @@ and never more than the machine's CPUs. A full or scoped check SHALL run the sam
 - **WHEN** `scripts/check.py --scope dns` runs
 - **THEN** the tests tagged `dns` run in parallel workers, and they are the same tests a run in one process selects
 
-### Requirement: One CI leg runs the coverage and audit gates
-This repository's `check` job SHALL run on Linux with Python 3.15, and SHALL run the dependency-audit gate (spec:
-quality-gates) with the rest of the check, against the base revision of the pull request or merge group it tests. It
-SHALL run the coverage gate only when the list names this repository (spec: mutation-testing). The guard's legs SHALL
-include Linux with Python 3.12. A scoped check SHALL NOT run the coverage gate, since its tests are a subset.
-
-#### Scenario: A ready pull request's check
-- **WHEN** a ready pull request changing `scripts/oob.py` is tested
-- **THEN** the `check` job runs the full check on Python 3.15, including the complexity and audit gates, against the
-  pull request's base, and says coverage isn't measured in this repository
-
-#### Scenario: A scoped check skips coverage
-- **WHEN** a pull request changes only `tofu/dns.json`
-- **THEN** the `check` job runs the scoped check, its complexity and audit gates, and measures no coverage
-
-#### Scenario: Linux 3.12 is still tested
-- **WHEN** a pull request runs the guard's legs
-- **THEN** one of them runs on Linux with Python 3.12
-
 ### Requirement: The check lints the OpenTofu configuration
 The check SHALL run `tflint` over the OpenTofu configuration, with its rules declared in one file in this repository,
 locally and in CI's `check` job, and SHALL fail when it reports a finding. A rule turned off, or a finding accepted,
@@ -646,3 +627,23 @@ missing. A local check without `tflint` SHALL say the gate is skipped and how to
 #### Scenario: CI's version drifts from the declared one
 - **WHEN** the version CI installs and the version the rules file names differ
 - **THEN** this repository's tests fail, naming both
+
+### Requirement: The check job runs the coverage and audit gates
+This repository's `check` job SHALL run on Linux with Python 3.15, and SHALL run the dependency-audit gate (spec:
+quality-gates) with the rest of the check, against the base revision of the pull request or merge group it tests. It
+SHALL run the coverage gate only when the list names this repository (spec: mutation-testing). The guard's legs SHALL
+include Linux with the supported Python (spec: python-pin). A scoped check SHALL NOT run the coverage gate, since its
+tests are a subset.
+
+#### Scenario: A ready pull request's check
+- **WHEN** a ready pull request changing `scripts/oob.py` is tested
+- **THEN** the `check` job runs the full check on Python 3.15, including the complexity and audit gates, against the
+  pull request's base, and says coverage isn't measured in this repository
+
+#### Scenario: A scoped check skips coverage
+- **WHEN** a pull request changes only `tofu/dns.json`
+- **THEN** the `check` job runs the scoped check, its complexity and audit gates, and measures no coverage
+
+#### Scenario: Linux is tested on the supported Python
+- **WHEN** a pull request runs the guard's legs
+- **THEN** one of them runs on Linux with the supported Python (3.14 today), and none runs on 3.12 or 3.13

@@ -51,7 +51,7 @@
 - [x] 6.1 `uv run scripts/check.py` passes. Verify: its output.
 - [x] 6.2 A real hook run on this machine with the pin: `uv run --quiet --no-project --python 3.14 python -c
       'import sys; print(sys.version)'` prints 3.14, and a commit's hooks pass.
-- [ ] 6.3 The PR's CI: every guard-tests leg (3.14, 3.15; 3.14 on Linux) and Claude's review's jobs run green with
+- [x] 6.3 The PR's CI: every guard-tests leg (3.14, 3.15; 3.14 on Linux) and Claude's review's jobs run green with
       the uv shells, and the PR plan shows only the expected deliveries. Verify: the run's links in the PR.
-- [ ] 6.4 Report the follow-ups to the orchestrator: troupe's `ci.yml`, `release.yml`, `release-install-check.yml`
+- [x] 6.4 Report the follow-ups to the orchestrator: troupe's `ci.yml`, `release.yml`, `release-install-check.yml`
       and agreement check (design D7); website's `ci.yml` and `dependency-report.yml`.
