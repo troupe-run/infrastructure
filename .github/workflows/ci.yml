@@ -73,6 +73,10 @@ jobs:
           printf 'scope=none\ncheck-args=\nguard=false\n' >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'push'
+      # uv runs the scripts below on the supported Python, never the runner's own (spec:
+      # python-pin).
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        if: github.event_name == 'push'
       # It always exits 0: a failed read answers "everything", with a warning, since a red run here
       # would hold up the plan of main (ci-once-per-commit design D3).
       - name: Did the merge queue pass this commit?
@@ -82,7 +86,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.sha }}
         run: |
-          python3 scripts/queue_passed.py --repository "$GITHUB_REPOSITORY" --sha "$SHA" >> "$GITHUB_OUTPUT"
+          uv run --no-config --no-project --python 3.14 scripts/queue_passed.py --repository "$GITHUB_REPOSITORY" --sha "$SHA" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'pull_request' && !github.event.pull_request.draft
@@ -99,8 +103,8 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           git diff --name-only --no-renames "$BASE...$HEAD" > "$RUNNER_TEMP/paths"
-          uv run --no-project scripts/guard.py check-scope < "$RUNNER_TEMP/paths" >> "$GITHUB_OUTPUT"
-          python3 scripts/guard_tests_needed.py < "$RUNNER_TEMP/paths" >> "$GITHUB_OUTPUT"
+          uv run --no-config --no-project --python 3.14 scripts/guard.py check-scope < "$RUNNER_TEMP/paths" >> "$GITHUB_OUTPUT"
+          uv run --no-config --no-project --python 3.14 scripts/guard_tests_needed.py < "$RUNNER_TEMP/paths" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
   check:
@@ -121,7 +125,7 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
           # The coverage leg: Linux with Python 3.15 (spec: quality-gates; owner, #321). The guard's
-          # legs below test Linux on 3.12.
+          # legs below test Linux on the supported Python (spec: python-pin).
           python-version: "3.15"
           enable-cache: true
       - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
@@ -157,10 +161,12 @@ jobs:
           uv run scripts/check.py $CHECK_ARGS --base "$BASE"
 
   guard-tests:
-    # The guard's hooks run on contributors' machines, so its tests run on every OS and Python
-    # version troupe supports: 3.12 to 3.15 since troupe-run/troupe#110 (development-workflow
-    # design D10, python-3-14-3-15). The check job above covers Linux on 3.15, the coverage leg
-    # (quality-gates design D5). Not required themselves: `guard tests` below reports for them.
+    # The guard's hooks run on contributors' machines, so its tests run on every OS and on each
+    # Python version troupe supports, which troupe's contributing/releasing.md decides ("Supported
+    # Python versions"): the lowest is the supported Python the hooks pin, this repository's
+    # requires-python, and scripts/python_pin.py fails the check if the matrix disagrees (spec:
+    # python-pin). The check job above covers Linux on the newest, the coverage leg (quality-gates
+    # design D5). Not required themselves: `guard tests` below reports for them.
     name: guard tests (${{ matrix.os }}, Python ${{ matrix.python }})
     needs: changes
     if: >-
@@ -172,7 +178,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python: ["3.12", "3.13", "3.14", "3.15"]
+        python: ["3.14", "3.15"]
         exclude:
           - os: ubuntu-latest
             python: "3.15"
@@ -197,9 +203,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
       - name: The legs' result
         env:
           LEGS: ${{ needs.guard-tests.result }}
           CHANGES: ${{ needs.changes.result }}
           GUARD: ${{ needs.changes.outputs.guard }}
-        run: python3 scripts/guard_tests_needed.py --result "$LEGS" "$CHANGES" "$GUARD"
+        run: uv run --no-config --no-project --python 3.14 scripts/guard_tests_needed.py --result "$LEGS" "$CHANGES" "$GUARD"

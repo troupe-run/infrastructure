@@ -64,7 +64,7 @@ class Block:
     type: str
     labels: tuple[str, ...] = ()
     attrs: dict[str, str] = field(default_factory=dict)
-    blocks: list["Block"] = field(default_factory=list)
+    blocks: list[Block] = field(default_factory=list)
 
 
 def strip_comments(text: str) -> str:

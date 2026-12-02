@@ -3,7 +3,7 @@
 [project]
 name = "troupe-infrastructure"
 version = "0"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 
@@ -27,7 +27,7 @@ dev = [
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py314"
 src = ["scripts"]
 # ruff formats the Python in Markdown too. scripts/check-paths.toml skips openspec/ because no gate reads it, and CI
 # skips the check for a pull request that changes only openspec/, so ruff mustn't read it either (run-checks-by-path).
@@ -44,7 +44,7 @@ select = ["E", "W", "F", "I", "UP", "B", "SIM", "RUF", "PT", "N", "ANN", "S"]
 
 [tool.mypy]
 strict = true
-python_version = "3.12"
+python_version = "3.14"
 files = ["scripts"]
 explicit_package_bases = true
 mypy_path = ["scripts", "scripts/tests"]

@@ -17,21 +17,28 @@ It SHALL be one of the Python versions troupe supports (troupe's `contributing/r
 
 ### Requirement: No workflow runs the runner's own Python
 No step of a workflow in this repository, delivered or its own, SHALL run Python with the runner's own interpreter.
-A step that runs a script or inline Python SHALL do it through uv, set up earlier in its job, with the supported
-Python named explicitly: `uv run --no-project --python <supported> ...`, or as a step's `shell`.
+A step that runs a script or inline Python SHALL do it through uv, set up earlier in its job, naming the supported
+Python and reading no uv settings from the checkout: `uv run --no-config --no-project --python <supported> ...`, or as
+a step's `shell`.
 
 #### Scenario: A script step before the project is installed
 - **WHEN** a CI step runs `scripts/queue_passed.py` before anything is installed
-- **THEN** its job sets up uv first, and the step runs `uv run --no-project --python 3.14 scripts/queue_passed.py`
+- **THEN** its job sets up uv first, and the step runs `uv run --no-config --no-project --python 3.14 scripts/queue_passed.py`
 
 #### Scenario: Claude's review runs inline Python
 - **WHEN** a step of `claude-review.yml` runs inline Python
-- **THEN** its shell is `uv run --no-project --python 3.14 python {0}`, and uv is set up earlier in its job
+- **THEN** its shell is `uv run --no-config --no-project --python 3.14 python {0}`, and uv is set up before anything
+  is checked out in its job
+
+#### Scenario: A pull request adds a uv.toml
+- **WHEN** a pull request adds a `uv.toml` that sets a Python download mirror, and Claude's review runs on it
+- **THEN** no step of the review reads it: uv's setup runs before the checkout, and every inline step's uv ignores
+  configuration files
 
 #### Scenario: A bare python3 is added
 - **WHEN** a change adds `python3 scripts/plan_needed.py` to a workflow step
 - **THEN** the check fails, naming the workflow and line, and saying to run it with
-  `uv run --no-project --python 3.14`
+  `uv run --no-config --no-project --python 3.14`
 
 ### Requirement: The hooks run on the supported Python
 The delivered git hooks and the Claude Code hooks in `.claude/settings.json` SHALL run the guard with
@@ -49,7 +56,7 @@ machine and in CI, whatever else is installed.
 ### Requirement: Every pin agrees with the declared Python
 This repository's check SHALL fail, naming the file, the line and the value it needs, when a `--python` pin in a
 workflow, a git hook or `.claude/settings.json` differs from the supported Python, or when a `uv run --no-project` in
-one of them names no `--python`. The guard's test matrix SHALL name two versions, the lowest being the supported
+one of them names no `--python`, or when such a call in a workflow names no `--no-config`. The guard's test matrix SHALL name two versions, the lowest being the supported
 Python, and each setup-uv `python-version` SHALL be one of them.
 
 #### Scenario: One pin is missed when the version moves
@@ -57,8 +64,13 @@ Python, and each setup-uv `python-version` SHALL be one of them.
 - **THEN** the check fails, naming `.githooks/pre-push`, its line, and `3.15`
 
 #### Scenario: A pin names no version
-- **WHEN** a workflow step runs `uv run --no-project scripts/oob.py --ci`
+- **WHEN** a workflow step runs `uv run --no-config --no-project scripts/oob.py --ci`
 - **THEN** the check fails, naming the workflow and line, and saying to add `--python 3.14`
+
+#### Scenario: A workflow call reads the checkout's uv settings
+- **WHEN** a workflow step runs `uv run --no-project --python 3.14 scripts/oob.py --ci`
+- **THEN** the check fails, naming the workflow and line, and saying to add `--no-config`; a git hook's call, which
+  runs on the contributor's machine with their uv settings, needs none
 
 #### Scenario: A setup-uv pin outside the supported versions
 - **WHEN** a workflow's setup-uv step names `python-version: "3.12"`

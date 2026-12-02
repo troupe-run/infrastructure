@@ -1,13 +1,15 @@
 """Decide whether a pull request needs the guard's tests on every OS and Python, from its paths.
 
 Usage (in .github/workflows/ci.yml's `changes` job; the changed paths on stdin, one per line):
-    git diff --name-only --no-renames "$BASE...$HEAD" | python3 scripts/guard_tests_needed.py
+    git diff --name-only --no-renames "$BASE...$HEAD" \
+        | uv run --no-config --no-project --python 3.14 scripts/guard_tests_needed.py
 
 Prints `guard=true` or `guard=false`, for $GITHUB_OUTPUT. Spec: ci-apply; run-checks-by-path
 design D5.
 
 And in the `guard tests` job, which stands in for the legs as the required check (design D6):
-    python3 scripts/guard_tests_needed.py --result "$LEGS" "$CHANGES" "$GUARD"
+    uv run --no-config --no-project --python 3.14 scripts/guard_tests_needed.py \
+        --result "$LEGS" "$CHANGES" "$GUARD"
 
 where LEGS and CHANGES are the jobs' results and GUARD the `changes` job's answer. It exits 0 when
 the legs passed, or were skipped because `changes` said they weren't needed, and 1 otherwise.
@@ -17,7 +19,8 @@ path missing here costs only the other OSes on one pull request: whenever any of
 `check` job runs the full check, every guard test among it, on Linux, and main runs every leg
 after the merge. A test fails if a file the guard delivers isn't covered. An empty list needs them.
 
-Standard library only: the job runs it with the runner's python3, before anything is installed.
+Standard library only: the job runs it without installing the project, on the
+supported Python (spec: python-pin).
 """
 
 import sys

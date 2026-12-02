@@ -1114,7 +1114,7 @@ def troupe_pull(**changes: Any) -> dict[str, Any]:  # noqa: ANN401
     return just_changed({**EVENTSOURCING, **changes})
 
 
-def body_writes(gh: "FakeGitHub") -> dict[str, str]:
+def body_writes(gh: FakeGitHub) -> dict[str, str]:
     """Each pull request's description as the run wrote it, by path."""
     return {path: p["body"] for method, path, p in gh.writes if "/pulls/" in path}
 

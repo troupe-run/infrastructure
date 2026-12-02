@@ -44,14 +44,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       # The watched repositories are public, so GITHUB_TOKEN reads them (design D6).
       - name: Watch
         id: watch
         env:
           GH_TOKEN: ${{ github.token }}
           EXTRA_WORKFLOW: ${{ inputs.extra-workflow }}
-        run: uv run --no-project scripts/watch_schedules.py --extra-workflow="$EXTRA_WORKFLOW"
+        run: uv run --no-config --no-project --python 3.14 scripts/watch_schedules.py --extra-workflow="$EXTRA_WORKFLOW"
 
   board:
     name: add the issue to the board

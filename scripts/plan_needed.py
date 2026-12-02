@@ -1,7 +1,8 @@
 """Decide whether a pull request needs an OpenTofu plan, from the paths it changes.
 
 Usage (in .github/workflows/tofu.yml's `changes` job; the changed paths on stdin, one per line):
-    git diff --name-only "$BASE...$HEAD" | python3 scripts/plan_needed.py
+    git diff --name-only "$BASE...$HEAD" \
+        | uv run --no-config --no-project --python 3.14 scripts/plan_needed.py
 
 Prints `plan=true` or `plan=false`, for $GITHUB_OUTPUT. Spec: ci-apply; design D2 of
 required-checks.
@@ -16,7 +17,8 @@ every script with `uv run --no-project`, which reads neither, so they can't chan
 an apply runs (skip-plan-python-tooling, design D1 and D3). The provider lockfile,
 tofu/.terraform.lock.hcl, is read by OpenTofu and plans.
 
-Standard library only: the job runs it with the runner's python3, before anything is installed.
+Standard library only: the job runs it without installing the project, on the
+supported Python (spec: python-pin).
 """
 
 import sys

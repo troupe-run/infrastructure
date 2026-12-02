@@ -31,8 +31,9 @@ context: |
   - Changes to a product repo's files arrive as pull requests through its own checks, never as direct commits. The
     one exception is the guard's files, which the App delivers straight to main after the owner approves the plan
     (owner, 2026-10-12, #8).
-  - The guard is Python 3.12+, managed with uv, standard library only, and works offline on Linux, macOS and
-    Windows. Hooks refuse with the rule and the fix, and an override is granted only by the owner.
+  - The guard runs on the supported Python (the lower bound of pyproject.toml's requires-python, one of the
+    versions troupe supports; spec: python-pin), managed with uv, standard library only, and works offline on
+    Linux, macOS and Windows once uv has that Python. Hooks refuse with the rule and the fix, and an override is granted only by the owner.
   - GitHub Free, public repos. Commit-message rules can't be enforced by GitHub; rulesets can.
   - GitHub enforces rules for everyone, or ones that protect a secret such as an App's key. It never tries to tell an
     agent from the owner: they share the owner's gh login. Don't design GitHub checks against forgery by someone

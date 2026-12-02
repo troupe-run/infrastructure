@@ -256,7 +256,7 @@ jobs:
             # The memory peaks, from the uploaded file: an OOM kill of the run took a summary the run
             # printed itself down with it (#371; dry run 44673717060).
             if [[ -n "${PEAKS:-}" && -s "$PEAKS" ]]; then
-              python3 "$MUTATION_SCRIPTS/mutation_run.py" peaks "$PEAKS" || true
+              uv run --no-config --no-project --python 3.14 "$MUTATION_SCRIPTS/mutation_run.py" peaks "$PEAKS" || true
             fi
           }
           sample_resources &
@@ -307,7 +307,7 @@ jobs:
           }
           # containment: end
           if [[ "$REPOSITORY" == website ]]; then
-            run_contained python3 ../infra/scripts/mutation_run.py "${args[@]}"
+            run_contained uv run --no-config --no-project --python 3.14 ../infra/scripts/mutation_run.py "${args[@]}"
           else
             run_contained uv run --no-sync python ../infra/scripts/mutation_run.py "${args[@]}"
           fi
@@ -323,7 +323,7 @@ jobs:
           REPOSITORY: ${{ matrix.repository }}
           MUTATION_RUN_ID: ${{ github.run_id }}
           MUTATION_FULL_REFRESH: ${{ inputs.full-refresh }}
-        run: python3 infra/scripts/mutation_run.py state-harvest "$REPOSITORY" target state "out/state-$REPOSITORY.json"
+        run: uv run --no-config --no-project --python 3.14 infra/scripts/mutation_run.py state-harvest "$REPOSITORY" target state "out/state-$REPOSITORY.json"
       - name: Set this run's state aside
         if: always() && steps.skip.outputs.skip != 'true' && hashFiles('out/state-*.json') != ''
         run: |
@@ -341,7 +341,7 @@ jobs:
         if: always() && steps.skip.outputs.skip != 'true' && hashFiles('out/state-*.json') != ''
         env:
           REPOSITORY: ${{ matrix.repository }}
-        run: python3 infra/scripts/mutation_run.py state-merge "$RUNNER_TEMP/state-mine" state "out/state-$REPOSITORY.json"
+        run: uv run --no-config --no-project --python 3.14 infra/scripts/mutation_run.py state-merge "$RUNNER_TEMP/state-mine" state "out/state-$REPOSITORY.json"
       - name: Save the kept state
         if: always() && steps.skip.outputs.skip != 'true' && hashFiles('out/state-*.json') != ''
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -399,7 +399,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: report-*
@@ -423,7 +423,7 @@ jobs:
           # App's token is issues-only, and can't read pull requests (design D8).
           READ_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ inputs.dry-run && '--dry-run' || '' }}
-        run: uv run --no-project scripts/mutation_issues.py reports $DRY_RUN
+        run: uv run --no-config --no-project --python 3.14 scripts/mutation_issues.py reports $DRY_RUN
 
   board:
     name: put the issues on the board

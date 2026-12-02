@@ -184,7 +184,7 @@ def problem_for(watched: Watched, found: Any, page: Any, now: datetime) -> Probl
         raise ReadError(f"{watched.name}: asked for scheduled runs, got a {event} run")
     try:
         began = datetime.strptime(latest["created_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
-    except (KeyError, TypeError, ValueError):
+    except KeyError, TypeError, ValueError:
         raise ReadError(f"{watched.name}: the latest run's created_at isn't a time") from None
     if now - began > timedelta(days=watched.max_age_days):
         return Problem(

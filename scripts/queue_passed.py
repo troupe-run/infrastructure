@@ -1,7 +1,8 @@
 """Answer, for a push to main, whether the merge queue already passed this exact commit.
 
 Usage (in .github/workflows/ci.yml's `changes` job, on a push to main):
-    python3 scripts/queue_passed.py --repository "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA" \
+    uv run --no-config --no-project --python 3.14 scripts/queue_passed.py \
+        --repository "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA" \
         >> "$GITHUB_OUTPUT"
 
 Prints the `changes` job's three answers (spec: ci-apply, "A commit the merge queue passed isn't
@@ -19,7 +20,8 @@ It always exits 0 (D3). A failed `changes` on a push would turn CI's run on main
 plans main only after a green one. So a read that fails, output it can't read, or a status it
 doesn't know answers "full", with a warning saying why, and the tests decide the run.
 
-Standard library and gh only: the job runs it with the runner's python3, before anything is set up.
+Standard library and gh only: the job runs it without installing the project, on the
+supported Python (spec: python-pin).
 """
 
 import argparse

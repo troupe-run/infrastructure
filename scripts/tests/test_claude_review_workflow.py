@@ -59,6 +59,10 @@ MINTER = "actions/create-github-app-token"
 CHECKOUT = "actions/checkout"
 UPLOAD = "actions/upload-artifact"
 DOWNLOAD = "actions/download-artifact"
+# uv, which runs the inline steps on the supported Python, never the runner's own python3 (spec:
+# python-pin). Given no inputs: each step names its Python in its shell.
+SETUP_UV = "astral-sh/setup-uv"
+SHELL = "uv run --no-config --no-project --python 3.14 python {0}"
 # The review App's client ID, written in the workflow: it isn't a secret (minting also needs the
 # key), and a variable set by an apply wouldn't exist for a pull request's run before its merge.
 REVIEW_APP_CLIENT_ID = re.compile(r"^Iv[0-9A-Za-z]{16,}$")
@@ -187,15 +191,15 @@ PLAN_CHECKOUT = {"fetch-depth": 2, "persist-credentials": False}
 SESSION_CHECKOUT = {"persist-credentials": False}
 # The steps of our own, each pinned by hash, so changing one changes this test in the same diff.
 MODEL_NAME = "Check the review's model"
-MODEL = {"id": "model", "shell": "python3 {0}", "env": {"MODEL": "${{ vars.CLAUDE_REVIEW_MODEL }}"}}
+MODEL = {"id": "model", "shell": SHELL, "env": {"MODEL": "${{ vars.CLAUDE_REVIEW_MODEL }}"}}
 MODEL_SHA256 = "1566ed73c892e39e9531b83bb147ed5778ed215c939496f13718ae7e7b3424a2"
 PLAN_NAME = "Plan what each session reads"
-PLAN = {"id": "plan", "shell": "python3 {0}"}
+PLAN = {"id": "plan", "shell": SHELL}
 PLAN_SHA256 = "21a6a5d21940357fece81bacd035082a31701842820b9c077ed24b9802ee3c9c"
 SESSION_NAME = "Choose this session's files"
 SESSION = {
     "id": "session",
-    "shell": "python3 {0}",
+    "shell": SHELL,
     "env": {
         "ROUND": "${{ matrix.round }}",
         "PART": "${{ matrix.part }}",
@@ -213,14 +217,14 @@ STEP_ENV = {
 }
 # Before Claude: the pull request's review conversations, for Claude and for the resolving step.
 SNAPSHOT_NAME = "Read the pull request's review conversations"
-SNAPSHOT = {"shell": "python3 {0}", "env": STEP_ENV}
+SNAPSHOT = {"shell": SHELL, "env": STEP_ENV}
 SNAPSHOT_SHA256 = "881c6b51fbc892399d33e02bcfc14f93611d0f293eab577dd415b1bd6e5757c9"
 # After Claude: each tool call it was refused, and nothing else of the session (design D1, D2).
 REPORT_NAME = "Name the tool calls Claude was refused"
 REPORT = {
     "if": "${{ !cancelled() }}",
     "continue-on-error": True,
-    "shell": "python3 {0}",
+    "shell": SHELL,
     "env": {"EXECUTION_FILE": "${{ steps.review.outputs.execution_file }}"},
 }
 REPORT_SHA256 = "0226ac402c3987ad33791bf8b0176f07585e3f5059fab9541c473e56ccf9fcf6"
@@ -231,7 +235,7 @@ MEASURE_NAME = "Measure what the session read"
 MEASURE = {
     "if": "${{ !cancelled() }}",
     "continue-on-error": True,
-    "shell": "python3 {0}",
+    "shell": SHELL,
     "env": {
         "EXECUTION_FILE": "${{ steps.review.outputs.execution_file }}",
         # The session's own outcome: a lead that failed having read none of its listed files
@@ -246,7 +250,7 @@ MEASURE_SHA256 = "550a3e167f200dc1be6f3864a62b438986ce9d904fcf3d123ceff959601943
 ANSWER_NAME = "Keep what Claude named"
 ANSWER = {
     "if": "${{ !cancelled() }}",
-    "shell": "python3 {0}",
+    "shell": SHELL,
     "env": {
         "STRUCTURED_OUTPUT": "${{ steps.review.outputs.structured_output }}",
         "ROUND": "${{ matrix.round }}",
@@ -256,17 +260,17 @@ ANSWER = {
 ANSWER_SHA256 = "815aaab9d79a0f0870bc3aa850f069eae46423fc60c5f1a96272e39328ff18ae"
 # What the sessions read together, in each planner and in the report job: one script (D4).
 GATHER_NAME = "Gather what the sessions read"
-GATHER = {"id": "gather", "shell": "python3 {0}"}
+GATHER = {"id": "gather", "shell": SHELL}
 GATHER_SHA256 = "43ef56ffcce0c40c5663f973935da847cc38d26a5f2a2f9b5e4173d2410319de"
 # Resolve and re-tier what Claude names, checked against conversations read again in the report
 # job, and only on a file of that session's list (design D4, D4a; review-splits-large-prs D7).
 RESOLVER_NAME = "Resolve and re-tier what Claude named"
-RESOLVER = {"shell": "python3 {0}", "env": STEP_ENV}
+RESOLVER = {"shell": SHELL, "env": STEP_ENV}
 RESOLVER_SHA256 = "7a3c5d59d692083eb11c4239d0ede333716419301cce5f825f874550b560e9f7"
 # The review's one top-level comment (review-splits-large-prs design D6).
 POST_NAME = "Post the review's summary"
 POST = {
-    "shell": "python3 {0}",
+    "shell": SHELL,
     "env": {**STEP_ENV, "HEAD_SHA": "${{ github.event.pull_request.head.sha }}"},
 }
 POST_SHA256 = "288bbcc9b97b51ee5b1200de0038c91f17d323689a587d376a1f21aa97899631"
@@ -353,7 +357,7 @@ RESOLVE_TOKEN_INPUTS = {
 GATE_NAME = "Decide whether this event needs a review"
 GATE = {
     "id": "gate",
-    "shell": "python3 {0}",
+    "shell": SHELL,
     "env": {
         **STEP_ENV,
         "EVENT": "${{ github.event_name }}",
@@ -374,7 +378,7 @@ COMPLETED_NEEDS = ["gate", "plan", "review", "follow-1", "review-2", "follow-2",
 COMPLETED_IF = "always() && github.event_name == 'pull_request'"
 COMPLETED_STEP_NAME = "Did the review of this head complete?"
 COMPLETED_STEP = {
-    "shell": "python3 {0}",
+    "shell": SHELL,
     "env": {
         "REPOSITORY": "${{ github.repository }}",
         "RUN_ID": "${{ github.run_id }}",
@@ -403,7 +407,7 @@ COMPLETED_SHA256 = "5a5583f59cca88275099a99086dcb1be8f65e20c72efd93693f6eef85871
 # pr-review, "The review's result for the head is recorded for auto-merge"; auto-merge design D6).
 RESULT_STEP_NAME = "Record the review's result for the head"
 RESULT_STEP = {
-    "shell": "python3 {0}",
+    "shell": SHELL,
     "env": {
         "HEAD": "${{ github.event.pull_request.head.sha }}",
         "COVERAGE": "${{ needs.resolve.outputs.coverage }}",
@@ -516,7 +520,12 @@ def label(step: dict[str, Any]) -> str:
     uses = str(step.get("uses", ""))
     if uses.startswith(f"{CHECKOUT}@"):
         return "guide checkout" if (step.get("with") or {}).get("repository") else "checkout"
-    for prefix, said in ((MINTER, "token"), (UPLOAD, "upload"), (DOWNLOAD, "download")):
+    for prefix, said in (
+        (MINTER, "token"),
+        (UPLOAD, "upload"),
+        (DOWNLOAD, "download"),
+        (SETUP_UV, "uv"),
+    ):
         if uses.startswith(f"{prefix}@"):
             return said
     if uses.startswith(f"{ACTION}@"):
@@ -604,10 +613,11 @@ def gate_job_problems(job: dict[str, Any]) -> list[str]:
         found.append(f"gate's outputs are {job.get('outputs')!r}, not {GATE_OUTPUTS!r}")
     steps = job.get("steps") or []
     shape = [label(s) for s in steps]
-    if shape != ["token", GATE_NAME]:
-        return [*found, f"gate's steps are {shape!r}, not the token and {GATE_NAME!r}"]
-    found += token_problems(steps[0], GATE_TOKEN_INPUTS, "gate")
-    found += own_step_problems(steps[1], GATE, GATE_SHA256, repr(GATE_NAME))
+    if shape != ["uv", "token", GATE_NAME]:
+        return [*found, f"gate's steps are {shape!r}, not uv, the token and {GATE_NAME!r}"]
+    found += used_step_problems(steps[0], {}, "gate's uv")
+    found += token_problems(steps[1], GATE_TOKEN_INPUTS, "gate")
+    found += own_step_problems(steps[2], GATE, GATE_SHA256, repr(GATE_NAME))
     return found
 
 
@@ -619,11 +629,12 @@ def plan_job_problems(job: dict[str, Any]) -> list[str]:
         found.append(f"plan's outputs are {job.get('outputs')!r}, not {PLAN_OUTPUTS!r}")
     steps = job.get("steps") or []
     shape = [label(s) for s in steps]
-    wanted = ["checkout", MODEL_NAME, PLAN_NAME, "upload", "upload"]
+    wanted = ["uv", "checkout", MODEL_NAME, PLAN_NAME, "upload", "upload"]
     if shape != wanted:
         return [*found, f"plan's steps are {shape!r}, not {wanted!r}"]
-    checkout, model, plan, *uploads = steps
+    uv, checkout, model, plan, *uploads = steps
     found += used_step_problems(checkout, PLAN_CHECKOUT, "plan's checkout")
+    found += used_step_problems(uv, {}, "plan's uv")
     found += own_step_problems(model, MODEL, MODEL_SHA256, repr(MODEL_NAME))
     found += own_step_problems(plan, PLAN, PLAN_SHA256, repr(PLAN_NAME))
     for step, given in zip(uploads, PLAN_UPLOADS, strict=True):
@@ -648,12 +659,13 @@ def session_job_problems(name: str, job: dict[str, Any]) -> list[str]:
         )
     steps = job.get("steps") or []
     shape = [label(s) for s in steps]
-    order = ["checkout", "guide checkout", "download", "download", SESSION_NAME, "token",
+    order = ["uv", "checkout", "guide checkout", "download", "download", SESSION_NAME, "token",
              SNAPSHOT_NAME, "action", REPORT_NAME, MEASURE_NAME, ANSWER_NAME, "upload"]  # fmt: skip
     if shape != order:
         return [*found, f"{name}'s steps are {shape!r}, not {order!r}"]
-    (checkout, guide_, plan, round_, session, token_, snapshot_, action_, report_, measure,
+    (uv, checkout, guide_, plan, round_, session, token_, snapshot_, action_, report_, measure,
      answer, upload) = steps  # fmt: skip
+    found += used_step_problems(uv, {}, f"{name}'s uv")
     found += used_step_problems(checkout, SESSION_CHECKOUT, f"{name}'s checkout")
     found += used_step_problems(guide_, GUIDE, "the guide's checkout")
     for step, given in zip((plan, round_), SESSION_DOWNLOADS, strict=True):
@@ -733,10 +745,11 @@ def planner_job_problems(name: str, job: dict[str, Any]) -> list[str]:
         found.append(f"{name}'s env is {job.get('env')!r}, not round {NEXT_ROUNDS[name]}'s")
     steps = job.get("steps") or []
     shape = [label(s) for s in steps]
-    wanted = ["download", "download", "download", GATHER_NAME, "upload"]
+    wanted = ["uv", "download", "download", "download", GATHER_NAME, "upload"]
     if shape != wanted:
         return [*found, f"{name}'s steps are {shape!r}, not {wanted!r}"]
-    *downloads, gather_, upload = steps
+    uv, *downloads, gather_, upload = steps
+    found += used_step_problems(uv, {}, f"{name}'s uv")
     for step, given in zip(downloads, GATHER_DOWNLOADS, strict=True):
         found += used_step_problems(step, given, f"{name}'s download")
     found += own_step_problems(gather_, GATHER, GATHER_SHA256, f"{name}'s {GATHER_NAME!r}")
@@ -753,11 +766,12 @@ def resolve_job_problems(job: dict[str, Any]) -> list[str]:
         found.append(f"resolve's outputs are {job.get('outputs')!r}, not {RESOLVE_OUTPUTS!r}")
     steps = job.get("steps") or []
     shape = [label(s) for s in steps]
-    wanted = ["token", SNAPSHOT_NAME, "download", "download", "download", GATHER_NAME,
+    wanted = ["uv", "token", SNAPSHOT_NAME, "download", "download", "download", GATHER_NAME,
               RESOLVER_NAME, POST_NAME]  # fmt: skip
     if shape != wanted:
         return [*found, f"resolve's steps are {shape!r}, not {wanted!r}, in that order"]
-    minted, read, *rest = steps
+    uv, minted, read, *rest = steps
+    found += used_step_problems(uv, {}, "resolve's uv")
     downloads, (gather_, resolving, posting) = rest[:3], rest[3:]
     found += token_problems(minted, RESOLVE_TOKEN_INPUTS, "resolve")
     found += own_step_problems(read, SNAPSHOT, SNAPSHOT_SHA256, f"resolve's {SNAPSHOT_NAME!r}")
@@ -789,20 +803,20 @@ def completed_job_problems(job: dict[str, Any]) -> list[str]:
     found += job_problems("completed", job, permissions={})
     steps = job.get("steps") or []
     shape = [label(step) for step in steps]
-    if shape != [RESULT_STEP_NAME, "upload", COMPLETED_STEP_NAME] or "uses" in steps[2]:
+    if shape != ["uv", RESULT_STEP_NAME, "upload", COMPLETED_STEP_NAME] or "uses" in steps[3]:
         return [
             *found,
-            f"completed's steps are {shape}, not the record, its upload and "
+            f"completed's steps are {shape}, not uv, the record, its upload and "
             f"{COMPLETED_STEP_NAME!r}",
         ]
-    found += own_step_problems(steps[0], RESULT_STEP, RESULT_SHA256, repr(RESULT_STEP_NAME))
-    if steps[1].get("with") != RESULT_UPLOAD:
-        found.append(f"the review result's upload is given {steps[1].get('with')!r}")
-    if steps[1].get("continue-on-error") is not True:
+    uv, record, upload, check = steps
+    found += used_step_problems(uv, {}, "completed's uv")
+    found += own_step_problems(record, RESULT_STEP, RESULT_SHA256, repr(RESULT_STEP_NAME))
+    if upload.get("with") != RESULT_UPLOAD:
+        found.append(f"the review result's upload is given {upload.get('with')!r}")
+    if upload.get("continue-on-error") is not True:
         found.append("the review result's upload can fail the check: it needs continue-on-error")
-    found += own_step_problems(
-        steps[2], COMPLETED_STEP, COMPLETED_SHA256, repr(COMPLETED_STEP_NAME)
-    )
+    found += own_step_problems(check, COMPLETED_STEP, COMPLETED_SHA256, repr(COMPLETED_STEP_NAME))
     return found
 
 
@@ -880,7 +894,7 @@ def gate(w: dict[str, Any]) -> dict[str, Any]:
 
 
 def gate_token(w: dict[str, Any]) -> dict[str, Any]:
-    return gate_job(w)["steps"][0]  # type: ignore[no-any-return]
+    return gate_job(w)["steps"][1]  # type: ignore[no-any-return]
 
 
 def action_step(w: dict[str, Any]) -> dict[str, Any]:
@@ -955,7 +969,7 @@ def poster(w: dict[str, Any]) -> dict[str, Any]:
 
 
 def resolve_token(w: dict[str, Any]) -> dict[str, Any]:
-    return resolve_job(w)["steps"][0]  # type: ignore[no-any-return]
+    return resolve_job(w)["steps"][1]  # type: ignore[no-any-return]
 
 
 def token(w: dict[str, Any]) -> dict[str, Any]:
@@ -967,11 +981,11 @@ def completed_job(w: dict[str, Any]) -> dict[str, Any]:
 
 
 def completed(w: dict[str, Any]) -> dict[str, Any]:
-    return completed_job(w)["steps"][2]  # type: ignore[no-any-return]
+    return completed_job(w)["steps"][3]  # type: ignore[no-any-return]
 
 
 def result_step(w: dict[str, Any]) -> dict[str, Any]:
-    return completed_job(w)["steps"][0]  # type: ignore[no-any-return]
+    return completed_job(w)["steps"][1]  # type: ignore[no-any-return]
 
 
 def tools(w: dict[str, Any], change: str) -> None:
@@ -1141,9 +1155,9 @@ CASES: list[tuple[Change, str]] = [
     # The plan job (review-splits-large-prs design D1 to D4).
     (lambda w: plan_job(w).pop("outputs"), "plan's outputs are None"),
     (lambda w: plan_job(w)["outputs"].pop("model"), "plan's outputs are"),
-    (lambda w: plan_job(w)["steps"][0]["with"].update({"fetch-depth": 1}), "plan's checkout"),
+    (lambda w: plan_job(w)["steps"][1]["with"].update({"fetch-depth": 1}), "plan's checkout"),
     (
-        lambda w: plan_job(w)["steps"][0]["with"].update({"persist-credentials": True}),
+        lambda w: plan_job(w)["steps"][1]["with"].update({"persist-credentials": True}),
         "plan's checkout",
     ),
     (lambda w: plan_job(w)["steps"].remove(plan_step(w)), "plan's steps are"),
@@ -1160,14 +1174,14 @@ CASES: list[tuple[Change, str]] = [
     ),
     (lambda w: plan_script(w, "and not named(path)", ""), "this test pins"),
     (
-        lambda w: plan_job(w)["steps"][3]["with"].update({"include-hidden-files": False}),
+        lambda w: plan_job(w)["steps"][4]["with"].update({"include-hidden-files": False}),
         "plan's upload of review-plan",
     ),
     (
-        lambda w: plan_job(w)["steps"][3]["with"].update({"retention-days": 90}),
+        lambda w: plan_job(w)["steps"][4]["with"].update({"retention-days": 90}),
         "plan's upload of review-plan",
     ),
-    (lambda w: plan_job(w)["steps"].pop(4), "plan's steps are"),
+    (lambda w: plan_job(w)["steps"].pop(5), "plan's steps are"),
     # The model, from the checked variable (review-covers-the-diff design D6).
     (lambda w: plan_job(w)["steps"].remove(model_step(w)), "plan's steps are"),
     (
@@ -1185,7 +1199,7 @@ CASES: list[tuple[Change, str]] = [
     ),
     (lambda w: job(w).update({"outputs": {"x": "y"}}), "its records are artifacts"),
     (lambda w: unshare(w, "review-2").pop(), "review-2's steps"),
-    (lambda w: unshare(w, "review-3")[0]["with"].update({"fetch-depth": 2}), "review-3's steps"),
+    (lambda w: unshare(w, "review-3")[1]["with"].update({"fetch-depth": 2}), "review-3's steps"),
     (lambda w: job(w)["steps"].remove(token(w)), "review's steps are"),
     (lambda w: move(w, token(w), len(job(w)["steps"])), "review's steps are"),
     (lambda w: token(w)["with"].update({"permission-contents": "write"}), "token is minted"),
@@ -1201,10 +1215,10 @@ CASES: list[tuple[Change, str]] = [
         "client ID is",
     ),
     (lambda w: job(w)["steps"].append({"run": "git push"}), "review's steps are"),
-    (lambda w: job(w)["steps"][0].update({"uses": "actions/checkout@v7"}), "isn't pinned"),
-    (lambda w: job(w)["steps"][0]["with"].pop("persist-credentials"), "review's checkout"),
+    (lambda w: job(w)["steps"][1].update({"uses": "actions/checkout@v7"}), "isn't pinned"),
+    (lambda w: job(w)["steps"][1]["with"].pop("persist-credentials"), "review's checkout"),
     (
-        lambda w: job(w)["steps"][0]["with"].update({"persist-credentials": True}),
+        lambda w: job(w)["steps"][1]["with"].update({"persist-credentials": True}),
         "review's checkout",
     ),
     (lambda w: action_step(w).update({"uses": f"{ACTION}@v1"}), "isn't pinned"),
@@ -1223,11 +1237,11 @@ CASES: list[tuple[Change, str]] = [
         "this test pins",
     ),
     (
-        lambda w: job(w)["steps"][2]["with"].update({"name": "review-plan-elsewhere"}),
+        lambda w: job(w)["steps"][3]["with"].update({"name": "review-plan-elsewhere"}),
         "download of review-plan",
     ),
     (
-        lambda w: job(w)["steps"][3]["with"].update({"name": "review-round-1"}),
+        lambda w: job(w)["steps"][4]["with"].update({"name": "review-round-1"}),
         "download of review-round",
     ),
     # The denials report (review-denials-and-guide design D1 to D3).
@@ -1260,7 +1274,7 @@ CASES: list[tuple[Change, str]] = [
     (lambda w: guide(w).update({"path": "/tmp/guide"}), "the guide's checkout"),  # noqa: S108
     (lambda w: guide(w).pop("sparse-checkout"), "the guide's checkout"),
     (
-        lambda w: job(w)["steps"].insert(0, copy.deepcopy(job(w)["steps"][0])),
+        lambda w: job(w)["steps"].insert(1, copy.deepcopy(job(w)["steps"][1])),
         "review's steps are",
     ),
     # The action's inputs (design D1, D3, D4, D8, D9).
@@ -1379,10 +1393,21 @@ CASES: list[tuple[Change, str]] = [
     (lambda w: resolve_job(w).pop("outputs"), "resolve's outputs are None"),
     (lambda w: resolve_job(w)["outputs"].pop("unread"), "resolve's outputs are"),
     (lambda w: resolve_job(w)["steps"].remove(resolver(w)), "resolve's steps are"),
+    # The inline steps' Python comes from uv, named in each shell (spec: python-pin).
+    (lambda w: gate_job(w)["steps"].pop(0), "gate's steps are"),
+    # uv is set up before the checkout, so its setup reads nothing from the pull request.
+    (lambda w: move(w, step_named(w, "review", "uv"), 1), "review's steps are"),
+    (lambda w: move(w, step_named(w, "plan", "uv"), 1, "plan"), "plan's steps are"),
+    (lambda w: resolve_job(w)["steps"].pop(0), "resolve's steps are"),
+    (
+        lambda w: step_named(w, "review", "uv").update({"with": {"python-version": "3.15"}}),
+        "review's uv is given",
+    ),
+    (lambda w: gate(w).update({"shell": "python3 {0}"}), f"{GATE_NAME!r} is given"),
     (lambda w: resolve_job(w)["steps"].remove(poster(w)), "resolve's steps are"),
     (lambda w: resolve_job(w)["steps"].remove(gather_step(w)), "resolve's steps are"),
     (
-        lambda w: resolve_job(w)["steps"].insert(0, copy.deepcopy(job(w)["steps"][0])),
+        lambda w: resolve_job(w)["steps"].insert(0, copy.deepcopy(job(w)["steps"][1])),
         "resolve's steps are",
     ),
     (
@@ -1484,15 +1509,15 @@ CASES: list[tuple[Change, str]] = [
         f"{RESULT_STEP_NAME!r}'s script isn't the one",
     ),
     (
-        lambda w: completed_job(w)["steps"][1]["with"].update({"overwrite": False}),
+        lambda w: completed_job(w)["steps"][2]["with"].update({"overwrite": False}),
         "the review result's upload is given",
     ),
     (
-        lambda w: completed_job(w)["steps"][1].pop("continue-on-error"),
+        lambda w: completed_job(w)["steps"][2].pop("continue-on-error"),
         "the review result's upload can fail the check",
     ),
     (
-        lambda w: completed_job(w)["steps"].insert(2, completed_job(w)["steps"].pop(0)),
+        lambda w: completed_job(w)["steps"].insert(3, completed_job(w)["steps"].pop(1)),
         "completed's steps are",
     ),
     (
