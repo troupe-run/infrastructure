@@ -107,13 +107,16 @@ points first, then this change. This PR stays a draft until both have merged.
 Using `run` with `--from` and `--target-ref`:
 
 - #456: `--from f9fcb18` against troupe at the commit before #456's deliveries (`20187fd6^`);
-- #458: `--from 25f9b43` against troupe `c49df4b1`, the commit before #458's deliveries;
-- both against troupe a7d7cdc4, the commit before troupe#616.
+- #458: `--from 25f9b43` against troupe `c49df4b1`, the commit before #458's deliveries.
+
+troupe a7d7cdc4, the commit before troupe#616, already holds both deliveries, so the preview finds nothing to change
+there and runs nothing. The commits before each delivery are the state each apply previewed.
 
 Those troupe commits predate `check.py --delivery`. So for the replay only, troupe's `scripts/check.py` from the
-#622 branch is copied in first (`--entry-point-from`, a replay-only option that says so in its help). The expected
-result is that each fails naming troupe, with `test_python_versions.py`'s failures in the log, and that the same run
-on troupe's current `main` passes. The output goes in the PR description as evidence.
+#622 branch (troupe#629) is copied in first (`--entry-point-from`, a replay-only option that says so in its help). Each
+should fail naming troupe, with `test_python_versions.py`'s failures in the log. For the passing case, an older
+delivery (`--from f9fcb18`) on troupe#629's tip changes three files and removes `runner_capacity.py`, and should pass.
+The outputs go in the PR description as evidence.
 
 ## Risks / Trade-offs
 
