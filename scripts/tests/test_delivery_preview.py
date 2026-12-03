@@ -334,7 +334,7 @@ def test_deliveries_prints_each_targets_files_as_json() -> None:
     ).read_text(encoding="utf-8")
 
 
-def test_run_against_a_directory_end_to_end(
+def test_run_on_a_directory_that_already_holds_the_delivery_passes_without_running(
     tmp_path: Path, capfd: pytest.CaptureFixture[str], delivery: delivery_preview.Delivery
 ) -> None:
     materialise(tmp_path, delivery["website"])

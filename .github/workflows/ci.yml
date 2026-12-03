@@ -31,6 +31,12 @@ name: CI
 # ci-once-per-commit design D1 changes it): a guard delivery needs every OS green, and the queue's
 # run gave that for the commit it passed. `changes` and `guard tests` run on every push, so the run
 # is never all-skipped, which GitHub concludes `skipped`, not `success`.
+#
+# The delivery preview's jobs (`deliveries`, `delivery preview (<target>)` and the required
+# `delivery preview`; spec: guard-delivery) run on every ready pull request, merge group and push
+# to main, and a draft skips them. Their answer comes from contents, not paths, so a push the queue
+# passed still runs `deliveries`, and the previews run when a target's main has moved. See the jobs
+# below.
 on:
   pull_request:
     # GitHub's default types, written out because naming one replaces them, and ready_for_review:
