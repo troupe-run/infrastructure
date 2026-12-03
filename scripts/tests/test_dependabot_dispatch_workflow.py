@@ -7,14 +7,17 @@ GitHub evaluates the workflow, so these tests pin what it's given: when it runs,
 skipped, what its token may do, the environment that holds the key, and the dispatch it sends."""
 
 import copy
+import json
 import re
 from typing import Any
 
 import pytest
 import yaml
 from conftest import REPO
+from test_tofu_merge_group import evaluate
 
 WORKFLOW = REPO / ".github" / "workflows" / "dependabot-dispatch.yml"
+FIXTURES = REPO / "scripts" / "tests" / "fixtures" / "dependabot-dispatch"
 TRIGGERS = {
     "workflow_run": {
         "workflows": ["Dependabot Updates", "CI", "guard", "claude review"],
@@ -27,13 +30,15 @@ TRIGGERS = {
 JOBS = {
     "dispatch": {
         "if": "github.repository != 'troupe-run/infrastructure' && github.event_name == "
-        "'workflow_run' && github.event.workflow_run.name == 'Dependabot Updates'",
+        "'workflow_run' && github.event.workflow_run.path == "
+        "'dynamic/dependabot/dependabot-updates'",
         # main, no inputs: every run reads everything it needs itself.
         "command": "gh workflow run dependabot-issues.yml -R troupe-run/infrastructure --ref main",
     },
     "auto-merge": {
         "if": "github.repository != 'troupe-run/infrastructure' && (github.event_name == "
-        "'pull_request_target' || github.event.workflow_run.name != 'Dependabot Updates')",
+        "'pull_request_target' || github.event.workflow_run.path != "
+        "'dynamic/dependabot/dependabot-updates')",
         "command": "gh workflow run auto-merge.yml -R troupe-run/infrastructure --ref main",
     },
 }
@@ -178,6 +183,15 @@ def command(jobs: dict[str, Any], run: str) -> None:
             lambda w: w["jobs"]["dispatch"].update({"if": "always()"}),
             "dispatch runs when",
         ),
+        (
+            lambda w: w["jobs"]["dispatch"].update(
+                {
+                    "if": "github.repository != 'troupe-run/infrastructure' && github.event_name "
+                    "== 'workflow_run' && github.event.workflow_run.name == 'Dependabot Updates'"
+                }
+            ),
+            "dispatch runs when",
+        ),
         (lambda w: w["jobs"]["dispatch"].pop("environment"), "not dependabot-dispatch"),
         (
             lambda w: w["jobs"]["dispatch"].update({"environment": "docs"}),
@@ -275,3 +289,48 @@ def test_each_way_the_workflow_can_go_wrong_is_named(change: Any, named: str) ->
     workflow = copy.deepcopy(dispatcher())
     change(workflow)
     assert any(named in problem for problem in problems(workflow)), problems(workflow)
+
+
+# The conditions as GitHub evaluates them, against the fields of real runs
+# (fixtures/dependabot-dispatch): a pinned text alone kept a condition on a Dependabot run's title,
+# which never matched (#466).
+RUNS = json.loads((FIXTURES / "runs.json").read_text(encoding="utf-8"))
+DEPENDABOT_RUN = next(run for run in RUNS if run["event"] == "dynamic")
+OTHER_RUNS = [run for run in RUNS if run is not DEPENDABOT_RUN]
+
+
+def started(repository: str, event: str, run: dict[str, Any] | None = None) -> set[str]:
+    """The jobs that run for ``event`` in ``repository``, with the triggering run's fields from
+    ``run``."""
+    context = {"github.repository": repository, "github.event_name": event}
+    for field, value in (run or {}).items():
+        context[f"github.event.workflow_run.{field}"] = str(value)
+    return {name for name, job in dispatcher()["jobs"].items() if evaluate(job["if"], context)}
+
+
+def test_the_recorded_dependabot_run_is_titled_for_its_update() -> None:
+    """Why the name can't say which workflow ran: Dependabot titles each run for its update."""
+    assert DEPENDABOT_RUN["name"] != "Dependabot Updates"
+    assert {run["name"] for run in OTHER_RUNS} == {"CI", "guard", "claude review"}
+
+
+@pytest.mark.parametrize("repository", ["troupe-run/troupe", "troupe-run/website"])
+def test_a_dependabot_run_started_by_a_rebase_comment_starts_dependabot_issues_only(
+    repository: str,
+) -> None:
+    assert started(repository, "workflow_run", DEPENDABOT_RUN) == {"dispatch"}
+
+
+@pytest.mark.parametrize("run", OTHER_RUNS, ids=lambda run: str(run["name"]))
+def test_ci_guard_and_the_review_start_auto_merge_only(run: dict[str, Any]) -> None:
+    assert started("troupe-run/troupe", "workflow_run", run) == {"auto-merge"}
+
+
+def test_a_label_change_starts_auto_merge_only() -> None:
+    assert started("troupe-run/website", "pull_request_target") == {"auto-merge"}
+
+
+@pytest.mark.parametrize("run", RUNS, ids=lambda run: str(run["name"]))
+def test_in_infrastructure_no_job_runs(run: dict[str, Any]) -> None:
+    assert started("troupe-run/infrastructure", "workflow_run", run) == set()
+    assert started("troupe-run/infrastructure", "pull_request_target") == set()
