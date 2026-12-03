@@ -2,27 +2,27 @@
 
 ## 1. Evaluating the delivery
 
-- [ ] 1.1 Write `scripts/delivery_preview.py deliveries [--from REV]` (design D1): the scratch-module evaluation of
+- [x] 1.1 Write `scripts/delivery_preview.py deliveries [--from REV]` (design D1): the scratch-module evaluation of
   `guard_delivery.tf`'s and `dependabot.tf`'s locals, returning each target's files with content and source mode.
   Verify with tests that its result for `troupe` and `website` names every file in that target's evaluated
   `guard-delivery.json` plus the list itself, and that `--from` on an older revision (one before
   `runner_capacity.py` was delivered) leaves that file out.
-- [ ] 1.2 Move `test_delivery_targets.py`'s fixture onto the script. Verify the file's tests pass unchanged in what
+- [x] 1.2 Move `test_delivery_targets.py`'s fixture onto the script. Verify the file's tests pass unchanged in what
   they assert.
 
 ## 2. Comparing and overlaying
 
-- [ ] 2.1 Write the change set (design D2): changed (content or mode) and dropped files against a target tree.
+- [x] 2.1 Write the change set (design D2): changed (content or mode) and dropped files against a target tree.
   Verify with tests over temporary target trees: identical (unchanged), one byte different, a mode different, a
   file the old list names and the new one doesn't (dropped), and a target with no `guard-delivery.json` yet.
-- [ ] 2.2 Write `run` (design D3): clone or `--target-dir`, `--target-ref`, overlay, run
+- [x] 2.2 Write `run` (design D3): clone or `--target-dir`, `--target-ref`, overlay, run
   `uv run scripts/check.py --delivery`, and the three outcomes with their exact messages. Verify with tests on
   temporary git repositories with stub `check.py` files that exit 0, exit 3, reject `--delivery` with a usage error,
   and are missing. Check the messages, the exit codes, the `::error::` line under `GITHUB_ACTIONS=true` (and its
   absence without it), and that an unchanged target runs nothing.
-- [ ] 2.3 Write `changed`: the JSON list of changed targets for the matrix. Verify with tests for none, one and both
+- [x] 2.3 Write `changed`: the JSON list of changed targets for the matrix. Verify with tests for none, one and both
   changed, and for an evaluation that fails (non-zero exit, never an empty list).
-- [ ] 2.4 Make it pass the repository's bar. Verify `uv run scripts/check.py` passes.
+- [x] 2.4 Make it pass the repository's bar. Verify `uv run scripts/check.py` passes.
 
 ## 3. CI
 
