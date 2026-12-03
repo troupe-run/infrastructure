@@ -53,6 +53,13 @@ as a pass and any other exit as a failure. This repository SHALL keep no list of
 - **WHEN** a target's `uv run scripts/check.py --delivery` exits 0 on the overlaid checkout
 - **THEN** the preview passes for that target
 
+#### Scenario: A delivered behaviour no target test exercises
+- **WHEN** a delivery breaks a delivered function that none of a target's own checks reach, such as
+  `quality_gates.delivered_paths` in troupe (found by troupe#622)
+- **THEN** the preview passes for that target. A passing preview means the target's own checks pass with the
+  delivery in place, not that every delivered behaviour was checked. This repository's tests cover the delivered
+  files at their source.
+
 ### Requirement: A target without the entry point is an error, never a skip
 A target that the delivery changes and whose `main` has no `scripts/check.py` SHALL fail the preview, naming the
 target and the missing entry point. A `scripts/check.py` that refuses `--delivery` SHALL fail it too, with its

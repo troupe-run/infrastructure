@@ -229,3 +229,94 @@ jobs:
           CHANGES: ${{ needs.changes.result }}
           GUARD: ${{ needs.changes.outputs.guard }}
         run: uv run --no-config --no-project --python 3.14 scripts/guard_tests_needed.py --result "$LEGS" "$CHANGES" "$GUARD"
+
+  # The delivery preview (spec: guard-delivery, "A delivery is checked against each target's main
+  # before it's applied"; delivery-preview design D4). `deliveries` evaluates what the apply would
+  # write to each guard target, from the same OpenTofu locals, and compares it with the target's
+  # main. Each target it changes gets a `delivery preview (<target>)` job, which writes the delivery
+  # over the target's main and runs the target's own `uv run scripts/check.py --delivery`. It runs
+  # on every ready pull request, merge group and push to main, whatever paths changed: the answer
+  # comes from contents, and a push to main re-checks a target that moved since the queue, before
+  # tofu.yml's plan of main, which waits for this run.
+  deliveries:
+    name: which targets does the delivery change?
+    # A push or merge group has no pull request, so the draft test is false and it runs.
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      targets: ${{ steps.changed.outputs.targets }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.1
+          tofu_wrapper: false
+      - name: Compare the delivery with each target's main
+        id: changed
+        run: |
+          uv run --no-config --no-project --python 3.14 scripts/delivery_preview.py changed >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+  delivery-preview:
+    # Not required: `delivery preview` below reports for them. With no target changed, the matrix
+    # would have no values, which GitHub fails, so the job is skipped instead.
+    name: delivery preview (${{ matrix.target }})
+    needs: deliveries
+    if: ${{ !cancelled() && needs.deliveries.result == 'success' && needs.deliveries.outputs.targets != '[]' }}
+    runs-on: ubuntu-latest
+    # The target's entry point is its fast set (troupe's measured 2-5 minutes, delivery-preview
+    # design, Risks), plus its own install.
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.deliveries.outputs.targets) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # No Python is pinned: the target's `uv run` picks its own from its requires-python.
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.1
+          tofu_wrapper: false
+      - name: Run the target's checks on its main with the delivery written over it
+        env:
+          TARGET: ${{ matrix.target }}
+        run: uv run --no-config --no-project --python 3.14 scripts/delivery_preview.py run --target "$TARGET"
+
+  delivery-preview-result:
+    name: delivery preview
+    # The required check for the previews. always(): it reports on every run but a draft's, so a
+    # pull request that changes no delivered file passes it (spec: ci-apply).
+    needs: [deliveries, delivery-preview]
+    if: ${{ always() && !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      # The run's jobs and their annotations, to name a preview that never got a runner.
+      actions: read
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      # As `guard tests` does (spec: runner-capacity; rerun-never-started-jobs design D6).
+      - name: Which previews never got a runner
+        id: capacity
+        if: needs.delivery-preview.result != 'success' && needs.delivery-preview.result != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          HEAD_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: >-
+          uv run --no-config --no-project --python 3.14 scripts/runner_capacity.py legs
+          --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID"
+          --attempt "$GITHUB_RUN_ATTEMPT" --event "$EVENT" --head-branch "$HEAD_BRANCH"
+      - name: The previews' result
+        env:
+          PREVIEWS: ${{ needs.delivery-preview.result }}
+          DELIVERIES: ${{ needs.deliveries.result }}
+          TARGETS: ${{ needs.deliveries.outputs.targets }}
+        run: uv run --no-config --no-project --python 3.14 scripts/delivery_preview.py result "$PREVIEWS" "$DELIVERIES" "$TARGETS"

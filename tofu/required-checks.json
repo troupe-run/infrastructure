@@ -9,6 +9,10 @@
       "app": "github-actions"
     },
     {
+      "context": "delivery preview",
+      "app": "github-actions"
+    },
+    {
       "context": "guard (workflow rules)",
       "app": "github-actions"
     },

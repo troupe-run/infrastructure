@@ -26,16 +26,16 @@
 
 ## 3. CI
 
-- [ ] 3.1 Add the `deliveries`, `delivery-preview` and `delivery-preview-result` jobs to `ci.yml` (design D4).
+- [x] 3.1 Add the `deliveries`, `delivery-preview` and `delivery-preview-result` jobs to `ci.yml` (design D4).
   Verify with a workflow test that pins: skipped on a draft; runs on merge_group and push; the matrix comes from
   `deliveries`; the result job's `if: always()` and its capacity step; nothing from the event reaches `run:` except
   through `env:`.
-- [ ] 3.2 Add `delivery preview` to infrastructure in `tofu/required-checks.json` (design D5). Verify the required
+- [x] 3.2 Add `delivery preview` to infrastructure in `tofu/required-checks.json` (design D5). Verify the required
   checks test passes and `tofu validate` is clean. The plan is evidence on the PR, for the owner to approve.
 
 ## 4. Docs
 
-- [ ] 4.1 Add "The delivery preview" to `docs/development-workflow.md`: what runs and when, the target's entry-point
+- [x] 4.1 Add "The delivery preview" to `docs/development-workflow.md`: what runs and when, the target's entry-point
   contract, reading a failure, replaying a delivery locally, and the merge order with the targets. Link it from
   "Where the guard comes from". Verify the docs tests pass.
 

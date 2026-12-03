@@ -593,6 +593,9 @@ day, so that is within a day of the edit landing. The `delivered-file` rule refu
 far: change the file in `troupe-run/infrastructure` instead. The scripts'
 own checks (`scripts/check.py`), and any other files, stay each repository's own.
 
+Before a delivery is applied, the delivery preview runs each target's own checks with it in place (see "The delivery
+preview", below).
+
 A delivered file also keeps its source's mode, so the hooks are executable wherever they're delivered. The plan lists
 any file whose mode differs, as a change for the owner to approve, and after the apply the App sets the mode in one
 commit per repository (README, "Delivering the guard").
@@ -629,6 +632,56 @@ the current CPython release and the one before it. Each October, when troupe add
 oldest, this repository moves first: its `requires-python`, the pins and the guard-test matrix move to troupe's current
 highest version and the new one, and the delivery lands. troupe's own check accepts a delivered pin that is one of its
 supported versions, so it stays green, and troupe then drops its oldest.
+
+## The delivery preview
+
+A delivery lands on each target's `main` with no pull request, so the target's own CI sees it only afterwards. On
+2026-12-03 two applies turned troupe's `main` red after a clean plan (#456, #458), and that dropped its queued pull
+requests. The delivery preview runs each target's checks on what the delivery would make of its `main`, before the
+merge and again before the apply (spec: `guard-delivery`; #460).
+
+**What runs.** CI's `deliveries` job ("which targets does the delivery change?") evaluates the OpenTofu locals the apply
+reads (`guard_deliveries` in `tofu/guard_delivery.tf` and `dependabot_files` in `tofu/dependabot.tf`). It compares
+each target's files, content and mode with its `main`. A file the target's current `.github/guard-delivery.json`
+lists that the new delivery drops counts too. For each target the delivery changes, a
+`delivery preview (<target>)` job fetches the target's `main`, writes the delivered files over it, deletes the
+dropped ones, and runs, from the target's root:
+
+```
+uv run scripts/check.py --delivery
+```
+
+Exit 0 passes. The required check `delivery preview` reports on every run but a draft's. It passes when every changed
+target passed, or when no target changes, which it says. It runs on each ready pull request, each merge group and each
+push to `main`. The plan of `main` waits for that last run, so a target that moved after the merge queue is checked
+again before the apply. All of it is `scripts/delivery_preview.py`. No list of delivered files is kept for it.
+
+**What a target owes.** Each target owns its `--delivery` set: its fast checks of the files it receives, in minutes,
+not its full suite. troupe runs ruff, ruff format, mypy on `scripts/` and its `scripts` tests (troupe#622). website
+runs its `check.py` tests. The entry point runs on Linux after `uv run` alone, on a working tree the delivery has
+changed with nothing committed, and must install whatever else it needs itself. A target with no `scripts/check.py`
+fails the preview, naming the target, and a `check.py` that refuses `--delivery` fails it with its usage error. Neither
+is ever skipped.
+
+**What a pass means.** A passing preview means the target's own checks pass with the delivery in place. It doesn't mean
+every delivered behaviour was checked: a delivered function no target test reaches passes there whatever it does.
+This repository's tests cover the delivered files at their source.
+
+**When it fails.** The failing job names the target and the command, and its log holds the target's output, such as
+`check: tests failed` and pytest's report. Either the delivery breaks the target, so fix the source here, or the
+target needs a change of its own first, through its own pull request, and then a re-run here. If the target's `main`
+is red without the delivery, every preview of it fails until that's fixed.
+
+**Replaying a delivery locally**, for any revision of this repository against any revision of a target:
+
+```
+uv run --no-config --no-project --python 3.14 scripts/delivery_preview.py run --target troupe \
+  [--from <infrastructure revision>] [--target-ref <target branch or commit> | --target-dir <checkout>]
+```
+
+`deliveries` prints what each target receives, as JSON, and `changed` prints which targets a delivery changes. For a
+target revision older than its entry point, `--entry-point-from <path to a check.py>` copies one in first. That's for
+replays only.
 
 ## Where the templates come from
 
