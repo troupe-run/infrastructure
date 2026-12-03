@@ -41,9 +41,9 @@
 
 ## 5. Evidence
 
-- [x] 5.1 Replay today's breaks (design D7) once troupe#622's `--delivery` exists. #456's and #458's deliveries
-  against troupe before each, and against a7d7cdc4, each fail naming troupe, with `test_python_versions.py` in the
-  log. The same run on troupe's current `main` passes. Verify by recording the commands and outputs in the PR
-  description.
+- [x] 5.1 Replay today's breaks (design D7) with troupe#622's `--delivery` (troupe#629). #456's and #458's deliveries
+  against troupe just before each lands fail naming troupe, with `test_python_versions.py` in the log. An older
+  delivery on troupe#629's tip, which changes and removes files, passes. Verify by recording the commands and outputs
+  in the PR description.
 - [ ] 5.2 After troupe's and website's entry points merge, mark the PR ready. Verify `delivery preview` passes on
   the PR's own run.
