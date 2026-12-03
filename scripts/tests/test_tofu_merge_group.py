@@ -3,7 +3,7 @@ reports as skipped, so the queue needs no second approval, nothing else runs, an
 shares main's concurrency group, where it would wait behind an apply awaiting approval.
 
 GitHub evaluates the conditions, so the tests evaluate them the same way, for the context a
-merge_group run has: the expressions here use only &&, ||, ==, !=, !cancelled(), format() and
+merge_group run has: the expressions here use only &&, ||, !, ==, !=, !cancelled(), format() and
 context references, and the evaluator refuses anything else rather than guess."""
 
 import re
@@ -39,11 +39,16 @@ def evaluate(expression: str, context: dict[str, str]) -> object:
 
     text = REFERENCE.sub(lookup, text)
     text = text.replace("!cancelled()", "True").replace("&&", " and ").replace("||", " or ")
+    # ! binds to the one reference after it, as GitHub's does; any other ! is refused below.
+    text = re.sub(r"!(_v\[\d+\])", r"(not \1)", text)
     text = text.replace("format(", "_f(")
     strings: list[str] = re.findall(r"'[^']*'", text)
     bare = re.sub(r"'[^']*'|_v\[\d+\]", " ", text)
     for token in re.split(r"\s+", bare.replace("(", " ").replace(")", " ").replace(",", " ")):
-        assert token in ("", "and", "or", "==", "!=", "True", "False", "_f"), (token, expression)
+        assert token in ("", "and", "or", "not", "==", "!=", "True", "False", "_f"), (
+            token,
+            expression,
+        )
     assert all("{" not in s or "{0}" in s for s in strings)
 
     def fmt(template: str, *args: object) -> str:

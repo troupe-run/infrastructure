@@ -28,7 +28,9 @@ def problems(workflow: dict[Any, Any]) -> list[str]:
         draft.get("run")
     ):
         found.append("changes doesn't answer plan=false on a draft")
-    if step(changes, "paths").get("if") != "${{ !github.event.pull_request.draft }}":
+    paths = step(changes, "paths").get("if")
+    a_draft = {"github.event_name": "pull_request", "github.event.pull_request.draft": "true"}
+    if not paths or evaluate(paths, a_draft):
         found.append("changes reads a draft's paths too")
     plan = str(changes.get("outputs", {}).get("plan", ""))
     if "steps.draft.outputs.plan" not in plan or "steps.paths.outputs.plan" not in plan:
