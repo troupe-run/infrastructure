@@ -2,71 +2,29 @@
 (spec: mutation-testing, "The repositories that get coverage and mutation testing are named in one
 place"; quality-scope design D3).
 
-`tofu console` on tofu/ reads the encrypted state, so the locals block is evaluated in a scratch
-module instead: the same text, with the targets' module references replaced by their names, and the
-repository's delivered files linked beside it so its file() calls read the real sources.
+The evaluation is scripts/delivery_preview.py's, the one CI's delivery preview reads (spec:
+guard-delivery; delivery-preview design D1), so this test and the preview can't disagree.
 """
 
 import json
-import re
-import shutil
-import subprocess
 from typing import Any
 
 import pytest
 from conftest import REPO
 
+import delivery_preview
 import tofu_text
 
-pytestmark = [pytest.mark.tofu, pytest.mark.mutation]
+# dependabot: OpenTofu reads tofu/dependabot/ in its own process, which guard_pytest can't see.
+pytestmark = [pytest.mark.tofu, pytest.mark.mutation, pytest.mark.dependabot]
 
 TARGETS = {"module.repo_troupe.name": "troupe", "module.repo_website.name": "website"}
 LIST = ".github/guard-delivery.json"
 
 
-def locals_block(text: str) -> str:
-    start = text.index("locals {")
-    end = text.index("\n}\n", start) + 3
-    block = text[start:end]
-    for reference, name in TARGETS.items():
-        assert reference in block, f"guard_targets no longer names {reference}: update this test"
-        block = block.replace(reference, json.dumps(name))
-    return block
-
-
 @pytest.fixture(scope="module")
-def deliveries(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
-    tofu = shutil.which("tofu")
-    assert tofu is not None, "tofu isn't on the PATH: the check needs it (scripts/check.py)"
-    root = tmp_path_factory.mktemp("delivery")
-    (root / "tofu").mkdir()
-    for entry in ("scripts", ".githooks", ".claude", ".github"):
-        (root / entry).symlink_to(REPO / entry, target_is_directory=True)
-    dependabot = re.search(
-        r'dependabot_path = "([^"]+)"', (REPO / "tofu" / "dependabot.tf").read_text("utf-8")
-    )
-    assert dependabot is not None
-    (root / "tofu" / "main.tf").write_text(
-        locals_block(tofu_text.GUARD_DELIVERY_TF.read_text(encoding="utf-8"))
-        + f'\nlocals {{\n  dependabot_path = "{dependabot.group(1)}"\n}}\n',
-        encoding="utf-8",
-    )
-    expression = (
-        "jsonencode({deliveries = {for k, v in local.guard_deliveries : k => "
-        "{repository = v.repository, file = v.file, content = v.content}}, "
-        "lists = local.guard_lists})\n"
-    )
-    done = subprocess.run(
-        [tofu, "console"],
-        cwd=root / "tofu",
-        input=expression,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert done.returncode == 0, done.stderr
-    evaluated: dict[str, Any] = json.loads(json.loads(done.stdout.strip()))
-    return evaluated
+def deliveries() -> dict[str, Any]:
+    return delivery_preview.evaluate(REPO)
 
 
 def files(deliveries: dict[str, Any], repository: str) -> set[str]:
