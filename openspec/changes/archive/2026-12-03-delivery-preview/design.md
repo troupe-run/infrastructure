@@ -76,10 +76,10 @@ The overlay leaves the working tree modified and commits nothing. A target's ent
 
 ### D4. Jobs in ci.yml
 
-- `deliveries` ("which targets does the delivery change?") runs after `changes`. It's skipped on a draft and runs on
-  everything else, including the merge queue and pushes to `main`. It sets up tofu and uv, and runs
-  `delivery_preview.py changed`, which prints the changed targets as a JSON list for a matrix. The answer comes from
-  contents, not changed paths, so a delivery can never be missed by a path filter.
+- `deliveries` ("which targets does the delivery change?") needs no other job, since `changes` doesn't run on a
+  merge group. It's skipped on a draft and runs on everything else, including the merge queue and pushes to `main`.
+  It sets up tofu and uv, and runs `delivery_preview.py changed`, which prints the changed targets as a JSON list for
+  a matrix. The answer comes from contents, not changed paths, so a delivery can never be missed by a path filter.
 - `delivery-preview` is a matrix over that list, named `delivery preview (<target>)`. It runs `run --target`.
 - `delivery-preview-result`, named `delivery preview`, is the required check. It always runs, except that a draft
   makes it skip. It names never-started legs with `runner_capacity.py legs`, as `guard tests` does. It passes when
