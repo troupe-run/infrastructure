@@ -18,5 +18,7 @@
 - [x] 3.1 Run `uv run scripts/check.py` on the finished branch and record the result.
       Result (2026-12-03, load about 20): all gates passed; tests 4423 passed, 26 skipped in 254 s; tflint skipped
       locally (not installed), CI runs it.
-- [ ] 3.2 The PR's plan shows `scripts/guard.py` changed in troupe and website and nothing else: 0 to add, 2 to
+- [x] 3.2 The PR's plan shows `scripts/guard.py` changed in troupe and website and nothing else: 0 to add, 2 to
       change, 0 to destroy. Record the plan run's link.
+      Result on 87ccceb: "Plan: 0 to add, 2 to change, 0 to destroy", updating `scripts/guard.py` in place in troupe
+      and website, nothing else: https://github.com/troupe-run/infrastructure/actions/runs/47023251619
