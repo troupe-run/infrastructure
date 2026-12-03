@@ -39,5 +39,17 @@
   "recorded": "2026-12-01",
   "what": "a release-please pull request, merged; tests set it open",
   "how": "uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>, from the dependabot-auto-merge branch, as the owner's read-only login, then trimmed: patch bodies, account URL fields, check-run output and workflow-run fields other than id, name, event, head_sha and the actors removed; each lockfile cut down to the entries of the dependencies Dependabot names (and package-lock.json's root entry). GIT keys are the clone's merge base and files (dependabot-auto-merge design D6)."
+ },
+ "troupe-619.json": {
+  "source": "https://github.com/troupe-run/troupe/pull/619",
+  "recorded": "2026-12-03",
+  "what": "uv-build's requirement range in fifteen packages' [build-system] requires, no lockfile; metadata has no update-type; qualifies as recorded",
+  "how": "uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>, from the dependabot-update-type branch, as the owner's read-only login, then trimmed as the 2026-12-01 fixtures are: patch bodies, account URL fields, check-run output and workflow-run fields other than id, name, event, head_sha and the actors removed; issues cut to labels, number, state and type; package-lock.json cut to its root entry and the named dependency's. Recorded from that branch because main's rule stops before reading the files."
+ },
+ "website-185.json": {
+  "source": "https://github.com/troupe-run/website/pull/185",
+  "recorded": "2026-12-03",
+  "what": "fast-xml-parser 5.12.0 to 5.12.1, an indirect dependency, package-lock.json only; metadata has no update-type; qualifies as recorded",
+  "how": "uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>, from the dependabot-update-type branch, as the owner's read-only login, then trimmed as the 2026-12-01 fixtures are: patch bodies, account URL fields, check-run output and workflow-run fields other than id, name, event, head_sha and the actors removed; issues cut to labels, number, state and type; package-lock.json cut to its root entry and the named dependency's. Recorded from that branch because main's rule stops before reading the files."
  }
 }

@@ -63,8 +63,9 @@ class Update:
 
     name: str
     version: str
-    kind: str
-    """Dependabot's own `update-type`, as `major`, `minor` or `patch`."""
+    kind: str | None
+    """Dependabot's own `update-type`, as `major`, `minor` or `patch`, or None when it gives none,
+    as for requirement ranges and indirect dependencies (dependabot-update-type design D1)."""
 
 
 _FIELD = re.compile(r"(?P<key>[a-z-]+):\s*(?P<value>.*?)\s*\Z")
@@ -78,11 +79,11 @@ def _value(text: str) -> str:
 
 
 def _update(fields: Mapping[str, str]) -> Update:
-    missing = [
-        k for k in ("dependency-name", "dependency-version", "update-type") if not fields.get(k)
-    ]
+    missing = [k for k in ("dependency-name", "dependency-version") if not fields.get(k)]
     if missing:
         raise UnreadableError(f"an updated dependency has no {missing[0]}")
+    if "update-type" not in fields:
+        return Update(fields["dependency-name"], fields["dependency-version"], None)
     kind = _UPDATE_TYPE.match(fields["update-type"])
     if kind is None:
         raise UnreadableError(f"update-type {fields['update-type']!r} isn't a semver update type")
@@ -162,6 +163,38 @@ def update_kind(old: str, new: str) -> str:
     return UPDATE_TYPES[min(index, 2)]
 
 
+_BOUND = re.compile(r"(?P<operator><=|>=|==|!=|~=|<|>|\^|~|=)?(?P<version>.+)")
+
+
+def _bounds(spec: str) -> dict[str, str]:
+    """A version specifier's bounds by operator (none is ""), as Dependabot writes a range."""
+    found: dict[str, str] = {}
+    if "||" in spec:
+        raise UnreadableError(f"{spec!r} is a choice of ranges, which can't be counted")
+    for part in re.split(r"[,\s]+", spec.strip()):
+        if not part:
+            continue
+        match = _BOUND.fullmatch(part)
+        if match is None:
+            raise UnreadableError(f"{part!r} in {spec!r} isn't an operator and a version")
+        operator = match.group("operator") or ""
+        if operator in found:
+            raise UnreadableError(f"{spec!r} has two {operator or 'bare'} bounds")
+        found[operator] = match.group("version")
+    return found
+
+
+def specifier_kind(old: str, new: str) -> str | None:
+    """The kind of a move from one specifier to another: the bounds paired by operator, as
+    Dependabot reorders them, each that changes counted by update_kind, the largest winning. None
+    when no bound changes (dependabot-update-type design D2; range_kind in dependabot_issues.py)."""
+    before, after = _bounds(old), _bounds(new)
+    if before.keys() != after.keys():
+        raise UnreadableError(f"{old!r} and {new!r} don't have the same operators")
+    kinds = [update_kind(before[o], after[o]) for o in before if before[o] != after[o]]
+    return min(kinds, key=UPDATE_TYPES.index) if kinds else None
+
+
 def normalise(name: str) -> str:
     """A Python distribution name as PEP 503 compares it."""
     return re.sub(r"[-_.]+", "-", name).lower()
@@ -209,6 +242,20 @@ _NPM_RANGE = re.compile(r"[0-9A-Za-z.*^~<>=| +-]*\Z")
 _NPM_SECTIONS = ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies")
 
 
+@dataclass(frozen=True)
+class Move:
+    """One named dependency's version specifier changing in a manifest (design D4)."""
+
+    name: str
+    old: str
+    new: str
+    python: bool
+    """Whether it's a Python requirement, whose name compares as PEP 503 does."""
+
+    def of(self, name: str) -> bool:
+        return self.name == (normalise(name) if self.python else name)
+
+
 def _requirement(entry: str) -> tuple[str, str, str, str]:
     match = _REQUIREMENT.match(entry)
     if match is None:
@@ -217,9 +264,9 @@ def _requirement(entry: str) -> tuple[str, str, str, str]:
     return normalise(match.group("name")), match.group("extras") or "", match.group("spec"), marker
 
 
-def _python_entry(before: object, after: object, named: set[str]) -> None:
+def _python_entry(before: object, after: object, named: set[str]) -> Move | None:
     if before == after:
-        return
+        return None
     if not isinstance(before, str) or not isinstance(after, str):
         raise UnreadableError(f"{after!r} isn't a requirement string")
     old, new = _requirement(before), _requirement(after)
@@ -229,6 +276,7 @@ def _python_entry(before: object, after: object, named: set[str]) -> None:
         raise UnreadableError(f"{new[0]}'s version changed, but Dependabot doesn't name it")
     if not _PYTHON_SPECIFIER.match(new[2]):
         raise UnreadableError(f"{after!r} isn't a version specifier")
+    return Move(new[0], old[2], new[2], python=True)
 
 
 def _python_lists(document: dict[str, object]) -> dict[str, object]:
@@ -242,6 +290,9 @@ def _python_lists(document: dict[str, object]) -> dict[str, object]:
         if isinstance(optional, dict):
             for extra in list(optional):
                 lists[f"project.optional-dependencies.{extra}"] = optional.pop(extra)
+    build = document.get("build-system")
+    if isinstance(build, dict) and "requires" in build:
+        lists["build-system.requires"] = build.pop("requires")
     groups = document.get("dependency-groups")
     if isinstance(groups, dict):
         for group in list(groups):
@@ -249,7 +300,7 @@ def _python_lists(document: dict[str, object]) -> dict[str, object]:
     return lists
 
 
-def _pyproject(before: bytes, after: bytes, named: set[str]) -> None:
+def _pyproject(before: bytes, after: bytes, named: set[str]) -> list[Move]:
     try:
         old, new = tomllib.loads(before.decode()), tomllib.loads(after.decode())
     except (UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
@@ -260,6 +311,7 @@ def _pyproject(before: bytes, after: bytes, named: set[str]) -> None:
     if set(old_lists) != set(new_lists):
         raise UnreadableError("a dependency list was added or removed")
     python_named = {normalise(name) for name in named}
+    moves = []
     for where, old_list in old_lists.items():
         new_list = new_lists[where]
         if not isinstance(old_list, list) or not isinstance(new_list, list):
@@ -267,10 +319,13 @@ def _pyproject(before: bytes, after: bytes, named: set[str]) -> None:
         if len(old_list) != len(new_list):
             raise UnreadableError(f"{where} gained or lost a dependency")
         for a, b in zip(old_list, new_list, strict=True):
-            _python_entry(a, b, python_named)
+            move = _python_entry(a, b, python_named)
+            if move is not None:
+                moves.append(move)
+    return moves
 
 
-def _package_json(before: bytes, after: bytes, named: set[str]) -> None:
+def _package_json(before: bytes, after: bytes, named: set[str]) -> list[Move]:
     try:
         old, new = json.loads(before), json.loads(after)
     except (UnicodeDecodeError, json.JSONDecodeError) as error:
@@ -283,6 +338,7 @@ def _package_json(before: bytes, after: bytes, named: set[str]) -> None:
         raise UnreadableError("more than its dependencies changed")
     if set(old_sections) != set(new_sections):
         raise UnreadableError("a dependency section was added or removed")
+    moves = []
     for section, old_deps in old_sections.items():
         new_deps = new_sections[section]
         if not isinstance(old_deps, dict) or not isinstance(new_deps, dict):
@@ -296,22 +352,27 @@ def _package_json(before: bytes, after: bytes, named: set[str]) -> None:
                 raise UnreadableError(f"{name}'s version changed, but Dependabot doesn't name it")
             if not isinstance(value, str) or not _NPM_RANGE.match(value):
                 raise UnreadableError(f"{name}'s new value {value!r} isn't a version range")
+            old_value = old_deps[name]
+            if not isinstance(old_value, str):
+                raise UnreadableError(f"{name}'s old value {old_value!r} isn't a version range")
+            moves.append(Move(name, old_value, value, python=False))
+    return moves
 
 
-def versions_only(path: str, before: bytes, after: bytes, named: Iterable[str]) -> None:
-    """Raise UnreadableError unless the manifest's only change is named dependencies' versions."""
+def versions_only(path: str, before: bytes, after: bytes, named: Iterable[str]) -> list[Move]:
+    """Raise UnreadableError unless the manifest's only change is named dependencies' versions;
+    return those changes."""
     names = set(named)
     base = PurePosixPath(path).name
     if base == "pyproject.toml":
-        _pyproject(before, after, names)
-    elif base == "package.json":
-        _package_json(before, after, names)
-    else:
-        raise UnreadableError("the rule has no parser for this manifest")
+        return _pyproject(before, after, names)
+    if base == "package.json":
+        return _package_json(before, after, names)
+    raise UnreadableError("the rule has no parser for this manifest")
 
 
 def describe(updates: Sequence[Update]) -> str:
-    return ", ".join(f"{u.name} {u.version} ({u.kind})" for u in updates)
+    return ", ".join(f"{u.name} {u.version} ({u.kind or 'no update-type'})" for u in updates)
 
 
 # --- The conditions' logic, over a pull request auto_merge.py reads (design D2-D5) ----------------
@@ -370,8 +431,9 @@ def started(pr: PullRequest) -> Result:
     return True, f"all {len(runs)} run(s) for {pr.head[:7]} started by Dependabot"
 
 
-def _versions(pr: PullRequest, name: str) -> tuple[str, str]:
-    """The version ``name`` moves from and to, read from the changed lockfiles (D4)."""
+def _lockfile_move(pr: PullRequest, name: str) -> tuple[str, str] | None:
+    """The version ``name`` moves from and to in the changed lockfiles, or None when none moves it
+    (D4)."""
     found: set[tuple[str, str]] = set()
     for file in pr.files:
         path = _text(file.get("filename"), "filename")
@@ -381,35 +443,80 @@ def _versions(pr: PullRequest, name: str) -> tuple[str, str]:
         new = lockfile_version(path, pr.show(pr.head, path), name)
         if old is not None and new is not None and old != new:
             found.add((old, new))
-    if len(found) != 1:
+    if len(found) > 1:
+        raise UnreadableError(f"the lockfiles move {name} differently: {sorted(found)}")
+    return found.pop() if found else None
+
+
+def _specifier_moves(pr: PullRequest, name: str) -> list[Move]:
+    """Every changed manifest's specifier changes for ``name`` (dependabot-update-type D4)."""
+    moves: list[Move] = []
+    for file in pr.files:
+        path = _text(file.get("filename"), "filename")
+        if not pr.rules.dependabot.is_manifest(path) or file.get("status") != "modified":
+            continue
+        before, after = pr.show(pr.base, path), pr.show(pr.head, path)
+        if before is None or after is None:
+            raise UnreadableError(f"{path} isn't there at both the merge base and the head")
+        named = (u.name for u in pr.updates)
+        moves.extend(m for m in versions_only(path, before, after, named) if m.of(name))
+    return moves
+
+
+def _judge(pr: PullRequest, named: Update) -> tuple[str, str | None]:
+    """What one named dependency's update was seen as, and why it doesn't qualify, or None."""
+    allowed = pr.rules.dependabot.updates
+    lock = _lockfile_move(pr, named.name)
+    if named.kind is not None:
+        if lock is None:
+            raise UnreadableError(f"{named.name}'s versions can't be read from a changed lockfile")
+        old, new = lock
+        kind = update_kind(old, new)
+        seen = f"{named.name} {old} to {new} ({kind})"
+        if new != named.version:
+            return seen, f"{named.name}: the lockfile says {new}, Dependabot says {named.version}"
+        if kind != named.kind:
+            return seen, f"{named.name} {old} to {new} is {kind}, Dependabot says {named.kind}"
+        if kind not in allowed:
+            return seen, f"{named.name} {old} to {new} is a {kind} update"
+        return seen, None
+    # No update-type: every source of versions counts, the largest move wins (design D2, D3).
+    moves = [] if lock is None else [(f"{lock[0]} to {lock[1]}", update_kind(*lock))]
+    for move in _specifier_moves(pr, named.name):
+        kind_of = specifier_kind(move.old, move.new)
+        if kind_of is not None:
+            moves.append((f"{move.old!r} to {move.new!r}", kind_of))
+            if lock is None and named.version not in _bounds(move.new).values():
+                return f"{named.name} {move.old!r} to {move.new!r}", (
+                    f"{named.name}: the requirement says {move.new!r}, Dependabot says "
+                    f"{named.version}"
+                )
+    if not moves:
         raise UnreadableError(
-            f"{name}'s versions can't be read from a changed lockfile"
-            if not found
-            else f"the lockfiles move {name} differently: {sorted(found)}"
+            f"Dependabot gives no update-type for {named.name}, and no changed lockfile or "
+            "manifest moves its version"
         )
-    return found.pop()
+    kind = min((k for _, k in moves), key=UPDATE_TYPES.index)
+    seen = f"{named.name} {', '.join(sorted({m for m, _ in moves}))} ({kind}, no update-type)"
+    if lock is not None and lock[1] != named.version:
+        return seen, f"{named.name}: the lockfile says {lock[1]}, Dependabot says {named.version}"
+    if kind not in allowed:
+        return seen, f"{named.name} {', '.join(sorted({m for m, _ in moves}))} is a {kind} update"
+    return seen, None
 
 
 def update(pr: PullRequest) -> Result:
-    """Every named dependency's update is one `dependabot.updates` lists, by its lockfile versions,
-    and agrees with Dependabot's own update type (D4; owner, 2026-12-01: 0.y = minor)."""
+    """Every named dependency's update is one `dependabot.updates` lists, by its versions, and
+    agrees with Dependabot's own update type when it gives one (D4; owner, 2026-12-01: 0.y = minor;
+    dependabot-update-type D2, D3)."""
     allowed = pr.rules.dependabot.updates
     seen, problems = [], []
     try:
         for named in pr.updates:
-            old, new = _versions(pr, named.name)
-            kind = update_kind(old, new)
-            seen.append(f"{named.name} {old} to {new} ({kind})")
-            if new != named.version:
-                problems.append(
-                    f"{named.name}: the lockfile says {new}, Dependabot says {named.version}"
-                )
-            elif kind != named.kind:
-                problems.append(
-                    f"{named.name} {old} to {new} is {kind}, Dependabot says {named.kind}"
-                )
-            elif kind not in allowed:
-                problems.append(f"{named.name} {old} to {new} is a {kind} update")
+            saw, problem = _judge(pr, named)
+            seen.append(saw)
+            if problem is not None:
+                problems.append(problem)
     except UnreadableError as error:
         return False, f"the update can't be read: {error}"
     if problems:

@@ -1,0 +1,837 @@
+{
+ "GET repos/troupe-run/troupe/actions/runs?head_sha=ca6dddb78973819d88fa37979ab808034e355f52&event=pull_request&per_page=100&page=1": {
+  "total_count": 6,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "troupe-run-dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "ca6dddb78973819d88fa37979ab808034e355f52",
+    "id": 47097182537,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "troupe-run-dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "ca6dddb78973819d88fa37979ab808034e355f52",
+    "id": 47065175061,
+    "name": "CI",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "ca6dddb78973819d88fa37979ab808034e355f52",
+    "id": 47065175047,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "ca6dddb78973819d88fa37979ab808034e355f52",
+    "id": 47065175149,
+    "name": "claude review",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "ca6dddb78973819d88fa37979ab808034e355f52",
+    "id": 47065175164,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "ca6dddb78973819d88fa37979ab808034e355f52",
+    "id": 47065174968,
+    "name": "mutation-pr",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/commits/ca6dddb78973819d88fa37979ab808034e355f52/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47097182537/job/144221151818",
+    "id": 144221151818,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175061/job/144128016329",
+    "id": 144128016329,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065174968/job/144113141635",
+    "id": 144113141635,
+    "name": "report on the pull request",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "failure",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175164/job/144112730762",
+    "id": 144112730762,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175061/job/144110803861",
+    "id": 144110803861,
+    "name": "check (windows-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175061/job/144110803814",
+    "id": 144110803814,
+    "name": "check (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175061/job/144110803805",
+    "id": 144110803805,
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175061/job/144110803801",
+    "id": 144110803801,
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175061/job/144110803771",
+    "id": 144110803771,
+    "name": "check (windows-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175061/job/144110803671",
+    "id": 144110803671,
+    "name": "check (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065174968/job/144110527830",
+    "id": 144110527830,
+    "name": "mutate the changes",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175149/job/144110283708",
+    "id": 144110283708,
+    "name": "claude review (part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175149/job/144110221359",
+    "id": 144110221359,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175149/job/144110221354",
+    "id": 144110221354,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175149/job/144110220079",
+    "id": 144110220079,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175149/job/144110219383",
+    "id": 144110219383,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175149/job/144110219281",
+    "id": 144110219281,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175149/job/144110218876",
+    "id": 144110218876,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175149/job/144110218254",
+    "id": 144110218254,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175149/job/144110217114",
+    "id": 144110217114,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065175061/job/144110212732",
+    "id": 144110212732,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065174968/job/144110212182",
+    "id": 144110212182,
+    "name": "is this repository mutation tested?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 1861
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/runs/144110194246",
+    "id": 144110194246,
+    "name": "DCO",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47065166703/job/144110185085",
+    "id": 144110185085,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 24
+ },
+ "GET repos/troupe-run/troupe/commits/ca6dddb78973819d88fa37979ab808034e355f52/status": {
+  "repository": {
+   "description": "Your agents need a director. troupe runs your development process with a team of agents, asking only when it needs you.",
+   "fork": false,
+   "full_name": "troupe-run/troupe",
+   "html_url": "https://github.com/troupe-run/troupe",
+   "id": 1413896926,
+   "name": "troupe",
+   "node_id": "R_kgDOVEZa3g",
+   "owner": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/troupe-run",
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "site_admin": false,
+    "type": "Organization",
+    "url": "https://api.github.com/users/troupe-run",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "url": "https://api.github.com/repos/troupe-run/troupe"
+  },
+  "sha": "ca6dddb78973819d88fa37979ab808034e355f52",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/troupe/commits/ca6dddb78973819d88fa37979ab808034e355f52/status"
+ },
+ "GET repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main": {
+  "_links": {
+   "git": "https://api.github.com/repos/troupe-run/troupe/git/blobs/e7819472b27f40104c0e6fae4a1f9a2d9619225e",
+   "html": "https://github.com/troupe-run/troupe/blob/main/.github/guard-delivery.json",
+   "self": "https://api.github.com/repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main"
+  },
+  "content": "eyJmaWxlcyI6WyIuY2xhdWRlL3NldHRpbmdzLmpzb24iLCIuZ2l0aG9va3Mv\nY29tbWl0LW1zZyIsIi5naXRob29rcy9wcmUtY29tbWl0IiwiLmdpdGhvb2tz\nL3ByZS1wdXNoIiwiLmdpdGh1Yi9kZXBlbmRhYm90LnltbCIsIi5naXRodWIv\nZ3VhcmQtZGVsaXZlcnkuanNvbiIsIi5naXRodWIvd29ya2Zsb3dzL2NsYXVk\nZS1yZXZpZXcueW1sIiwiLmdpdGh1Yi93b3JrZmxvd3MvZGVwZW5kYWJvdC1k\naXNwYXRjaC55bWwiLCIuZ2l0aHViL3dvcmtmbG93cy9ndWFyZC55bWwiLCIu\nZ2l0aHViL3dvcmtmbG93cy9tdXRhdGlvbi1wci55bWwiLCIuZ2l0aHViL3dv\ncmtmbG93cy9yZXJ1bi1jYXBhY2l0eS55bWwiLCJzY3JpcHRzL2d1YXJkLnB5\nIiwic2NyaXB0cy9ndWFyZF9weXRlc3QucHkiLCJzY3JpcHRzL211dGF0aW9u\nLmpzb24iLCJzY3JpcHRzL211dGF0aW9uX2NoaWxkcmVuLnB5Iiwic2NyaXB0\ncy9tdXRhdGlvbl9wci5weSIsInNjcmlwdHMvbXV0YXRpb25fcmVwb3J0LnB5\nIiwic2NyaXB0cy9tdXRhdGlvbl9ydW4ucHkiLCJzY3JpcHRzL211dGF0aW9u\nX3NldHRpbmdzLnB5Iiwic2NyaXB0cy9tdXRhdGlvbl9zaG93LnB5Iiwic2Ny\naXB0cy9tdXRhdGlvbl9zdGF0ZS5weSIsInNjcmlwdHMvcXVhbGl0eV9hdWRp\ndC5weSIsInNjcmlwdHMvcXVhbGl0eV9nYXRlcy5weSIsInNjcmlwdHMvcnVu\nbmVyX2NhcGFjaXR5LnB5Il0sInNvdXJjZSI6InRyb3VwZS1ydW4vaW5mcmFz\ndHJ1Y3R1cmUifQo=\n",
+  "encoding": "base64",
+  "html_url": "https://github.com/troupe-run/troupe/blob/main/.github/guard-delivery.json",
+  "name": "guard-delivery.json",
+  "path": ".github/guard-delivery.json",
+  "sha": "e7819472b27f40104c0e6fae4a1f9a2d9619225e",
+  "size": 731,
+  "type": "file",
+  "url": "https://api.github.com/repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main"
+ },
+ "GET repos/troupe-run/troupe/contents/openspec/changes/dependabot/uv/uv-build-gte-0.13.10-and-lt-0.14?ref=ca6dddb78973819d88fa37979ab808034e355f52": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/troupe/issues/619/comments?per_page=100&page=1": [
+  {
+   "author_association": "MEMBER",
+   "body": "@dependabot rebase",
+   "created_at": "2026-12-03T08:15:44Z",
+   "html_url": "https://github.com/troupe-run/troupe/pull/619#issuecomment-7372034331",
+   "id": 7372034331,
+   "minimized": null,
+   "node_id": "IC_kwDOVEZa3s8AAAABt2hRGw",
+   "performed_via_github_app": null,
+   "reactions": {
+    "+1": 1,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 1,
+    "url": "https://api.github.com/repos/troupe-run/troupe/issues/comments/7372034331/reactions"
+   },
+   "updated_at": "2026-12-03T08:15:44Z",
+   "url": "https://api.github.com/repos/troupe-run/troupe/issues/comments/7372034331",
+   "user": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/martin-at-hpsgd",
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "url": "https://api.github.com/users/martin-at-hpsgd",
+    "user_view_type": "public"
+   }
+  }
+ ],
+ "GET repos/troupe-run/troupe/issues/625": {
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "0366d6",
+    "default": false,
+    "description": "Pull requests that update a dependency file",
+    "id": 12827580288,
+    "name": "dependencies",
+    "node_id": "LA_kwDOVEZa3s8AAAAC_JVXgA",
+    "url": "https://api.github.com/repos/troupe-run/troupe/labels/dependencies"
+   }
+  ],
+  "number": 625,
+  "state": "open",
+  "type": {
+   "color": "yellow",
+   "created_at": "2026-09-27T08:12:13Z",
+   "description": "A specific piece of work",
+   "id": 883401968,
+   "is_enabled": true,
+   "name": "Task",
+   "node_id": "IT_kwDOE-8w_M40p6Tw",
+   "updated_at": "2026-09-27T08:12:13Z"
+  }
+ },
+ "GET repos/troupe-run/troupe/issues/625/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/troupe/pulls/619/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/apps/dependabot",
+    "id": 49699333,
+    "login": "dependabot[bot]",
+    "node_id": "MDM6Qm90NDk2OTkzMzM=",
+    "site_admin": false,
+    "type": "Bot",
+    "url": "https://api.github.com/users/dependabot%5Bbot%5D",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-03T08:17:11Z",
+     "email": "49699333+dependabot[bot]@users.noreply.github.com",
+     "name": "dependabot[bot]"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-12-03T08:17:11Z",
+     "email": "noreply@github.com",
+     "name": "GitHub"
+    },
+    "message": "chore(deps-dev): Update uv-build requirement\n\nUpdates the requirements on [uv-build](https://github.com/astral-sh/uv) to permit the latest version.\n- [Release notes](https://github.com/astral-sh/uv/releases)\n- [Changelog](https://github.com/astral-sh/uv/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/astral-sh/uv/compare/0.13.8...0.13.10)\n\n---\nupdated-dependencies:\n- dependency-name: uv-build\n  dependency-version: 0.13.10\n  dependency-type: direct:development\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+    "tree": {
+     "sha": "13f112ddca2a1e2b44ddfd9a120b79563aded8cc",
+     "url": "https://api.github.com/repos/troupe-run/troupe/git/trees/13f112ddca2a1e2b44ddfd9a120b79563aded8cc"
+    },
+    "url": "https://api.github.com/repos/troupe-run/troupe/git/commits/ca6dddb78973819d88fa37979ab808034e355f52",
+    "verification": {
+     "payload": "tree 13f112ddca2a1e2b44ddfd9a120b79563aded8cc\nparent 7eb3c288066721d32ef5370f9c422cf3d7a6da04\nauthor dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> 1796285831 +0000\ncommitter GitHub <noreply@github.com> 1796285831 +0000\n\nchore(deps-dev): Update uv-build requirement\n\nUpdates the requirements on [uv-build](https://github.com/astral-sh/uv) to permit the latest version.\n- [Release notes](https://github.com/astral-sh/uv/releases)\n- [Changelog](https://github.com/astral-sh/uv/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/astral-sh/uv/compare/0.13.8...0.13.10)\n\n---\nupdated-dependencies:\n- dependency-name: uv-build\n  dependency-version: 0.13.10\n  dependency-type: direct:development\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrESWHCRC1aQ7uu5UhlAAARiEQADT4qkhsZfrjG6EtMzLOZ99s\nIHB4EghNm2ItC445no6Cds64XNvQifklVjCH1gdONYRvTf/uyT++oKjwHnbPvv/0\nq3YUpoc4AFX9zAP1ftg5h/A519FEodcI9iTTuazT25Ycc1rieFCp6M63FVJkcBmg\nkHqrQAfvUm2zHB4IGV1gcp5CQ5S723iTotSwBERsTsnuYqhFASvOBZdMh+QbToMI\nEiBKcSVCZeKscw0aBsbMkNO5pdaZtRFAXXHf4S8TTVelX5F1N8XOqyf3R1Em5uhr\ngRM3K41BQTvMIQiLl3Znana+GKDQ1zgP9k3eeECLYzP+55KUCt6Vh9P0FNfL95qs\ndBtlFVJjQnKpIguXyu7o3LqoMgILK8ZIedcVxVOmGN7vhKejOTZQBhjyGtsD+WGo\nRlNK02yCCmEA0yA0lSpKcBtdJX969BKb3NkrhSkO/BF8t4A35WCn0JYlzU2Vd5Bm\nv+ee1lXs/QHmt7tYrqGa/0F01h6/09kcKkLQKyzfeL6tC5WkGO9tr4feapFYrtZy\ngtpVZzL9S+k2c5Q5Q1/C3oM9YjpkAudfuEn6sZLKt7QtKNpj4eInxrFNmVLwINq3\nqt15jMelzUHF9f95Ktvv1y2lhf3Q108IVBGAPN6yED9wC8O7VraphZdqMQKHIcsf\noG2pHN6u/88FtsL382HI\n=mUiY\n-----END PGP SIGNATURE-----\n",
+     "verified": true,
+     "verified_at": "2026-12-03T08:17:11Z"
+    }
+   },
+   "committer": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/web-flow",
+    "id": 19864447,
+    "login": "web-flow",
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "site_admin": false,
+    "type": "User",
+    "url": "https://api.github.com/users/web-flow",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/troupe/commit/ca6dddb78973819d88fa37979ab808034e355f52",
+   "node_id": "C_kwDOVEZa3toAKGNhNmRkZGI3ODk3MzgxOWQ4OGZhMzc5NzlhYjgwODAzNGUzNTVmNTI",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/troupe/commit/7eb3c288066721d32ef5370f9c422cf3d7a6da04",
+     "sha": "7eb3c288066721d32ef5370f9c422cf3d7a6da04",
+     "url": "https://api.github.com/repos/troupe-run/troupe/commits/7eb3c288066721d32ef5370f9c422cf3d7a6da04"
+    }
+   ],
+   "sha": "ca6dddb78973819d88fa37979ab808034e355f52",
+   "url": "https://api.github.com/repos/troupe-run/troupe/commits/ca6dddb78973819d88fa37979ab808034e355f52"
+  }
+ ],
+ "GET repos/troupe-run/troupe/pulls/619/files?per_page=100&page=1": [
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "packages/troupe-artifacts-local/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "packages/troupe-identity-local/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "packages/troupe-plugin-sdk/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "packages/troupe-run/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "packages/troupe-stage-local/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "packages/troupe-store-text/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "packages/troupe-vcs-files/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "packages/troupe-vcs-git/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "packages/troupe/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "plugins/runner-anthropic/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "plugins/runner-claude-code/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "plugins/runner-mistralrs/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "plugins/runner-ollama/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "plugins/runner-openai/pyproject.toml",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "plugins/runner-scripted/pyproject.toml",
+   "status": "modified"
+  }
+ ],
+ "GET repos/troupe-run/troupe/rules/branches/main": [
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "check",
+      "integration_id": 15368
+     },
+     {
+      "context": "DCO",
+      "integration_id": 1861
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 120,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 2,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GIT merge-base troupe 619 ca6dddb78973819d88fa37979ab808034e355f52": "7eb3c288066721d32ef5370f9c422cf3d7a6da04",
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 packages/troupe-artifacts-local/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLWFydGlmYWN0cy1sb2NhbCIKdmVyc2lvbiA9ICIwLjEuMCIKZGVzY3JpcHRpb24gPSAidHJvdXBlJ3MgbG9jYWwgYXJ0aWZhY3Qgc3RvcmU6IGNvbnRlbnQtYWRkcmVzc2VkIGZpbGVzIGluIGEgZGlyZWN0b3J5LiIKcmVhZG1lID0gIlJFQURNRS5tZCIKbGljZW5zZSA9ICJBcGFjaGUtMi4wIgpsaWNlbnNlLWZpbGVzID0gWyJMSUNFTlNFIl0KcmVxdWlyZXMtcHl0aG9uID0gIj49My4xNCw8My4xNiIKZGVwZW5kZW5jaWVzID0gWyJ0cm91cGUiXQoKW3Byb2plY3QudXJsc10KSG9tZXBhZ2UgPSAiaHR0cHM6Ly90cm91cGUucnVuIgpSZXBvc2l0b3J5ID0gImh0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZSIKCiMgRm91bmQgYnkgbmFtZSB0aHJvdWdoIHRoZSB0cm91cGUuYXJ0aWZhY3RzIGVudHJ5IHBvaW50IGdyb3VwIChzcGVjOiBhcnRpZmFjdC1zdG9yZSkuCltwcm9qZWN0LmVudHJ5LXBvaW50cy4idHJvdXBlLmFydGlmYWN0cyJdCmxvY2FsID0gInRyb3VwZV9hcnRpZmFjdHNfbG9jYWw6TG9jYWxBcnRpZmFjdFN0b3JlIgoKW2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInV2X2J1aWxkPj0wLjEzLjgsPDAuMTQiXQpidWlsZC1iYWNrZW5kID0gInV2X2J1aWxkIgo="
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 packages/troupe-identity-local/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLWlkZW50aXR5LWxvY2FsIgp2ZXJzaW9uID0gIjAuMS4wIgpkZXNjcmlwdGlvbiA9ICJ0cm91cGUncyBsb2NhbCBpZGVudGl0eSBzb3VyY2VzOiB0aGUgVFJPVVBFX0FDVE9SIG92ZXJyaWRlLCB0aGUgVkNTLWNvbmZpZ3VyZWQgaWRlbnRpdHkgYW5kIHRoZSBPUyBsb2dpbi4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCmRlcGVuZGVuY2llcyA9IFsidHJvdXBlIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgojIEZvdW5kIGJ5IG5hbWUgdGhyb3VnaCB0aGUgZW50cnkgcG9pbnQgZ3JvdXAgKGRlc2lnbiBEMSk7IHRyb3VwZSBuZXZlciBpbXBvcnRzIHRoaXMgcGFja2FnZSBkaXJlY3RseS4KW3Byb2plY3QuZW50cnktcG9pbnRzLiJ0cm91cGUuaWRlbnRpdHkiXQplbnYgPSAidHJvdXBlX2lkZW50aXR5X2xvY2FsOkVudlNvdXJjZSIKdmNzID0gInRyb3VwZV9pZGVudGl0eV9sb2NhbDpWY3NTb3VyY2UiCiJvcy1sb2dpbiIgPSAidHJvdXBlX2lkZW50aXR5X2xvY2FsOk9zTG9naW5Tb3VyY2UiCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuOCw8MC4xNCJdCmJ1aWxkLWJhY2tlbmQgPSAidXZfYnVpbGQiCg=="
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 packages/troupe-plugin-sdk/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXBsdWdpbi1zZGsiCnZlcnNpb24gPSAiMC4yLjAiCmRlc2NyaXB0aW9uID0gIlRoZSBwdWJsaWMgQVBJIHRyb3VwZSdzIHBsdWdpbnMgYnVpbGQgYWdhaW5zdDogdGhlIHJ1bm5lciBjb250cmFjdCdzIHR5cGVzIGFuZCBydW5uaW5nIGEgbW9kZWwncyB0b29sIGNhbGxzLiIKcmVhZG1lID0gIlJFQURNRS5tZCIKbGljZW5zZSA9ICJBcGFjaGUtMi4wIgpsaWNlbnNlLWZpbGVzID0gWyJMSUNFTlNFIl0KcmVxdWlyZXMtcHl0aG9uID0gIj49My4xNCw8My4xNiIKIyBTdGFuZGFyZCBsaWJyYXJ5IG9ubHksIHNvIGEgcGx1Z2luIHRoYXQgdXNlcyBpdCBpbmhlcml0cyBub3RoaW5nIGVsc2UgKHNwZWM6IHBsdWdpbi1zZGspLiBJdCBpbXBvcnRzIG5vdGhpbmcKIyBmcm9tIHRyb3VwZTogY29yZSBhbmQgdGhlIHBsdWdpbnMgZGVwZW5kIG9uIGl0LCBub3QgdGhlIG90aGVyIHdheSByb3VuZC4KZGVwZW5kZW5jaWVzID0gW10KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuOCw8MC4xNCJdCmJ1aWxkLWJhY2tlbmQgPSAidXZfYnVpbGQiCg=="
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 packages/troupe-run/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1biIKdmVyc2lvbiA9ICIwLjQuMCIKZGVzY3JpcHRpb24gPSAidHJvdXBlLCB3aXRoIGl0cyBhZGFwdGVycywgdGhlIENsYXVkZSBDb2RlIGFuZCBzY3JpcHRlZCBydW5uZXJzLCBhbmQgdGhlIG90aGVyIHJ1bm5lcnMgYXMgZXh0cmFzOiB3aGF0IHlvdSBpbnN0YWxsIHRvIHJ1biB0cm91cGUuIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjE0LDwzLjE2IgojIEV2ZXJ5IG90aGVyIHdvcmtzcGFjZSBtZW1iZXIsIGJ5IG5hbWU6IGJhcmUgdW50aWwgaXRzIGZpcnN0IHJlbGVhc2UsIHRoZW4gcGlubmVkIGF0IGl0cyBsYXRlc3QgcmVsZWFzZSB0YWcgYnkgdGhlCiMgcmVsZWFzZSB3b3JrZmxvdydzIHBpbm5pbmcgcHVsbCByZXF1ZXN0IChyZWxlYXNlLWVhY2gtcGFja2FnZSBkZXNpZ24gRDIsIEQ0KS4gSW5zdGFsbGluZyBhIGNvbW1pdCBpbnN0YWxscyBlYWNoIG9uZQojIGZyb20gdGhhdCBjb21taXQsIHNpbmNlIHRoZSByb290J3Mgd29ya3NwYWNlIHNvdXJjZXMgd2luIChpbnN0YWxsLXdpdGgtdXYgZGVzaWduIEQxKTsgaW5zdGFsbGluZyBhIHRyb3VwZS1ydW4gdGFnCiMgd2l0aCAtLW5vLXNvdXJjZXMgaW5zdGFsbHMgZWFjaCBmcm9tIGl0cyBwaW4gKGRlc2lnbiBEMykuIHNjcmlwdHMvYnVuZGxlLnB5IGZhaWxzIHRoZSBjaGVjayB3aGVuIG9uZSBpcyBtaXNzaW5nLgpkZXBlbmRlbmNpZXMgPSBbCiAgICAidHJvdXBlIEAgZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZUB0cm91cGUtdjAuNC4wI3N1YmRpcmVjdG9yeT1wYWNrYWdlcy90cm91cGUiLAogICAgInRyb3VwZS1hcnRpZmFjdHMtbG9jYWwgQCBnaXQraHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlQHRyb3VwZS1hcnRpZmFjdHMtbG9jYWwtdjAuMS4wI3N1YmRpcmVjdG9yeT1wYWNrYWdlcy90cm91cGUtYXJ0aWZhY3RzLWxvY2FsIiwKICAgICJ0cm91cGUtaWRlbnRpdHktbG9jYWwgQCBnaXQraHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlQHRyb3VwZS1pZGVudGl0eS1sb2NhbC12MC4xLjAjc3ViZGlyZWN0b3J5PXBhY2thZ2VzL3Ryb3VwZS1pZGVudGl0eS1sb2NhbCIsCiAgICAidHJvdXBlLXBsdWdpbi1zZGsgQCBnaXQraHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlQHRyb3VwZS1wbHVnaW4tc2RrLXYwLjIuMCNzdWJkaXJlY3Rvcnk9cGFja2FnZXMvdHJvdXBlLXBsdWdpbi1zZGsiLAogICAgInRyb3VwZS1zdGFnZS1sb2NhbCBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXN0YWdlLWxvY2FsLXYwLjIuMCNzdWJkaXJlY3Rvcnk9cGFja2FnZXMvdHJvdXBlLXN0YWdlLWxvY2FsIiwKICAgICJ0cm91cGUtc3RvcmUtdGV4dCBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXN0b3JlLXRleHQtdjAuMi4wI3N1YmRpcmVjdG9yeT1wYWNrYWdlcy90cm91cGUtc3RvcmUtdGV4dCIsCiAgICAidHJvdXBlLXZjcy1maWxlcyBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXZjcy1maWxlcy12MC4yLjAjc3ViZGlyZWN0b3J5PXBhY2thZ2VzL3Ryb3VwZS12Y3MtZmlsZXMiLAogICAgInRyb3VwZS12Y3MtZ2l0IEAgZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZUB0cm91cGUtdmNzLWdpdC12MC4yLjAjc3ViZGlyZWN0b3J5PXBhY2thZ2VzL3Ryb3VwZS12Y3MtZ2l0IiwKICAgICJ0cm91cGUtcnVubmVyLWNsYXVkZS1jb2RlIEAgZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZUB0cm91cGUtcnVubmVyLWNsYXVkZS1jb2RlLXYwLjIuMCNzdWJkaXJlY3Rvcnk9cGx1Z2lucy9ydW5uZXItY2xhdWRlLWNvZGUiLAogICAgInRyb3VwZS1ydW5uZXItc2NyaXB0ZWQgQCBnaXQraHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlQHRyb3VwZS1ydW5uZXItc2NyaXB0ZWQtdjAuMi4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1zY3JpcHRlZCIsCl0KCiMgQSBydW5uZXIgcGx1Z2luIHRoYXQgZGVwZW5kcyBvbiBhbnl0aGluZyBiZXlvbmQgdGhlIHBsdWdpbiBTREsgaXMgYW4gZXh0cmEgbmFtZWQgZXhhY3RseSBhZnRlciBpdHMKIyBydW5uZXIsIGFuZCBpbiAnYWxsJzsgb25lIHRoYXQgZGVwZW5kcyBvbmx5IG9uIHRoZSBTREsgc3RheXMgaW4gdGhlIGRlcGVuZGVuY2llcyBhYm92ZS4gRWFjaCBlbnRyeQojIGlzIGJhcmUgb3IgcGlubmVkIGxpa2UgYSBkZXBlbmRlbmN5LCBhbmQgJ2FsbCcgcmVwZWF0cyBlYWNoIG9uZSBleGFjdGx5LiBzY3JpcHRzL2J1bmRsZS5weSBmYWlscwojIHRoZSBjaGVjayBvdGhlcndpc2UgKHJ1bm5lci1leHRyYXMgZGVzaWduIEQyLCBENDsgb3duZXIsICMzMzMpLgpbcHJvamVjdC5vcHRpb25hbC1kZXBlbmRlbmNpZXNdCmFsbCA9IFsKICAgICJ0cm91cGUtcnVubmVyLWFudGhyb3BpYyBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXJ1bm5lci1hbnRocm9waWMtdjAuMi4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1hbnRocm9waWMiLAogICAgInRyb3VwZS1ydW5uZXItbWlzdHJhbHJzIEAgZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZUB0cm91cGUtcnVubmVyLW1pc3RyYWxycy12MC4xLjAjc3ViZGlyZWN0b3J5PXBsdWdpbnMvcnVubmVyLW1pc3RyYWxycyIsCiAgICAidHJvdXBlLXJ1bm5lci1vbGxhbWEgQCBnaXQraHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlQHRyb3VwZS1ydW5uZXItb2xsYW1hLXYwLjEuMCNzdWJkaXJlY3Rvcnk9cGx1Z2lucy9ydW5uZXItb2xsYW1hIiwKICAgICJ0cm91cGUtcnVubmVyLW9wZW5haSBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXJ1bm5lci1vcGVuYWktdjAuMS4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1vcGVuYWkiLApdCmFudGhyb3BpYyA9IFsKICAgICJ0cm91cGUtcnVubmVyLWFudGhyb3BpYyBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXJ1bm5lci1hbnRocm9waWMtdjAuMi4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1hbnRocm9waWMiLApdCm1pc3RyYWxycyA9IFsKICAgICJ0cm91cGUtcnVubmVyLW1pc3RyYWxycyBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXJ1bm5lci1taXN0cmFscnMtdjAuMS4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1taXN0cmFscnMiLApdCm9sbGFtYSA9IFsKICAgICJ0cm91cGUtcnVubmVyLW9sbGFtYSBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXJ1bm5lci1vbGxhbWEtdjAuMS4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1vbGxhbWEiLApdCm9wZW5haSA9IFsKICAgICJ0cm91cGUtcnVubmVyLW9wZW5haSBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXJ1bm5lci1vcGVuYWktdjAuMS4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1vcGVuYWkiLApdCgpbcHJvamVjdC51cmxzXQpIb21lcGFnZSA9ICJodHRwczovL3Ryb3VwZS5ydW4iClJlcG9zaXRvcnkgPSAiaHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlIgoKIyB1diB0b29sIGxpbmtzIG9ubHkgdGhpcyBwYWNrYWdlJ3Mgb3duIGNvbW1hbmRzLCBzbyBpdCBkZWNsYXJlcyBjb3JlJ3MgKGluc3RhbGwtd2l0aC11diBkZXNpZ24gRDIpLgpbcHJvamVjdC5zY3JpcHRzXQp0cm91cGUgPSAidHJvdXBlLmNsaTptYWluIgoKW2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInV2X2J1aWxkPj0wLjEzLjgsPDAuMTQiXQpidWlsZC1iYWNrZW5kID0gInV2X2J1aWxkIgo="
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 packages/troupe-stage-local/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXN0YWdlLWxvY2FsIgp2ZXJzaW9uID0gIjAuMi4wIgpkZXNjcmlwdGlvbiA9ICJ0cm91cGUncyBsb2NhbCBzdGFnZTogcnVucyBhbiBhY3RvciBvbiB0aGUgaG9zdCwgaW4gdGhlIHRoZWF0cmUsIHdpdGggaXRzIGVmZmVjdHMgdW5lbmZvcmNlZC4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCmRlcGVuZGVuY2llcyA9IFsidHJvdXBlIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgojIEZvdW5kIGJ5IG5hbWUgdGhyb3VnaCB0aGUgdHJvdXBlLnN0YWdlcyBlbnRyeSBwb2ludCBncm91cCAoc3BlYzogc3RhZ2VzKS4KW3Byb2plY3QuZW50cnktcG9pbnRzLiJ0cm91cGUuc3RhZ2VzIl0KbG9jYWwgPSAidHJvdXBlX3N0YWdlX2xvY2FsOkxvY2FsU3RhZ2UiCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuOCw8MC4xNCJdCmJ1aWxkLWJhY2tlbmQgPSAidXZfYnVpbGQiCg=="
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 packages/troupe-store-text/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXN0b3JlLXRleHQiCnZlcnNpb24gPSAiMC4yLjAiCmRlc2NyaXB0aW9uID0gInRyb3VwZSdzIHRleHQgZXZlbnQgc3RvcmU6IGFwcGVuZC1vbmx5IEpTT04gTGluZXMgc2VnbWVudHMgdGhhdCBnaXQgY2FuIG1lcmdlLCBhcyBhbiBldmVudHNvdXJjaW5nIHBlcnNpc3RlbmNlIG1vZHVsZS4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCmRlcGVuZGVuY2llcyA9IFsidHJvdXBlIiwgImV2ZW50c291cmNpbmc+PTkuNS42LDw5LjYiXQoKW3Byb2plY3QudXJsc10KSG9tZXBhZ2UgPSAiaHR0cHM6Ly90cm91cGUucnVuIgpSZXBvc2l0b3J5ID0gImh0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZSIKCiMgRm91bmQgYnkgbmFtZSB0aHJvdWdoIHRoZSBlbnRyeSBwb2ludCBncm91cCAoZGVzaWduIEQxKTsgdHJvdXBlIG5ldmVyIGltcG9ydHMgdGhpcyBwYWNrYWdlIGRpcmVjdGx5LgpbcHJvamVjdC5lbnRyeS1wb2ludHMuInRyb3VwZS5zdG9yZSJdCnRleHQgPSAidHJvdXBlX3N0b3JlX3RleHQ6b3Blbl9zdG9yZSIKCltidWlsZC1zeXN0ZW1dCnJlcXVpcmVzID0gWyJ1dl9idWlsZD49MC4xMy44LDwwLjE0Il0KYnVpbGQtYmFja2VuZCA9ICJ1dl9idWlsZCIK"
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 packages/troupe-vcs-files/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXZjcy1maWxlcyIKdmVyc2lvbiA9ICIwLjIuMCIKZGVzY3JpcHRpb24gPSAidHJvdXBlJ3MgcGxhaW4gZmlsZXN5c3RlbSBWQ1MgYWRhcHRlcjogbm8gYnJhbmNoZXMsIG5vIGNvbW1pdHMsIGV2ZXJ5IGZpbGUgY291bnRzIGFzIGNvbW1pdHRlZC4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCmRlcGVuZGVuY2llcyA9IFsidHJvdXBlIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgojIEZvdW5kIGJ5IG5hbWUgdGhyb3VnaCB0aGUgZW50cnkgcG9pbnQgZ3JvdXAgKGRlc2lnbiBEMSk7IHRyb3VwZSBuZXZlciBpbXBvcnRzIHRoaXMgcGFja2FnZSBkaXJlY3RseS4KW3Byb2plY3QuZW50cnktcG9pbnRzLiJ0cm91cGUudmNzIl0KZmlsZXMgPSAidHJvdXBlX3Zjc19maWxlczpGaWxlc0FkYXB0ZXIiCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuOCw8MC4xNCJdCmJ1aWxkLWJhY2tlbmQgPSAidXZfYnVpbGQiCg=="
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 packages/troupe-vcs-git/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXZjcy1naXQiCnZlcnNpb24gPSAiMC4yLjAiCmRlc2NyaXB0aW9uID0gInRyb3VwZSdzIGdpdCBhZGFwdGVyOiBicmFuY2gsIEhFQUQsIHdoYXQgaXMgY29tbWl0dGVkIGFuZCB0aGUgY29uZmlndXJlZCBpZGVudGl0eSwgcmVhZCB0aHJvdWdoIGdpdC4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCmRlcGVuZGVuY2llcyA9IFsidHJvdXBlIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgojIEZvdW5kIGJ5IG5hbWUgdGhyb3VnaCB0aGUgZW50cnkgcG9pbnQgZ3JvdXAgKGRlc2lnbiBEMSk7IHRyb3VwZSBuZXZlciBpbXBvcnRzIHRoaXMgcGFja2FnZSBkaXJlY3RseS4KW3Byb2plY3QuZW50cnktcG9pbnRzLiJ0cm91cGUudmNzIl0KZ2l0ID0gInRyb3VwZV92Y3NfZ2l0OkdpdEFkYXB0ZXIiCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuOCw8MC4xNCJdCmJ1aWxkLWJhY2tlbmQgPSAidXZfYnVpbGQiCg=="
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 packages/troupe/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlIgp2ZXJzaW9uID0gIjAuNC4wIgpkZXNjcmlwdGlvbiA9ICJSdW4geW91ciBkZXZlbG9wbWVudCBwcm9jZXNzIHdpdGggYSB0ZWFtIG9mIGFnZW50cywgYXNraW5nIG9ubHkgd2hlbiBpdCBuZWVkcyB5b3UuIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjE0LDwzLjE2IgpkZXBlbmRlbmNpZXMgPSBbCiAgICAiZXZlbnRzb3VyY2luZz49OS41LjYsPDkuNiIsCiAgICAjIENoZWNrcyBhbiBhY3RvcidzIG9wdGlvbnMgYWdhaW5zdCBpdHMgcnVubmVyJ3MgcHVibGlzaGVkIG9wdGlvbnMgc2NoZW1hLCB3aGljaCBjb3JlIGNhbid0IGdlbmVyYXRlIHR5cGVzIGZvcgogICAgIyAoY29uZmlnLW1vZGVsIGRlc2lnbiBENikuCiAgICAianNvbnNjaGVtYT49NC4yNiw8NSIsCiAgICAjIENvbmZpZydzIHR5cGVzLCBnZW5lcmF0ZWQgZnJvbSBwcm90b2NvbC9zY2hlbWFzL2NvbmZpZy8gKGNvbmZpZy1tb2RlbCBkZXNpZ24gRDExKS4KICAgICJweWRhbnRpYz49Mi4xNC40LDwzIiwKICAgICMgV3JpdGVzIGNvbmZpZyBmaWxlcy4gUGlubmVkIHRvIGEgbWlub3IgdmVyc2lvbjogYW4gdXBncmFkZSB0aGF0IHJlbmRlcnMgZGlmZmVyZW50bHkgY2hhbmdlcyBmaWxlcycgaGFzaGVzCiAgICAjIChjb25maWctbW9kZWwgZGVzaWduIEQ4KS4KICAgICJydWFtZWwueWFtbD49MC4xOS4xLDwwLjIwIiwKICAgICMgVGhlIHJ1bm5lciBjb250cmFjdCdzIHR5cGVzIGFuZCB0aGUgc3RyaWN0IG1lc3NhZ2UgYmFzZSwgZGVmaW5lZCBvbmNlIGZvciBjb3JlIGFuZCB0aGUgcGx1Z2lucyAoc3BlYzoKICAgICMgcGx1Z2luLXNkaykuIEJhcmUsIGxpa2UgYW4gYWRhcHRlcidzIGRlcGVuZGVuY3kgb24gdHJvdXBlOiB0aGUgYnVuZGxlIHBpbnMgaXQgKHJ1bm5lci1zZGsgZGVzaWduIEQxMikuCiAgICAidHJvdXBlLXBsdWdpbi1zZGsiLApdCgpbcHJvamVjdC51cmxzXQpIb21lcGFnZSA9ICJodHRwczovL3Ryb3VwZS5ydW4iClJlcG9zaXRvcnkgPSAiaHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlIgoKW3Byb2plY3Quc2NyaXB0c10KdHJvdXBlID0gInRyb3VwZS5jbGk6bWFpbiIKCltidWlsZC1zeXN0ZW1dCnJlcXVpcmVzID0gWyJ1dl9idWlsZD49MC4xMy44LDwwLjE0Il0KYnVpbGQtYmFja2VuZCA9ICJ1dl9idWlsZCIK"
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 plugins/runner-anthropic/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1bm5lci1hbnRocm9waWMiCnZlcnNpb24gPSAiMC4yLjAiCmRlc2NyaXB0aW9uID0gIkFuIGFjdG9yIHJ1bm5lciBmb3IgdHJvdXBlIHRoYXQgZHJpdmVzIHRoZSBBbnRocm9waWMgTWVzc2FnZXMgQVBJLCBvbiBDbGF1ZGUncyBBUEkgb3IgYSBsb2NhbCBlbmdpbmUsIHRocm91Z2ggdGhlIGFudGhyb3BpYyBwYWNrYWdlLCB3aXRoIHRyb3VwZSdzIG93biB0b29scy4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCiMgVGhlIHBsdWdpbiBTREssIGZvciB0aGUgcnVubmVyIGNvbnRyYWN0J3MgdHlwZXMgYW5kIHRoZSBmaWxlIHRvb2xzIChzcGVjOiBwbHVnaW4tc2RrKSwgYW5kIHRoZSBhbnRocm9waWMgcGFja2FnZSwKIyBwaW5uZWQsIHdoaWNoIHNlbmRzIGVhY2ggcmVxdWVzdCB0byB0aGUgTWVzc2FnZXMgQVBJIChkZWNpc2lvbnMgIzMxOSwgIzQxMjsgYW50aHJvcGljLXJ1bm5lciBkZXNpZ24gRDEpLiBBIHBsdWdpbgojIGltcG9ydHMgbm90aGluZyBlbHNlIG9mIHRyb3VwZSdzLiBUaGUgU0RLIGlzIGJhcmUsIGxpa2UgYW4gYWRhcHRlcidzIGRlcGVuZGVuY3kgb24gdHJvdXBlOiB0aGUgYnVuZGxlIHBpbnMgaXQKIyAocnVubmVyLXNkayBEMTIpLiBXaXRoIGEgbGlicmFyeSwgdGhpcyBydW5uZXIgaXMgdHJvdXBlLXJ1bidzIGFudGhyb3BpYyBleHRyYSwgbm90IHBhcnQgb2YgdGhlIGJhc2UgaW5zdGFsbAojIChydW5uZXItZXh0cmFzIGRlc2lnbiBEMSwgRDIpLgpkZXBlbmRlbmNpZXMgPSBbInRyb3VwZS1wbHVnaW4tc2RrIiwgImFudGhyb3BpYz09Mi4xMi4wIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgpbcHJvamVjdC5zY3JpcHRzXQp0cm91cGUtcnVubmVyLWFudGhyb3BpYyA9ICJ0cm91cGVfcnVubmVyX2FudGhyb3BpYy5ydW5uZXI6bWFpbiIKCltidWlsZC1zeXN0ZW1dCnJlcXVpcmVzID0gWyJ1dl9idWlsZD49MC4xMy44LDwwLjE0Il0KYnVpbGQtYmFja2VuZCA9ICJ1dl9idWlsZCIK"
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 plugins/runner-claude-code/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1bm5lci1jbGF1ZGUtY29kZSIKdmVyc2lvbiA9ICIwLjIuMCIKZGVzY3JpcHRpb24gPSAiQW4gYWN0b3IgcnVubmVyIGZvciB0cm91cGUgdGhhdCBydW5zIENsYXVkZSBDb2RlIGFuZCBtYXBzIGl0cyBzdHJlYW0tanNvbiBvbnRvIHJ1biBldmVudHMuIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjE0LDwzLjE2IgojIFRoZSBwbHVnaW4gU0RLIG9ubHksIGZvciB0aGUgcnVubmVyIGNvbnRyYWN0J3MgdHlwZXMgKHNwZWM6IHBsdWdpbi1zZGspLiBBIHBsdWdpbiBpbXBvcnRzIG5vdGhpbmcgZWxzZSBvZiB0cm91cGUnczsKIyBpdCBzcGVha3MgdGhlIHJ1bm5lciBjb250cmFjdC4gQmFyZSwgbGlrZSBhbiBhZGFwdGVyJ3MgZGVwZW5kZW5jeSBvbiB0cm91cGU6IHRoZSBidW5kbGUgcGlucyBpdCAocnVubmVyLXNkayBEMTIpLgpkZXBlbmRlbmNpZXMgPSBbInRyb3VwZS1wbHVnaW4tc2RrIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgpbcHJvamVjdC5zY3JpcHRzXQp0cm91cGUtcnVubmVyLWNsYXVkZS1jb2RlID0gInRyb3VwZV9ydW5uZXJfY2xhdWRlX2NvZGUucnVubmVyOm1haW4iCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuOCw8MC4xNCJdCmJ1aWxkLWJhY2tlbmQgPSAidXZfYnVpbGQiCg=="
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 plugins/runner-mistralrs/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1bm5lci1taXN0cmFscnMiCnZlcnNpb24gPSAiMC4xLjAiCmRlc2NyaXB0aW9uID0gIkFuIGFjdG9yIHJ1bm5lciBmb3IgdHJvdXBlIHRoYXQgbG9hZHMgYSBHR1VGIG1vZGVsIGluc2lkZSBpdHMgb3duIHByb2Nlc3Mgd2l0aCBtaXN0cmFsLnJzLCB3aXRoIHRyb3VwZSdzIG93biB0b29sIGxvb3AuIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiLCAic3JjL3Ryb3VwZV9ydW5uZXJfbWlzdHJhbHJzL2NoZWNrX21vZGVsL0xJQ0VOU0UiXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjE0LDwzLjE2IgojIFRoZSBwbHVnaW4gU0RLLCBmb3IgdGhlIHJ1bm5lciBjb250cmFjdCdzIHR5cGVzIGFuZCB0aGUgZmlsZSB0b29scyAoc3BlYzogcGx1Z2luLXNkayksIGFuZCBtaXN0cmFsLnJzJ3MgUHl0aG9uCiMgcGFja2FnZSwgcGlubmVkIGV4YWN0bHksIHdoaWNoIGxvYWRzIGFuZCBydW5zIHRoZSBtb2RlbCBpbiB0aGlzIHByb2Nlc3MgKGRlY2lzaW9uICM0MTI7IGluLXByb2Nlc3MtcnVubmVyIGRlc2lnbgojIEQ2KS4gSXQgaXMgTUlUIGFuZCBoYXMgbm8gZGVwZW5kZW5jaWVzIG9mIGl0cyBvd24uIEEgcGx1Z2luIGltcG9ydHMgbm90aGluZyBlbHNlIG9mIHRyb3VwZSdzLiBUaGUgU0RLIGlzIGJhcmUsIGxpa2UKIyBhbiBhZGFwdGVyJ3MgZGVwZW5kZW5jeSBvbiB0cm91cGU6IHRoZSBidW5kbGUgcGlucyBpdCAocnVubmVyLXNkayBEMTIpLiBXaXRoIGEgbGlicmFyeSwgdGhpcyBydW5uZXIgaXMgdHJvdXBlLXJ1bidzCiMgbWlzdHJhbHJzIGV4dHJhLCBub3QgcGFydCBvZiB0aGUgYmFzZSBpbnN0YWxsIChydW5uZXItZXh0cmFzIGRlc2lnbiBEMSwgRDIpLgpkZXBlbmRlbmNpZXMgPSBbInRyb3VwZS1wbHVnaW4tc2RrIiwgIm1pc3RyYWxycz09MC45LjUiXQoKW3Byb2plY3QudXJsc10KSG9tZXBhZ2UgPSAiaHR0cHM6Ly90cm91cGUucnVuIgpSZXBvc2l0b3J5ID0gImh0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZSIKCltwcm9qZWN0LnNjcmlwdHNdCnRyb3VwZS1ydW5uZXItbWlzdHJhbHJzID0gInRyb3VwZV9ydW5uZXJfbWlzdHJhbHJzLnJ1bm5lcjptYWluIgoKW2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInV2X2J1aWxkPj0wLjEzLjgsPDAuMTQiXQpidWlsZC1iYWNrZW5kID0gInV2X2J1aWxkIgo="
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 plugins/runner-ollama/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1bm5lci1vbGxhbWEiCnZlcnNpb24gPSAiMC4xLjAiCmRlc2NyaXB0aW9uID0gIkFuIGFjdG9yIHJ1bm5lciBmb3IgdHJvdXBlIHRoYXQgZHJpdmVzIGEgbW9kZWwgc2VydmVkIGJ5IE9sbGFtYSwgdGhyb3VnaCBodHRweDIsIHdpdGggdHJvdXBlJ3Mgb3duIHRvb2wgbG9vcC4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCiMgVGhlIHBsdWdpbiBTREssIGZvciB0aGUgcnVubmVyIGNvbnRyYWN0J3MgdHlwZXMgYW5kIHRoZSB0b29scyAoc3BlYzogcGx1Z2luLXNkaywgb2xsYW1hLXJ1bm5lciksIGFuZCBodHRweDIgd2l0aCBpdHMKIyB0cmFuc3BvcnQgbGF5ZXIgaHR0cGNvcmUyLCBwaW5uZWQsIHdoaWNoIGNhcnJ5IGVhY2ggcmVxdWVzdCB0byBPbGxhbWEgKGRlY2lzaW9uICMzMTk7ICMzMzI7IG9sbGFtYS1saWJyYXJ5IGRlc2lnbgojIEQxLCBEMikuIGh0dHB4MiByYXRoZXIgdGhhbiB0aGUgb2xsYW1hIHBhY2thZ2UsIHdob3NlIEFQSSBjYW4ndCBzZW5kIHdoYXQgdGhlIHNwZWMgbmVlZHMsIGFuZCByYXRoZXIgdGhhbiBodHRweCwgc28KIyB0aGUgcnVubmVycyBzaGFyZSB0aGUgYW50aHJvcGljIHJ1bm5lcidzIEhUVFAgc3RhY2suIEEgcGx1Z2luIGltcG9ydHMgbm90aGluZyBlbHNlIG9mIHRyb3VwZSdzLiBUaGUgU0RLIGlzIGJhcmUsCiMgbGlrZSBhbiBhZGFwdGVyJ3MgZGVwZW5kZW5jeSBvbiB0cm91cGU6IHRoZSBidW5kbGUgcGlucyBpdCAocnVubmVyLXNkayBEMTIpLiBXaXRoIHRoZXNlLCB0aGlzIHJ1bm5lciBpcyB0cm91cGUtcnVuJ3MKIyBvbGxhbWEgZXh0cmEsIG5vdCBwYXJ0IG9mIHRoZSBiYXNlIGluc3RhbGwgKHJ1bm5lci1leHRyYXMgZGVzaWduIEQxLCBEMikuCmRlcGVuZGVuY2llcyA9IFsidHJvdXBlLXBsdWdpbi1zZGsiLCAiaHR0cHgyPT0yLjE2LjAiLCAiaHR0cGNvcmUyPT0yLjE2LjAiXQoKW3Byb2plY3QudXJsc10KSG9tZXBhZ2UgPSAiaHR0cHM6Ly90cm91cGUucnVuIgpSZXBvc2l0b3J5ID0gImh0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZSIKCltwcm9qZWN0LnNjcmlwdHNdCnRyb3VwZS1ydW5uZXItb2xsYW1hID0gInRyb3VwZV9ydW5uZXJfb2xsYW1hLnJ1bm5lcjptYWluIgoKW2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInV2X2J1aWxkPj0wLjEzLjgsPDAuMTQiXQpidWlsZC1iYWNrZW5kID0gInV2X2J1aWxkIgo="
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 plugins/runner-openai/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1bm5lci1vcGVuYWkiCnZlcnNpb24gPSAiMC4xLjAiCmRlc2NyaXB0aW9uID0gIkFuIGFjdG9yIHJ1bm5lciBmb3IgdHJvdXBlIHRoYXQgZHJpdmVzIE9wZW5BSSdzIFJlc3BvbnNlcyBBUEksIG9yIGFueSBzZXJ2aWNlIHRoYXQgc2VydmVzIGl0LCB0aHJvdWdoIHRoZSBvcGVuYWkgcGFja2FnZSwgd2l0aCB0cm91cGUncyBvd24gdG9vbCBsb29wLiIKcmVhZG1lID0gIlJFQURNRS5tZCIKbGljZW5zZSA9ICJBcGFjaGUtMi4wIgpsaWNlbnNlLWZpbGVzID0gWyJMSUNFTlNFIl0KcmVxdWlyZXMtcHl0aG9uID0gIj49My4xNCw8My4xNiIKIyBUaGUgcGx1Z2luIFNESywgZm9yIHRoZSBydW5uZXIgY29udHJhY3QncyB0eXBlcyBhbmQgdGhlIGZpbGUgdG9vbHMgKHNwZWM6IHBsdWdpbi1zZGspLCBhbmQgdGhlIG9wZW5haSBwYWNrYWdlLAojIHBpbm5lZCwgd2hpY2ggc2VuZHMgZWFjaCByZXF1ZXN0IHRvIHRoZSBSZXNwb25zZXMgQVBJIChkZWNpc2lvbiAjMzE5OyBvcGVuYWktbGlicmFyeSBkZXNpZ24gRDEpLiBBIHBsdWdpbiBpbXBvcnRzCiMgbm90aGluZyBlbHNlIG9mIHRyb3VwZSdzLiBUaGUgU0RLIGlzIGJhcmUsIGxpa2UgYW4gYWRhcHRlcidzIGRlcGVuZGVuY3kgb24gdHJvdXBlOiB0aGUgYnVuZGxlIHBpbnMgaXQgKHJ1bm5lci1zZGsKIyBEMTIpLiBXaXRoIGEgbGlicmFyeSwgdGhpcyBydW5uZXIgaXMgdHJvdXBlLXJ1bidzIG9wZW5haSBleHRyYSwgbm90IHBhcnQgb2YgdGhlIGJhc2UgaW5zdGFsbCAocnVubmVyLWV4dHJhcyBkZXNpZ24KIyBEMSwgRDIpLgpkZXBlbmRlbmNpZXMgPSBbInRyb3VwZS1wbHVnaW4tc2RrIiwgIm9wZW5haT09My41Ny4wIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgpbcHJvamVjdC5zY3JpcHRzXQp0cm91cGUtcnVubmVyLW9wZW5haSA9ICJ0cm91cGVfcnVubmVyX29wZW5haS5ydW5uZXI6bWFpbiIKCltidWlsZC1zeXN0ZW1dCnJlcXVpcmVzID0gWyJ1dl9idWlsZD49MC4xMy44LDwwLjE0Il0KYnVpbGQtYmFja2VuZCA9ICJ1dl9idWlsZCIK"
+ },
+ "GIT show troupe 7eb3c288066721d32ef5370f9c422cf3d7a6da04 plugins/runner-scripted/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1bm5lci1zY3JpcHRlZCIKdmVyc2lvbiA9ICIwLjIuMCIKZGVzY3JpcHRpb24gPSAiQSBkZXRlcm1pbmlzdGljIGFjdG9yIHJ1bm5lciBmb3IgdHJvdXBlJ3MgdGVzdHM6IHBsYXlzIGEgc2NyaXB0IG9yIHJlcGxheXMgYSByZWNvcmRpbmcuIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjE0LDwzLjE2IgojIFRoZSBwbHVnaW4gU0RLIG9ubHksIGZvciB0aGUgcnVubmVyIGNvbnRyYWN0J3MgdHlwZXMgKHNwZWM6IHBsdWdpbi1zZGspLiBBIHBsdWdpbiBpbXBvcnRzIG5vdGhpbmcgZWxzZSBvZiB0cm91cGUnczsKIyBpdCBzcGVha3MgdGhlIHJ1bm5lciBjb250cmFjdC4gQmFyZSwgbGlrZSBhbiBhZGFwdGVyJ3MgZGVwZW5kZW5jeSBvbiB0cm91cGU6IHRoZSBidW5kbGUgcGlucyBpdCAocnVubmVyLXNkayBEMTIpLgpkZXBlbmRlbmNpZXMgPSBbInRyb3VwZS1wbHVnaW4tc2RrIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgpbcHJvamVjdC5zY3JpcHRzXQp0cm91cGUtcnVubmVyLXNjcmlwdGVkID0gInRyb3VwZV9ydW5uZXJfc2NyaXB0ZWQucnVubmVyOm1haW4iCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuOCw8MC4xNCJdCmJ1aWxkLWJhY2tlbmQgPSAidXZfYnVpbGQiCg=="
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 packages/troupe-artifacts-local/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLWFydGlmYWN0cy1sb2NhbCIKdmVyc2lvbiA9ICIwLjEuMCIKZGVzY3JpcHRpb24gPSAidHJvdXBlJ3MgbG9jYWwgYXJ0aWZhY3Qgc3RvcmU6IGNvbnRlbnQtYWRkcmVzc2VkIGZpbGVzIGluIGEgZGlyZWN0b3J5LiIKcmVhZG1lID0gIlJFQURNRS5tZCIKbGljZW5zZSA9ICJBcGFjaGUtMi4wIgpsaWNlbnNlLWZpbGVzID0gWyJMSUNFTlNFIl0KcmVxdWlyZXMtcHl0aG9uID0gIj49My4xNCw8My4xNiIKZGVwZW5kZW5jaWVzID0gWyJ0cm91cGUiXQoKW3Byb2plY3QudXJsc10KSG9tZXBhZ2UgPSAiaHR0cHM6Ly90cm91cGUucnVuIgpSZXBvc2l0b3J5ID0gImh0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZSIKCiMgRm91bmQgYnkgbmFtZSB0aHJvdWdoIHRoZSB0cm91cGUuYXJ0aWZhY3RzIGVudHJ5IHBvaW50IGdyb3VwIChzcGVjOiBhcnRpZmFjdC1zdG9yZSkuCltwcm9qZWN0LmVudHJ5LXBvaW50cy4idHJvdXBlLmFydGlmYWN0cyJdCmxvY2FsID0gInRyb3VwZV9hcnRpZmFjdHNfbG9jYWw6TG9jYWxBcnRpZmFjdFN0b3JlIgoKW2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInV2X2J1aWxkPj0wLjEzLjEwLDwwLjE0Il0KYnVpbGQtYmFja2VuZCA9ICJ1dl9idWlsZCIK"
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 packages/troupe-identity-local/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLWlkZW50aXR5LWxvY2FsIgp2ZXJzaW9uID0gIjAuMS4wIgpkZXNjcmlwdGlvbiA9ICJ0cm91cGUncyBsb2NhbCBpZGVudGl0eSBzb3VyY2VzOiB0aGUgVFJPVVBFX0FDVE9SIG92ZXJyaWRlLCB0aGUgVkNTLWNvbmZpZ3VyZWQgaWRlbnRpdHkgYW5kIHRoZSBPUyBsb2dpbi4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCmRlcGVuZGVuY2llcyA9IFsidHJvdXBlIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgojIEZvdW5kIGJ5IG5hbWUgdGhyb3VnaCB0aGUgZW50cnkgcG9pbnQgZ3JvdXAgKGRlc2lnbiBEMSk7IHRyb3VwZSBuZXZlciBpbXBvcnRzIHRoaXMgcGFja2FnZSBkaXJlY3RseS4KW3Byb2plY3QuZW50cnktcG9pbnRzLiJ0cm91cGUuaWRlbnRpdHkiXQplbnYgPSAidHJvdXBlX2lkZW50aXR5X2xvY2FsOkVudlNvdXJjZSIKdmNzID0gInRyb3VwZV9pZGVudGl0eV9sb2NhbDpWY3NTb3VyY2UiCiJvcy1sb2dpbiIgPSAidHJvdXBlX2lkZW50aXR5X2xvY2FsOk9zTG9naW5Tb3VyY2UiCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuMTAsPDAuMTQiXQpidWlsZC1iYWNrZW5kID0gInV2X2J1aWxkIgo="
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 packages/troupe-plugin-sdk/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXBsdWdpbi1zZGsiCnZlcnNpb24gPSAiMC4yLjAiCmRlc2NyaXB0aW9uID0gIlRoZSBwdWJsaWMgQVBJIHRyb3VwZSdzIHBsdWdpbnMgYnVpbGQgYWdhaW5zdDogdGhlIHJ1bm5lciBjb250cmFjdCdzIHR5cGVzIGFuZCBydW5uaW5nIGEgbW9kZWwncyB0b29sIGNhbGxzLiIKcmVhZG1lID0gIlJFQURNRS5tZCIKbGljZW5zZSA9ICJBcGFjaGUtMi4wIgpsaWNlbnNlLWZpbGVzID0gWyJMSUNFTlNFIl0KcmVxdWlyZXMtcHl0aG9uID0gIj49My4xNCw8My4xNiIKIyBTdGFuZGFyZCBsaWJyYXJ5IG9ubHksIHNvIGEgcGx1Z2luIHRoYXQgdXNlcyBpdCBpbmhlcml0cyBub3RoaW5nIGVsc2UgKHNwZWM6IHBsdWdpbi1zZGspLiBJdCBpbXBvcnRzIG5vdGhpbmcKIyBmcm9tIHRyb3VwZTogY29yZSBhbmQgdGhlIHBsdWdpbnMgZGVwZW5kIG9uIGl0LCBub3QgdGhlIG90aGVyIHdheSByb3VuZC4KZGVwZW5kZW5jaWVzID0gW10KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuMTAsPDAuMTQiXQpidWlsZC1iYWNrZW5kID0gInV2X2J1aWxkIgo="
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 packages/troupe-run/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1biIKdmVyc2lvbiA9ICIwLjQuMCIKZGVzY3JpcHRpb24gPSAidHJvdXBlLCB3aXRoIGl0cyBhZGFwdGVycywgdGhlIENsYXVkZSBDb2RlIGFuZCBzY3JpcHRlZCBydW5uZXJzLCBhbmQgdGhlIG90aGVyIHJ1bm5lcnMgYXMgZXh0cmFzOiB3aGF0IHlvdSBpbnN0YWxsIHRvIHJ1biB0cm91cGUuIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjE0LDwzLjE2IgojIEV2ZXJ5IG90aGVyIHdvcmtzcGFjZSBtZW1iZXIsIGJ5IG5hbWU6IGJhcmUgdW50aWwgaXRzIGZpcnN0IHJlbGVhc2UsIHRoZW4gcGlubmVkIGF0IGl0cyBsYXRlc3QgcmVsZWFzZSB0YWcgYnkgdGhlCiMgcmVsZWFzZSB3b3JrZmxvdydzIHBpbm5pbmcgcHVsbCByZXF1ZXN0IChyZWxlYXNlLWVhY2gtcGFja2FnZSBkZXNpZ24gRDIsIEQ0KS4gSW5zdGFsbGluZyBhIGNvbW1pdCBpbnN0YWxscyBlYWNoIG9uZQojIGZyb20gdGhhdCBjb21taXQsIHNpbmNlIHRoZSByb290J3Mgd29ya3NwYWNlIHNvdXJjZXMgd2luIChpbnN0YWxsLXdpdGgtdXYgZGVzaWduIEQxKTsgaW5zdGFsbGluZyBhIHRyb3VwZS1ydW4gdGFnCiMgd2l0aCAtLW5vLXNvdXJjZXMgaW5zdGFsbHMgZWFjaCBmcm9tIGl0cyBwaW4gKGRlc2lnbiBEMykuIHNjcmlwdHMvYnVuZGxlLnB5IGZhaWxzIHRoZSBjaGVjayB3aGVuIG9uZSBpcyBtaXNzaW5nLgpkZXBlbmRlbmNpZXMgPSBbCiAgICAidHJvdXBlIEAgZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZUB0cm91cGUtdjAuNC4wI3N1YmRpcmVjdG9yeT1wYWNrYWdlcy90cm91cGUiLAogICAgInRyb3VwZS1hcnRpZmFjdHMtbG9jYWwgQCBnaXQraHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlQHRyb3VwZS1hcnRpZmFjdHMtbG9jYWwtdjAuMS4wI3N1YmRpcmVjdG9yeT1wYWNrYWdlcy90cm91cGUtYXJ0aWZhY3RzLWxvY2FsIiwKICAgICJ0cm91cGUtaWRlbnRpdHktbG9jYWwgQCBnaXQraHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlQHRyb3VwZS1pZGVudGl0eS1sb2NhbC12MC4xLjAjc3ViZGlyZWN0b3J5PXBhY2thZ2VzL3Ryb3VwZS1pZGVudGl0eS1sb2NhbCIsCiAgICAidHJvdXBlLXBsdWdpbi1zZGsgQCBnaXQraHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlQHRyb3VwZS1wbHVnaW4tc2RrLXYwLjIuMCNzdWJkaXJlY3Rvcnk9cGFja2FnZXMvdHJvdXBlLXBsdWdpbi1zZGsiLAogICAgInRyb3VwZS1zdGFnZS1sb2NhbCBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXN0YWdlLWxvY2FsLXYwLjIuMCNzdWJkaXJlY3Rvcnk9cGFja2FnZXMvdHJvdXBlLXN0YWdlLWxvY2FsIiwKICAgICJ0cm91cGUtc3RvcmUtdGV4dCBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXN0b3JlLXRleHQtdjAuMi4wI3N1YmRpcmVjdG9yeT1wYWNrYWdlcy90cm91cGUtc3RvcmUtdGV4dCIsCiAgICAidHJvdXBlLXZjcy1maWxlcyBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXZjcy1maWxlcy12MC4yLjAjc3ViZGlyZWN0b3J5PXBhY2thZ2VzL3Ryb3VwZS12Y3MtZmlsZXMiLAogICAgInRyb3VwZS12Y3MtZ2l0IEAgZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZUB0cm91cGUtdmNzLWdpdC12MC4yLjAjc3ViZGlyZWN0b3J5PXBhY2thZ2VzL3Ryb3VwZS12Y3MtZ2l0IiwKICAgICJ0cm91cGUtcnVubmVyLWNsYXVkZS1jb2RlIEAgZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZUB0cm91cGUtcnVubmVyLWNsYXVkZS1jb2RlLXYwLjIuMCNzdWJkaXJlY3Rvcnk9cGx1Z2lucy9ydW5uZXItY2xhdWRlLWNvZGUiLAogICAgInRyb3VwZS1ydW5uZXItc2NyaXB0ZWQgQCBnaXQraHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlQHRyb3VwZS1ydW5uZXItc2NyaXB0ZWQtdjAuMi4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1zY3JpcHRlZCIsCl0KCiMgQSBydW5uZXIgcGx1Z2luIHRoYXQgZGVwZW5kcyBvbiBhbnl0aGluZyBiZXlvbmQgdGhlIHBsdWdpbiBTREsgaXMgYW4gZXh0cmEgbmFtZWQgZXhhY3RseSBhZnRlciBpdHMKIyBydW5uZXIsIGFuZCBpbiAnYWxsJzsgb25lIHRoYXQgZGVwZW5kcyBvbmx5IG9uIHRoZSBTREsgc3RheXMgaW4gdGhlIGRlcGVuZGVuY2llcyBhYm92ZS4gRWFjaCBlbnRyeQojIGlzIGJhcmUgb3IgcGlubmVkIGxpa2UgYSBkZXBlbmRlbmN5LCBhbmQgJ2FsbCcgcmVwZWF0cyBlYWNoIG9uZSBleGFjdGx5LiBzY3JpcHRzL2J1bmRsZS5weSBmYWlscwojIHRoZSBjaGVjayBvdGhlcndpc2UgKHJ1bm5lci1leHRyYXMgZGVzaWduIEQyLCBENDsgb3duZXIsICMzMzMpLgpbcHJvamVjdC5vcHRpb25hbC1kZXBlbmRlbmNpZXNdCmFsbCA9IFsKICAgICJ0cm91cGUtcnVubmVyLWFudGhyb3BpYyBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXJ1bm5lci1hbnRocm9waWMtdjAuMi4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1hbnRocm9waWMiLAogICAgInRyb3VwZS1ydW5uZXItbWlzdHJhbHJzIEAgZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZUB0cm91cGUtcnVubmVyLW1pc3RyYWxycy12MC4xLjAjc3ViZGlyZWN0b3J5PXBsdWdpbnMvcnVubmVyLW1pc3RyYWxycyIsCiAgICAidHJvdXBlLXJ1bm5lci1vbGxhbWEgQCBnaXQraHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlQHRyb3VwZS1ydW5uZXItb2xsYW1hLXYwLjEuMCNzdWJkaXJlY3Rvcnk9cGx1Z2lucy9ydW5uZXItb2xsYW1hIiwKICAgICJ0cm91cGUtcnVubmVyLW9wZW5haSBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXJ1bm5lci1vcGVuYWktdjAuMS4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1vcGVuYWkiLApdCmFudGhyb3BpYyA9IFsKICAgICJ0cm91cGUtcnVubmVyLWFudGhyb3BpYyBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXJ1bm5lci1hbnRocm9waWMtdjAuMi4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1hbnRocm9waWMiLApdCm1pc3RyYWxycyA9IFsKICAgICJ0cm91cGUtcnVubmVyLW1pc3RyYWxycyBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXJ1bm5lci1taXN0cmFscnMtdjAuMS4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1taXN0cmFscnMiLApdCm9sbGFtYSA9IFsKICAgICJ0cm91cGUtcnVubmVyLW9sbGFtYSBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXJ1bm5lci1vbGxhbWEtdjAuMS4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1vbGxhbWEiLApdCm9wZW5haSA9IFsKICAgICJ0cm91cGUtcnVubmVyLW9wZW5haSBAIGdpdCtodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGVAdHJvdXBlLXJ1bm5lci1vcGVuYWktdjAuMS4wI3N1YmRpcmVjdG9yeT1wbHVnaW5zL3J1bm5lci1vcGVuYWkiLApdCgpbcHJvamVjdC51cmxzXQpIb21lcGFnZSA9ICJodHRwczovL3Ryb3VwZS5ydW4iClJlcG9zaXRvcnkgPSAiaHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlIgoKIyB1diB0b29sIGxpbmtzIG9ubHkgdGhpcyBwYWNrYWdlJ3Mgb3duIGNvbW1hbmRzLCBzbyBpdCBkZWNsYXJlcyBjb3JlJ3MgKGluc3RhbGwtd2l0aC11diBkZXNpZ24gRDIpLgpbcHJvamVjdC5zY3JpcHRzXQp0cm91cGUgPSAidHJvdXBlLmNsaTptYWluIgoKW2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInV2X2J1aWxkPj0wLjEzLjEwLDwwLjE0Il0KYnVpbGQtYmFja2VuZCA9ICJ1dl9idWlsZCIK"
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 packages/troupe-stage-local/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXN0YWdlLWxvY2FsIgp2ZXJzaW9uID0gIjAuMi4wIgpkZXNjcmlwdGlvbiA9ICJ0cm91cGUncyBsb2NhbCBzdGFnZTogcnVucyBhbiBhY3RvciBvbiB0aGUgaG9zdCwgaW4gdGhlIHRoZWF0cmUsIHdpdGggaXRzIGVmZmVjdHMgdW5lbmZvcmNlZC4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCmRlcGVuZGVuY2llcyA9IFsidHJvdXBlIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgojIEZvdW5kIGJ5IG5hbWUgdGhyb3VnaCB0aGUgdHJvdXBlLnN0YWdlcyBlbnRyeSBwb2ludCBncm91cCAoc3BlYzogc3RhZ2VzKS4KW3Byb2plY3QuZW50cnktcG9pbnRzLiJ0cm91cGUuc3RhZ2VzIl0KbG9jYWwgPSAidHJvdXBlX3N0YWdlX2xvY2FsOkxvY2FsU3RhZ2UiCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuMTAsPDAuMTQiXQpidWlsZC1iYWNrZW5kID0gInV2X2J1aWxkIgo="
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 packages/troupe-store-text/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXN0b3JlLXRleHQiCnZlcnNpb24gPSAiMC4yLjAiCmRlc2NyaXB0aW9uID0gInRyb3VwZSdzIHRleHQgZXZlbnQgc3RvcmU6IGFwcGVuZC1vbmx5IEpTT04gTGluZXMgc2VnbWVudHMgdGhhdCBnaXQgY2FuIG1lcmdlLCBhcyBhbiBldmVudHNvdXJjaW5nIHBlcnNpc3RlbmNlIG1vZHVsZS4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCmRlcGVuZGVuY2llcyA9IFsidHJvdXBlIiwgImV2ZW50c291cmNpbmc+PTkuNS42LDw5LjYiXQoKW3Byb2plY3QudXJsc10KSG9tZXBhZ2UgPSAiaHR0cHM6Ly90cm91cGUucnVuIgpSZXBvc2l0b3J5ID0gImh0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZSIKCiMgRm91bmQgYnkgbmFtZSB0aHJvdWdoIHRoZSBlbnRyeSBwb2ludCBncm91cCAoZGVzaWduIEQxKTsgdHJvdXBlIG5ldmVyIGltcG9ydHMgdGhpcyBwYWNrYWdlIGRpcmVjdGx5LgpbcHJvamVjdC5lbnRyeS1wb2ludHMuInRyb3VwZS5zdG9yZSJdCnRleHQgPSAidHJvdXBlX3N0b3JlX3RleHQ6b3Blbl9zdG9yZSIKCltidWlsZC1zeXN0ZW1dCnJlcXVpcmVzID0gWyJ1dl9idWlsZD49MC4xMy4xMCw8MC4xNCJdCmJ1aWxkLWJhY2tlbmQgPSAidXZfYnVpbGQiCg=="
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 packages/troupe-vcs-files/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXZjcy1maWxlcyIKdmVyc2lvbiA9ICIwLjIuMCIKZGVzY3JpcHRpb24gPSAidHJvdXBlJ3MgcGxhaW4gZmlsZXN5c3RlbSBWQ1MgYWRhcHRlcjogbm8gYnJhbmNoZXMsIG5vIGNvbW1pdHMsIGV2ZXJ5IGZpbGUgY291bnRzIGFzIGNvbW1pdHRlZC4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCmRlcGVuZGVuY2llcyA9IFsidHJvdXBlIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgojIEZvdW5kIGJ5IG5hbWUgdGhyb3VnaCB0aGUgZW50cnkgcG9pbnQgZ3JvdXAgKGRlc2lnbiBEMSk7IHRyb3VwZSBuZXZlciBpbXBvcnRzIHRoaXMgcGFja2FnZSBkaXJlY3RseS4KW3Byb2plY3QuZW50cnktcG9pbnRzLiJ0cm91cGUudmNzIl0KZmlsZXMgPSAidHJvdXBlX3Zjc19maWxlczpGaWxlc0FkYXB0ZXIiCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuMTAsPDAuMTQiXQpidWlsZC1iYWNrZW5kID0gInV2X2J1aWxkIgo="
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 packages/troupe-vcs-git/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXZjcy1naXQiCnZlcnNpb24gPSAiMC4yLjAiCmRlc2NyaXB0aW9uID0gInRyb3VwZSdzIGdpdCBhZGFwdGVyOiBicmFuY2gsIEhFQUQsIHdoYXQgaXMgY29tbWl0dGVkIGFuZCB0aGUgY29uZmlndXJlZCBpZGVudGl0eSwgcmVhZCB0aHJvdWdoIGdpdC4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCmRlcGVuZGVuY2llcyA9IFsidHJvdXBlIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgojIEZvdW5kIGJ5IG5hbWUgdGhyb3VnaCB0aGUgZW50cnkgcG9pbnQgZ3JvdXAgKGRlc2lnbiBEMSk7IHRyb3VwZSBuZXZlciBpbXBvcnRzIHRoaXMgcGFja2FnZSBkaXJlY3RseS4KW3Byb2plY3QuZW50cnktcG9pbnRzLiJ0cm91cGUudmNzIl0KZ2l0ID0gInRyb3VwZV92Y3NfZ2l0OkdpdEFkYXB0ZXIiCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuMTAsPDAuMTQiXQpidWlsZC1iYWNrZW5kID0gInV2X2J1aWxkIgo="
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 packages/troupe/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlIgp2ZXJzaW9uID0gIjAuNC4wIgpkZXNjcmlwdGlvbiA9ICJSdW4geW91ciBkZXZlbG9wbWVudCBwcm9jZXNzIHdpdGggYSB0ZWFtIG9mIGFnZW50cywgYXNraW5nIG9ubHkgd2hlbiBpdCBuZWVkcyB5b3UuIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjE0LDwzLjE2IgpkZXBlbmRlbmNpZXMgPSBbCiAgICAiZXZlbnRzb3VyY2luZz49OS41LjYsPDkuNiIsCiAgICAjIENoZWNrcyBhbiBhY3RvcidzIG9wdGlvbnMgYWdhaW5zdCBpdHMgcnVubmVyJ3MgcHVibGlzaGVkIG9wdGlvbnMgc2NoZW1hLCB3aGljaCBjb3JlIGNhbid0IGdlbmVyYXRlIHR5cGVzIGZvcgogICAgIyAoY29uZmlnLW1vZGVsIGRlc2lnbiBENikuCiAgICAianNvbnNjaGVtYT49NC4yNiw8NSIsCiAgICAjIENvbmZpZydzIHR5cGVzLCBnZW5lcmF0ZWQgZnJvbSBwcm90b2NvbC9zY2hlbWFzL2NvbmZpZy8gKGNvbmZpZy1tb2RlbCBkZXNpZ24gRDExKS4KICAgICJweWRhbnRpYz49Mi4xNC40LDwzIiwKICAgICMgV3JpdGVzIGNvbmZpZyBmaWxlcy4gUGlubmVkIHRvIGEgbWlub3IgdmVyc2lvbjogYW4gdXBncmFkZSB0aGF0IHJlbmRlcnMgZGlmZmVyZW50bHkgY2hhbmdlcyBmaWxlcycgaGFzaGVzCiAgICAjIChjb25maWctbW9kZWwgZGVzaWduIEQ4KS4KICAgICJydWFtZWwueWFtbD49MC4xOS4xLDwwLjIwIiwKICAgICMgVGhlIHJ1bm5lciBjb250cmFjdCdzIHR5cGVzIGFuZCB0aGUgc3RyaWN0IG1lc3NhZ2UgYmFzZSwgZGVmaW5lZCBvbmNlIGZvciBjb3JlIGFuZCB0aGUgcGx1Z2lucyAoc3BlYzoKICAgICMgcGx1Z2luLXNkaykuIEJhcmUsIGxpa2UgYW4gYWRhcHRlcidzIGRlcGVuZGVuY3kgb24gdHJvdXBlOiB0aGUgYnVuZGxlIHBpbnMgaXQgKHJ1bm5lci1zZGsgZGVzaWduIEQxMikuCiAgICAidHJvdXBlLXBsdWdpbi1zZGsiLApdCgpbcHJvamVjdC51cmxzXQpIb21lcGFnZSA9ICJodHRwczovL3Ryb3VwZS5ydW4iClJlcG9zaXRvcnkgPSAiaHR0cHM6Ly9naXRodWIuY29tL3Ryb3VwZS1ydW4vdHJvdXBlIgoKW3Byb2plY3Quc2NyaXB0c10KdHJvdXBlID0gInRyb3VwZS5jbGk6bWFpbiIKCltidWlsZC1zeXN0ZW1dCnJlcXVpcmVzID0gWyJ1dl9idWlsZD49MC4xMy4xMCw8MC4xNCJdCmJ1aWxkLWJhY2tlbmQgPSAidXZfYnVpbGQiCg=="
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 plugins/runner-anthropic/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1bm5lci1hbnRocm9waWMiCnZlcnNpb24gPSAiMC4yLjAiCmRlc2NyaXB0aW9uID0gIkFuIGFjdG9yIHJ1bm5lciBmb3IgdHJvdXBlIHRoYXQgZHJpdmVzIHRoZSBBbnRocm9waWMgTWVzc2FnZXMgQVBJLCBvbiBDbGF1ZGUncyBBUEkgb3IgYSBsb2NhbCBlbmdpbmUsIHRocm91Z2ggdGhlIGFudGhyb3BpYyBwYWNrYWdlLCB3aXRoIHRyb3VwZSdzIG93biB0b29scy4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCiMgVGhlIHBsdWdpbiBTREssIGZvciB0aGUgcnVubmVyIGNvbnRyYWN0J3MgdHlwZXMgYW5kIHRoZSBmaWxlIHRvb2xzIChzcGVjOiBwbHVnaW4tc2RrKSwgYW5kIHRoZSBhbnRocm9waWMgcGFja2FnZSwKIyBwaW5uZWQsIHdoaWNoIHNlbmRzIGVhY2ggcmVxdWVzdCB0byB0aGUgTWVzc2FnZXMgQVBJIChkZWNpc2lvbnMgIzMxOSwgIzQxMjsgYW50aHJvcGljLXJ1bm5lciBkZXNpZ24gRDEpLiBBIHBsdWdpbgojIGltcG9ydHMgbm90aGluZyBlbHNlIG9mIHRyb3VwZSdzLiBUaGUgU0RLIGlzIGJhcmUsIGxpa2UgYW4gYWRhcHRlcidzIGRlcGVuZGVuY3kgb24gdHJvdXBlOiB0aGUgYnVuZGxlIHBpbnMgaXQKIyAocnVubmVyLXNkayBEMTIpLiBXaXRoIGEgbGlicmFyeSwgdGhpcyBydW5uZXIgaXMgdHJvdXBlLXJ1bidzIGFudGhyb3BpYyBleHRyYSwgbm90IHBhcnQgb2YgdGhlIGJhc2UgaW5zdGFsbAojIChydW5uZXItZXh0cmFzIGRlc2lnbiBEMSwgRDIpLgpkZXBlbmRlbmNpZXMgPSBbInRyb3VwZS1wbHVnaW4tc2RrIiwgImFudGhyb3BpYz09Mi4xMi4wIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgpbcHJvamVjdC5zY3JpcHRzXQp0cm91cGUtcnVubmVyLWFudGhyb3BpYyA9ICJ0cm91cGVfcnVubmVyX2FudGhyb3BpYy5ydW5uZXI6bWFpbiIKCltidWlsZC1zeXN0ZW1dCnJlcXVpcmVzID0gWyJ1dl9idWlsZD49MC4xMy4xMCw8MC4xNCJdCmJ1aWxkLWJhY2tlbmQgPSAidXZfYnVpbGQiCg=="
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 plugins/runner-claude-code/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1bm5lci1jbGF1ZGUtY29kZSIKdmVyc2lvbiA9ICIwLjIuMCIKZGVzY3JpcHRpb24gPSAiQW4gYWN0b3IgcnVubmVyIGZvciB0cm91cGUgdGhhdCBydW5zIENsYXVkZSBDb2RlIGFuZCBtYXBzIGl0cyBzdHJlYW0tanNvbiBvbnRvIHJ1biBldmVudHMuIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjE0LDwzLjE2IgojIFRoZSBwbHVnaW4gU0RLIG9ubHksIGZvciB0aGUgcnVubmVyIGNvbnRyYWN0J3MgdHlwZXMgKHNwZWM6IHBsdWdpbi1zZGspLiBBIHBsdWdpbiBpbXBvcnRzIG5vdGhpbmcgZWxzZSBvZiB0cm91cGUnczsKIyBpdCBzcGVha3MgdGhlIHJ1bm5lciBjb250cmFjdC4gQmFyZSwgbGlrZSBhbiBhZGFwdGVyJ3MgZGVwZW5kZW5jeSBvbiB0cm91cGU6IHRoZSBidW5kbGUgcGlucyBpdCAocnVubmVyLXNkayBEMTIpLgpkZXBlbmRlbmNpZXMgPSBbInRyb3VwZS1wbHVnaW4tc2RrIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgpbcHJvamVjdC5zY3JpcHRzXQp0cm91cGUtcnVubmVyLWNsYXVkZS1jb2RlID0gInRyb3VwZV9ydW5uZXJfY2xhdWRlX2NvZGUucnVubmVyOm1haW4iCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuMTAsPDAuMTQiXQpidWlsZC1iYWNrZW5kID0gInV2X2J1aWxkIgo="
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 plugins/runner-mistralrs/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1bm5lci1taXN0cmFscnMiCnZlcnNpb24gPSAiMC4xLjAiCmRlc2NyaXB0aW9uID0gIkFuIGFjdG9yIHJ1bm5lciBmb3IgdHJvdXBlIHRoYXQgbG9hZHMgYSBHR1VGIG1vZGVsIGluc2lkZSBpdHMgb3duIHByb2Nlc3Mgd2l0aCBtaXN0cmFsLnJzLCB3aXRoIHRyb3VwZSdzIG93biB0b29sIGxvb3AuIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiLCAic3JjL3Ryb3VwZV9ydW5uZXJfbWlzdHJhbHJzL2NoZWNrX21vZGVsL0xJQ0VOU0UiXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjE0LDwzLjE2IgojIFRoZSBwbHVnaW4gU0RLLCBmb3IgdGhlIHJ1bm5lciBjb250cmFjdCdzIHR5cGVzIGFuZCB0aGUgZmlsZSB0b29scyAoc3BlYzogcGx1Z2luLXNkayksIGFuZCBtaXN0cmFsLnJzJ3MgUHl0aG9uCiMgcGFja2FnZSwgcGlubmVkIGV4YWN0bHksIHdoaWNoIGxvYWRzIGFuZCBydW5zIHRoZSBtb2RlbCBpbiB0aGlzIHByb2Nlc3MgKGRlY2lzaW9uICM0MTI7IGluLXByb2Nlc3MtcnVubmVyIGRlc2lnbgojIEQ2KS4gSXQgaXMgTUlUIGFuZCBoYXMgbm8gZGVwZW5kZW5jaWVzIG9mIGl0cyBvd24uIEEgcGx1Z2luIGltcG9ydHMgbm90aGluZyBlbHNlIG9mIHRyb3VwZSdzLiBUaGUgU0RLIGlzIGJhcmUsIGxpa2UKIyBhbiBhZGFwdGVyJ3MgZGVwZW5kZW5jeSBvbiB0cm91cGU6IHRoZSBidW5kbGUgcGlucyBpdCAocnVubmVyLXNkayBEMTIpLiBXaXRoIGEgbGlicmFyeSwgdGhpcyBydW5uZXIgaXMgdHJvdXBlLXJ1bidzCiMgbWlzdHJhbHJzIGV4dHJhLCBub3QgcGFydCBvZiB0aGUgYmFzZSBpbnN0YWxsIChydW5uZXItZXh0cmFzIGRlc2lnbiBEMSwgRDIpLgpkZXBlbmRlbmNpZXMgPSBbInRyb3VwZS1wbHVnaW4tc2RrIiwgIm1pc3RyYWxycz09MC45LjUiXQoKW3Byb2plY3QudXJsc10KSG9tZXBhZ2UgPSAiaHR0cHM6Ly90cm91cGUucnVuIgpSZXBvc2l0b3J5ID0gImh0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZSIKCltwcm9qZWN0LnNjcmlwdHNdCnRyb3VwZS1ydW5uZXItbWlzdHJhbHJzID0gInRyb3VwZV9ydW5uZXJfbWlzdHJhbHJzLnJ1bm5lcjptYWluIgoKW2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInV2X2J1aWxkPj0wLjEzLjEwLDwwLjE0Il0KYnVpbGQtYmFja2VuZCA9ICJ1dl9idWlsZCIK"
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 plugins/runner-ollama/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1bm5lci1vbGxhbWEiCnZlcnNpb24gPSAiMC4xLjAiCmRlc2NyaXB0aW9uID0gIkFuIGFjdG9yIHJ1bm5lciBmb3IgdHJvdXBlIHRoYXQgZHJpdmVzIGEgbW9kZWwgc2VydmVkIGJ5IE9sbGFtYSwgdGhyb3VnaCBodHRweDIsIHdpdGggdHJvdXBlJ3Mgb3duIHRvb2wgbG9vcC4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmxpY2Vuc2UgPSAiQXBhY2hlLTIuMCIKbGljZW5zZS1maWxlcyA9IFsiTElDRU5TRSJdCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTQsPDMuMTYiCiMgVGhlIHBsdWdpbiBTREssIGZvciB0aGUgcnVubmVyIGNvbnRyYWN0J3MgdHlwZXMgYW5kIHRoZSB0b29scyAoc3BlYzogcGx1Z2luLXNkaywgb2xsYW1hLXJ1bm5lciksIGFuZCBodHRweDIgd2l0aCBpdHMKIyB0cmFuc3BvcnQgbGF5ZXIgaHR0cGNvcmUyLCBwaW5uZWQsIHdoaWNoIGNhcnJ5IGVhY2ggcmVxdWVzdCB0byBPbGxhbWEgKGRlY2lzaW9uICMzMTk7ICMzMzI7IG9sbGFtYS1saWJyYXJ5IGRlc2lnbgojIEQxLCBEMikuIGh0dHB4MiByYXRoZXIgdGhhbiB0aGUgb2xsYW1hIHBhY2thZ2UsIHdob3NlIEFQSSBjYW4ndCBzZW5kIHdoYXQgdGhlIHNwZWMgbmVlZHMsIGFuZCByYXRoZXIgdGhhbiBodHRweCwgc28KIyB0aGUgcnVubmVycyBzaGFyZSB0aGUgYW50aHJvcGljIHJ1bm5lcidzIEhUVFAgc3RhY2suIEEgcGx1Z2luIGltcG9ydHMgbm90aGluZyBlbHNlIG9mIHRyb3VwZSdzLiBUaGUgU0RLIGlzIGJhcmUsCiMgbGlrZSBhbiBhZGFwdGVyJ3MgZGVwZW5kZW5jeSBvbiB0cm91cGU6IHRoZSBidW5kbGUgcGlucyBpdCAocnVubmVyLXNkayBEMTIpLiBXaXRoIHRoZXNlLCB0aGlzIHJ1bm5lciBpcyB0cm91cGUtcnVuJ3MKIyBvbGxhbWEgZXh0cmEsIG5vdCBwYXJ0IG9mIHRoZSBiYXNlIGluc3RhbGwgKHJ1bm5lci1leHRyYXMgZGVzaWduIEQxLCBEMikuCmRlcGVuZGVuY2llcyA9IFsidHJvdXBlLXBsdWdpbi1zZGsiLCAiaHR0cHgyPT0yLjE2LjAiLCAiaHR0cGNvcmUyPT0yLjE2LjAiXQoKW3Byb2plY3QudXJsc10KSG9tZXBhZ2UgPSAiaHR0cHM6Ly90cm91cGUucnVuIgpSZXBvc2l0b3J5ID0gImh0dHBzOi8vZ2l0aHViLmNvbS90cm91cGUtcnVuL3Ryb3VwZSIKCltwcm9qZWN0LnNjcmlwdHNdCnRyb3VwZS1ydW5uZXItb2xsYW1hID0gInRyb3VwZV9ydW5uZXJfb2xsYW1hLnJ1bm5lcjptYWluIgoKW2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInV2X2J1aWxkPj0wLjEzLjEwLDwwLjE0Il0KYnVpbGQtYmFja2VuZCA9ICJ1dl9idWlsZCIK"
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 plugins/runner-openai/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1bm5lci1vcGVuYWkiCnZlcnNpb24gPSAiMC4xLjAiCmRlc2NyaXB0aW9uID0gIkFuIGFjdG9yIHJ1bm5lciBmb3IgdHJvdXBlIHRoYXQgZHJpdmVzIE9wZW5BSSdzIFJlc3BvbnNlcyBBUEksIG9yIGFueSBzZXJ2aWNlIHRoYXQgc2VydmVzIGl0LCB0aHJvdWdoIHRoZSBvcGVuYWkgcGFja2FnZSwgd2l0aCB0cm91cGUncyBvd24gdG9vbCBsb29wLiIKcmVhZG1lID0gIlJFQURNRS5tZCIKbGljZW5zZSA9ICJBcGFjaGUtMi4wIgpsaWNlbnNlLWZpbGVzID0gWyJMSUNFTlNFIl0KcmVxdWlyZXMtcHl0aG9uID0gIj49My4xNCw8My4xNiIKIyBUaGUgcGx1Z2luIFNESywgZm9yIHRoZSBydW5uZXIgY29udHJhY3QncyB0eXBlcyBhbmQgdGhlIGZpbGUgdG9vbHMgKHNwZWM6IHBsdWdpbi1zZGspLCBhbmQgdGhlIG9wZW5haSBwYWNrYWdlLAojIHBpbm5lZCwgd2hpY2ggc2VuZHMgZWFjaCByZXF1ZXN0IHRvIHRoZSBSZXNwb25zZXMgQVBJIChkZWNpc2lvbiAjMzE5OyBvcGVuYWktbGlicmFyeSBkZXNpZ24gRDEpLiBBIHBsdWdpbiBpbXBvcnRzCiMgbm90aGluZyBlbHNlIG9mIHRyb3VwZSdzLiBUaGUgU0RLIGlzIGJhcmUsIGxpa2UgYW4gYWRhcHRlcidzIGRlcGVuZGVuY3kgb24gdHJvdXBlOiB0aGUgYnVuZGxlIHBpbnMgaXQgKHJ1bm5lci1zZGsKIyBEMTIpLiBXaXRoIGEgbGlicmFyeSwgdGhpcyBydW5uZXIgaXMgdHJvdXBlLXJ1bidzIG9wZW5haSBleHRyYSwgbm90IHBhcnQgb2YgdGhlIGJhc2UgaW5zdGFsbCAocnVubmVyLWV4dHJhcyBkZXNpZ24KIyBEMSwgRDIpLgpkZXBlbmRlbmNpZXMgPSBbInRyb3VwZS1wbHVnaW4tc2RrIiwgIm9wZW5haT09My41Ny4wIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgpbcHJvamVjdC5zY3JpcHRzXQp0cm91cGUtcnVubmVyLW9wZW5haSA9ICJ0cm91cGVfcnVubmVyX29wZW5haS5ydW5uZXI6bWFpbiIKCltidWlsZC1zeXN0ZW1dCnJlcXVpcmVzID0gWyJ1dl9idWlsZD49MC4xMy4xMCw8MC4xNCJdCmJ1aWxkLWJhY2tlbmQgPSAidXZfYnVpbGQiCg=="
+ },
+ "GIT show troupe ca6dddb78973819d88fa37979ab808034e355f52 plugins/runner-scripted/pyproject.toml": {
+  "__base64__": "W3Byb2plY3RdCm5hbWUgPSAidHJvdXBlLXJ1bm5lci1zY3JpcHRlZCIKdmVyc2lvbiA9ICIwLjIuMCIKZGVzY3JpcHRpb24gPSAiQSBkZXRlcm1pbmlzdGljIGFjdG9yIHJ1bm5lciBmb3IgdHJvdXBlJ3MgdGVzdHM6IHBsYXlzIGEgc2NyaXB0IG9yIHJlcGxheXMgYSByZWNvcmRpbmcuIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgpsaWNlbnNlID0gIkFwYWNoZS0yLjAiCmxpY2Vuc2UtZmlsZXMgPSBbIkxJQ0VOU0UiXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjE0LDwzLjE2IgojIFRoZSBwbHVnaW4gU0RLIG9ubHksIGZvciB0aGUgcnVubmVyIGNvbnRyYWN0J3MgdHlwZXMgKHNwZWM6IHBsdWdpbi1zZGspLiBBIHBsdWdpbiBpbXBvcnRzIG5vdGhpbmcgZWxzZSBvZiB0cm91cGUnczsKIyBpdCBzcGVha3MgdGhlIHJ1bm5lciBjb250cmFjdC4gQmFyZSwgbGlrZSBhbiBhZGFwdGVyJ3MgZGVwZW5kZW5jeSBvbiB0cm91cGU6IHRoZSBidW5kbGUgcGlucyBpdCAocnVubmVyLXNkayBEMTIpLgpkZXBlbmRlbmNpZXMgPSBbInRyb3VwZS1wbHVnaW4tc2RrIl0KCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8vdHJvdXBlLnJ1biIKUmVwb3NpdG9yeSA9ICJodHRwczovL2dpdGh1Yi5jb20vdHJvdXBlLXJ1bi90cm91cGUiCgpbcHJvamVjdC5zY3JpcHRzXQp0cm91cGUtcnVubmVyLXNjcmlwdGVkID0gInRyb3VwZV9ydW5uZXJfc2NyaXB0ZWQucnVubmVyOm1haW4iCgpbYnVpbGQtc3lzdGVtXQpyZXF1aXJlcyA9IFsidXZfYnVpbGQ+PTAuMTMuMTAsPDAuMTQiXQpidWlsZC1iYWNrZW5kID0gInV2X2J1aWxkIgo="
+ },
+ "GRAPHQL {\"after\": null, \"name\": \"troupe\", \"number\": 619, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "Bot",
+     "databaseId": 49699333,
+     "login": "dependabot"
+    },
+    "baseRefName": "main",
+    "body": "Updates the requirements on [uv-build](https://github.com/astral-sh/uv) to permit the latest version.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/astral-sh/uv/releases\">uv-build's releases</a>.</em></p>\n<blockquote>\n<h2>0.13.10</h2>\n<h2>Release Notes</h2>\n<p>Released on 2026-11-24.</p>\n<p>This release addresses GHSA-vjvj-3m3f-fgmm.</p>\n<h3>Enhancements</h3>\n<ul>\n<li>Validate that dependency requirements in <code>uv.lock</code> match the locked package versions (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23238\">astral-sh/uv#23238</a>)</li>\n<li>Explain why <code>uv.lock</code> needs to be updated when <code>--locked</code> rejects it (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23251\">astral-sh/uv#23251</a>)</li>\n<li>Report dependencies whose package entries are missing from <code>uv.lock</code> (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23304\">astral-sh/uv#23304</a>)</li>\n</ul>\n<h3>Python</h3>\n<ul>\n<li>Update managed CPython 3.11.18, 3.12.16, 3.13.18, 3.14.10, 3.15.2, and 3.16.0a2 builds (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23240\">astral-sh/uv#23240</a>, <a href=\"https://redirect.github.com/astral-sh/uv/pull/23397\">astral-sh/uv#23397</a>)</li>\n<li>Update GraalPy 3.13.0 to build 25.6.5 (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23397\">astral-sh/uv#23397</a>)</li>\n</ul>\n<h3>Preview features</h3>\n<ul>\n<li>Use proxy indexes while keeping lockfiles portable to their upstream indexes through reversible artifact URLs (<a href=\"https://redirect.github.com/astral-sh/uv/pull/20790\">astral-sh/uv#20790</a>, <a href=\"https://redirect.github.com/astral-sh/uv/pull/23276\">astral-sh/uv#23276</a>)</li>\n</ul>\n<h3>Bug fixes</h3>\n<ul>\n<li>Reject wheels whose ZIP data descriptor and central directory disagree on the compressed size (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23332\">astral-sh/uv#23332</a>)</li>\n<li>Refresh cached interpreter information when libc, the macOS version, or <code>pyvenv.cfg</code> changes (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23214\">astral-sh/uv#23214</a>, <a href=\"https://redirect.github.com/astral-sh/uv/pull/23215\">astral-sh/uv#23215</a>, <a href=\"https://redirect.github.com/astral-sh/uv/pull/23216\">astral-sh/uv#23216</a>)</li>\n<li>Allow <code>uv sync --no-install-package</code> to skip packages without a compatible distribution (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23338\">astral-sh/uv#23338</a>)</li>\n<li>Ignore unreachable wheels before requiring hashes for <code>uv.lock</code> (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23312\">astral-sh/uv#23312</a>)</li>\n<li>Avoid reusing yanked pins with unsatisfiable markers in <code>uv pip compile --universal</code> (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23394\">astral-sh/uv#23394</a>)</li>\n</ul>\n<h3>Documentation</h3>\n<ul>\n<li>Cite Minato's original description of the ISOP algorithm (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23303\">astral-sh/uv#23303</a>)</li>\n</ul>\n<h3>Other changes</h3>\n<ul>\n<li>Update the bundled Mozilla root certificates via <code>webpki-root-certs</code> 1.0.12 (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23302\">astral-sh/uv#23302</a>)</li>\n</ul>\n<h2>Install uv 0.13.10</h2>\n<h3>Install prebuilt binaries via shell script</h3>\n<pre lang=\"sh\"><code>curl --proto '=https' --tlsv1.2 -LsSf https://releases.astral.sh/github/uv/releases/download/0.13.10/uv-installer.sh | sh\r\n</code></pre>\n<h3>Install prebuilt binaries via powershell script</h3>\n<pre lang=\"sh\"><code>powershell -ExecutionPolicy Bypass -c &quot;irm https://releases.astral.sh/github/uv/releases/download/0.13.10/uv-installer.ps1 | iex&quot;\r\n&lt;/tr&gt;&lt;/table&gt; \n</code></pre>\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/astral-sh/uv/blob/main/CHANGELOG.md\">uv-build's changelog</a>.</em></p>\n<blockquote>\n<h2>0.13.10</h2>\n<p>Released on 2026-11-24.</p>\n<h3>Enhancements</h3>\n<ul>\n<li>Validate that dependency requirements in <code>uv.lock</code> match the locked package versions (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23238\">astral-sh/uv#23238</a>)</li>\n<li>Explain why <code>uv.lock</code> needs to be updated when <code>--locked</code> rejects it (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23251\">astral-sh/uv#23251</a>)</li>\n<li>Report dependencies whose package entries are missing from <code>uv.lock</code> (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23304\">astral-sh/uv#23304</a>)</li>\n</ul>\n<h3>Python</h3>\n<ul>\n<li>Update managed CPython 3.11.18, 3.12.16, 3.13.18, 3.14.10, 3.15.2, and 3.16.0a2 builds (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23240\">astral-sh/uv#23240</a>, <a href=\"https://redirect.github.com/astral-sh/uv/pull/23397\">astral-sh/uv#23397</a>)</li>\n<li>Update GraalPy 3.13.0 to build 25.6.5 (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23397\">astral-sh/uv#23397</a>)</li>\n</ul>\n<h3>Preview features</h3>\n<ul>\n<li>Use proxy indexes while keeping lockfiles portable to their upstream indexes through reversible artifact URLs (<a href=\"https://redirect.github.com/astral-sh/uv/pull/20790\">astral-sh/uv#20790</a>, <a href=\"https://redirect.github.com/astral-sh/uv/pull/23276\">astral-sh/uv#23276</a>)</li>\n</ul>\n<h3>Bug fixes</h3>\n<ul>\n<li>Reject wheels whose ZIP data descriptor and central directory disagree on the compressed size (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23332\">astral-sh/uv#23332</a>)</li>\n<li>Refresh cached interpreter information when libc, the macOS version, or <code>pyvenv.cfg</code> changes (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23214\">astral-sh/uv#23214</a>, <a href=\"https://redirect.github.com/astral-sh/uv/pull/23215\">astral-sh/uv#23215</a>, <a href=\"https://redirect.github.com/astral-sh/uv/pull/23216\">astral-sh/uv#23216</a>)</li>\n<li>Allow <code>uv sync --no-install-package</code> to skip packages without a compatible distribution (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23338\">astral-sh/uv#23338</a>)</li>\n<li>Ignore unreachable wheels before requiring hashes for <code>uv.lock</code> (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23312\">astral-sh/uv#23312</a>)</li>\n<li>Avoid reusing yanked pins with unsatisfiable markers in <code>uv pip compile --universal</code> (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23394\">astral-sh/uv#23394</a>)</li>\n</ul>\n<h3>Documentation</h3>\n<ul>\n<li>Cite Minato's original description of the ISOP algorithm (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23303\">astral-sh/uv#23303</a>)</li>\n</ul>\n<h3>Other changes</h3>\n<ul>\n<li>Update the bundled Mozilla root certificates via <code>webpki-root-certs</code> 1.0.12 (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23302\">astral-sh/uv#23302</a>)</li>\n</ul>\n<h2>0.13.9</h2>\n<p>Released on 2026-11-17.</p>\n<h3>Preview features</h3>\n<ul>\n<li>Support PEP 832 <code>.venv</code> redirect files for project environments (<a href=\"https://redirect.github.com/astral-sh/uv/pull/21822\">#21822</a>)</li>\n<li>Add the <code>http2-keep-alive</code> preview feature to close unresponsive HTTP/2 connections with active requests (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23236\">#23236</a>)</li>\n</ul>\n<h3>Performance</h3>\n<ul>\n<li>Reduce lockfile size and speed up reads by factoring repeated conditions in environment markers (<a href=\"https://redirect.github.com/astral-sh/uv/pull/23184\">#23184</a>)</li>\n</ul>\n<h3>Bug fixes</h3>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/astral-sh/uv/commit/e3e7c1eacb980339352a5ad69affcd3b6c206c92\"><code>e3e7c1e</code></a> Bump version to 0.13.10 (<a href=\"https://redirect.github.com/astral-sh/uv/issues/23398\">#23398</a>)</li>\n<li><a href=\"https://github.com/astral-sh/uv/commit/eb03cc21cf3f7e237bcf3e874444a9b0ba5bf04b\"><code>eb03cc2</code></a> Sync latest Python releases (<a href=\"https://redirect.github.com/astral-sh/uv/issues/23397\">#23397</a>)</li>\n<li><a href=\"https://github.com/astral-sh/uv/commit/04136f18366d15210f3d79d4432f93a85ec39705\"><code>04136f1</code></a> Use gpt-6-astra for PR code quality reviews (<a href=\"https://redirect.github.com/astral-sh/uv/issues/23395\">#23395</a>)</li>\n<li><a href=\"https://github.com/astral-sh/uv/commit/da44f83741f1f1c5b38ceda45c5d0fbc50a1db9a\"><code>da44f83</code></a> Validate locked dependency versions (<a href=\"https://redirect.github.com/astral-sh/uv/issues/23238\">#23238</a>)</li>\n<li><a href=\"https://github.com/astral-sh/uv/commit/a1d8663dd4cb7eccf73681d146515fa54aedbaf1\"><code>a1d8663</code></a> zip: reject conflicting compression methods (<a href=\"https://redirect.github.com/astral-sh/uv/issues/23392\">#23392</a>)</li>\n<li><a href=\"https://github.com/astral-sh/uv/commit/a46b3db9c9a9c87081793a22a399a2f2ae76d3ce\"><code>a46b3db</code></a> Ignore pins with unsatisfiable markers in <code>uv pip compile --universal</code> (<a href=\"https://redirect.github.com/astral-sh/uv/issues/23394\">#23394</a>)</li>\n<li><a href=\"https://github.com/astral-sh/uv/commit/1b5a6bf4c35bae0d2cecfe513e0124af58449fc3\"><code>1b5a6bf</code></a> Deduplicate root requirement handling (<a href=\"https://redirect.github.com/astral-sh/uv/issues/23393\">#23393</a>)</li>\n<li><a href=\"https://github.com/astral-sh/uv/commit/e4b338e08edc103f41bad58dd462ee2e1835fe3a\"><code>e4b338e</code></a> Add a zizmor ignore (<a href=\"https://redirect.github.com/astral-sh/uv/issues/23391\">#23391</a>)</li>\n<li><a href=\"https://github.com/astral-sh/uv/commit/58b25cf897b0e0e4a2f6c1c7b9e144a7ea1adda6\"><code>58b25cf</code></a> Reuse the parsed TOML for lockfile version errors (<a href=\"https://redirect.github.com/astral-sh/uv/issues/23318\">#23318</a>)</li>\n<li><a href=\"https://github.com/astral-sh/uv/commit/1e386a0864f0aefed2aed183e65ddc3191092b4f\"><code>1e386a0</code></a> Revert &quot;Update CodSpeedHQ/action action to v5.6.0 (<a href=\"https://redirect.github.com/astral-sh/uv/issues/23354\">#23354</a>)&quot; (<a href=\"https://redirect.github.com/astral-sh/uv/issues/23377\">#23377</a>)</li>\n<li>Additional commits viewable in <a href=\"https://github.com/astral-sh/uv/compare/0.13.8...0.13.10\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nCloses #625",
+    "changedFiles": 15,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 625,
+       "repository": {
+        "nameWithOwner": "troupe-run/troupe"
+       }
+      }
+     ]
+    },
+    "headRefName": "dependabot/uv/uv-build-gte-0.13.10-and-lt-0.14",
+    "headRefOid": "ca6dddb78973819d88fa37979ab808034e355f52",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/troupe"
+    },
+    "id": "PR_kwDOVEZa3s8AAAABTtrEiQ",
+    "isDraft": false,
+    "labels": {
+     "nodes": [
+      {
+       "name": "dependencies"
+      },
+      {
+       "name": "python:uv"
+      }
+     ]
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "MERGEABLE",
+    "number": 619,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "OPEN",
+    "title": "chore(deps-dev): Update uv-build requirement from <0.14,>=0.13.8 to >=0.13.10,<0.14"
+   }
+  }
+ }
+}
