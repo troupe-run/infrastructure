@@ -76,7 +76,7 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
       # The review App's token, read-only: it only reads the conversations.
       - id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           # Not a secret: it names the App, and minting a token also needs the key (design D3). The
           # App ID is 5476894, recorded on #154.
@@ -687,7 +687,7 @@ jobs:
       # The review App's token, for this repository only: read the code, write on pull requests.
       # The App itself has nothing more, so no token minted for it can push (oob/README.md).
       - id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           # Not a secret: it names the App, and minting a token also needs the key (design D3). The
           # App ID is 5476894, recorded on #154.
@@ -1492,7 +1492,7 @@ jobs:
       # python3 (spec: python-pin).
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
       - id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           # Not a secret: it names the App, and minting a token also needs the key (design D3). The
           # App ID is 5476894, recorded on #154.
