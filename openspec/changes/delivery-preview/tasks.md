@@ -41,7 +41,7 @@
 
 ## 5. Evidence
 
-- [ ] 5.1 Replay today's breaks (design D7) once troupe#622's `--delivery` exists. #456's and #458's deliveries
+- [x] 5.1 Replay today's breaks (design D7) once troupe#622's `--delivery` exists. #456's and #458's deliveries
   against troupe before each, and against a7d7cdc4, each fail naming troupe, with `test_python_versions.py` in the
   log. The same run on troupe's current `main` passes. Verify by recording the commands and outputs in the PR
   description.
