@@ -251,7 +251,7 @@ Every other managed repository has a ruleset named "protect main" on its default
   `tofu/required-checks.json`, as GitHub names them (`guard (workflow rules)`, not the workflow's job id `guard`), each
   pinned to the App that posts it, so a status of the same name posted by anything else doesn't count. A skipped job
   counts as passed. Here, the guard's five OS and Python legs report through one `guard tests` job, each target's
-delivery preview through one `delivery preview` job, and in troupe its
+  delivery preview through one `delivery preview` job, and in troupe its
   twelve legs report through one `check` job: they run only when a pull request changes what they test, and a skipped
   matrix job reports under its unexpanded name, which no required check could match. A test checks this repository's list against its workflows; when you rename a job or
   change a matrix in troupe or the website, change the list here too, or their pull requests wait for a check that
