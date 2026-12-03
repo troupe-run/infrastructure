@@ -250,7 +250,8 @@ Every other managed repository has a ruleset named "protect main" on its default
 - **A pull request merges only when its required checks pass.** Each repository's checks are listed in
   `tofu/required-checks.json`, as GitHub names them (`guard (workflow rules)`, not the workflow's job id `guard`), each
   pinned to the App that posts it, so a status of the same name posted by anything else doesn't count. A skipped job
-  counts as passed. Here, the guard's five OS and Python legs report through one `guard tests` job, and in troupe its
+  counts as passed. Here, the guard's five OS and Python legs report through one `guard tests` job, each target's
+delivery preview through one `delivery preview` job, and in troupe its
   twelve legs report through one `check` job: they run only when a pull request changes what they test, and a skipped
   matrix job reports under its unexpanded name, which no required check could match. A test checks this repository's list against its workflows; when you rename a job or
   change a matrix in troupe or the website, change the list here too, or their pull requests wait for a check that
@@ -298,9 +299,10 @@ copies of the guard's files, delivered from this repo by the App straight to its
 change to the guard reaches them like any other change to the org, with one extra condition:
 
 1. Change the guard's source here, on the change's branch, with its tests.
-2. **Merge it.** The `tofu` workflow plans the delivery only after CI is green on all three OSes, and `guard` has
-   passed, for that commit. The receiving repositories' own CI doesn't see the files before they land, so this is
-   their only check.
+2. **Merge it.** The pull request's `delivery preview` check has already run each changed target's own
+   `scripts/check.py --delivery` on its `main` with the delivery written over it. The push to `main` runs it again
+   (docs/development-workflow.md, "The delivery preview"). The `tofu` workflow plans the delivery only after that
+   run, CI on all three OSes and `guard` have passed for that commit.
 3. Read the plan, and approve the apply. Each changed file becomes one commit on each receiving repository's `main`,
    by the App, named `chore(guard): deliver <path> <content hash> from troupe-run/infrastructure`.
 4. Check each receiving repository's `guard` and CI runs on those commits.
@@ -322,8 +324,9 @@ The probe showed how this behaves (design D3 and D8 of the `development-workflow
   forgery: a change that gets past it is drift like any other (docs/development-workflow.md, Known gaps);
 - an unchanged file is never recommitted.
 
-**To add a repository,** its `main` must first hold `openspec/`, a `scripts/check.py` that runs its checks, and docs
-that say to install uv, through its own pull request, and none of the delivered paths (spec: `guard-delivery`). Then
+**To add a repository,** its `main` must first hold `openspec/`, a `scripts/check.py` that runs its checks and
+accepts `--delivery` (its fast checks of the delivered files, for the delivery preview), and docs that say to install
+uv, through its own pull request, and none of the delivered paths (spec: `guard-delivery`). Then
 add it to `guard_targets` and `depends_on`, give its module `app_bypass_id`, and require `guard (workflow rules)` in
 `tofu/required-checks.json` (`scripts/tests/test_required_checks.py` fails without it).
 

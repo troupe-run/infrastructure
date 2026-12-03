@@ -39,6 +39,10 @@ REQUIRED_WORKFLOWS = ("ci.yml", "guard.yml", "tofu.yml", "claude-review.yml")
 NOT_REQUIRED = {
     "changes",
     "guard-tests",
+    # The delivery preview's decision and its per-target matrix: `delivery preview` reports for
+    # them (delivery-preview design D4).
+    "deliveries",
+    "delivery-preview",
     "gate",
     "plan",
     "review",
@@ -477,7 +481,7 @@ def test_a_workflow_without_the_merge_group_trigger_is_named_with_its_checks() -
     ci: dict[Any, Any] = workflows["ci.yml"]
     del ci[True]["merge_group"]  # YAML 1.1 reads the key `on` as true
     blockers = checks_not_on_merge_groups(workflows)
-    assert blockers == {"check": "ci.yml", "guard tests": "ci.yml"}
+    assert blockers == {"check": "ci.yml", "guard tests": "ci.yml", "delivery preview": "ci.yml"}
 
 
 def test_merge_queue_modules_reads_which_modules_turn_the_queue_on() -> None:

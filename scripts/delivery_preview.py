@@ -17,6 +17,9 @@ and whether it's executable. It evaluates the OpenTofu locals the apply reads
 would change (design D2, D4). `run` writes the delivery over a target's main and runs the target's
 own entry point, `uv run scripts/check.py --delivery`, from its root (design D3). Exit 0 is a pass.
 
+`result PREVIEWS DELIVERIES TARGETS` judges the required `delivery preview` check from the matrix's
+result, the `deliveries` job's result and its answer (design D4).
+
 `--from REV` evaluates another revision of this repository, and `--target-ref` checks out another
 revision of the target, to replay a delivery (design D7). `--entry-point-from` is for replays only:
 it copies a scripts/check.py in before running it, for a target revision older than its entry
@@ -330,6 +333,30 @@ def changed_targets(delivery: Delivery, env: Mapping[str, str], fetch: Fetch = c
     return result
 
 
+def result_problem(previews: str, deliveries: str, targets: str) -> str | None:
+    """Why `delivery preview` fails, or None when it passes. Any result not named here fails, so a
+    skip nobody asked for can't pass as one that was."""
+    if deliveries != "success":
+        return (
+            f"`deliveries` was {deliveries or 'not run'}, so nothing showed which targets the "
+            "delivery changes; its log says why"
+        )
+    if previews == "success" and targets not in ("", "[]"):
+        return None
+    if previews == "skipped" and targets == "[]":
+        return None
+    if previews == "skipped":
+        return (
+            f"the previews were skipped, but `deliveries` answered targets={targets or '(nothing)'}"
+        )
+    if previews == "cancelled":
+        return (
+            'a preview was cancelled: one named above as "no runner (GitHub capacity)" never got a '
+            "runner and isn't a failure (spec: runner-capacity); any other names what went wrong"
+        )
+    return f"the previews' result is {previews or '(none)'}; each target's job names what failed"
+
+
 def as_json(delivery: Delivery) -> str:
     return json.dumps(
         {
@@ -350,6 +377,9 @@ def parser() -> argparse.ArgumentParser:
     for name in ("deliveries", "changed", "run"):
         sub = commands.add_parser(name)
         sub.add_argument("--from", dest="source", metavar="REV", help="this repository's revision")
+    judge = commands.add_parser("result")
+    for name in ("previews", "deliveries", "targets"):
+        judge.add_argument(name)
     sub = commands.choices["run"]
     sub.add_argument("--target", required=True)
     where = sub.add_mutually_exclusive_group()
@@ -365,6 +395,13 @@ def parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None, env: Mapping[str, str] = os.environ) -> int:
     args = parser().parse_args(argv)
+    if args.command == "result":
+        problem = result_problem(args.previews, args.deliveries, args.targets)
+        if problem is None:
+            print(f"delivery preview: passed (targets checked: {args.targets})")
+            return 0
+        print(annotate("error", f"delivery preview: {problem}", env))
+        return 1
     try:
         if args.command == "deliveries":
             print(as_json(load_delivery(args.source)))
