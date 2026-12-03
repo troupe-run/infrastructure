@@ -19,7 +19,7 @@
 
 ## 2. Delivery
 
-- [ ] 2.1 Check the delivery reaches troupe and website: CI's `deliveries` job lists both as changed by this file
+- [x] 2.1 Check the delivery reaches troupe and website: CI's `deliveries` job lists both as changed by this file
   only, and both `delivery preview` legs pass.
   Verify on the pull request's run, and the plan of `main` updates `dependabot-dispatch.yml` in troupe and website and
   nothing else (expected counts given to the owner with the approval request).
