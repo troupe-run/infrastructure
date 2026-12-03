@@ -1,0 +1,491 @@
+{
+ "GET repos/troupe-run/website/actions/runs?head_sha=82e7b1c63abaeb63d3997da64240689453971d60&event=pull_request&per_page=100&page=1": {
+  "total_count": 4,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "troupe-run-dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "82e7b1c63abaeb63d3997da64240689453971d60",
+    "id": 47033546367,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "troupe-run-dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "82e7b1c63abaeb63d3997da64240689453971d60",
+    "id": 47018709721,
+    "name": "claude review",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "82e7b1c63abaeb63d3997da64240689453971d60",
+    "id": 47018709749,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "event": "pull_request",
+    "head_sha": "82e7b1c63abaeb63d3997da64240689453971d60",
+    "id": 47018709670,
+    "name": "CI",
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/website/commits/82e7b1c63abaeb63d3997da64240689453971d60/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47033546367/job/144004019798",
+    "id": 144004019798,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018709670/job/143954734835",
+    "id": 143954734835,
+    "name": "test",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018709721/job/143954687284",
+    "id": 143954687284,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018709721/job/143954686539",
+    "id": 143954686539,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018709721/job/143954685626",
+    "id": 143954685626,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018709721/job/143954685550",
+    "id": 143954685550,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018709721/job/143954685345",
+    "id": 143954685345,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018709721/job/143954684855",
+    "id": 143954684855,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018709721/job/143954684101",
+    "id": 143954684101,
+    "name": "claude review (part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018709721/job/143954683921",
+    "id": 143954683921,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018709721/job/143954682251",
+    "id": 143954682251,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "failure",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018709749/job/143954681394",
+    "id": 143954681394,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018709670/job/143954679891",
+    "id": 143954679891,
+    "name": "does it need testing?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47018700047/job/143954650423",
+    "id": 143954650423,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 14
+ },
+ "GET repos/troupe-run/website/commits/82e7b1c63abaeb63d3997da64240689453971d60/status": {
+  "repository": {
+   "description": "The troupe.run website and landing page",
+   "fork": false,
+   "full_name": "troupe-run/website",
+   "html_url": "https://github.com/troupe-run/website",
+   "id": 1408722166,
+   "name": "website",
+   "node_id": "R_kgDOU_dk9g",
+   "owner": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/troupe-run",
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "site_admin": false,
+    "type": "Organization",
+    "url": "https://api.github.com/users/troupe-run",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "url": "https://api.github.com/repos/troupe-run/website"
+  },
+  "sha": "82e7b1c63abaeb63d3997da64240689453971d60",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/website/commits/82e7b1c63abaeb63d3997da64240689453971d60/status"
+ },
+ "GET repos/troupe-run/website/contents/.github/guard-delivery.json?ref=main": {
+  "_links": {
+   "git": "https://api.github.com/repos/troupe-run/website/git/blobs/22304619138d87e4051fca757a18c8ebd3962391",
+   "html": "https://github.com/troupe-run/website/blob/main/.github/guard-delivery.json",
+   "self": "https://api.github.com/repos/troupe-run/website/contents/.github/guard-delivery.json?ref=main"
+  },
+  "content": "eyJmaWxlcyI6WyIuY2xhdWRlL3NldHRpbmdzLmpzb24iLCIuZ2l0aG9va3Mv\nY29tbWl0LW1zZyIsIi5naXRob29rcy9wcmUtY29tbWl0IiwiLmdpdGhvb2tz\nL3ByZS1wdXNoIiwiLmdpdGh1Yi9kZXBlbmRhYm90LnltbCIsIi5naXRodWIv\nZ3VhcmQtZGVsaXZlcnkuanNvbiIsIi5naXRodWIvd29ya2Zsb3dzL2NsYXVk\nZS1yZXZpZXcueW1sIiwiLmdpdGh1Yi93b3JrZmxvd3MvZGVwZW5kYWJvdC1k\naXNwYXRjaC55bWwiLCIuZ2l0aHViL3dvcmtmbG93cy9ndWFyZC55bWwiLCIu\nZ2l0aHViL3dvcmtmbG93cy9yZXJ1bi1jYXBhY2l0eS55bWwiLCJzY3JpcHRz\nL2d1YXJkLnB5Iiwic2NyaXB0cy9ndWFyZF9weXRlc3QucHkiLCJzY3JpcHRz\nL3F1YWxpdHlfYXVkaXQucHkiLCJzY3JpcHRzL3F1YWxpdHlfZ2F0ZXMucHki\nLCJzY3JpcHRzL3J1bm5lcl9jYXBhY2l0eS5weSJdLCJzb3VyY2UiOiJ0cm91\ncGUtcnVuL2luZnJhc3RydWN0dXJlIn0K\n",
+  "encoding": "base64",
+  "html_url": "https://github.com/troupe-run/website/blob/main/.github/guard-delivery.json",
+  "name": "guard-delivery.json",
+  "path": ".github/guard-delivery.json",
+  "sha": "22304619138d87e4051fca757a18c8ebd3962391",
+  "size": 474,
+  "type": "file",
+  "url": "https://api.github.com/repos/troupe-run/website/contents/.github/guard-delivery.json?ref=main"
+ },
+ "GET repos/troupe-run/website/contents/openspec/changes/dependabot/npm_and_yarn/fast-xml-parser-5.12.1?ref=82e7b1c63abaeb63d3997da64240689453971d60": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/website/issues/185/comments?per_page=100&page=1": [],
+ "GET repos/troupe-run/website/issues/188": {
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "0366d6",
+    "default": false,
+    "description": "Pull requests that update a dependency file",
+    "id": 12823428725,
+    "name": "dependencies",
+    "node_id": "LA_kwDOU_dk9s8AAAAC_FX-dQ",
+    "url": "https://api.github.com/repos/troupe-run/website/labels/dependencies"
+   }
+  ],
+  "number": 188,
+  "state": "open",
+  "type": {
+   "color": "yellow",
+   "created_at": "2026-09-27T08:12:13Z",
+   "description": "A specific piece of work",
+   "id": 883401968,
+   "is_enabled": true,
+   "name": "Task",
+   "node_id": "IT_kwDOE-8w_M40p6Tw",
+   "updated_at": "2026-09-27T08:12:13Z"
+  }
+ },
+ "GET repos/troupe-run/website/issues/188/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/website/pulls/185/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/apps/dependabot",
+    "id": 49699333,
+    "login": "dependabot[bot]",
+    "node_id": "MDM6Qm90NDk2OTkzMzM=",
+    "site_admin": false,
+    "type": "Bot",
+    "url": "https://api.github.com/users/dependabot%5Bbot%5D",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-03T02:18:54Z",
+     "email": "49699333+dependabot[bot]@users.noreply.github.com",
+     "name": "dependabot[bot]"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-12-03T02:18:54Z",
+     "email": "noreply@github.com",
+     "name": "GitHub"
+    },
+    "message": "chore(deps): Bump fast-xml-parser from 5.12.0 to 5.12.1\n\nBumps [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) from 5.12.0 to 5.12.1.\n- [Release notes](https://github.com/NaturalIntelligence/fast-xml-parser/releases)\n- [Changelog](https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/NaturalIntelligence/fast-xml-parser/compare/v5.12.0...v5.12.1)\n\n---\nupdated-dependencies:\n- dependency-name: fast-xml-parser\n  dependency-version: 5.12.1\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+    "tree": {
+     "sha": "585c0659fc3100f306683826463ecc1acf06c943",
+     "url": "https://api.github.com/repos/troupe-run/website/git/trees/585c0659fc3100f306683826463ecc1acf06c943"
+    },
+    "url": "https://api.github.com/repos/troupe-run/website/git/commits/82e7b1c63abaeb63d3997da64240689453971d60",
+    "verification": {
+     "payload": "tree 585c0659fc3100f306683826463ecc1acf06c943\nparent 7d65d8d3adde1d8b407a11f267491a63fb995d78\nauthor dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> 1796264334 +0000\ncommitter GitHub <noreply@github.com> 1796264334 +0000\n\nchore(deps): Bump fast-xml-parser from 5.12.0 to 5.12.1\n\nBumps [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) from 5.12.0 to 5.12.1.\n- [Release notes](https://github.com/NaturalIntelligence/fast-xml-parser/releases)\n- [Changelog](https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/NaturalIntelligence/fast-xml-parser/compare/v5.12.0...v5.12.1)\n\n---\nupdated-dependencies:\n- dependency-name: fast-xml-parser\n  dependency-version: 5.12.1\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrENGOCRC1aQ7uu5UhlAAAL24QAIqlQxfpoVpLWcJO2z8U8yzj\nGcYnxPnCfypfQWLaS4gfeH1kdz4tGujIBkOtNIEBsvbWrH7FMYgCQLfPQiuRp1Z8\niFSzEzHe1UIkKElGHYHZxdvRCvLMwOMalTdVAlcu4p7t76bD5TZBF46wXMTlUa5b\nFM7iXaH70Ap+zBK5oDytty6S/L9wTtogkzVSAFLQEGr6af7atfl5BGbISmCDfnNH\nYaxMQeBNNkD3K2n6LtYEccDU9zfUBz4wckAPK4FcnrZ6VO/Fj+fEdNcFNsE/bIxD\nKeAv416jZe1Q3ekpKfVrSTHT8QE6ScHogORe6FKWRl/bSe0ZDp40UINVgkrceSGX\nuORMKswYGCzOZjXJVI/RwlzStn90IoXgOybtx30MKo/FEf9CkpNcNP0B0R7JJIb6\nFL7oaaWROwOmV6lHR9zLlvDoaZfLMqtxkYEOxwkNQ7n2jUO2eqGrDpgBNLFBf6wT\n2Jp5NMkkduJklLc8IV536jhePBnnF1+LrZVKZGJxABzohRZgmFrAgKhlGvBSbI/b\nIpVNxXOcZlrqfcwO60x9ERP0UOT2C8QgDCPFKXhoRN3II5c51AtT7HukaR8+Lum9\n+RBrICvsKHHLhaDeCntNA7Wtzh9Ic9BJ1jsIrq2L2lSTZhWS9Wu05+c8MWbj4XA4\n2IJ0UFAeJKDQgYdYzuv9\n=+j3s\n-----END PGP SIGNATURE-----\n",
+     "verified": true,
+     "verified_at": "2026-12-03T02:18:55Z"
+    }
+   },
+   "committer": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/web-flow",
+    "id": 19864447,
+    "login": "web-flow",
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "site_admin": false,
+    "type": "User",
+    "url": "https://api.github.com/users/web-flow",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/website/commit/82e7b1c63abaeb63d3997da64240689453971d60",
+   "node_id": "C_kwDOU_dk9toAKDgyZTdiMWM2M2FiYWViNjNkMzk5N2RhNjQyNDA2ODk0NTM5NzFkNjA",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/website/commit/7d65d8d3adde1d8b407a11f267491a63fb995d78",
+     "sha": "7d65d8d3adde1d8b407a11f267491a63fb995d78",
+     "url": "https://api.github.com/repos/troupe-run/website/commits/7d65d8d3adde1d8b407a11f267491a63fb995d78"
+    }
+   ],
+   "sha": "82e7b1c63abaeb63d3997da64240689453971d60",
+   "url": "https://api.github.com/repos/troupe-run/website/commits/82e7b1c63abaeb63d3997da64240689453971d60"
+  }
+ ],
+ "GET repos/troupe-run/website/pulls/185/files?per_page=100&page=1": [
+  {
+   "additions": 10,
+   "changes": 20,
+   "deletions": 10,
+   "filename": "package-lock.json",
+   "status": "modified"
+  }
+ ],
+ "GET repos/troupe-run/website/rules/branches/main": [
+  {
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "test",
+      "integration_id": 15368
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 60,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 5,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GIT merge-base website 185 82e7b1c63abaeb63d3997da64240689453971d60": "7d65d8d3adde1d8b407a11f267491a63fb995d78",
+ "GIT show website 7d65d8d3adde1d8b407a11f267491a63fb995d78 package-lock.json": {
+  "__base64__": "ewogICJuYW1lIjogInRyb3VwZS1ydW4tc2l0ZSIsCiAgImxvY2tmaWxlVmVyc2lvbiI6IDMsCiAgInJlcXVpcmVzIjogdHJ1ZSwKICAicGFja2FnZXMiOiB7CiAgICAiIjogewogICAgICAibmFtZSI6ICJ0cm91cGUtcnVuLXNpdGUiLAogICAgICAiZGVwZW5kZW5jaWVzIjogewogICAgICAgICJAYXN0cm9qcy9tYXJrZG93bi1zYXR0ZXJpIjogIjAuNC4xMCIsCiAgICAgICAgIkBhc3Ryb2pzL3N0YXJsaWdodCI6ICIwLjQyLjExIiwKICAgICAgICAiQGZvbnRzb3VyY2UtdmFyaWFibGUvYnJpY29sYWdlLWdyb3Rlc3F1ZSI6ICI1LjMuMCIsCiAgICAgICAgIkBmb250c291cmNlLXZhcmlhYmxlL2RtLXNhbnMiOiAiNS4zLjAiLAogICAgICAgICJAZm9udHNvdXJjZS9kbS1tb25vIjogIjUuMy4wIiwKICAgICAgICAiYXN0cm8iOiAiNy40LjEzIiwKICAgICAgICAic3RhcmxpZ2h0LWJsb2ciOiAiMC4zMC4yIgogICAgICB9LAogICAgICAiZGV2RGVwZW5kZW5jaWVzIjogewogICAgICAgICJAYXN0cm9qcy9jaGVjayI6ICIwLjkuMTIiLAogICAgICAgICJAYXhlLWNvcmUvcGxheXdyaWdodCI6ICI0LjE0LjEiLAogICAgICAgICJAZXNsaW50L2pzIjogIjEwLjAuMSIsCiAgICAgICAgIkBwbGF5d3JpZ2h0L3Rlc3QiOiAiMS42NS4xIiwKICAgICAgICAiZXNsaW50IjogIjEwLjE1LjAiLAogICAgICAgICJlc2xpbnQtcGx1Z2luLWFzdHJvIjogIjMuMi4zIiwKICAgICAgICAiZ2xvYmFscyI6ICIxNy4xNC4wIiwKICAgICAgICAibGlua2luYXRvciI6ICI4LjEuMCIsCiAgICAgICAgInBuZy10by1pY28iOiAiMy4wLjIiLAogICAgICAgICJwcmV0dGllciI6ICIzLjEwLjEiLAogICAgICAgICJwcmV0dGllci1wbHVnaW4tYXN0cm8iOiAiMS4xLjIiLAogICAgICAgICJ0eXBlc2NyaXB0IjogIjYuMC4zIiwKICAgICAgICAidHlwZXNjcmlwdC1lc2xpbnQiOiAiOC43NC4wIiwKICAgICAgICAidml0ZXN0IjogIjUuMS4yIiwKICAgICAgICAieWFtbCI6ICIyLjkuMSIKICAgICAgfSwKICAgICAgImVuZ2luZXMiOiB7CiAgICAgICAgIm5vZGUiOiAiPj0yNi4wLjAiCiAgICAgIH0KICAgIH0sCiAgICAibm9kZV9tb2R1bGVzL2Zhc3QteG1sLXBhcnNlciI6IHsKICAgICAgInZlcnNpb24iOiAiNS4xMi4wIiwKICAgICAgInJlc29sdmVkIjogImh0dHBzOi8vcmVnaXN0cnkubnBtanMub3JnL2Zhc3QteG1sLXBhcnNlci8tL2Zhc3QteG1sLXBhcnNlci01LjEyLjAudGd6IiwKICAgICAgImludGVncml0eSI6ICJzaGE1MTItL3BYeFJCdHd4WTl3OHo3WWJnc3ZJUFBjUHZGRHNUYklrV3dUUUpoek5KUG9raitUYk42ZnRtY3Y0ai9wRVFEdk9DTm5LR0R6dWs1Qm8yb29nSU9pRmc9PSIsCiAgICAgICJmdW5kaW5nIjogWwogICAgICAgIHsKICAgICAgICAgICJ0eXBlIjogImdpdGh1YiIsCiAgICAgICAgICAidXJsIjogImh0dHBzOi8vZ2l0aHViLmNvbS9zcG9uc29ycy9OYXR1cmFsSW50ZWxsaWdlbmNlIgogICAgICAgIH0KICAgICAgXSwKICAgICAgImxpY2Vuc2UiOiAiTUlUIiwKICAgICAgImRlcGVuZGVuY2llcyI6IHsKICAgICAgICAiQG5vZGFibGUvZW50aXRpZXMiOiAiXjMuMS4wIiwKICAgICAgICAiZmFzdC14bWwtYnVpbGRlciI6ICJeMS4zLjEiLAogICAgICAgICJpcy11bnNhZmUiOiAiXjIuMC4zIiwKICAgICAgICAicGF0aC1leHByZXNzaW9uLW1hdGNoZXIiOiAiXjEuNi4yIiwKICAgICAgICAic3RybnVtIjogIl4yLjUuMSIsCiAgICAgICAgInhtbC1uYW1pbmciOiAiXjAuMy4wIgogICAgICB9LAogICAgICAiYmluIjogewogICAgICAgICJmeHBhcnNlciI6ICJzcmMvY2xpL2NsaS5qcyIKICAgICAgfQogICAgfQogIH0KfQo="
+ },
+ "GIT show website 82e7b1c63abaeb63d3997da64240689453971d60 package-lock.json": {
+  "__base64__": "ewogICJuYW1lIjogInRyb3VwZS1ydW4tc2l0ZSIsCiAgImxvY2tmaWxlVmVyc2lvbiI6IDMsCiAgInJlcXVpcmVzIjogdHJ1ZSwKICAicGFja2FnZXMiOiB7CiAgICAiIjogewogICAgICAibmFtZSI6ICJ0cm91cGUtcnVuLXNpdGUiLAogICAgICAiZGVwZW5kZW5jaWVzIjogewogICAgICAgICJAYXN0cm9qcy9tYXJrZG93bi1zYXR0ZXJpIjogIjAuNC4xMCIsCiAgICAgICAgIkBhc3Ryb2pzL3N0YXJsaWdodCI6ICIwLjQyLjExIiwKICAgICAgICAiQGZvbnRzb3VyY2UtdmFyaWFibGUvYnJpY29sYWdlLWdyb3Rlc3F1ZSI6ICI1LjMuMCIsCiAgICAgICAgIkBmb250c291cmNlLXZhcmlhYmxlL2RtLXNhbnMiOiAiNS4zLjAiLAogICAgICAgICJAZm9udHNvdXJjZS9kbS1tb25vIjogIjUuMy4wIiwKICAgICAgICAiYXN0cm8iOiAiNy40LjEzIiwKICAgICAgICAic3RhcmxpZ2h0LWJsb2ciOiAiMC4zMC4yIgogICAgICB9LAogICAgICAiZGV2RGVwZW5kZW5jaWVzIjogewogICAgICAgICJAYXN0cm9qcy9jaGVjayI6ICIwLjkuMTIiLAogICAgICAgICJAYXhlLWNvcmUvcGxheXdyaWdodCI6ICI0LjE0LjEiLAogICAgICAgICJAZXNsaW50L2pzIjogIjEwLjAuMSIsCiAgICAgICAgIkBwbGF5d3JpZ2h0L3Rlc3QiOiAiMS42NS4xIiwKICAgICAgICAiZXNsaW50IjogIjEwLjE1LjAiLAogICAgICAgICJlc2xpbnQtcGx1Z2luLWFzdHJvIjogIjMuMi4zIiwKICAgICAgICAiZ2xvYmFscyI6ICIxNy4xNC4wIiwKICAgICAgICAibGlua2luYXRvciI6ICI4LjEuMCIsCiAgICAgICAgInBuZy10by1pY28iOiAiMy4wLjIiLAogICAgICAgICJwcmV0dGllciI6ICIzLjEwLjEiLAogICAgICAgICJwcmV0dGllci1wbHVnaW4tYXN0cm8iOiAiMS4xLjIiLAogICAgICAgICJ0eXBlc2NyaXB0IjogIjYuMC4zIiwKICAgICAgICAidHlwZXNjcmlwdC1lc2xpbnQiOiAiOC43NC4wIiwKICAgICAgICAidml0ZXN0IjogIjUuMS4yIiwKICAgICAgICAieWFtbCI6ICIyLjkuMSIKICAgICAgfSwKICAgICAgImVuZ2luZXMiOiB7CiAgICAgICAgIm5vZGUiOiAiPj0yNi4wLjAiCiAgICAgIH0KICAgIH0sCiAgICAibm9kZV9tb2R1bGVzL2Zhc3QteG1sLXBhcnNlciI6IHsKICAgICAgInZlcnNpb24iOiAiNS4xMi4xIiwKICAgICAgInJlc29sdmVkIjogImh0dHBzOi8vcmVnaXN0cnkubnBtanMub3JnL2Zhc3QteG1sLXBhcnNlci8tL2Zhc3QteG1sLXBhcnNlci01LjEyLjEudGd6IiwKICAgICAgImludGVncml0eSI6ICJzaGE1MTItd1I4ZE8vZngrejhDNWV4dWVtMWU3QktPV3Zqc3V6dmpTL3R2QS9YdTNaMXpRcUpHY1hyUHpYYmNBaWFNZ3AyS2pyZUVST2NUa21ubmlzcmNtSjJoWVE9PSIsCiAgICAgICJmdW5kaW5nIjogWwogICAgICAgIHsKICAgICAgICAgICJ0eXBlIjogImdpdGh1YiIsCiAgICAgICAgICAidXJsIjogImh0dHBzOi8vZ2l0aHViLmNvbS9zcG9uc29ycy9OYXR1cmFsSW50ZWxsaWdlbmNlIgogICAgICAgIH0KICAgICAgXSwKICAgICAgImxpY2Vuc2UiOiAiTUlUIiwKICAgICAgImRlcGVuZGVuY2llcyI6IHsKICAgICAgICAiQG5vZGFibGUvZW50aXRpZXMiOiAiXjMuMS4wIiwKICAgICAgICAiZmFzdC14bWwtYnVpbGRlciI6ICJeMS4zLjIiLAogICAgICAgICJpcy11bnNhZmUiOiAiXjIuMC4zIiwKICAgICAgICAicGF0aC1leHByZXNzaW9uLW1hdGNoZXIiOiAiXjEuNi4yIiwKICAgICAgICAic3RybnVtIjogIl4yLjUuMSIsCiAgICAgICAgInhtbC1uYW1pbmciOiAiXjAuMy4wIgogICAgICB9LAogICAgICAiYmluIjogewogICAgICAgICJmeHBhcnNlciI6ICJzcmMvY2xpL2NsaS5qcyIKICAgICAgfQogICAgfQogIH0KfQo="
+ },
+ "GRAPHQL {\"after\": null, \"name\": \"website\", \"number\": 185, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "Bot",
+     "databaseId": 49699333,
+     "login": "dependabot"
+    },
+    "baseRefName": "main",
+    "body": "Bumps [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) from 5.12.0 to 5.12.1.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/releases\">fast-xml-parser's releases</a>.</em></p>\n<blockquote>\n<h2>v5.12.1</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>fix: correct demo parser and builder options by <a href=\"https://github.com/arba-octo\"><code>@\u200barba-octo</code></a> in <a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/pull/897\">NaturalIntelligence/fast-xml-parser#897</a></li>\n<li>Bump github/codeql-action/init from 4.36.2 to 4.39.1 by <a href=\"https://github.com/dependabot\"><code>@\u200bdependabot</code></a>[bot] in <a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/pull/907\">NaturalIntelligence/fast-xml-parser#907</a></li>\n<li>Bump github/codeql-action/analyze from 4.36.2 to 4.39.1 by <a href=\"https://github.com/dependabot\"><code>@\u200bdependabot</code></a>[bot] in <a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/pull/905\">NaturalIntelligence/fast-xml-parser#905</a></li>\n<li>perf: skip quoted attribute values in one step (long SVG path data 4-5x faster) by <a href=\"https://github.com/deadstrobe5\"><code>@\u200bdeadstrobe5</code></a> in <a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/pull/919\">NaturalIntelligence/fast-xml-parser#919</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/arba-octo\"><code>@\u200barba-octo</code></a> made their first contribution in <a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/pull/897\">NaturalIntelligence/fast-xml-parser#897</a></li>\n<li><a href=\"https://github.com/deadstrobe5\"><code>@\u200bdeadstrobe5</code></a> made their first contribution in <a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/pull/919\">NaturalIntelligence/fast-xml-parser#919</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/compare/v5.12.0...v5.12.1\">https://github.com/NaturalIntelligence/fast-xml-parser/compare/v5.12.0...v5.12.1</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/CHANGELOG.md\">fast-xml-parser's changelog</a>.</em></p>\n<blockquote>\n<p><!-- raw HTML omitted -->Note: If you find missing information about particular minor version, that version must have been changed without any functional change in this library.<!-- raw HTML omitted --></p>\n<p>Note: Due to some last quick changes on v4, detail of v4.5.3 &amp; v4.5.4 are not updated here. v4.5.4x is the last tag of v4 in github repository. I'm extremely sorry for the confusion</p>\n<p><strong>5.12.1 / 2026-11-13</strong></p>\n<ul>\n<li>deps: fast-xml-builder v1.3.2</li>\n<li>perf: skip quoted attribute values in one step (long SVG path data 4-5x faster) (<a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/issues/919\">#919</a>) (By Afonso Ribeiro)</li>\n<li>perf: validator; attr scan</li>\n</ul>\n<p><strong>5.12.0 / 2026-11-03</strong></p>\n<ul>\n<li>perf improvement for stop node: After the first failure in a given stop node, the function stops using readTagExp and switches to a cheap fallback.</li>\n<li>devdep:jasmine 7.0</li>\n<li>deps:\n<ul>\n<li><code>@\u200bnodable/entities</code> v3.1.0</li>\n<li>fast-xml-builder v1.3.1</li>\n<li>is-unsafe v2.0.3</li>\n<li>strnum v2.5.1</li>\n</ul>\n</li>\n<li>fix cjs typing</li>\n<li>fix: preserve original metadata offsets for CRLF input (<a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/issues/911\">#911</a>) (By <a href=\"https://github.com/sskift\">sskift</a>)</li>\n</ul>\n<p><strong>5.11.2 / 2026-09-29</strong></p>\n<ul>\n<li>fix (<a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/issues/875\">#875</a>): decode Uint8Array XML input as UTF-8 (By emme1t)</li>\n<li>fix (<a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/issues/880\">#880</a>) :type EntityDecoderOptions.setXmlVersion's version as a number (By Yevhenii Kotyrlo)</li>\n</ul>\n<p><strong>5.11.1 / 2026-08-27</strong></p>\n<ul>\n<li>fix: validator; Replace regex with a single-pass scanner for attribute tokens, eliminating quadratic behavior on long whitespace runs.</li>\n</ul>\n<p><strong>5.11.0 / 2026-08-16</strong></p>\n<ul>\n<li>feat: support for endIndex in node metadata (<a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/issues/850\">#850</a>) [By <a href=\"https://github.com/Wain-PC\">Pavel Dranichnikov</a>]</li>\n<li>fix: don't crash on a closing tag with no matching opening tag (<a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/issues/861\">#861</a>) [By <a href=\"https://github.com/hdimer\">Ha\u00efm Dimer</a>]</li>\n<li>fix: DOCTYPE to read SYSTEM/PUBLIC</li>\n<li>deps: strnum v2.4.2</li>\n</ul>\n<p><strong>5.10.1 / 2026-07-17</strong></p>\n<ul>\n<li>fix: multiple DOCTYPE declarations.</li>\n<li>deps: <code>@nodable/entities</code> for treeshaking</li>\n</ul>\n<p><strong>5.10.0 / 2026-07-11</strong></p>\n<ul>\n<li>upgrade:\n<ul>\n<li>xml-naming v0.3.0: cache support</li>\n<li>PEM v1.6.2: sibling bug fix</li>\n<li>is-unsafe v2.0.0: tree shaking</li>\n</ul>\n</li>\n</ul>\n<p>*<em>5.9.3 / 2026-06-19</em></p>\n<ul>\n<li>update strnum</li>\n</ul>\n<p>*<em>5.9.2 / 2026-06-17</em></p>\n<ul>\n<li>dummy release to test changes in github action</li>\n</ul>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/commit/88b816b30d8d41fd276c35afa267e84f2bf4ffb5\"><code>88b816b</code></a> 5.12.1</li>\n<li><a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/commit/292d189993e0eae705597fe524fbb534b3a424c6\"><code>292d189</code></a> update for release</li>\n<li><a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/commit/7016813d0679d1bbdfecacd4b57529397ff9ad0b\"><code>7016813</code></a> deps: fxb</li>\n<li><a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/commit/4a1623bc23c011fd5ea0b72c21b00f3109688e6c\"><code>4a1623b</code></a> perf: validator; attr scan</li>\n<li><a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/commit/339eaba32aee955a16ce277ae3f56137cf2f2c56\"><code>339eaba</code></a> perf: skip quoted attribute values in one step (long SVG path data 4-5x faste...</li>\n<li><a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/commit/d81af6066e27d65ab500d05c09e63ee9121aeb90\"><code>d81af60</code></a> Bump github/codeql-action/analyze from 4.36.2 to 4.39.1 (<a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/issues/905\">#905</a>)</li>\n<li><a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/commit/21ee0c3c79c389562c8305cd9cd4ff051817fced\"><code>21ee0c3</code></a> Bump github/codeql-action/init from 4.36.2 to 4.39.1 (<a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/issues/907\">#907</a>)</li>\n<li><a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/commit/2460b41927ad94d352c44297a3aa2fa22fe2d65d\"><code>2460b41</code></a> fix: correct demo parser and builder options (<a href=\"https://redirect.github.com/NaturalIntelligence/fast-xml-parser/issues/897\">#897</a>)</li>\n<li><a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/commit/d33fc7da4a5e73fae518134fa72c6725fd4698da\"><code>d33fc7d</code></a> Enhance pull request template with project links</li>\n<li>See full diff in <a href=\"https://github.com/NaturalIntelligence/fast-xml-parser/compare/v5.12.0...v5.12.1\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=fast-xml-parser&package-manager=npm_and_yarn&previous-version=5.12.0&new-version=5.12.1)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\nYou can disable automated security fix PRs for this repo from the [Security Alerts page](https://github.com/troupe-run/website/network/alerts).\n\n</details>\n\nCloses #188",
+    "changedFiles": 1,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 188,
+       "repository": {
+        "nameWithOwner": "troupe-run/website"
+       }
+      }
+     ]
+    },
+    "headRefName": "dependabot/npm_and_yarn/fast-xml-parser-5.12.1",
+    "headRefOid": "82e7b1c63abaeb63d3997da64240689453971d60",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/website"
+    },
+    "id": "PR_kwDOU_dk9s8AAAABTuPrDg",
+    "isDraft": false,
+    "labels": {
+     "nodes": [
+      {
+       "name": "dependencies"
+      },
+      {
+       "name": "javascript"
+      }
+     ]
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "MERGEABLE",
+    "number": 185,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "OPEN",
+    "title": "chore(deps): Bump fast-xml-parser from 5.12.0 to 5.12.1"
+   }
+  }
+ }
+}

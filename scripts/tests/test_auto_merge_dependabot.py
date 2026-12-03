@@ -22,6 +22,7 @@ from hypothesis import strategies as st
 
 import auto_merge as am
 import auto_merge_dependabot as dep
+import dependabot_issues
 
 pytestmark = pytest.mark.auto_merge
 
@@ -578,6 +579,187 @@ def test_the_pyproject_check_agrees_with_a_model_of_the_rule(
         assert not model()
     else:
         assert model()
+
+
+# --- No update-type (dependabot-update-type D1-D4) -----------------------------------------------
+# troupe#619 (uv-build's requirement range, manifests only) and website#185 (fast-xml-parser, an
+# indirect dependency, package-lock.json only), recorded 2026-12-03: Dependabot gave neither an
+# update-type, and auto-merge run 47097649869 refused both as unreadable.
+
+_UV_BUILD = "packages/troupe/pyproject.toml"
+
+
+def _edit_message(recorded: Recorded, old: str, new: str) -> None:
+    message = recorded.commits[0]["commit"]["message"]
+    assert old in message
+    recorded.commits[0]["commit"]["message"] = message.replace(old, new)
+
+
+def test_their_real_metadata_reads_as_no_update_type() -> None:
+    for name, update in (
+        ("troupe-619", dep.Update("uv-build", "0.13.10", None)),
+        ("website-185", dep.Update("fast-xml-parser", "5.12.1", None)),
+    ):
+        recorded = Recorded(name)
+        assert dep.updates_of(c["commit"]["message"] for c in recorded.commits) == [update]
+
+
+def test_a_requirement_range_patch_with_no_update_type_qualifies() -> None:
+    recorded = Recorded("troupe-619")
+    assert recorded.check("the update").saw == (
+        "uv-build '>=0.13.8,<0.14' to '>=0.13.10,<0.14' (patch, no update-type) "
+        "(allowed: minor, patch)"
+    )
+    assert recorded.check("dependency versions only").saw.startswith(
+        "15 manifest(s) changed only in the versions of uv-build 0.13.10 (no update-type)"
+    )
+    qualifies(recorded)
+
+
+def test_an_indirect_patch_with_no_update_type_qualifies() -> None:
+    recorded = Recorded("website-185")
+    assert recorded.check("the update").saw == (
+        "fast-xml-parser 5.12.0 to 5.12.1 (patch, no update-type) (allowed: minor, patch)"
+    )
+    qualifies(recorded)
+
+
+def test_with_no_update_type_the_lockfile_and_the_manifest_both_count() -> None:
+    recorded = Recorded("website-168").green()
+    _edit_message(recorded, "  update-type: version-update:semver-minor\n", "")
+    assert recorded.check("the update").saw.startswith(
+        "@astrojs/starlight '0.42.11' to '0.43.1', 0.42.11 to 0.43.1 (minor, no update-type)"
+    )
+    qualifies(recorded)
+    text = recorded.file(recorded.head, "package.json")
+    recorded.set_file(recorded.head, "package.json", text.replace('"0.43.1"', '"1.0.0"'))
+    refused(recorded, "the update", r"'0\.42\.11' to '1\.0\.0'.* is a major update")
+
+
+def test_a_range_widened_to_a_new_major_is_refused() -> None:
+    recorded = Recorded("troupe-619")
+    text = recorded.file(recorded.head, _UV_BUILD)
+    recorded.set_file(recorded.head, _UV_BUILD, text.replace(">=0.13.10,<0.14", ">=0.13.10,<1.0"))
+    refused(
+        recorded, "the update", r"'>=0\.13\.8,<0\.14' to '>=0\.13\.10,<1\.0'.* is a major update"
+    )
+
+
+def test_an_indirect_major_is_refused() -> None:
+    recorded = Recorded("website-185")
+    text = recorded.file(recorded.head, "package-lock.json")
+    recorded.set_file(recorded.head, "package-lock.json", text.replace('"5.12.1"', '"6.0.0"'))
+    _edit_message(recorded, "dependency-version: 5.12.1", "dependency-version: 6.0.0")
+    refused(recorded, "the update", r"fast-xml-parser 5\.12\.0 to 6\.0\.0 is a major update")
+
+
+def test_with_no_update_type_a_lockfile_version_other_than_dependabots_is_refused() -> None:
+    recorded = Recorded("website-185")  # as troupe#620: the lockfile 3.60.0, Dependabot 3.59.0
+    _edit_message(recorded, "dependency-version: 5.12.1", "dependency-version: 5.12.2")
+    refused(recorded, "the update", "the lockfile says 5.12.1, Dependabot says 5.12.2")
+
+
+def test_with_no_update_type_a_requirement_without_dependabots_version_is_refused() -> None:
+    recorded = Recorded("troupe-619")
+    _edit_message(recorded, "dependency-version: 0.13.10", "dependency-version: 0.13.11")
+    refused(
+        recorded, "the update", "the requirement says '>=0.13.10,<0.14', Dependabot says 0.13.11"
+    )
+
+
+def test_with_no_update_type_and_no_version_moved_it_is_unreadable() -> None:
+    recorded = Recorded("website-185")
+    recorded.set_file(
+        recorded.head, "package-lock.json", recorded.file(recorded.base, "package-lock.json")
+    )
+    refused(recorded, "the update", "no changed lockfile or manifest moves its version")
+
+
+def test_an_update_type_that_isnt_one_is_still_unreadable() -> None:
+    recorded = Recorded("website-185")
+    _edit_message(
+        recorded,
+        "  dependency-type: indirect\n",
+        "  dependency-type: indirect\n  update-type: security\n",
+    )
+    refused(
+        recorded, "dependency versions only", "update-type 'security' isn't a semver update type"
+    )
+
+
+def test_a_build_backend_changed_too_is_refused() -> None:
+    recorded = Recorded("troupe-619")
+    text = recorded.file(recorded.head, _UV_BUILD)
+    recorded.set_file(
+        recorded.head,
+        _UV_BUILD,
+        text.replace('build-backend = "uv_build"', 'build-backend = "hatchling.build"'),
+    )
+    refused(recorded, "dependency versions only", f"{_UV_BUILD}: more than its dependency lists")
+
+
+def test_build_requirements_are_a_dependency_list() -> None:
+    def text(requires: str) -> bytes:
+        return f'[project]\nname = "x"\n\n[build-system]\nrequires = [{requires}]\n'.encode()
+
+    moves = dep.versions_only("pyproject.toml", text('"uv_build>=0.13.8,<0.14"'),
+                              text('"uv_build>=0.13.10,<0.14"'), ["uv-build"])  # fmt: skip
+    assert moves == [dep.Move("uv-build", ">=0.13.8,<0.14", ">=0.13.10,<0.14", python=True)]
+    with pytest.raises(dep.UnreadableError, match="uv-build's version changed, but Dependabot"):
+        dep.versions_only("pyproject.toml", text('"uv_build>=1"'), text('"uv_build>=2"'), ["x"])
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "kind"),
+    [
+        (">=0.13.8,<0.14", ">=0.13.10,<0.14", "patch"),
+        ("<0.14,>=0.13.8", ">=0.13.10,<0.14", "patch"),
+        (">=1.2,<2", ">=1.2,<3", "major"),
+        ("^5.12.0", "^5.13.0", "minor"),
+        ("0.42.11", "0.43.1", "minor"),
+        (">=1.2 <2", ">=1.2 <2", None),
+        ("", "", None),
+    ],
+)
+def test_specifier_kind_pairs_the_bounds_by_operator(old: str, new: str, kind: str | None) -> None:
+    assert dep.specifier_kind(old, new) == kind
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "said"),
+    [
+        (">=1,<2", ">=1", "don't have the same operators"),
+        ("^1.0.0 || ^2.0.0", "^2.0.0", "choice of ranges"),
+        (">=1,>=2", ">=1,>=3", "two >= bounds"),
+        (">=2", ">=1", "isn't an upgrade"),
+        ("1.x", "2.x", "can't be compared"),
+    ],
+)
+def test_specifier_kind_refuses_what_it_cant_count(old: str, new: str, said: str) -> None:
+    with pytest.raises(dep.UnreadableError, match=re.escape(said)):
+        dep.specifier_kind(old, new)
+
+
+_BOUNDS = st.lists(
+    st.tuples(st.sampled_from(["", ">=", "<", "^", "~=", "=="]),
+              st.lists(st.integers(0, 3), min_size=1, max_size=3)),
+    min_size=1, max_size=3,
+)  # fmt: skip
+
+
+@given(old=_BOUNDS, new=_BOUNDS, separator=st.sampled_from([",", " ", ", "]))
+def test_specifier_kind_agrees_with_dependabot_issues_range_kind(
+    old: list[tuple[str, list[int]]], new: list[tuple[str, list[int]]], separator: str
+) -> None:
+    def spec(bounds: list[tuple[str, list[int]]]) -> str:
+        return separator.join(op + ".".join(map(str, parts)) for op, parts in bounds)
+
+    try:
+        kind = dep.specifier_kind(spec(old), spec(new))
+    except dep.UnreadableError:
+        return
+    if kind is not None:
+        assert dependabot_issues.range_kind(spec(old), spec(new)) == kind
 
 
 # --- The lockfiles --------------------------------------------------------------------------------
