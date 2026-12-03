@@ -24,8 +24,12 @@ approved (proposal, Why).
 ### D1. A step in `changes`, not a clause in `pr-plan`'s condition
 
 A `dependabot` step in `changes`, beside `draft`, answers `plan=false` with a notice; `changes`' `plan` output takes
-the first answer of `draft`, `dependabot` and `paths`, and the checkout, uv and `paths` steps don't run on either.
-`pr-plan`'s condition is unchanged.
+the first answer of `draft`, `dependabot` and `paths`, in that order, and `paths` doesn't run on a Dependabot pull
+request. `pr-plan`'s condition is unchanged.
+
+The checkout and uv steps still run on a Dependabot pull request (a few seconds, no secrets): their `if:` lines sit
+next to the `uses:` lines Dependabot's open pull requests change, and editing them would make those pull requests
+conflict. For the same reason the new step goes last in the job.
 
 Alternative: add `github.event.pull_request.user.login != 'dependabot[bot]'` to `pr-plan`'s `if:`. That would also
 skip when `changes` fails, but it's a second mechanism for "this pull request needs no plan", and the job summary
@@ -50,8 +54,8 @@ approval. On a Dependabot pull request that's the old no-op approval: rare, and 
   secrets and the apply waits for the owner, as before.
 - [The skip loses a plan] → It doesn't: Dependabot's run never had the secrets to plan with.
 - [Dependabot's open pull requests #431 and #432 change `tofu.yml`'s action pins] → this change edits only the
-  `changes` job's steps' `if:` lines, its `outputs`, and a new step, away from the `uses:` lines. Whichever lands
-  second rebases cleanly.
+  `paths` step's `if:`, the job's `outputs` and comments, and adds a step at the end, away from the `uses:` lines
+  (D1). Whichever lands second rebases cleanly.
 
 ## Migration Plan
 

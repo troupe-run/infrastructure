@@ -803,6 +803,14 @@ Only Dependabot can write to its branches, you included. To bring one up to date
 `@dependabot rebase`; GitHub's "Update branch" is refused by the ruleset. An open pull request is judged by the guard
 on its own branch, so it picks up a change to these rules only once Dependabot rebases it.
 
+Here, a Dependabot pull request isn't planned, and doesn't wait for your `plan-pr` approval (spec: `ci-apply`; #464).
+GitHub gives the runs Dependabot starts no secrets, so an approved `plan (pull request)` found no state passphrase and
+planned nothing. The `tofu` workflow's `changes` job now answers "no plan" when the pull request's author is
+`dependabot[bot]`, with a notice saying why, and the required check passes as skipped, as it does for a pull request
+that changes nothing OpenTofu reads. It reads the author from the pull request, so a re-run by a person is skipped
+too. `plan (main)` after the merge still plans with the secrets, and nothing applies until you approve it. Every other
+pull request is planned as before, and so is a Dependabot one whose `changes` job fails.
+
 ## Mutation testing
 
 Mutation testing changes the code in small ways (a `+` to a `-`, a `<` to a `<=`) and runs the tests: a change no
