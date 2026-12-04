@@ -9,7 +9,7 @@ the pull request but is closed is reopened when it was closed as not planned. Wh
 left alone, and the pull request gets nothing: "a change took the update over", and Dependabot will close its pull
 request as up to date.
 
-What the run read for website#168 on 2026-12-03 (fixture `scripts/tests/fixtures/dependabot_relink/`, from the API):
+What the run read for website#168 on 2026-12-03 (fixtures `pull-website-168.json` and `issue-website-172.json` in `scripts/tests/fixtures/dependabot-issues/`, from the API):
 #168 open, title `chore(deps): Bump @astrojs/starlight from 0.43.1 to 0.43.2`, branch
 `dependabot/npm_and_yarn/astrojs/starlight-0.43.1` (Dependabot kept the branch name), and a description with no
 `Closes` line. #172 is closed as completed at 13:39:35Z, titled `Update @astrojs/starlight from 0.42.11 to 0.43.1`,
@@ -86,6 +86,18 @@ The planner emits `Action("open", pull, None, security, override, follows=<compl
 writes as any open, then the two comments. `misses()` counts it as event work, like any open. So the first run after
 the merge reports website#168 as a missed event once (accepted by the owner, 2026-12-04): its event run did run, but
 this rule didn't exist yet.
+
+### D6. Split the module to stay under the size gate
+
+The change takes `scripts/dependabot_issues.py` from 48,023 to about 52 KB, over the 49,152-byte limit
+(`[size]` in quality-gates.toml). The gate's fix is to split the file, so two cohesive parts move out unchanged:
+`dependabot_github.py` (the `gh api` reads and writes: `ReadError`, `GhResult`, `gh_json`, `write`, `comment`, and
+`ORG` and `APP`) and `dependabot_tracking.py` (the missed-event tracking issue, dependabot-issues-on-events D4, D5).
+`dependabot_issues.py` imports them, and the workflow still runs only it. The update-reading section stays: `guard.py`
+names it as the source of its copies, and `guard.py` is delivered to troupe and website, so moving it would mean a
+delivery.
+
+Alternative: a `[size.allow]` ceiling. That needs the owner, and each entry stands for an open issue to split the file.
 
 ## Risks / Trade-offs
 

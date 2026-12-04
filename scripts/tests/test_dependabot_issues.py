@@ -14,7 +14,9 @@ from typing import Any
 import pytest
 from conftest import REPO
 
+import dependabot_github as dg
 import dependabot_issues as di
+import dependabot_tracking as dt
 
 FIXTURES = Path(__file__).parent / "fixtures" / "dependabot-issues"
 NOW = datetime(2026, 10, 27, 12, 0, 0, tzinfo=UTC)
@@ -40,7 +42,7 @@ def app_issue(for_pull: dict[str, Any], number: int = 100, **changes: Any) -> di
         state="open",
         state_reason=None,
         closed_at=None,
-        user={"login": di.APP, "type": "Bot"},
+        user={"login": dg.APP, "type": "Bot"},
         labels=[di.LABEL],
         body=di.issue_body(for_pull, update),
         html_url=f"https://github.com/troupe-run/website/issues/{number}",
@@ -209,12 +211,32 @@ def test_the_issue_doesnt_copy_the_release_notes() -> None:
 def test_the_marker_reads_back_as_written() -> None:
     p = pull("website-58")
     mark = di.read_marker(app_issue(p))
-    assert mark == di.Marker(di.Key("npm_and_yarn", "/", "@axe-core/playwright"), 58)
+    assert mark == di.Marker(
+        di.Key("npm_and_yarn", "/", "@axe-core/playwright"), 58, "4.13.0", "4.14.0"
+    )
 
 
-def test_an_unkeyed_marker_reads_back_with_no_key() -> None:
+def test_an_unkeyed_marker_reads_back_with_no_key_or_versions() -> None:
     p = pull(title="chore(deps): Bump zod and undici")
     assert di.read_marker(app_issue(p)) == di.Marker(None, 44)
+
+
+def test_an_issue_s_update_is_its_marker_s_versions() -> None:
+    p = pull("website-58")
+    issue = app_issue(p, title="retitled by a person")
+    assert di.issue_update(issue, di.read_marker(issue)) == ("4.13.0", "4.14.0")
+
+
+def test_a_marker_without_versions_reads_the_update_from_the_app_s_title() -> None:
+    issue = fixture("issue-website-172.json")
+    mark = di.read_marker(issue)
+    assert (mark.old, mark.new) == (None, None)
+    assert di.issue_update(issue, mark) == ("0.42.11", "0.43.1")
+
+
+def test_a_marker_without_versions_and_an_unreadable_title_gives_no_update() -> None:
+    issue = {**fixture("issue-website-172.json"), "title": "Starlight"}
+    assert di.issue_update(issue, di.read_marker(issue)) is None
 
 
 @pytest.mark.parametrize(
@@ -224,10 +246,11 @@ def test_an_unkeyed_marker_reads_back_with_no_key() -> None:
         "<!-- dependabot-issue: {not json} -->",
         '<!-- dependabot-issue: {"pull": "44"} -->',
         '<!-- dependabot-issue: {"pull": 44, "ecosystem": "npm_and_yarn"} -->',
+        '<!-- dependabot-issue: {"pull": 44, "old": "4.6.5", "new": 4.67} -->',
     ],
 )
 def test_a_malformed_marker_is_an_error_not_a_guess(body: str) -> None:
-    with pytest.raises(di.ReadError, match="#100"):
+    with pytest.raises(dg.ReadError, match="#100"):
         di.read_marker(app_issue(pull(), body=body))
 
 
@@ -344,6 +367,92 @@ def test_an_issue_a_change_closed_isnt_reopened_while_dependabot_s_pull_request_
     assert di.plan([p], [issue], {}, NOW).actions == []
 
 
+# A pull request Dependabot reused after a change completed its issue (spec: "A Dependabot pull
+# request reused for a newer update gets a new issue"; dependabot-relink design D1 to D5).
+# website#168 and #172 as GitHub returned them on 2026-12-04: #190 completed #172 (0.42.11 →
+# 0.43.1), then Dependabot rewrote #168 in place as 0.43.1 → 0.43.2, with no closing line.
+
+REUSED = fixture("pull-website-168.json")
+COMPLETED = fixture("issue-website-172.json")
+RELINK_NOW = datetime(2026, 12, 4, 9, 0, 0, tzinfo=UTC)
+
+
+def test_the_real_reuse_s_issue_and_pull_request_disagree_on_the_update() -> None:
+    """The fixture's premise, so the tests below aren't built on a hand-written shape."""
+    assert COMPLETED["state"] == "closed"
+    assert COMPLETED["state_reason"] == "completed"
+    assert di.read_marker(COMPLETED).pull == 168
+    assert '"new"' not in COMPLETED["body"]  # written before markers recorded versions
+    update = di.read_update(REUSED)
+    assert (update.old, update.new) == ("0.43.1", "0.43.2")
+    assert REUSED["head"]["ref"] == "dependabot/npm_and_yarn/astrojs/starlight-0.43.1"
+    assert "Closes #" not in REUSED["body"]
+
+
+def test_a_pull_request_reused_after_a_change_completed_its_issue_gets_a_new_one() -> None:
+    result = di.plan([REUSED], [COMPLETED], {}, RELINK_NOW)
+    assert kinds(result) == [("open", 168, None)]
+    assert result.actions[0].follows is not None
+    assert result.actions[0].follows["number"] == 172
+    assert result.unreadable == []
+
+
+def test_the_reuse_is_counted_as_a_missed_event_when_its_change_was_over_an_hour_ago() -> None:
+    result = di.plan([REUSED], [COMPLETED], {}, RELINK_NOW)
+    assert di.misses("website", result, RELINK_NOW) == ["troupe-run/website#168"]
+
+
+def test_after_the_new_issue_the_reused_pull_request_needs_nothing() -> None:
+    new = app_issue(REUSED, number=200)
+    result = di.plan([lined(REUSED, 200)], [COMPLETED, new], {}, RELINK_NOW)
+    assert result.actions == []
+    assert result.unreadable == []
+
+
+def test_after_the_new_issue_a_rewritten_description_gets_the_new_issue_s_line() -> None:
+    new = app_issue(REUSED, number=200)
+    result = di.plan([REUSED], [COMPLETED, new], {}, RELINK_NOW)
+    assert kinds(result) == [("line", 168, 200)]
+
+
+def test_the_same_update_a_change_completed_still_waits_for_dependabot_to_close_it() -> None:
+    taken_over = {**REUSED, "title": "chore(deps): Bump @astrojs/starlight from 0.42.11 to 0.43.1"}
+    result = di.plan([taken_over], [COMPLETED], {}, RELINK_NOW)
+    assert result.actions == []
+    assert result.unreadable == []
+
+
+def test_an_issue_with_versions_in_its_marker_is_compared_by_them_not_its_title() -> None:
+    taken_over = {**REUSED, "title": "chore(deps): Bump @astrojs/starlight from 0.42.11 to 0.43.1"}
+    issue = app_issue(taken_over, number=172, state="closed", state_reason="completed",
+                      title="Starlight, done by hand in #190")  # fmt: skip
+    assert di.plan([taken_over], [issue], {}, RELINK_NOW).actions == []
+    assert kinds(di.plan([REUSED], [issue], {}, RELINK_NOW)) == [("open", 168, None)]
+
+
+def test_a_completed_issue_whose_update_can_t_be_told_is_reported_not_guessed() -> None:
+    issue = {**COMPLETED, "title": "Starlight, done by hand in #190"}
+    result = di.plan([REUSED], [issue], {}, RELINK_NOW)
+    assert result.actions == []
+    assert len(result.unreadable) == 1
+    assert "#172" in result.unreadable[0]
+    assert "#168" in result.unreadable[0]
+
+
+def test_a_reused_pull_request_whose_title_can_t_be_read_is_reported_not_guessed() -> None:
+    unread = {**REUSED, "title": "chore(deps): Bump @astrojs/starlight and undici"}
+    result = di.plan([unread], [COMPLETED], {}, RELINK_NOW)
+    assert result.actions == []
+    assert len(result.unreadable) == 1
+
+
+def test_a_completed_issue_isn_t_reused_for_another_pull_request() -> None:
+    """The completed issue's marker still names #168, so a newer pull request for Starlight opens
+    its own issue instead of relinking a closed one."""
+    successor = {**REUSED, "number": 199}
+    assert kinds(di.plan([successor], [COMPLETED], {}, RELINK_NOW)) == [("open", 199, None)]
+
+
 def test_an_issue_whose_marker_was_edited_away_is_left_alone_with_its_pull_request() -> None:
     p = pull()
     damaged = app_issue(p, body="Someone tidied this description.")
@@ -370,7 +479,7 @@ def test_the_issue_says_to_add_notes_as_comments() -> None:
 
 
 def test_an_issue_whose_pull_request_wasnt_read_is_an_error() -> None:
-    with pytest.raises(di.ReadError, match="#44 wasn't read"):
+    with pytest.raises(dg.ReadError, match="#44 wasn't read"):
         di.plan([], [app_issue(pull())], {}, NOW)
 
 
@@ -581,7 +690,7 @@ class FakeGitHub:
         self.writes: list[tuple[str, str, dict[str, Any]]] = []
         self.next_issue = 500
 
-    def __call__(self, args: list[str], stdin: str | None) -> di.GhResult:
+    def __call__(self, args: list[str], stdin: str | None) -> dg.GhResult:
         assert args[0] == "api"
         if "--method" in args:
             method, path = args[args.index("--method") + 1], args[args.index("--method") + 2]
@@ -591,33 +700,33 @@ class FakeGitHub:
                 self.next_issue += 1
                 repo = path.split("/")[2]
                 url = f"https://github.com/troupe-run/{repo}/issues/{self.next_issue}"
-                return di.GhResult(0, json.dumps({"number": self.next_issue, "html_url": url}), "")
-            return di.GhResult(0, "{}", "")
+                return dg.GhResult(0, json.dumps({"number": self.next_issue, "html_url": url}), "")
+            return dg.GhResult(0, "{}", "")
         path = args[-1]
         repo = path.split("/")[2]
         data = self.data.get(repo)
         if data is None or data.get("fail"):
-            return di.GhResult(1, "", f"gh: {repo} is down (HTTP 502)")
+            return dg.GhResult(1, "", f"gh: {repo} is down (HTTP 502)")
         if "/milestones" in path:
-            return di.GhResult(0, json.dumps([fixture("milestones-website.json")]), "")
+            return dg.GhResult(0, json.dumps([fixture("milestones-website.json")]), "")
         if "/dependabot/alerts?" in path:
             if data.get("alerts-fail"):
-                return di.GhResult(1, "", "gh: Resource not accessible by integration (HTTP 403)")
+                return dg.GhResult(1, "", "gh: Resource not accessible by integration (HTTP 403)")
             found = [a for a in data.get("alerts", []) if a["state"] == "open"]
-            return di.GhResult(0, json.dumps([found]), "")
+            return dg.GhResult(0, json.dumps([found]), "")
         if "/pulls?" in path:
-            return di.GhResult(0, json.dumps([data.get("pulls", [])]), "")
+            return dg.GhResult(0, json.dumps([data.get("pulls", [])]), "")
         if "/issues?" in path:
             state = "open" if "state=open" in path else "closed"
             found = [i for i in data.get("issues", []) if i["state"] == state]
             if f"labels={di.LABEL}" in path:
                 found = [i for i in found if di.LABEL in di.labels_of(i)]
-            return di.GhResult(0, json.dumps([found]), "")
+            return dg.GhResult(0, json.dumps([found]), "")
         if "/comments?" in path:
             number = int(path.split("/")[4])
-            return di.GhResult(0, json.dumps([data.get("comments", {}).get(number, [])]), "")
+            return dg.GhResult(0, json.dumps([data.get("comments", {}).get(number, [])]), "")
         number = int(path.rsplit("/", 1)[1])
-        return di.GhResult(0, json.dumps(data["linked"][number]), "")
+        return dg.GhResult(0, json.dumps(data["linked"][number]), "")
 
 
 @pytest.fixture
@@ -690,6 +799,46 @@ def test_in_actions_relinking_retitles_and_comments(declarations: tuple[Path, Pa
     assert "#60" in gh.writes[1][2]["body"]
 
 
+def test_in_actions_a_reused_pull_request_gets_a_new_issue_and_both_issues_name_each_other(
+    declarations: tuple[Path, Path],
+) -> None:
+    gh = FakeGitHub({"website": {"pulls": [just_changed(REUSED)], "issues": [COMPLETED]},
+                     "troupe": {}})  # fmt: skip
+    assert di.run(*declarations, ACTIONS, gh, NOW) == 0
+    paths = [(m, p) for m, p, _ in gh.writes]
+    assert paths == [
+        ("POST", "repos/troupe-run/website/issues"),
+        ("PATCH", "repos/troupe-run/website/pulls/168"),
+        ("POST", "repos/troupe-run/website/issues/172/comments"),
+        ("POST", "repos/troupe-run/website/issues/501/comments"),
+    ]
+    issue = gh.writes[0][2]
+    assert issue["title"] == "Update @astrojs/starlight from 0.43.1 to 0.43.2"
+    assert issue["labels"] == ["dependencies"]
+    assert issue["type"] == "Task"
+    assert '"pull": 168' in issue["body"]
+    assert gh.writes[1][2]["body"].endswith("\n\nCloses #501")
+    assert "#501" in gh.writes[2][2]["body"]
+    assert "#168" in gh.writes[2][2]["body"]
+    assert "#172" in gh.writes[3][2]["body"]
+    # The completed issue is never reopened, retitled or edited (design D1).
+    assert not any(m == "PATCH" and p.endswith("/issues/172") for m, p in paths)
+
+
+def test_outside_actions_a_reuse_says_which_issue_it_follows(
+    declarations: tuple[Path, Path], capsys: pytest.CaptureFixture[str]
+) -> None:
+    gh = FakeGitHub({"website": {"pulls": [just_changed(REUSED)], "issues": [COMPLETED]},
+                     "troupe": {}})  # fmt: skip
+    assert di.run(*declarations, {}, gh, NOW) == 0
+    assert gh.writes == []
+    out = capsys.readouterr().out
+    assert (
+        "would open the issue “Update @astrojs/starlight from 0.43.1 to 0.43.2” for #168 and add "
+        "its closing line, following #172"
+    ) in out
+
+
 def test_in_actions_closing_as_not_planned_comments_then_closes(
     declarations: tuple[Path, Path],
 ) -> None:
@@ -754,7 +903,7 @@ def test_no_release_in_progress_stops_before_any_read(
     gh = FakeGitHub({})
     calls: list[list[str]] = []
 
-    def watching(args: list[str], stdin: str | None) -> di.GhResult:
+    def watching(args: list[str], stdin: str | None) -> dg.GhResult:
         calls.append(args)
         return gh(args, stdin)
 
@@ -774,7 +923,7 @@ def test_pull_request_text_reaches_github_only_as_json_data(
     seen: list[tuple[list[str], str | None]] = []
     gh = FakeGitHub({"website": {"pulls": [hostile]}, "troupe": {}})
 
-    def watching(args: list[str], stdin: str | None) -> di.GhResult:
+    def watching(args: list[str], stdin: str | None) -> dg.GhResult:
         seen.append((copy.copy(args), stdin))
         return gh(args, stdin)
 
@@ -829,7 +978,7 @@ def test_alerts_are_read_only_where_dependabot_has_a_pull_request_open(
     gh = FakeGitHub({"website": {"alerts-fail": True}, "troupe": {}})
     paths: list[str] = []
 
-    def watching(args: list[str], stdin: str | None) -> di.GhResult:
+    def watching(args: list[str], stdin: str | None) -> dg.GhResult:
         paths.append(args[-1])
         return gh(args, stdin)
 
@@ -850,13 +999,13 @@ def tracking(number: int = 7, missed: list[str] | None = None, **changes: Any) -
     loaded = dict(fixture("issue-website-21.json"))
     loaded.update(
         number=number,
-        title=di.TRACKING_TITLE,
+        title=dt.TRACKING_TITLE,
         state="open",
         state_reason=None,
         closed_at=None,
-        user={"login": di.APP, "type": "Bot"},
-        labels=[di.TRACKING_LABEL],
-        body=di.tracking_report(missed or ["troupe-run/website#44"], "https://run/1"),
+        user={"login": dg.APP, "type": "Bot"},
+        labels=[dt.TRACKING_LABEL],
+        body=dt.tracking_report(missed or ["troupe-run/website#44"], "https://run/1"),
         html_url=f"https://github.com/troupe-run/infrastructure/issues/{number}",
     )
     loaded.update(changes)
@@ -864,7 +1013,7 @@ def tracking(number: int = 7, missed: list[str] | None = None, **changes: Any) -
 
 
 def app_comment(body: str) -> dict[str, Any]:
-    return {"user": {"login": di.APP, "type": "Bot"}, "body": body}
+    return {"user": {"login": dg.APP, "type": "Bot"}, "body": body}
 
 
 def test_a_line_missing_for_over_an_hour_is_a_miss() -> None:
@@ -924,17 +1073,17 @@ def test_the_tracking_issue_names_each_miss_and_its_marker_reads_back() -> None:
     issue = tracking(missed=missed)
     assert "- troupe-run/website#44" in issue["body"]
     assert "https://run/1" in issue["body"]
-    assert di.last_reported(issue, []) == missed
+    assert dt.last_reported(issue, []) == missed
 
 
 def test_the_newest_report_is_the_last_one() -> None:
     issue = tracking(missed=["troupe-run/website#44"])
-    later = app_comment(di.tracking_report(["troupe-run/website#55"], "https://run/2"))
+    later = app_comment(dt.tracking_report(["troupe-run/website#55"], "https://run/2"))
     someone = {
         "user": {"login": "someone", "type": "User"},
-        "body": di.tracking_report(["x#1"], "r"),
+        "body": dt.tracking_report(["x#1"], "r"),
     }
-    assert di.last_reported(issue, [later, someone]) == ["troupe-run/website#55"]
+    assert dt.last_reported(issue, [later, someone]) == ["troupe-run/website#55"]
 
 
 @pytest.mark.parametrize(
@@ -952,16 +1101,16 @@ def test_the_tracking_issue_follows_the_misses(
     missed: list[str], has_issue: bool, last: list[str] | None, may_close: bool, action: str
 ) -> None:
     issue = tracking() if has_issue else None
-    assert di.decide_tracking(missed, issue, last, may_close) == action
+    assert dt.decide_tracking(missed, issue, last, may_close) == action
 
 
 def test_someone_else_s_issue_with_the_tracking_title_is_ignored() -> None:
     person = tracking(user={"login": "someone", "type": "User"})
-    assert di.tracking_issues([person]) == []
+    assert dt.tracking_issues([person]) == []
 
 
 def test_two_tracking_issues_update_the_oldest() -> None:
-    assert [i["number"] for i in di.tracking_issues([tracking(9), tracking(7)])] == [7, 9]
+    assert [i["number"] for i in dt.tracking_issues([tracking(9), tracking(7)])] == [7, 9]
 
 
 RUN_ENV = {**ACTIONS, "GITHUB_SERVER_URL": "https://github.com",
@@ -1307,7 +1456,7 @@ def test_a_malformed_releases_stops_the_run_before_any_read(
     gh = FakeGitHub({"troupe": {"pulls": [troupe_pull()]}, "website": {}})
     calls: list[list[str]] = []
 
-    def recording(args: list[str], stdin: str | None) -> di.GhResult:
+    def recording(args: list[str], stdin: str | None) -> dg.GhResult:
         calls.append(args)
         return gh(args, stdin)
 
