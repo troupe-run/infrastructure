@@ -28,7 +28,7 @@ App's issues that name a pull request is its issue.
 When a Dependabot pull request linked to an open issue is closed without merging, and an hour later no open
 Dependabot pull request for the same dependency exists, the run SHALL close the issue as not planned with a comment
 naming the pull request. A reopened pull request SHALL reopen an issue closed as not planned; an issue closed as
-completed SHALL stay closed.
+completed SHALL stay closed while its pull request proposes the same update.
 
 #### Scenario: Dependabot gives up on an update
 - **WHEN** a Dependabot pull request is closed without merging, and no successor opens within the hour

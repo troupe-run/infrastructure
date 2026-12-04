@@ -106,6 +106,11 @@ Alternative: a `[size.allow]` ceiling. That needs the owner, and each entry stan
   Dependabot rewrites or closes #168. The rewrite is then a reuse and gets its issue. Correct either way.
 - [A person retitles an old-marker issue to something unreadable] → D3 reports it and the run fails. A person fixes
   the title, or closes the pull request. Old markers age out in 30 days.
+- [One of the two cross-link comments fails to post] → The run fails and says so, but the next run finds the new
+  issue open with its closing line and plans nothing, so the comment isn't retried. Accepted: the issue and the
+  closing line, which the guard needs, are made first and kept. A failed run's log names the comment it couldn't
+  post, for a person to add. Making the comments idempotent would mean reading every completed issue's comments on
+  every run.
 - [A reuse while the completed issue has aged out of the lookback] → No App issue names the pull request, so the
   existing `open` path opens one, with no `follows` comment. Correct, just without the link.
 

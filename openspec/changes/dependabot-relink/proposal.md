@@ -40,9 +40,9 @@ issue was for.
 
 ### Modified Capabilities
 
-- `dependency-updates`: "An update closed without merging closes its issue as not planned" says what happens when
-  Dependabot reuses a pull request whose issue a change closed: the pull request gets a new issue. It narrows "A
-  change took the update over" to the same update. A new requirement, "A Dependabot pull request reused for a newer
+- `dependency-updates`: "An update closed without merging closes its issue as not planned" keeps an issue closed as
+  completed closed only while its pull request proposes the same update, and narrows its scenario "A change took the
+  update over" to match. A new requirement, "A Dependabot pull request reused for a newer
   update gets a new issue", holds the new behaviour, including that the newest issue naming a pull request is its
   issue.
 

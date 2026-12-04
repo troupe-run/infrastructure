@@ -283,7 +283,7 @@ infrastructure. The board card is added with the board App's token, in the `boar
 
 **Creating it** (done 2026-10-27). In the org's settings, under GitHub Apps, create a new App:
 - name `troupe-run-dependabot`, installable only on this account, webhook off. The script trusts only issues by
-  `troupe-run-dependabot[bot]`, so a different name means changing `APP` in `scripts/dependabot_issues.py` too;
+  `troupe-run-dependabot[bot]`, so a different name means changing `APP` in `scripts/dependabot_github.py` too;
 - repository permissions "Issues: read and write", "Pull requests: read and write" and "Dependabot alerts: read",
   and nothing else: no organisation or account permissions. GitHub adds "Metadata: read". Setting an issue's type
   needs nothing more. The alerts tell a security update from a version update, since only a security update's issue
