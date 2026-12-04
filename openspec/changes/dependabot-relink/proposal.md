@@ -49,9 +49,11 @@ issue was for.
 ## Impact
 
 - `scripts/dependabot_issues.py`: the marker, `plan()`'s choice of issue for a pull request, a new `open` reason, and
-  a comment on the old issue.
+  a comment on each issue. Its `gh` plumbing and the missed-event tracking issue move, unchanged, to
+  `dependabot_github.py` and `dependabot_tracking.py`, to keep it under the size gate (design D6).
 - `scripts/tests/test_dependabot_issues.py`, and a fixture of website#168 and #172 as GitHub returned them.
 - Only infrastructure's `dependabot-issues` workflow runs the script. Nothing is delivered to troupe or website, and
   nothing in `tofu/` changes, so there's no plan to apply.
 - The first run after the merge handles website#168 if it's still open. It last changed over an hour before that run,
-  so the run also counts it as a missed event in the "Dependabot events missed" tracking issue, once.
+  so the run also counts it as a missed event in the "Dependabot events missed" tracking issue, once (accepted by the
+  owner, 2026-12-04).

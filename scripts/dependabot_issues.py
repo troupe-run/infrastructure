@@ -14,15 +14,17 @@ security update titled `chore(deps):` from an ecosystem whose runtime dependenci
 `fix(deps):`, so the release it lands in is a patch; one already there is never changed or removed
 (security-updates-release design D1, D3, D5). An
 issue whose pull request merged, or closed with no successor after an hour, is closed (design D2,
-D3). It never reads a pull request's files: only the API's metadata, and the description to find
-its own line.
+D3). A pull request whose issue a change completed keeps it while it proposes the same update; once
+Dependabot reuses it for a newer one, it gets a new issue, and each issue names the other
+(dependabot-relink design D1, D3). It never reads a pull request's files: only the API's metadata,
+and the description to find its own line.
 
 Dependabot's own runs start it, so a pull request is handled soon after Dependabot changes it
 (spec: dependency-updates; #195; dependabot-issues-on-events design D1, D2). A daily schedule is
 the backstop. Every run, whatever started it, counts each pull request still missing its issue,
 closing line or due override over an hour after it was last updated: the run Dependabot's change
 started should have handled it, so an event was missed. It reports the misses in one tracking
-issue in infrastructure, after every other write (design D4, D5).
+issue in infrastructure, after every other write (design D4, D5; dependabot_tracking.py).
 
 It exits 1 when it couldn't handle a repository, after handling the others, or when it found a
 miss, and 2 when it couldn't start at all. Outside GitHub Actions it only reads, and prints
@@ -34,26 +36,33 @@ import os
 import re
 import subprocess
 import sys
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any, NamedTuple
+from typing import Any
+
+from dependabot_github import (
+    APP,
+    ORG,
+    Gh,
+    GhResult,
+    ReadError,
+    comment,
+    gh_json,
+    write,
+)
+from dependabot_tracking import BOUND, TRACKING_REPOSITORY, track
 
 ROOT = Path(__file__).resolve().parent.parent
 LABELS = ROOT / "tofu" / "labels" / "dependabot.json"
 POLICY = ROOT / "tofu" / "dependabot.json"
 MILESTONES = ROOT / "tofu" / "milestones.json"
-ORG = "troupe-run"
 DEPENDABOT = "dependabot[bot]"
-APP = "troupe-run-dependabot[bot]"
 LABEL = "dependencies"
 ISSUE_TYPE = "Task"
 # How long a pull request closed without merging waits for a successor before its issue closes.
 GRACE = timedelta(hours=1)
-# How soon an event run handles a pull request Dependabot changed (spec: dependency-updates). A run
-# counts a pull request still missing its issue, line or due override after this as a missed event.
-BOUND = timedelta(hours=1)
 # Closed issues are read back this far, so a reopened pull request finds its issue again.
 CLOSED_LOOKBACK = timedelta(days=30)
 DOCS = (
@@ -105,12 +114,6 @@ RUNTIME = "chore(deps):"
 # What a pull request whose security update can't be told is left without, by who was asking.
 OPENED = "No issue was opened or relinked for it"
 FIX = "fix(deps):"
-# The missed-event tracking issue, in infrastructure (design D5). It carries no `dependencies` label
-# and no dependabot-issue marker, so it's never taken for an update's issue.
-TRACKING_REPOSITORY = "infrastructure"
-TRACKING_TITLE = "Dependabot events missed"
-TRACKING_LABEL = "bug"
-MISSED = re.compile(r"<!-- dependabot-missed: (\[.*?\]) -->")
 # The actions an event run makes for a pull request without its issue, closing line or due override
 # (security-updates-release design D6). Closing and reopening issues are due only by time or a
 # person's action, so no event could have made them.
@@ -119,20 +122,6 @@ EVENT_WORK = ("open", "relink", "line", "override")
 
 class StartError(Exception):
     """Something every repository needs couldn't be read, so nothing is done anywhere."""
-
-
-class ReadError(Exception):
-    """Something a repository needs couldn't be read, so nothing is done in it."""
-
-
-class GhResult(NamedTuple):
-    code: int
-    stdout: str
-    stderr: str
-
-
-# gh's arguments, and what to send on its stdin (a write's JSON body), if anything.
-Gh = Callable[[list[str], str | None], GhResult]
 
 
 @dataclass(frozen=True)
@@ -158,6 +147,10 @@ class Update:
 class Marker:
     key: Key | None
     pull: int
+    # The update the issue is for, as the marker records it; None in a marker written before
+    # markers recorded it, or for a title the run couldn't read (dependabot-relink design D2).
+    old: str | None = None
+    new: str | None = None
 
 
 @dataclass
@@ -170,6 +163,9 @@ class Action:
     # The commit release-please is to read for it, added to the description with open's or
     # line's write, or override's own (security-updates-release design D5).
     override: str | None = None
+    # For open: the completed issue the pull request had before Dependabot reused it for a newer
+    # update (dependabot-relink design D1, D5).
+    follows: dict[str, Any] | None = None
 
 
 @dataclass
@@ -352,6 +348,8 @@ def marker(update: Update, pull: int) -> str:
         "directory": key.directory if key else None,
         "dependency": key.dependency if key else None,
         "pull": pull,
+        "old": update.old,
+        "new": update.new,
     }
     return f"<!-- dependabot-issue: {json.dumps(fields, sort_keys=True)} -->"
 
@@ -376,6 +374,8 @@ def issue_body(pull: Mapping[str, Any], update: Update) -> str:
         "",
         "Opened by `dependabot-issues` in troupe-run/infrastructure (#172). It's relinked when "
         "Dependabot supersedes the update, and closed when the pull request merges or is closed. "
+        "If a change completes it and Dependabot then reuses the pull request for a newer update, "
+        "that update gets a new issue. "
         "Add notes as comments: the last line of this description, hidden on the page, says which "
         "pull request it tracks, and an issue without it is left alone.",
         "",
@@ -398,12 +398,26 @@ def read_marker(issue: Mapping[str, Any]) -> Marker:
     pull = fields.get("pull") if isinstance(fields, dict) else None
     if isinstance(pull, bool) or not isinstance(pull, int):
         raise ReadError(f"issue {where}'s marker has no pull request number")
+    versions = [fields.get(name) for name in ("old", "new")]
+    if not all(version is None or isinstance(version, str) for version in versions):
+        raise ReadError(f"issue {where}'s marker has a version that isn't text")
+    old, new = versions
     parts = [fields.get(name) for name in ("ecosystem", "directory", "dependency")]
     if all(isinstance(part, str) for part in parts):
-        return Marker(Key(*parts), pull)
+        return Marker(Key(*parts), pull, old, new)
     if all(part is None for part in parts):
-        return Marker(None, pull)
+        return Marker(None, pull, old, new)
     raise ReadError(f"issue {where}'s marker has a partial key")
+
+
+def issue_update(issue: Mapping[str, Any], mark: Marker) -> tuple[str, str] | None:
+    """The update an issue is for: its marker's versions, or, for a marker written before markers
+    recorded them, its title's, which the App wrote as `Update <dependency> from <old> to <new>`.
+    None when neither says (dependabot-relink design D2)."""
+    if mark.old is not None and mark.new is not None:
+        return mark.old, mark.new
+    match = TITLE.fullmatch(str(issue.get("title") or "").strip())
+    return (match.group("old"), match.group("new")) if match else None
 
 
 def closing_line(number: int) -> str:
@@ -574,6 +588,38 @@ def plan(
             return None
         return override_message(pull)
 
+    def reused(pull: dict[str, Any], issue: dict[str, Any]) -> bool:
+        """Whether Dependabot reused the pull request for another update than the one its
+        completed issue was for: the same old and new versions mean a change took that update
+        over. When either side's can't be read, it's reported, not guessed (design D3)."""
+        now_for = read_update(pull)
+        was_for = issue_update(issue, markers[int(issue["number"])])
+        if now_for.old is None or now_for.new is None or was_for is None:
+            result.unreadable.append(
+                f"issue #{issue['number']} was completed while #{pull['number']} stayed open, and "
+                "which update one of them is for can't be read, so it's left closed and no issue "
+                f"was opened. Close #{pull['number']} if a change took its update over; otherwise "
+                f"retitle #{issue['number']} `Update <dependency> from <old> to <new>` for the "
+                "update it was for"
+            )
+            return False
+        return (now_for.old, now_for.new) != was_for
+
+    def named(pull: dict[str, Any], issue: dict[str, Any]) -> None:
+        """What a pull request needs whose newest issue names it."""
+        if issue.get("state") == "open":
+            description(pull, issue)
+        elif issue.get("state_reason") == "not_planned":
+            # Only the App closes an issue as not planned, when its pull request closed.
+            result.actions.append(Action("reopen", pull, issue))
+            description(pull, issue)
+        elif reused(pull, issue) and (fixes := security(pull, OPENED)) is not None:
+            # One closed as completed was done by a change that took the update over, and stays
+            # closed until Dependabot closes its pull request as up to date, unless Dependabot
+            # reused the pull request for a newer update: that gets a new issue
+            # (dependabot-relink design D1, D3).
+            result.actions.append(Action("open", pull, None, fixes, due(pull), issue))
+
     def description(pull: dict[str, Any], issue: dict[str, Any]) -> None:
         """The one write the description needs, if any: its closing line, its override, or both."""
         message = due(pull)
@@ -587,24 +633,18 @@ def plan(
         update = read_update(pull)
         if any(has_closing_line(pull, bad) for bad in unreadable):
             continue  # its issue may be the unreadable one, so a new one could be a duplicate
+        # The newest issue that names it: after a reuse, the completed one names it too (D4).
         issue = next(
             (
                 i
-                for i in mine
+                for i in reversed(mine)
                 if markers[int(i["number"])].pull == number and int(i["number"]) not in taken
             ),
             None,
         )
         if issue is not None:
             taken.add(int(issue["number"]))
-            if issue.get("state") != "open":
-                # Only the App closes an issue as not planned, when its pull request closed. One
-                # closed as completed was done by a change that took the update over, and stays
-                # closed until Dependabot closes its pull request as up to date.
-                if issue.get("state_reason") != "not_planned":
-                    continue
-                result.actions.append(Action("reopen", pull, issue))
-            description(pull, issue)
+            named(pull, issue)
             continue
         if update.key is not None:
             issue = next(
@@ -661,93 +701,7 @@ def misses(name: str, decided: Plan, now: datetime) -> list[str]:
     return sorted(found, key=lambda ref: (ref.split("#")[0], int(ref.split("#")[1])))
 
 
-# --- The missed-event tracking issue (design D5) ---
-
-
-def tracking_issues(listed: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Open issues with the tracking title that the App opened, oldest first."""
-    found = [
-        issue
-        for issue in listed
-        if issue.get("title") == TRACKING_TITLE
-        and issue.get("state") == "open"
-        and "pull_request" not in issue
-        and (issue.get("user") or {}).get("login") == APP
-        and (issue.get("user") or {}).get("type") == "Bot"
-    ]
-    return sorted(found, key=lambda issue: int(issue["number"]))
-
-
-def last_reported(issue: Mapping[str, Any], comments: list[dict[str, Any]]) -> list[str] | None:
-    """The misses in the newest of the issue's body and the App's comments that names any."""
-    posted = [str(issue.get("body") or "")] + [
-        str(c.get("body") or "") for c in comments if (c.get("user") or {}).get("login") == APP
-    ]
-    for body in reversed(posted):
-        if match := MISSED.search(body):
-            try:
-                listed = json.loads(match.group(1))
-            except json.JSONDecodeError:
-                return None
-            return [str(ref) for ref in listed] if isinstance(listed, list) else None
-    return None
-
-
-def decide_tracking(
-    missed: list[str], issue: Mapping[str, Any] | None, last: list[str] | None, may_close: bool
-) -> str:
-    """open, comment, close or none. Any run opens or comments, but only one that may close does:
-    the daily schedule's, having read every repository (design D5). A run minutes after a miss
-    finds it already fixed, so closing then would hide a cause, such as a missing key, that's still
-    there."""
-    if missed and issue is None:
-        return "open"
-    if missed:
-        return "none" if last == missed else "comment"
-    return "close" if issue is not None and may_close else "none"
-
-
-def tracking_report(missed: list[str], run_url: str) -> str:
-    lines = [
-        f"A run found {len(missed)} Dependabot pull request(s) missing an issue or "
-        f"closing line over {int(BOUND.total_seconds() // 3600)} hour after they last changed. "
-        "The run that Dependabot's activity starts should have handled each one, so an event was "
-        "missed. This run has handled them now.",
-        "",
-        *[f"- {ref}" for ref in missed],
-        "",
-        "Check the `dependabot-dispatch` runs in the pull request's repository (a missing "
-        "`DISPATCH_APP_PRIVATE_KEY` fails them), and `dependabot-issues`' `workflow_run` runs "
-        "here.",
-        "",
-        f"Run: {run_url}",
-        "",
-        "This issue is kept by `dependabot-issues` (#195). It's commented on when the misses "
-        "change, and closed by the daily scheduled run when it finds none, so a cause that's "
-        "still there keeps it open.",
-        "",
-        f"<!-- dependabot-missed: {json.dumps(missed)} -->",
-    ]
-    return "\n".join(lines)
-
-
 # --- Reading GitHub ---
-
-
-def gh_json(gh: Gh, path: str, paginate: bool = False) -> Any:  # noqa: ANN401 (JSON)
-    args = ["api", *(["--paginate", "--slurp"] if paginate else []), path]
-    result = gh(args, None)
-    if result.code != 0:
-        raise ReadError(f"{path}: {result.stderr.strip() or f'gh exited {result.code}'}")
-    try:
-        loaded = json.loads(result.stdout)
-    except json.JSONDecodeError:
-        raise ReadError(f"{path}: GitHub's answer isn't JSON") from None
-    if paginate:
-        if not isinstance(loaded, list) or not all(isinstance(page, list) for page in loaded):
-            raise ReadError(f"{path}: GitHub's pages aren't lists")
-        return [item for page in loaded for item in page]
-    return loaded
 
 
 def repositories(text: str) -> list[str]:
@@ -849,7 +803,8 @@ def _overriding(action: Action) -> str:
 def _describe(action: Action, pull: str, issue: str) -> str:
     return {
         "open": f"open the issue “{issue_title(action.pull, read_update(action.pull))}” for "
-        f"{pull} and add its closing line",
+        f"{pull} and add its closing line"
+        + (f", following #{action.follows['number']}" if action.follows else ""),
         "relink": f"relink {issue} to {pull}",
         "reopen": f"reopen {issue} for {pull}",
         "line": f"add `Closes {issue}` to {pull}",
@@ -857,19 +812,6 @@ def _describe(action: Action, pull: str, issue: str) -> str:
         "close-completed": f"close {issue} as completed: {pull} merged",
         "close-not-planned": f"close {issue} as not planned: {pull} closed without merging",
     }[action.kind]
-
-
-def write(gh: Gh, method: str, path: str, payload: Mapping[str, Any]) -> dict[str, Any]:
-    result = gh(["api", "--method", method, path, "--input", "-"], json.dumps(payload))
-    if result.code != 0:
-        raise ReadError(f"{method} {path}: {result.stderr.strip() or f'gh exited {result.code}'}")
-    try:
-        answer = json.loads(result.stdout)
-    except json.JSONDecodeError:
-        raise ReadError(f"{method} {path}: GitHub's answer isn't JSON") from None
-    if not isinstance(answer, dict):
-        raise ReadError(f"{method} {path}: GitHub's answer isn't an object")
-    return answer
 
 
 def relink_payload(action: Action, milestone: int) -> dict[str, Any]:
@@ -885,10 +827,6 @@ def relink_payload(action: Action, milestone: int) -> dict[str, Any]:
     if action.security and not action.issue.get("milestone"):
         payload["milestone"] = milestone
     return payload
-
-
-def comment(gh: Gh, base: str, issue: int, text: str) -> None:
-    write(gh, "POST", f"{base}/issues/{issue}/comments", {"body": text})
 
 
 def act(repo: Repository, action: Action, gh: Gh) -> dict[str, Any] | None:
@@ -916,6 +854,22 @@ def act(repo: Repository, action: Action, gh: Gh) -> dict[str, Any] | None:
             f"{base}/pulls/{number}",
             {"body": with_additions(pull, issue["number"], action.override)},
         )
+        if action.follows is not None:
+            old = int(action.follows["number"])
+            comment(
+                gh,
+                base,
+                old,
+                f"Dependabot reused #{number} for {issue_title(pull, update)} after this issue was "
+                f"completed, so #{issue['number']} tracks it now.",
+            )
+            comment(
+                gh,
+                base,
+                int(issue["number"]),
+                f"Follows #{old}, which #{number} tracked until a change completed it. Dependabot "
+                f"then reused #{number} for this newer update.",
+            )
         return issue
     if action.issue is None:
         raise ReadError(f"{action.kind} for #{number} names no issue")
@@ -1068,78 +1022,6 @@ def run(
             f"dependabot-issues: couldn't handle {', '.join(sorted(set(failed)))}", file=sys.stderr
         )
     return 1 if failed or missed else 0
-
-
-def track(
-    missed: list[str], may_close: bool, env: Mapping[str, str], gh: Gh, in_actions: bool
-) -> str | None:
-    """Brings the tracking issue up to date. Returns its URL while it's open, "" when there's none,
-    and None when it couldn't be read or written."""
-    base = f"repos/{ORG}/{TRACKING_REPOSITORY}"
-    creator = APP.replace("[", "%5B").replace("]", "%5D")
-    try:
-        listed = gh_json(gh, f"{base}/issues?creator={creator}&state=open&per_page=100", True)
-        found = tracking_issues(listed)
-        issue = found[0] if found else None
-        if len(found) > 1:
-            others = ", ".join(f"#{i['number']}" for i in found[1:])
-            print(f"dependabot-issues: {len(found)} open tracking issues; updating "
-                  f"#{issue['number'] if issue else ''}, not {others}")  # fmt: skip
-        last = None
-        if issue is not None and missed:
-            comments = gh_json(gh, f"{base}/issues/{issue['number']}/comments?per_page=100", True)
-            last = last_reported(issue, comments)
-    except ReadError as error:
-        print(
-            f"dependabot-issues: couldn't read the tracking issue: {error}. It's left as it is.",
-            file=sys.stderr,
-        )
-        return None
-    action = decide_tracking(missed, issue, last, may_close)
-    url = str(issue["html_url"]) if issue is not None else ""
-    if not in_actions:
-        target = f" #{issue['number']}" if issue is not None else ""
-        print(
-            "Not in GitHub Actions: the tracking issue would be left as it is"
-            if action == "none"
-            else f"Not in GitHub Actions: would {action} the tracking issue{target}"
-        )
-        return url
-    run_url = (
-        f"{env.get('GITHUB_SERVER_URL')}/{env.get('GITHUB_REPOSITORY')}/actions/runs/"
-        f"{env.get('GITHUB_RUN_ID')}"
-    )
-    try:
-        if action == "open":
-            made = write(
-                gh,
-                "POST",
-                f"{base}/issues",
-                {
-                    "title": TRACKING_TITLE,
-                    "body": tracking_report(missed, run_url),
-                    "labels": [TRACKING_LABEL],
-                },
-            )
-            url = str(made.get("html_url") or "")
-        elif action == "comment" and issue is not None:
-            comment(gh, base, int(issue["number"]), tracking_report(missed, run_url))
-        elif action == "close" and issue is not None:
-            comment(
-                gh, base, int(issue["number"]), f"The daily run found no missed event: {run_url}"
-            )
-            write(
-                gh,
-                "PATCH",
-                f"{base}/issues/{issue['number']}",
-                {"state": "closed", "state_reason": "completed"},
-            )
-            url = ""
-    except ReadError as error:
-        print(f"dependabot-issues: couldn't {action} the tracking issue: {error}", file=sys.stderr)
-        return None
-    print(f"Tracking issue: {action}{f' {url}' if url else ''}")
-    return url
 
 
 def main() -> int:
