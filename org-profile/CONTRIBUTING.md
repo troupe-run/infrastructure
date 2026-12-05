@@ -35,8 +35,9 @@ It certifies that you wrote the change, or otherwise have the right to submit it
 Forgot it? `git commit --amend -s` fixes the last commit, and `git rebase --signoff main` fixes every commit on
 your branch.
 
-Members of the troupe-run organisation don't need the sign-off on commits they author and sign
-cryptographically. Their work already belongs to the project's owner, HPS.GD PTY LTD.
+Members' signed commits still need the sign-off where the repository asks for DCO: the merge queue rebuilds each
+commit unsigned, so DCO checks the trailer there. Add it with `git commit -s` (or `git rebase --signoff main`),
+never by typing the trailer yourself. The website takes no sign-off.
 
 ## Questions
 

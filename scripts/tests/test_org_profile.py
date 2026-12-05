@@ -395,3 +395,99 @@ def test_the_guide_sends_questions_to_troupes_discussions() -> None:
     section = guide.split("## Questions\n", 1)[1].split("\n## ", 1)[0]
     assert QUESTIONS_URL in section
     assert "not in an\nissue" in section
+
+
+# The DCO section: members sign off too, since the merge queue rebuilds commits unsigned and DCO
+# checks the trailer there (spec: org-profile; members-signoff-wording design D2, troupe#328).
+DCO_HEADING = "### The DCO sign-off\n"
+# Wording that would exempt someone from the sign-off, as the guide did before #483.
+EXEMPTION = re.compile(
+    r"\b(?:don't|do not|doesn't|does not|needn't|need not) need\b|\bexempt", re.IGNORECASE
+)
+
+
+def dco_section_problems(guide: str) -> list[str]:
+    """What the guide's DCO section gets wrong about who signs off and how. Empty when sound."""
+    if DCO_HEADING not in guide:
+        return ["the guide has no 'The DCO sign-off' section"]
+    section = guide.split(DCO_HEADING, 1)[1].split("\n#", 1)[0]
+    text = " ".join(section.split())
+    problems = []
+    if match := EXEMPTION.search(text):
+        problems.append(f"the DCO section exempts someone from the sign-off: {match.group(0)!r}")
+    if "Members' signed commits still need the sign-off" not in text:
+        problems.append(
+            "the DCO section doesn't say members' signed commits still need the sign-off"
+        )
+    if "merge queue rebuilds each commit unsigned" not in text:
+        problems.append("the DCO section doesn't say the merge queue rebuilds each commit unsigned")
+    if "`git commit -s`" not in text:
+        problems.append("the DCO section doesn't name `git commit -s`")
+    if "never by typing the trailer" not in text:
+        problems.append("the DCO section doesn't say never to type the trailer by hand")
+    return problems
+
+
+SOUND_DCO_SECTION = """### The DCO sign-off
+
+A line that `git commit -s` adds.
+
+Members' signed commits still need the sign-off where the repository asks for DCO: the merge queue
+rebuilds each commit unsigned, so DCO checks the trailer there. Add it with `git commit -s`, never
+by typing the trailer yourself.
+
+## Questions
+"""
+
+
+def test_the_guides_dco_section_tells_members_to_sign_off_with_git_commit_s() -> None:
+    assert dco_section_problems(GUIDE.read_text(encoding="utf-8")) == []
+
+
+def test_a_sound_dco_section_has_no_problems() -> None:
+    assert dco_section_problems(SOUND_DCO_SECTION) == []
+
+
+def test_the_members_exemption_coming_back_fails_quoting_it() -> None:
+    guide = SOUND_DCO_SECTION.replace(
+        "\n\n## Questions",
+        "\n\nMembers of the troupe-run organisation don't need the sign-off on commits they\n"
+        "author and sign cryptographically.\n\n## Questions",
+    )
+    assert dco_section_problems(guide) == [
+        'the DCO section exempts someone from the sign-off: "don\'t need"'
+    ]
+
+
+def test_an_exemption_after_the_section_doesnt_count() -> None:
+    guide = SOUND_DCO_SECTION + "\nQuestions don't need an issue.\n"
+    assert dco_section_problems(guide) == []
+
+
+def test_a_section_without_the_queue_reason_fails_saying_so() -> None:
+    guide = SOUND_DCO_SECTION.replace("merge queue\nrebuilds each commit unsigned", "queue")
+    assert dco_section_problems(guide) == [
+        "the DCO section doesn't say the merge queue rebuilds each commit unsigned"
+    ]
+
+
+def test_a_section_without_git_commit_s_or_the_typing_warning_fails_naming_both() -> None:
+    guide = SOUND_DCO_SECTION.replace("`git commit -s`, never\nby typing the trailer", "an editor")
+    guide = guide.replace("A line that `git commit -s` adds.", "A line.")
+    assert dco_section_problems(guide) == [
+        "the DCO section doesn't name `git commit -s`",
+        "the DCO section doesn't say never to type the trailer by hand",
+    ]
+
+
+def test_a_guide_with_no_dco_section_fails_saying_so() -> None:
+    assert dco_section_problems("# Contributing\n") == [
+        "the guide has no 'The DCO sign-off' section"
+    ]
+
+
+def test_a_section_that_doesnt_tell_members_to_sign_off_fails_saying_so() -> None:
+    guide = SOUND_DCO_SECTION.replace("Members' signed commits still need", "Commits need")
+    assert dco_section_problems(guide) == [
+        "the DCO section doesn't say members' signed commits still need the sign-off"
+    ]

@@ -2,10 +2,10 @@
 
 ## 1. The guide's DCO section
 
-- [ ] 1.1 Add a test to `scripts/tests/test_org_profile.py` that the guide's "The DCO sign-off" section has no
+- [x] 1.1 Add a test to `scripts/tests/test_org_profile.py` that the guide's "The DCO sign-off" section has no
   members' exemption, names the merge queue as the reason members sign off, and names `git commit -s` (design D2).
   Verify it fails against the current guide.
-- [ ] 1.2 Replace the section's last paragraph in `org-profile/CONTRIBUTING.md` with design D1's wording. Verify the
+- [x] 1.2 Replace the section's last paragraph in `org-profile/CONTRIBUTING.md` with design D1's wording. Verify the
   test from 1.1 passes and `uv run scripts/check.py` passes.
 
 ## 2. dco.yml
