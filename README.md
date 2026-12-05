@@ -88,8 +88,6 @@ Claude Code session turns the hooks on too, and its hooks refuse the same shortc
   `core.hooksPath`. Delete it after, and never push from it. For a target's own checks, use the delivery preview's
   replay (docs/development-workflow.md, "The delivery preview").
 
-
-
 ## Running a plan
 
 ```
@@ -383,7 +381,6 @@ What OpenTofu and GitHub do here that their docs don't make obvious. Each cost a
 - **When reading a plan by grep, grep every `~`, `+` and `-` line**, not one attribute.
 
 ## The state passphrase
-
 
 The passphrase is in 1Password, as the item named in `tofu/secrets.env`. If it is lost, the state can be rebuilt:
 - delete `tofu/terraform.tfstate`;

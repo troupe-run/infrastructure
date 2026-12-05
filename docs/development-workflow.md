@@ -663,7 +663,6 @@ head, so a delivered rule judges an open pull request only once its branch is up
 once it's rebuilt). A re-run of the old check doesn't show the new rule. To try a guard change on troupe before it's
 delivered, see README, "Writing tests and workflows here".
 
-
 A delivered file also keeps its source's mode, so the hooks are executable wherever they're delivered. The plan lists
 any file whose mode differs, as a change for the owner to approve, and after the apply the App sets the mode in one
 commit per repository (README, "Delivering the guard").
@@ -1104,8 +1103,6 @@ troupe's release ruleset, is different: getting past it takes the App's key (#47
 - **Overrides are local.** The `guard` check on GitHub ignores them, so nothing granted on one machine excuses a
   commit on `main`.
 - **Bash parsing is heuristic.** When a `git` or `gh` command can't be parsed, it's refused rather than guessed at.
-
-
 - **Permission modes:** a Claude Code hook's deny holds in `bypassPermissions` mode (`--dangerously-skip-permissions`).
   Verified on 2026-10-11 on Windows: `git commit --dry-run --no-verify` was refused with `skip-hooks`. `dontAsk` mode
   is untested. The git hooks apply in every mode.

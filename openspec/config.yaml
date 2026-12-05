@@ -73,7 +73,6 @@ context: |
     request's own plan, or `tofu/probe/`), never a `terraform_data` stand-in (#100: a `sensitive()` switch planned
     25 in-place updates that the stand-in showed as no change).
 
-
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
 # Example:

@@ -77,4 +77,3 @@ three OSes and whose delivery preview passed for each target. A change to them n
 - **Another session may still be writing a half-made change.** Before the first write to a change someone else
   started, list its files again, right then. If an artifact appears, or the Write tool says it updated a file you
   thought was new, stop and read what's there.
-

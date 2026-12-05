@@ -557,4 +557,3 @@ Pages); removing a verified domain and adding it back changes its challenge valu
 
 **The registration stays at Gandi.** Moving it to Cloudflare Registrar was declined (owner, 2026-10-19): it adds a
 cost, and everything else is at Gandi. DNSSEC is parked in #72.
-
