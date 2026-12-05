@@ -10,7 +10,7 @@
 
 ## 2. dco.yml
 
-- [ ] 2.1 Report on #483 whether `org-profile/.github/dco.yml`'s `require: members: false` matters given the queue
+- [x] 2.1 Report on #483 whether `org-profile/.github/dco.yml`'s `require: members: false` matters given the queue
   (design D3), and ask the owner whether to change it. Verify the comment is posted; leave `dco.yml` unchanged.
 
 ## 3. Pull request
