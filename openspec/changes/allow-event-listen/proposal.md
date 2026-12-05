@@ -28,8 +28,10 @@ The owner decided on 2026-12-05 that listening is safe to allow: it changes noth
 
 One thing to know: `gh event listen` isn't free of state. It creates an event subscription on the account for that pull
 request and those event types, or reuses one. A subscription expires after 24 hours, and an account can hold only a
-limited number at once (`gh help event listen`). It writes nothing to a repository, issue or pull request. This change
-takes the owner's decision to cover that, and the design says why.
+limited number at once (`gh help event listen`). It writes nothing to a repository, issue or pull request. Asked about
+this, the owner confirmed on 2026-12-05 (relayed by the orchestrating session) that the decision covers it:
+subscriptions live on the account, expire on their own and touch no repository, issue or pull request. So
+`gh event listen` is allowed with any flags, and `gh event subscription` stays refused.
 
 ## Capabilities
 

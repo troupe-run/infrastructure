@@ -44,7 +44,7 @@ for every wait would push agents back to polling.
 Its one side effect is the account-level subscription it creates or reuses. That's comparable to what a read already
 costs, such as rate limit, rather than to a workflow write. It touches no repository, it expires on its own after 24
 hours, and an agent's command can't make it last longer or reach anyone else. The owner's decision on #477 is to allow
-listening. The proposal states the subscription plainly so that the decision covers it knowingly. The worst case is
+listening, and asked about the subscription, the owner confirmed on 2026-12-05 that the decision covers it. The worst case is
 using up the account's subscription quota for a day, which costs only further listens, and polling still works.
 
 Alternative considered: a new table (`GH_WAITS`) for commands that hold an account-level resource. Rejected: one

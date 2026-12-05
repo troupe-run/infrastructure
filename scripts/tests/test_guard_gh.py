@@ -98,6 +98,47 @@ def test_a_gh_api_read_is_allowed_on_any_endpoint(command: str) -> None:
     assert rule(command) is None
 
 
+# Waiting for a pull request's events (allow-event-listen design D1, D3; #477): gh event listen is a
+# read, whatever its flags. It creates or reuses an account-level subscription that expires on its
+# own, and the owner's decision covers that. Managing subscriptions directly isn't allowed.
+
+EVENT_LISTEN = (
+    "gh event listen --resource https://github.com/troupe-run/troupe/pull/42 "
+    "--event com.github.pull_request.state.changed.v1"
+)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        EVENT_LISTEN,
+        f"{EVENT_LISTEN} --timeout 30m",
+        f"{EVENT_LISTEN} --follow",
+        f"{EVENT_LISTEN} --count 2 --jq .data.conclusion",
+        "gh event listen --subscription 1234 --timeout 10m",
+    ],
+)
+def test_listening_for_a_pull_request_s_events_is_allowed(command: str) -> None:
+    assert rule(command) is None
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "gh event subscription create --resource https://github.com/troupe-run/troupe/pull/42 "
+        "--event x",
+        "gh event subscription delete 1234",
+        "gh event subscription list",
+        "gh event subscription view 1234",
+    ],
+)
+def test_managing_event_subscriptions_is_refused(command: str) -> None:
+    found = refusal(command)
+    assert found is not None
+    assert found.rule == "gh-allow-list"
+    assert found.problem == "gh event subscription isn't on the guard's gh allow-list."
+
+
 def test_a_graphql_query_whose_strings_mention_mutation_is_a_read() -> None:
     command = "gh api graphql -f query='{ search(query:\"mutation { mergePullRequest }\") { x } }'"
     assert rule(command) is None
@@ -920,6 +961,8 @@ def test_a_command_outside_the_help_shape_is_decided_as_if_there_were_no_help_ru
         "gh copilot --help",
         "GH_REPO=x gh pr create --help",
         "gh pr create -h",
+        "gh event --help",
+        "gh event listen --help",
     ],
 )
 def test_a_request_for_a_built_in_command_s_help_goes_ahead(command: str) -> None:

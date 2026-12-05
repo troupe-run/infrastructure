@@ -50,6 +50,8 @@ def test_reads_that_write_local_files_anywhere_are_not_granted() -> None:
         "gh pr view 17 --json comments --jq '.comments[] | .body'",
         "gh issue list -R troupe-run/troupe --search 'is:open label:cap:runs'",
         "gh pr ready 74 -R troupe-run/infrastructure",
+        "gh event listen --resource https://github.com/troupe-run/troupe/pull/42 "
+        "--event com.github.pull_request.state.changed.v1 --timeout 30m",
     ],
 )
 def test_a_plain_granted_gh_command_is_granted(command: str, tmp_path: Path) -> None:
