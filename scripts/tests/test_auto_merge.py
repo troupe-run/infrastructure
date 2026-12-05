@@ -19,6 +19,7 @@ from typing import Any
 import pytest
 
 import auto_merge as am
+import auto_merge_queue as amq
 
 # Every test judges with the committed auto-merge.toml's rules.
 pytestmark = pytest.mark.auto_merge
@@ -201,6 +202,100 @@ def test_the_newest_run_of_a_check_decides(tape: dict[str, Any]) -> None:
     tape[CHECK_RUNS]["check_runs"].append(old)
     verdict, _ = judged(tape)
     assert verdict.qualified, verdict.line()
+
+
+# troupe#675 (#491): CI's draft run reported `check` skipped; the run marking it ready started at
+# 13:19:10Z and reported `check` at 13:47:46Z. The App judged it at 13:19:52Z, between the two.
+HEAD_675 = "37db2d0609cc3aece3ec0105716c6f919dfe87ec"
+CHECK_RUNS_675 = f"GET repos/{REPO}/commits/{HEAD_675}/check-runs?per_page=100&page=1"
+RUNS_675 = (
+    f"GET repos/{REPO}/actions/runs?head_sha={HEAD_675}&event=pull_request&per_page=100&page=1"
+)
+DRAFT_CHECK, READY_CHECK, READY_RUN = 145685895404, 145695428872, 47524342927
+
+
+@pytest.fixture
+def tape_675() -> dict[str, Any]:
+    tape: dict[str, Any] = json.loads((FIXTURES / "troupe-675.json").read_text(encoding="utf-8"))
+    return tape
+
+
+def pr_675(tape: Mapping[str, object]) -> am.PullRequest:
+    return am.PullRequest(am.Replay(tape), "troupe", 675, RULES, lambda _: (0, 0))
+
+
+def _run_675(tape: dict[str, Any], run_id: int) -> dict[str, Any]:
+    run: dict[str, Any] = next(r for r in tape[CHECK_RUNS_675]["check_runs"] if r["id"] == run_id)
+    return run
+
+
+def test_troupe_675_as_recorded_fails_only_once_per_head(tape_675: dict[str, Any]) -> None:
+    """The recording replays in full: judging every condition reads nothing it doesn't hold."""
+    verdict = am.judge_every(pr_675(tape_675))
+    assert verdict.error is None, verdict.error
+    assert [check.name for check in verdict.checks if not check.ok] == ["queued once per head"]
+
+
+def test_a_check_only_a_superseded_run_reported_hasnt_reported(tape_675: dict[str, Any]) -> None:
+    """troupe#675 as the App saw it at 13:19:52Z: only the draft run's skipped `check`."""
+    runs = tape_675[CHECK_RUNS_675]["check_runs"]
+    tape_675[CHECK_RUNS_675]["check_runs"] = [r for r in runs if r["id"] != READY_CHECK]
+    assert _run_675(tape_675, DRAFT_CHECK)["conclusion"] == "skipped"
+    check = am.required_checks(pr_675(tape_675))
+    assert not check.ok
+    assert check.saw == "check hasn't reported in CI's newest run"
+
+
+def test_the_newest_run_of_a_workflow_reports_its_check(tape_675: dict[str, Any]) -> None:
+    check = am.required_checks(pr_675(tape_675))
+    assert check.ok, check.saw
+    assert f"[check](https://github.com/{REPO}/actions/runs/{READY_RUN}/job/{READY_CHECK})" in (
+        check.saw
+    )
+
+
+def test_the_newest_runs_failure_counts_whatever_an_older_run_said(
+    tape_675: dict[str, Any],
+) -> None:
+    _run_675(tape_675, READY_CHECK)["conclusion"] = "failure"
+    assert am.required_checks(pr_675(tape_675)).saw == "check failure"
+
+
+def test_a_superseded_runs_check_doesnt_count_even_with_the_higher_id(
+    tape_675: dict[str, Any],
+) -> None:
+    """Supersession goes by the workflow run, not the check run's id: a check re-reported in the
+    draft run's suite after the ready run started still doesn't count."""
+    late = copy.deepcopy(_run_675(tape_675, DRAFT_CHECK))
+    late.update(id=READY_CHECK + 1)
+    tape_675[CHECK_RUNS_675]["check_runs"].append(late)
+    _run_675(tape_675, READY_CHECK)["conclusion"] = "failure"
+    assert am.required_checks(pr_675(tape_675)).saw == "check failure"
+
+
+@pytest.mark.parametrize("field", ["workflow_id", "check_suite_id"])
+def test_a_workflow_run_missing_what_supersession_reads_is_an_error(
+    tape_675: dict[str, Any], field: str
+) -> None:
+    del tape_675[RUNS_675]["workflow_runs"][0][field]
+    with pytest.raises(am.AutoMergeError, match=field):
+        am.required_checks(pr_675(tape_675))
+
+
+def test_a_check_run_without_its_suite_is_an_error(tape_675: dict[str, Any]) -> None:
+    del _run_675(tape_675, READY_CHECK)["check_suite"]
+    with pytest.raises(am.AutoMergeError, match="check_suite"):
+        am.required_checks(pr_675(tape_675))
+
+
+def test_the_workflow_runs_are_read_once_for_the_checks_and_who_pushed(
+    tape: dict[str, Any],
+) -> None:
+    replay = CountingReplay(tape)
+    pr = am.PullRequest(replay, "troupe", NUMBER, RULES, lambda _: (0, 0))
+    assert am.required_checks(pr).ok
+    assert am.pushed_by_author(pr).ok
+    assert replay.gets.count(RUNS.removeprefix("GET ")) == 1
 
 
 # --- No conversation is open and no change is requested -------------------------------------------
@@ -662,6 +757,148 @@ def test_a_head_the_app_queued_before_isnt_queued_again(tape: dict[str, Any]) ->
     assert any("re-queueing it is the owner's" in line for line in lines)
 
 
+# --- A refused queueing doesn't count as queued (automerge-failed-enqueue D1, D2) -----------------
+
+EXPECTED = 'gh api graphql failed: gh: Pull request Required status check "check" is expected.'
+"""What GitHub answered troupe#675's queueing (run 47524363240)."""
+QUEUE_ENTRY = 'GRAPHQL {"name": "troupe", "number": 467, "owner": "troupe-run"}'
+POST_COMMENT = f"repos/{REPO}/issues/{NUMBER}/comments"
+LABELS = f"repos/{REPO}/issues/{NUMBER}/labels"
+
+
+def record_at(ident: int) -> str:
+    return f"repos/{REPO}/issues/comments/{ident}"
+
+
+def refused(tape: dict[str, Any], in_queue: bool = False) -> dict[str, Any]:
+    """On, with GitHub refusing the queueing as it did troupe#675's, the record's POST answered
+    with comment 99, and the pull request found in the queue afterwards or not."""
+    again = everything(tape, {"troupe": "on"})
+    again["MUTATION enqueuePullRequest"] = {"__error__": EXPECTED}
+    again[f"WRITE POST {POST_COMMENT}"] = {"id": 99}
+    entry = {"id": "MQE_1"} if in_queue else None
+    again[QUEUE_ENTRY] = {"repository": {"pullRequest": {"mergeQueueEntry": entry}}}
+    return again
+
+
+def test_a_refused_queueing_corrects_the_record_adds_no_label_and_is_red(
+    tape: dict[str, Any],
+) -> None:
+    status, lines, replay = run(refused(tape))
+    assert status == 1
+    comment, enqueue, correction = replay.writes
+    assert comment["path"] == POST_COMMENT
+    assert text(comment).startswith(f"<!-- auto-merge:queued {HEAD} -->")
+    assert enqueue["graphql"] == "enqueuePullRequest"
+    assert correction["method"] == "PATCH"
+    assert correction["path"] == record_at(99)
+    body = text(correction)
+    assert body.startswith(f"<!-- auto-merge:failed {HEAD} -->")
+    assert "auto-merge:queued" not in body
+    assert f"**Auto-merge couldn't queue this** at `{HEAD}`" in body
+    assert f"> {EXPECTED}" in body
+    assert "| required checks | all 4 green on d61dfd0" in body
+    assert "The next run tries again" in body
+    (line,) = [line for line in lines if line.startswith("  - #467:")]
+    assert line.startswith("  - #467: error: GitHub refused the queueing: ")
+    assert EXPECTED in line
+    assert "the next run tries again" in line
+
+
+def test_the_next_run_queues_the_head_reusing_the_failed_record(tape: dict[str, Any]) -> None:
+    again = everything(tape, {"troupe": "on"})
+    again[COMMENTS].append(
+        {"id": 99, "user": {"login": am.APP_LOGIN}, "body": f"<!-- auto-merge:failed {HEAD} -->"}
+    )
+    status, lines, replay = run(again)
+    assert status == 0
+    assert "  - #467: queued" in lines
+    record, enqueue, label = replay.writes
+    assert record["method"] == "PATCH"
+    assert record["path"] == record_at(99)
+    assert text(record).startswith(f"<!-- auto-merge:queued {HEAD} -->")
+    assert enqueue["graphql"] == "enqueuePullRequest"
+    assert label["path"] == LABELS
+
+
+def test_a_second_refusal_corrects_the_same_record_again(tape: dict[str, Any]) -> None:
+    again = refused(tape)
+    del again[f"WRITE POST {POST_COMMENT}"]
+    again[COMMENTS].append(
+        {"id": 99, "user": {"login": am.APP_LOGIN}, "body": f"<!-- auto-merge:failed {HEAD} -->"}
+    )
+    status, _, replay = run(again)
+    assert status == 1
+    assert [(w.get("method"), w.get("path")) for w in replay.writes] == [
+        ("PATCH", record_at(99)), (None, None), ("PATCH", record_at(99))
+    ]  # fmt: skip
+    assert text(replay.writes[2]).startswith(f"<!-- auto-merge:failed {HEAD} -->")
+
+
+def test_a_refusal_with_the_pull_request_in_the_queue_counts_as_queued(
+    tape: dict[str, Any],
+) -> None:
+    status, lines, replay = run(refused(tape, in_queue=True))
+    assert status == 0
+    comment, _, label = replay.writes
+    assert text(comment).startswith(f"<!-- auto-merge:queued {HEAD} -->")
+    assert label == {"method": "POST", "path": LABELS, "body": {"labels": ["auto-merged"]}}
+    assert any(line.startswith("  - #467: queued (GitHub answered") for line in lines)
+
+
+def test_a_record_that_cant_be_corrected_stays_queued_and_is_the_owners(
+    tape: dict[str, Any],
+) -> None:
+    again = refused(tape)
+    again[f"WRITE PATCH {record_at(99)}"] = {"__error__": "HTTP 403"}
+    status, lines, replay = run(again)
+    assert status == 1
+    assert not any(w.get("path") == LABELS for w in replay.writes)
+    (line,) = [line for line in lines if line.startswith("  - #467:")]
+    assert "re-queueing it is the owner's" in line
+    assert "couldn't be corrected: HTTP 403" in line
+
+
+def test_a_record_with_no_comment_id_cant_be_corrected(tape: dict[str, Any]) -> None:
+    again = refused(tape)
+    again[f"WRITE POST {POST_COMMENT}"] = {"html_url": "https://github.com/x"}
+    status, lines, replay = run(again)
+    assert status == 1
+    assert [w.get("method") for w in replay.writes] == ["POST", None]
+    assert any("gave no comment id" in line and "owner's" in line for line in lines)
+
+
+def test_a_queue_that_cant_be_read_after_a_refusal_leaves_the_record_queued(
+    tape: dict[str, Any],
+) -> None:
+    again = refused(tape)
+    again[QUEUE_ENTRY] = {"__error__": "HTTP 502"}
+    status, lines, replay = run(again)
+    assert status == 1
+    assert [w.get("method") for w in replay.writes] == ["POST", None]
+    assert any("can't be read: HTTP 502" in line and "owner's" in line for line in lines)
+
+
+def test_a_failed_marker_by_anyone_but_the_app_is_ignored(tape: dict[str, Any]) -> None:
+    again = everything(tape, {"troupe": "on"})
+    again[COMMENTS].append(
+        {"id": 5, "user": {"login": AUTHOR}, "body": f"<!-- auto-merge:failed {HEAD} -->"}
+    )
+    _, lines, replay = run(again)
+    assert "  - #467: queued" in lines
+    assert replay.writes[0]["method"] == "POST"
+    assert replay.writes[0]["path"] == POST_COMMENT
+
+
+def test_a_failed_record_for_an_earlier_head_isnt_reused(tape: dict[str, Any]) -> None:
+    again = everything(tape, {"troupe": "on"})
+    again[COMMENTS].append(
+        {"id": 5, "user": {"login": am.APP_LOGIN}, "body": f"<!-- auto-merge:failed {EARLIER} -->"}
+    )
+    _, _, replay = run(again)
+    assert replay.writes[0]["path"] == POST_COMMENT
+
+
 def test_hold_takes_out_a_pull_request_the_app_queued(tape: dict[str, Any]) -> None:
     again = everything(tape, {"troupe": "on"})
     pull(again).update(mergeQueueEntry={"id": "MQE_1"}, labels={"nodes": [{"name": "hold"}]})
@@ -708,6 +945,27 @@ def test_a_listing_is_read_to_its_last_page() -> None:
 def test_the_replay_refuses_a_read_the_tape_doesnt_hold() -> None:
     with pytest.raises(am.AutoMergeError, match="the tape has no answer"):
         am.Replay({}).get("repos/x")
+
+
+def test_the_replay_fails_a_mutation_the_tape_says_fails_after_recording_it() -> None:
+    replay = am.Replay({"MUTATION enqueuePullRequest": {"__error__": "check is expected"}})
+    with pytest.raises(am.AutoMergeError, match="check is expected"):
+        replay.graphql(amq.ENQUEUE, {"id": "PR_1", "head": HEAD})
+    assert replay.writes == [
+        {"graphql": "enqueuePullRequest", "variables": {"id": "PR_1", "head": HEAD}}
+    ]
+    assert replay.graphql(amq.DEQUEUE, {"id": "PR_1"}) == {}
+
+
+def test_the_replay_answers_a_write_from_the_tape_or_fails_it() -> None:
+    replay = am.Replay(
+        {"WRITE POST repos/x/comments": {"id": 7}, "WRITE PATCH repos/x/c/7": {"__error__": "403"}}
+    )
+    assert replay.write("POST", "repos/x/comments", {"body": "a"}) == {"id": 7}
+    with pytest.raises(am.AutoMergeError, match="403"):
+        replay.write("PATCH", "repos/x/c/7", {"body": "b"})
+    assert replay.write("POST", "repos/x/labels", {"labels": []}) is None
+    assert [write["method"] for write in replay.writes] == ["POST", "PATCH", "POST"]
 
 
 def test_a_recorder_sends_reads_and_keeps_writes() -> None:
