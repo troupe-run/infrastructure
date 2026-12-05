@@ -285,53 +285,142 @@ def test_no_advisories_and_no_issue_do_nothing() -> None:
 
 
 FAKE_GH = """\
-import json, pathlib, sys
-log = pathlib.Path(sys.argv[0]).with_suffix(".log")
+import json, pathlib, sys, urllib.parse
+here = pathlib.Path(sys.argv[0])
+log, state_file = here.with_suffix(".log"), here.with_suffix(".json")
 args = sys.argv[1:]
 with log.open("a") as out:
     stdin = "" if sys.stdin.isatty() else sys.stdin.read()
     out.write(json.dumps({"args": args, "stdin": stdin}) + "\\n")
+state = json.loads(state_file.read_text())
 if args[:2] == ["issue", "list"]:
-    print(json.dumps([
-        {"number": 12, "title": "Dependency advisories in website"},
-        {"number": 9, "title": "Dependency advisories"},
-    ]))
+    print("[]")  # the search index hasn't caught up: it lists nothing
 elif args[:2] == ["issue", "create"]:
-    print("https://github.com/troupe-run/infrastructure/issues/40")
+    number = max([i["number"] for i in state["issues"]] + [39]) + 1
+    title, label = args[args.index("--title") + 1], args[args.index("--label") + 1]
+    state["issues"].append({"number": number, "title": title, "state": "open", "labels": [label]})
+    print(f"https://github.com/troupe-run/infrastructure/issues/{number}")
+elif args[:2] == ["issue", "close"]:
+    for issue in state["issues"]:
+        if issue["number"] == int(args[2]):
+            issue["state"] = "closed"
+elif args[:1] == ["api"]:
+    path = next(a for a in args[1:] if not a.startswith("--"))
+    route, _, query = path.partition("?")
+    assert route == "repos/troupe-run/infrastructure/issues", route
+    want = dict(urllib.parse.parse_qsl(query))
+    rows = [
+        {"number": i["number"], "title": i["title"], "state": i["state"],
+         "labels": [{"name": n} for n in i["labels"]],
+         **({"pull_request": {"url": "u"}} if i.get("pull") else {})}
+        for i in sorted(state["issues"], key=lambda i: -i["number"])
+        if want.get("state", "open") in ("all", i["state"])
+        and all(n in i["labels"] for n in want.get("labels", "").split(",") if n)
+    ]
+    size = min(int(want.get("per_page", 30)), state.get("page_size", 100))
+    pages = [rows[k:k + size] for k in range(0, len(rows), size)] or [[]]
+    if "--paginate" not in args:
+        pages = pages[:1]
+    print(json.dumps(pages) if "--slurp" in args else "".join(json.dumps(p) for p in pages))
+state_file.write_text(json.dumps(state))
 """
 
 
-def fake_gh(tmp_path: Path) -> tuple[str, Path]:
+def fake_gh(
+    tmp_path: Path, issues: list[dict[str, object]], page_size: int = 100
+) -> tuple[str, Path]:
+    """A gh that remembers the issues it's given and creates, and logs each call. Its search
+    (`gh issue list`) lists nothing, as when GitHub's index lags; its REST list reads the issues."""
     script = tmp_path / "gh.py"
     script.write_text(FAKE_GH, encoding="utf-8")
+    script.with_suffix(".json").write_text(
+        json.dumps({"issues": issues, "page_size": page_size}), encoding="utf-8"
+    )
     wrapper = tmp_path / "gh"
     wrapper.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{script}" "$@"\n', encoding="utf-8")
     wrapper.chmod(0o755)
     return str(wrapper), script.with_suffix(".log")
 
 
+def logged(log: Path) -> list[list[str]]:
+    return [json.loads(line)["args"] for line in log.read_text().splitlines()]
+
+
+def issue(number: int, title: str = "Dependency advisories", **more: object) -> dict[str, object]:
+    return {"number": number, "title": title, "state": "open", "labels": ["dependencies"], **more}
+
+
 @pytest.mark.skipif(sys.platform == "win32", reason="the fake gh is a shell script")
-def test_gh_issues_finds_its_issue_by_exact_title_and_label(tmp_path: Path) -> None:
-    gh, log = fake_gh(tmp_path)
+def test_a_second_run_reuses_the_issue_the_first_opened(tmp_path: Path) -> None:
+    gh, log = fake_gh(tmp_path, [])
+    first = qa.upkeep([HIGH], AUDIT, qa.GhIssues(gh, "troupe-run/infrastructure"), ["uv.lock"])
+    assert first == "https://github.com/troupe-run/infrastructure/issues/40"
+    second = qa.upkeep([HIGH], AUDIT, qa.GhIssues(gh, "troupe-run/infrastructure"), ["uv.lock"])
+    assert second is None
+    writes = [args[:3] for args in logged(log) if args[0] == "issue"]
+    assert writes == [
+        ["issue", "create", "--title"], ["issue", "edit", "40"],
+    ]  # fmt: skip
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the fake gh is a shell script")
+def test_the_lookup_reads_open_dependencies_issues_through_the_rest_list(tmp_path: Path) -> None:
+    gh, log = fake_gh(tmp_path, [issue(9)])
+    assert qa.GhIssues(gh, "troupe-run/infrastructure").find_open() == 9
+    [call] = logged(log)
+    assert call == [
+        "api", "--paginate", "--slurp",
+        "repos/troupe-run/infrastructure/issues?state=open&labels=dependencies&per_page=100",
+    ]  # fmt: skip
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the fake gh is a shell script")
+def test_the_lookup_skips_pull_requests_other_titles_and_closed_issues(tmp_path: Path) -> None:
+    gh, _ = fake_gh(
+        tmp_path,
+        [
+            issue(3, pull=True),
+            issue(4, state="closed"),
+            issue(5, "Dependency advisories in website"),
+            issue(6, labels=["question"]),
+            issue(12),
+            issue(9),
+        ],
+    )
+    assert qa.GhIssues(gh, "troupe-run/infrastructure").find_open() == 9
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the fake gh is a shell script")
+def test_the_lookup_reads_every_page(tmp_path: Path) -> None:
+    others = [issue(n, pull=True) for n in range(50, 55)]
+    gh, _ = fake_gh(tmp_path, [issue(9), *others], page_size=2)
+    assert qa.GhIssues(gh, "troupe-run/infrastructure").find_open() == 9
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the fake gh is a shell script")
+def test_with_no_report_issue_open_the_lookup_finds_none(tmp_path: Path) -> None:
+    gh, _ = fake_gh(tmp_path, [issue(3, pull=True), issue(4, state="closed")])
+    assert qa.GhIssues(gh, "troupe-run/infrastructure").find_open() is None
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the fake gh is a shell script")
+def test_gh_issues_edits_and_closes_by_number(tmp_path: Path) -> None:
+    gh, log = fake_gh(tmp_path, [issue(9)])
     issues = qa.GhIssues(gh, "troupe-run/infrastructure")
-    assert issues.find_open() == 9
     issues.edit(9, "the body")
     issues.close(9, "clear")
     calls = [json.loads(line) for line in log.read_text().splitlines()]
-    assert calls[0]["args"][:7] == [
-        "issue", "list", "--state", "open", "--label", "dependencies", "--search",
-    ]  # fmt: skip
-    assert calls[0]["args"][-2:] == ["-R", "troupe-run/infrastructure"]
-    assert calls[1]["args"] == [
+    assert calls[0]["args"] == [
         "issue", "edit", "9", "--body-file", "-", "-R", "troupe-run/infrastructure",
     ]  # fmt: skip
-    assert calls[1]["stdin"] == "the body"
-    assert calls[2]["args"][:4] == ["issue", "close", "9", "--comment"]
+    assert calls[0]["stdin"] == "the body"
+    assert calls[1]["args"][:4] == ["issue", "close", "9", "--comment"]
+    assert calls[1]["args"][-2:] == ["-R", "troupe-run/infrastructure"]
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="the fake gh is a shell script")
 def test_gh_issues_creates_with_title_label_and_body(tmp_path: Path) -> None:
-    gh, log = fake_gh(tmp_path)
+    gh, log = fake_gh(tmp_path, [])
     url = qa.GhIssues(gh, "troupe-run/infrastructure").create("the body")
     assert url == "https://github.com/troupe-run/infrastructure/issues/40"
     call = json.loads(log.read_text().splitlines()[0])
@@ -342,7 +431,7 @@ def test_gh_issues_creates_with_title_label_and_body(tmp_path: Path) -> None:
 
 
 def test_a_failing_gh_is_an_error() -> None:
-    with pytest.raises(qg.GateError, match="gh issue list failed"):
+    with pytest.raises(qg.GateError, match="gh api repos/troupe-run/infrastructure/issues failed"):
         qa.GhIssues("false", "troupe-run/infrastructure").find_open()
 
 
