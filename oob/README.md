@@ -26,6 +26,15 @@ Checked against provider `integrations/github` 6.13.0 with `tofu providers schem
 | `tofu/labels/troupe.json` (derived) | the troupe roadmap board's `Capability` field: a single select whose options are exactly the declared `cap:*` names without the prefix, each with its label's description. Both ways: a label with no option, and an option with no label, are each reported, and so is an option whose description isn't its label's. The owner adds and removes options in the field's settings on GitHub. Their descriptions are set by `scripts/board_options.py` in the `tofu` workflow: the plan of `main` lists them for approval, and the `board` job sets them after the apply, sending every option back with its id (spec: labels) | the provider supports only classic Projects, and changing a field's options is owner-only in the guard | `gh api graphql` (`projectV2(number: 1)`, `field(name: "Capability")`, each option's `name` and `description`) |
 | `troupe-spec-purposes.json` | for each troupe spec, by its folder name, its Purpose without the `Capability:` line, verbatim. The descriptions of the labels it names were written from it. A Purpose that has changed, a spec with nothing recorded, and a record with no spec are each reported, naming the spec's labels. A change to the `Capability:` line alone isn't (spec: labels) | OpenTofu manages the descriptions but can't read troupe's specs to tell when one is out of date | the same `spec.md` reads as the row above |
 
+**The code security configuration's limits on our plan.** GitHub refuses a configuration that sets `code_security`
+or `secret_protection`, even to `not_set` ("only available on an unbundled Advanced Security plan"), and needs
+`advanced_security: enabled` whenever secret scanning is on, which is free for public repositories.
+`secret-scanning/scan-history` returns 404, so list the alerts instead. A repository that isn't attached returns 204
+with no body from `code-security-configuration`. Saving the configuration in GitHub's UI ("Advanced Security", which
+needs its Update button) also turned `secret_scanning_validity_checks` and `secret_scanning_extended_metadata` on, so
+the owner changes it with `gh api -X PATCH orgs/troupe-run/code-security/configurations/<id> -f <field>=<value>`, then
+runs `scripts/oob.py`.
+
 **A new capability's label** is added by the steps in
 [docs/standard-changes.md](../docs/standard-changes.md#a-capability-label), as a standard change. It gets a
 description of 100 characters or fewer that says what the capability covers
@@ -71,6 +80,14 @@ there goes unseen (repository-features design D9).
 | The Releases, Packages and Deployments panels on a repository's home page | set in the home page's "About" settings on GitHub's website only; no REST field, and no field of GraphQL's `Repository` or `UpdateRepositoryInput`, reads or writes them (checked 2026-10-28) |
 | Whether a discussion category is announcement-only | GraphQL reads a category's name, slug and whether it takes answers, but not its format |
 | Forking | not a choice: GitHub doesn't let a public repository turn forking off, so `allow_forking` stays `true` |
+
+## App tokens in workflows
+
+`actions/create-github-app-token` grants only the `permission-*` inputs a step lists, once it lists any. So a
+permission added to an App here also goes into every step that mints its token with a list, or the run gets a 403
+(#238). The action applies every `permission-*` input, declared or not: the runner's "Unexpected input" warning is
+cosmetic, and removing such an input takes the permission away (#428, #429). A token change in a main-only environment
+is proven only by a run on `main`; a local check with the owner's `gh` login proves nothing about it.
 
 ## Which repositories each App is installed on (confirmed by hand)
 
@@ -530,3 +547,14 @@ causes. **Rollback:** set Gandi's three back (`ns-25-c.gandi.net`, `ns-61-b.gand
 LiveDNS zone still holds the original records, without the mail lockdown, the CAA policy or the Pages verification
 record, so add those there first if the rollback is to keep them. No DS record is published, so there's no DNSSEC to
 undo (#72).
+
+**Pages.** Re-adding the site's custom domain reuses its existing certificate, so it can't force a new one. Org
+Settings → Pages holds the org's verified domains, not the site's custom domain (that's in website's Settings →
+Pages); removing a verified domain and adding it back changes its challenge value (#76).
+
+**Checking the token another way.** `user/tokens/verify` returns 401 for this account-owned token: use
+`accounts/<account id>/tokens/verify`, or the zone list above.
+
+**The registration stays at Gandi.** Moving it to Cloudflare Registrar was declined (owner, 2026-10-19): it adds a
+cost, and everything else is at Gandi. DNSSEC is parked in #72.
+

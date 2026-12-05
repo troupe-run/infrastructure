@@ -38,8 +38,7 @@ left out.
   - agents working in parallel: one worktree per change, and troupe's single full-check slot;
   - **"Mutation testing"**: "Mutation runs happen only in CI. Never run them on your own machine" is replaced by the
     owner's decision (2026-12-05): a local run is allowed with the unit tests only, one module at a time, holding the
-    full-check slot; a module that sends signals or manages processes runs in a container; never the full suite;
-  - "Known gaps": a re-run Dependabot pull request doesn't arm auto-merge (#457).
+    full-check slot; a module that sends signals or manages processes runs in a container; never the full suite.
 - **openspec/config.yaml**, "Working": name every guard target in a delivered-file change; keep requirements short and
   new rules in ADDED requirements; write only what stays true once a pending issue lands; check plan claims against
   the real provider.
@@ -49,7 +48,10 @@ left out.
 Out of scope:
 
 - `org-profile/CONTRIBUTING.md`'s sentence exempting members' signed commits from the sign-off, which the merge queue
-  contradicts (troupe #328). Changing it is a delivered org file with its own plan; raised separately.
+  contradicts (troupe #328). That's #483, a separate change.
+- A "Known gaps" line that a re-run Dependabot pull request isn't auto-merged: #457, open, will fix it, so by the
+  pending-issue rule this change adds to `openspec/config.yaml` it isn't written into a living doc.
+
 - The orchestrator and worker skills, and deleting the memories (the orchestrator does that after the merge).
 
 ## Capabilities

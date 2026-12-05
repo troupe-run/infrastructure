@@ -28,14 +28,14 @@ that closes the issue. Specs live in `openspec/specs/`.
 | `tofu/board.tf` | What the org's automated runs need to write to the troupe roadmap board, to put an issue they opened on it (website's weekly link check, and the schedule watch and `dependabot-issues` here) or to set its `Capability` options' descriptions after an approved apply: a `board` environment on website and on infrastructure, each limited to `main`, and the board App's client ID in each. The App and its key are set up by hand ([oob/README.md](oob/README.md#the-board-app-set-up-by-hand)) |
 | `tofu/docs.tf` | What troupe's release workflow and infrastructure's milestones notice need to start the website's build: a `docs` environment on troupe and on infrastructure, each limited to `main`, and the docs App's client ID in both. The App and its key are set up by hand ([oob/README.md](oob/README.md#the-docs-app-set-up-by-hand)) |
 | `tofu/dependabot_issues.tf`, `tofu/dependabot_dispatch.tf` | What the Dependabot issues workflow needs. `dependabot_issues.tf` holds the `dependabot-issues` environment on infrastructure, limited to `main`, and the `troupe-run-dependabot` App's client ID. `dependabot_dispatch.tf` holds a `dependabot-dispatch` environment on troupe and on website, each limited to `main`, and the `troupe-run-dispatch` App's client ID in both. Their dispatcher uses it to start the workflow when Dependabot acts there. The Apps and their keys are set up by hand ([oob/README.md](oob/README.md#the-dispatch-app-set-up-by-hand)) |
-| `tofu/milestones.json`, `tofu/milestones.tf` | The release milestones (0.1.0 to 0.20.0, and 1.0.0; each a planned troupe release described by what a user gets), the same in every managed repository so the roadmap board groups them by title. A finished release is closed by setting its state, never removed, and a milestone's key never changes, so a rename happens in place. A key and a title can differ: the title is the version, so anything that reads the file uses the title. GitHub refuses two milestones with one title, so titles that move between milestones take two applies: each first gets an `interim_title`, such as `0.2.0 (renumbering)`, applied instead of its title, and a later change removes it |
+| `tofu/milestones.json`, `tofu/milestones.tf` | The release milestones (0.1.0 to 0.20.0, and 1.0.0; each a planned troupe release described by what a user gets), the same in every managed repository so the roadmap board groups them by title. A finished release is closed by setting its state, never removed, and a milestone's key never changes, so a rename happens in place. A key and a title can differ: the title is the version, so anything that reads the file uses the title. GitHub refuses two milestones with one title, so titles that move between milestones take two applies: each first gets an `interim_title`, such as `0.2.0 (renumbering)`, applied instead of its title, and a later change removes it. Between that change's merge and its apply, the interim titles are on GitHub but no longer declared, so the drift job is red until the apply; say so before the owner approves |
 | `tofu/dns.json`, `tofu/dns.tf` | troupe.run's DNS records in Cloudflare: the site's, the org's and Pages' domain verification, the mail lockdown and the CAA policy, and the zone's Universal SSL setting, declared off so Cloudflare adds no CAA records of its own. No record is proxied, TTLs are automatic, and a record's key never changes, so an edit happens in place. The zone, the token and the nameservers at Gandi are set up by hand ([oob/README.md](oob/README.md#trouperuns-dns-set-up-by-hand)) |
 | `org-profile/` | The source of `troupe-run/.github`'s files, byte for byte |
 | `scripts/guard.py`, `scripts/guard_pytest.py`, `.githooks/`, `.claude/settings.json`, `.github/workflows/guard.yml` | The guard: this repo's own, and the source of every delivered copy |
 | `docs/development-workflow.md` | Every rule the guard enforces, and how an override works |
 | `oob/` | What OpenTofu can't manage, and `scripts/oob.py`'s declarations |
 | `.github/workflows/schedules.yml`, `scripts/watch_schedules.py`, `scripts/watched-schedules.json` | The schedule watch: daily, it checks each scheduled workflow listed in `watched-schedules.json` (today, website's weekly link check) is still on and has run on its schedule, and keeps one "Scheduled workflows stopped running" issue on the board while one isn't (spec: schedule-watch, #60). A new scheduled workflow is watched by adding it to the list |
-| `.github/workflows/milestones-notice.yml` | The milestones notice: on a push to `main` that changes `tofu/milestones.json`, it dispatches the website's deploy with the docs App's token, so troupe.run's `/status/` shows the new release list (spec: milestones, #124) |
+| `.github/workflows/milestones-notice.yml` | The milestones notice: on a push to `main` that changes `tofu/milestones.json`, it dispatches the website's deploy with the docs App's token, so troupe.run's `/status/` shows the new release list (spec: milestones, #124). `/status/` reads the file on `main`, not GitHub's milestones, so it shows the change once the dispatched deploy finishes, even while the apply still waits |
 | `.github/workflows/claude-review.yml` | Claude's review: on each member's pull request, opened or updated, drafts included, and on each reply to one of its open must-fixes, Claude posts its findings as comments. It's advisory, except that its last job, `claude review completed`, is a required check that the review of the head completed and its sessions read every changed source and test file (#242, #279: a large pull request's reading is split across sessions, with follow-ups for what one leaves; prose left unread is a warning, and data is left to its tests), and its run can read the code and comment, nothing else: its comments come from `troupe-run-review[bot]`, an App that can't write code. It reads the org's contributing guide from a checkout of `.github`, and its log names each tool call Claude was refused, but nothing else of the session. Delivered to troupe and website with the guard's files. The App and the Claude token are set up by hand ([oob/README.md](oob/README.md#the-review-app-and-the-claude-token-set-up-by-hand); spec: pr-review, #154) |
 | `.github/workflows/dependabot-issues.yml`, `scripts/dependabot_issues.py` (with `dependabot_github.py` and `dependabot_tracking.py`), `.github/workflows/dependabot-dispatch.yml` | Gives each Dependabot pull request in troupe, website and this repository its issue, and adds `Closes #<n>` to its description. Dependabot's own runs start it: here directly, and in troupe and website through `dependabot-dispatch.yml`, delivered with the guard's files. A daily backstop does the same work. Any run that finds a pull request an event should already have handled reports it in the "Dependabot events missed" issue. See "Dependabot pull requests" in [docs/development-workflow.md](docs/development-workflow.md#dependabot-pull-requests) |
 | `.github/workflows/mutation.yml`, `scripts/mutation_issues.py` | Weekly mutation testing (spec: mutation-testing, #325): every Sunday, each repository `scripts/mutation.json` lists (today troupe) is mutated at its `main`, and each module under 60% or below its baseline in its repository's `quality-gates.toml` gets one `test-quality` issue on the board, filed by the `troupe-run-test-quality` App. It never blocks a merge. See "Mutation testing" in [docs/development-workflow.md](docs/development-workflow.md#mutation-testing) |
@@ -65,6 +65,31 @@ The first run of the check turns the git hooks on (`core.hooksPath = .githooks`)
 commit runs the check first and needs a Conventional Commit message on a branch named after an OpenSpec change. A
 Claude Code session turns the hooks on too, and its hooks refuse the same shortcuts.
 
+## Writing tests and workflows here
+
+- **Tests run inside `git commit`**, under the guard's pre-commit hook, so they inherit `GIT_AUTHOR_NAME` and
+  `GIT_AUTHOR_EMAIL`, which beat `git -c user.email=...`. A test that makes commits as a given author uses
+  `git commit --author="Name <email>"`. Check by running it with both variables set (#167).
+- **CI runs the tests with `GITHUB_ACTIONS=true`.** A test of code that reads it, `CI` or another runner variable sets
+  or unsets it in each case (`monkeypatch.setenv` or `delenv`). Run such tests both ways before pushing.
+- **Real-shell tests** (`scripts/tests/test_guard_nested.py`) run only where the shell exists: pwsh isn't on the
+  owner's Mac, so its rows run only on CI. A row that needs a program only some runners have (zsh, `/usr/bin/time`,
+  `timeout`, cmd) is limited to those runners. macOS has no `timeout`, so `timeout 900 <cmd>` fails at once there.
+- **After rebasing a workflow change**, check every new step's `if:` and `steps.<id>` against the step ids that still
+  exist. A condition naming a removed step merges cleanly, reads as `''`, and skips the step silently (#177). Give a
+  new step a test that it shares its gating step's condition, as `scripts/tests/test_board_job.py` does.
+- **Never gate a workflow on `author_association`.** troupe-run's members are private, so the owner comments as
+  `CONTRIBUTOR`, like any outsider who once had a pull request merged. Ask
+  `repos/<repo>/collaborators/<login>/permission`, as `claude-review.yml`'s gate does (#208).
+- **To see what a guard change does in troupe before it's delivered,** clone troupe fresh into a scratch directory
+  (never a shared checkout) and run the branch's guard over it:
+  `GITHUB_REPOSITORY=troupe-run/troupe CLAUDE_PROJECT_DIR=$PWD uv run --no-project --python 3.14 <worktree>/scripts/guard.py ci --base <sha> --head HEAD --branch main`
+  (add `--title` for a pull request). The clone has no hooks turned on, so commit there normally; don't set
+  `core.hooksPath`. Delete it after, and never push from it. For a target's own checks, use the delivery preview's
+  replay (docs/development-workflow.md, "The delivery preview").
+
+
+
 ## Running a plan
 
 ```
@@ -85,11 +110,29 @@ key is ephemeral input, so a saved plan doesn't hold it either: applying a saved
 
 A local plan is read-only and always safe to run. Changes reach the org through CI (below).
 
+Before a local plan, `git fetch` and check `git log HEAD..origin/main`. CI commits the state after each apply in a
+commit of its own, so a branch cut before it plans against the previous state and shows changes that are already
+applied. If only state commits are ahead, `git merge --ff-only origin/main`.
+
+`op run` asks for Touch ID in each new shell and gives up after about a minute. If the owner is away, say so and try
+again when they're back, rather than looping. After two timeouts, or when the owner is on remote control (the approval
+doesn't reach a remote session), ask them to run the command in their own terminal.
+
 CI also plans `main` every day at 06:00 UTC, so drift (a change made on GitHub rather than declared here) shows within
 a day. A plan with changes waits for your approval like any plan of `main`; one with none asks nothing. Beside each
 plan of `main`, the `drift (out of band)` job runs `scripts/oob.py --ci`, and fails on any difference in what OpenTofu
 can't manage ([oob/README.md](oob/README.md)). GitHub pauses a public repository's scheduled workflows after 60 days
 without activity in it. `gh workflow enable tofu.yml` turns the daily plan and that check back on.
+
+GitHub starts scheduled runs late here, often by hours (the 06:00 plan has started around 12:00 to 15:00). Before
+saying no scheduled run fell in a window, list the runs
+(`gh run list -R troupe-run/infrastructure --workflow tofu.yml --branch main --json createdAt,databaseId`). To correct
+an issue comment, post a new one: editing a comment through `gh api` is refused.
+
+Two reds after a merge aren't drift. A changed `cap:*` description makes the drift job report the board's
+`Capability` option until the apply's `board descriptions (main)` job sets it; a pull request's plan never shows board
+options (only `plan (main)` reads them). And in the run that sets them, the drift job doesn't wait for that job, so it
+can fail before the descriptions are set: compare the two jobs' times (`gh run view <id> --json jobs`).
 
 A daily or manual plan of `main` waits for CI on `main` first (`scripts/main_ci.py`): on the newest commit CI runs on,
 so the App's state commits are looked past. While CI is running it waits, up to 25 minutes. If CI failed, or didn't
@@ -100,6 +143,8 @@ runs, whatever CI's result. To recover:
 - **A flaky failure:** re-run the failed CI jobs (`gh run rerun <id> --failed`). When they pass, the merge's own run
   starts.
 - **Something urgent:** a break-glass apply from your machine (below).
+- **Several merges close together:** re-run CI only on `main`'s head, which holds the earlier merges. CI on `main` has
+  one cancel-in-progress group, so re-running an older commit cancels the head's run, and the other way round.
 
 A merge that lands during that wait makes CI cancel its run on the older commit. Then the run is superseded, not red:
 `main` on GitHub has moved past the commit it checked, so it plans nothing, asks for nothing and doesn't fail. Its
@@ -146,6 +191,32 @@ is two approvals:
 
 Rejecting the approval applies nothing. To plan `main` again later, for example after drift or a rejection, run
 `gh workflow run tofu.yml --ref main`.
+
+**Ask for one plan approval.** Every push to a ready pull request that changes anything OpenTofu reads starts a new
+`plan (pull request)` that waits for approval, even a push that only changes `openspec/`, because `does it need a
+plan?` looks at the whole pull request. So do everything that pushes before marking it ready: the review's fixes, the
+archive, and a rebase onto `main` once any apply in progress has committed its state. The queue tests the merge on top
+of `main`, and `plan (main)` plans `main`'s current state either way; the rebase keeps the posted plan honest as
+evidence.
+
+**Watching the run.** On `main`, `tofu` starts after CI passes, so the CI run itself has no plan or apply jobs. Find
+the run with `gh run list -R troupe-run/infrastructure -L 6 --json databaseId,name,event,headSha` and follow the one
+named `tofu` for the merge's SHA. Tell the owner the run's link when it waits for them. Its `drift (out of band)` log
+is the evidence that a declaration change cleared drift. A pull request's plan is one comment, edited in place on each
+push: check the SHA in its heading, not its time.
+
+**Reading the plan while `apply (main)` waits.** The run is still in progress, so `gh run view --log` refuses, and
+`gh run download -n plan.txt` fails because the artifact isn't zipped. This works (the body is plain text despite
+`/zip`; don't unzip it):
+
+```sh
+aid=$(gh api repos/troupe-run/infrastructure/actions/runs/<run>/artifacts --jq '.artifacts[]|select(.name=="plan.txt")|.id')
+gh api repos/troupe-run/infrastructure/actions/artifacts/$aid/zip > <scratch>/plan.txt
+```
+
+The `plan-pr` approval on every pull request is deliberate: an approved run holds the App's key and the state
+passphrase, and a plan can run code. A read-only App for pull request plans was tried: it reads merge settings as
+missing and shows false changes on every repository (owner, 2026-10-12: leave it as it is).
 
 | Environment | Who may use it | Approval | Used by |
 |---|---|---|---|
@@ -258,6 +329,14 @@ Every other managed repository has a ruleset named "protect main" on its default
   matrix job reports under its unexpanded name, which no required check could match. A test checks this repository's list against its workflows; when you rename a job or
   change a matrix in troupe or the website, change the list here too, or their pull requests wait for a check that
   never reports.
+
+  When a check becomes required, every pull request already open has never run it, so it can't merge. After the
+  apply, give each one a fresh `pull_request` run: a push, or close and reopen; for Dependabot, comment
+  `@dependabot rebase` (never close it); release-please's is rebuilt by the next push to troupe's `main`.
+  `gh run rerun` doesn't help, since it reuses the workflow the run started with.
+- **A ruleset pattern that matches nothing fails open.** `refs/heads/dependabot/**` matched no branch;
+  `refs/heads/dependabot/**/*` does (#174). After adding or changing a pattern, check that
+  `gh api repos/troupe-run/<repo>/rules/branches/<a real branch name>` lists its rules.
 - **Where a repository's merge queue is on, a pull request lands through it** (`merge_queue` in
   `tofu/repositories.tf`; on in infrastructure, website and troupe, each turned on once its CI ran on the queue). Merging adds
   it to the queue, which tests it on top of `main` and the pull requests ahead of it, then lands exactly the commit it
@@ -285,7 +364,26 @@ ruleset on GitHub, and the next plan restores it.
 After a CI apply, the App commits the encrypted state straight to this repository's `main`. Its ruleset lets the App
 through for that, and only the App.
 
+## Provider and GitHub behaviour
+
+What OpenTofu and GitHub do here that their docs don't make obvious. Each cost a probe or a wrong plan.
+
+- **Updating `github_repository` PATCHes the whole repository**, even for a provider-only attribute: it turned
+  `homepage: null` into `""`. Prove a "no-op" repository update on a throwaway repository first.
+- **`github_repository_file` reads a file's last commit message only on import.** After that, state holds the
+  configured message and GitHub's history is never compared, so a delivery's message carries its content hash. A
+  change to the message alone makes an empty commit.
+- **Resources in one apply race.** A file delivered to a protected `main` must `depends_on` the repository's module,
+  or it can land before the App's bypass and get a 409.
+- **A required check follows the latest run of its name on the head.** A re-run started by editing the title is
+  enough to block or unblock; no new commit is needed.
+- **A ruleset with `deletion` and only an App as bypass also refuses GitHub's delete-on-merge**, so the branch stays.
+- **`tofu init` and `tofu providers schema` in `tofu/` need the passphrase**, since they read the encrypted state.
+  Look up a schema in a scratch directory instead.
+- **When reading a plan by grep, grep every `~`, `+` and `-` line**, not one attribute.
+
 ## The state passphrase
+
 
 The passphrase is in 1Password, as the item named in `tofu/secrets.env`. If it is lost, the state can be rebuilt:
 - delete `tofu/terraform.tfstate`;
