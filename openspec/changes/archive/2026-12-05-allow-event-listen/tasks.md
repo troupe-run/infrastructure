@@ -29,9 +29,11 @@
   without a refusal, and record its exit status. On #478 with `--timeout 20s`, the hook let it run. It printed
   "Listening for events." and "Timed out waiting for events.", and exited with status 8, as `gh help event listen`
   says. Before the change, the same hook refused `gh event listen` (`gh-allow-list`)
-- [ ] 3.3 Verify that the plan shows only `scripts/guard.py` updated in place in troupe and website. A local
+- [x] 3.3 Verify that the plan shows only `scripts/guard.py` updated in place in troupe and website. A local
   `uv run scripts/tofu.py plan` couldn't get 1Password's approval from this session ("authorization timeout"), so
-  the evidence is the plan-pr job's plan on the pull request, read once the owner approves that run
+  the evidence is the plan-pr job's plan on the pull request, read once the owner approves that run. For 076f7cc
+  (tofu run 47490327265): "0 to add, 2 to change, 0 to destroy", `github_repository_file.guard` for
+  `troupe:scripts/guard.py` and `website:scripts/guard.py`, each updated in place, and no modes to set
 
 ## Workflow follow-up
 

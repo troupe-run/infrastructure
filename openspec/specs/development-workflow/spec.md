@@ -688,6 +688,15 @@ one place.
 - **THEN** the command is refused as before, because `gh` runs the extension or alias, and passes it `--help`,
   rather than printing help
 
+#### Scenario: Waiting for a pull request's events
+- **WHEN** an agent runs `gh event listen --resource https://github.com/troupe-run/troupe/pull/<n> --event
+  com.github.pull_request.state.changed.v1`, with or without `--timeout 30m`
+- **THEN** the command is allowed, as a read, without a prompt
+
+#### Scenario: Managing event subscriptions
+- **WHEN** an agent runs `gh event subscription create`, `delete`, `list` or `view`
+- **THEN** the command is refused, and the message says it isn't on the allow-list
+
 ### Requirement: Each everyday gh write has one way to do it
 An everyday write SHALL be allowed only through its one way, never also as a GraphQL mutation or another endpoint. Its
 one way is its `gh` command, or, for a write `gh` has no command for, the one `gh api` call the allow-list allows. A
