@@ -2,11 +2,12 @@
 
 ## 1. Close 0.5.0 and redescribe 0.6.0
 
-- [ ] 1.1 In `tofu/milestones.json`, change the `state` of the entry titled 0.5.0 (key `0.4.0`) from `open` to
+- [x] 1.1 In `tofu/milestones.json`, change the `state` of the entry titled 0.5.0 (key `0.4.0`) from `open` to
   `closed`, and set the `description` of the entry titled 0.6.0 (key `0.5.0`) to "Cues: a run can pause and carry on.
   Tools a flow runs as steps and an agent can call (starting with wait), and questions with a structured brief, asked
   by an agent or a flow". Rename `test_today_s_release_in_progress_is_0_5_0` to `..._is_0_6_0`, asserting `0.6.0`.
   Verify `git diff` changes only those, and `uv run scripts/check.py` passes.
+  Done: see the commit's check.
 - [ ] 1.2 Open a draft pull request with `Closes #474`, using `--body-file`, and act on Claude's review. Verify that the
   review of the last push completed with no must-fix or decision open. No local plan: CI's plan is the evidence
   (#261), checked on the final head under "Workflow follow-up".
