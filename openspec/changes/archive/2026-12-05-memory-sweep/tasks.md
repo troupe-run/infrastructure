@@ -51,8 +51,9 @@ re-checked against `origin/main` before it's written, and dropped if no longer t
 
 - [x] 5.1 Run `uv run scripts/check.py` and `openspec validate memory-sweep --strict`; verify both pass, and that
   `git diff origin/main --stat` lists only the five files above and this change
-- [ ] 5.2 Open a draft pull request with `Closes #480`, using `--body-file`, and act on Claude's review until the review
+- [x] 5.2 Open a draft pull request with `Closes #480`, using `--body-file`, and act on Claude's review until the review
   of the last push leaves no must-fix or decision open
+  Done: #484. The first review's one nit (stray blank lines) was fixed in bf49121; the review of bf49121 found nothing
 
 ## Workflow follow-up
 
