@@ -157,6 +157,12 @@ roadmap board.
 - **WHEN** the weekly audit finds no advisories and the report issue is open
 - **THEN** it closes the issue with a comment saying the audit found none
 
+#### Scenario: A second run straight after the first
+- **WHEN** a run opens the report issue, and another run finds advisories before GitHub's search index lists that
+  issue
+- **THEN** the second run finds the issue the first opened, updates it, and opens no other, because the lookup reads
+  the repository's open issues directly rather than through a search index
+
 ### Requirement: Delivered files are measured only at their source
 The coverage, complexity and size gates SHALL leave out every file the repository's delivered list
 (`.github/guard-delivery.json`) names, so a receiving repository declares no pattern of its own for them. Coverage
