@@ -219,11 +219,31 @@ def test_a_commit_not_committed_by_github_is_refused() -> None:
     refused(recorded, "Dependabot's commits", r"committer is dependabot\[bot\], not GitHub")
 
 
-def test_a_commit_without_sign_off_is_refused() -> None:
-    recorded = Recorded("troupe-579")
-    message = recorded.commits[0]["commit"]["message"]
-    recorded.commits[0]["commit"]["message"] = message.replace("Signed-off-by:", "Signed:")
-    refused(recorded, "Dependabot's commits", "has no Signed-off-by")
+def without_sign_off(recorded: Recorded) -> Recorded:
+    for item in recorded.commits:
+        message = item["commit"]["message"]
+        assert "Signed-off-by:" in message
+        item["commit"]["message"] = message.replace("Signed-off-by:", "Signed:")
+    return recorded
+
+
+@pytest.mark.parametrize("name", ["troupe-579", "infrastructure-440"])
+def test_a_commit_without_sign_off_is_refused_where_dco_is_required(name: str) -> None:
+    """troupe's and infrastructure's main rules, as recorded, require DCO."""
+    refused(without_sign_off(Recorded(name)), "Dependabot's commits", "has no Signed-off-by")
+
+
+def test_a_website_commit_without_sign_off_passes_dependabots_commits() -> None:
+    """website's main rules don't require DCO (owner, 2026-12-05, #481)."""
+    check = without_sign_off(Recorded("website-168").green()).check("Dependabot's commits")
+    assert check.ok, check.saw
+    assert check.saw == (
+        "1 commit(s), each Dependabot's and signed by GitHub; website requires no sign-off"
+    )
+
+
+def test_a_website_dependabot_update_without_sign_off_qualifies_once_green() -> None:
+    qualifies(without_sign_off(Recorded("website-168").green()))
 
 
 def test_a_commit_whose_author_cant_be_read_is_refused() -> None:

@@ -252,6 +252,8 @@ REVIEW_WORKFLOW = "claude-review.yml"
 REVIEW_ARTIFACT = "review-result"
 DELIVERY_LIST = ".github/guard-delivery.json"
 MARKER = re.compile(r"<!-- auto-merge:(?P<kind>queued|dry-run) (?P<head>[0-9a-f]{40}) -->")
+DCO_CHECK = "DCO"
+"""The required check that makes a repository ask every commit for a sign-off (design D1)."""
 SIGNED_OFF = re.compile(r"^Signed-off-by: \S.* <[^>]+>\s*$", re.MULTILINE)
 BOT_EMAIL = re.compile(r"\[bot\]@users\.noreply\.github\.com\Z")
 COMPONENT = re.compile(
@@ -407,6 +409,34 @@ class PullRequest:
             for item in get_all(self.gh, f"repos/{self.full}/pulls/{self.number}/commits")
         ]
 
+    @cached_property
+    def required(self) -> list[tuple[str, int | None]]:
+        """The checks main's rules on GitHub require: each one's context, and the App it must come
+        from, if they name one. Read once, for the required checks and the sign-off."""
+        rules = _list(self.gh.get(f"repos/{self.full}/rules/branches/main"), "the branch's rules")
+        required: list[tuple[str, int | None]] = []
+        for rule in rules:
+            rule = _dict(rule, "rule")
+            if rule.get("type") != "required_status_checks":
+                continue
+            parameters = _dict(rule.get("parameters"), "required_status_checks.parameters")
+            for item in _list(parameters.get("required_status_checks"), "required_status_checks"):
+                item = _dict(item, "required check")
+                integration = item.get("integration_id")
+                required.append(
+                    (
+                        _text(item.get("context"), "context"),
+                        integration if isinstance(integration, int) else None,
+                    )
+                )
+        return required
+
+    @property
+    def sign_off(self) -> bool:
+        """Whether its commits need a Signed-off-by trailer: where main's rules require DCO, and
+        only there (spec: "Every commit is signed off where DCO is required"; #481)."""
+        return any(context == DCO_CHECK for context, _ in self.required)
+
     # Git data, for the Dependabot path (dependabot-auto-merge design D6) -----------------------
 
     @cached_property
@@ -475,22 +505,7 @@ def not_queued_before(pr: PullRequest) -> Check:
 
 
 def required_checks(pr: PullRequest) -> Check:
-    rules = _list(pr.gh.get(f"repos/{pr.full}/rules/branches/main"), "the branch's rules")
-    required: list[tuple[str, int | None]] = []
-    for rule in rules:
-        rule = _dict(rule, "rule")
-        if rule.get("type") != "required_status_checks":
-            continue
-        parameters = _dict(rule.get("parameters"), "required_status_checks.parameters")
-        for item in _list(parameters.get("required_status_checks"), "required_status_checks"):
-            item = _dict(item, "required check")
-            integration = item.get("integration_id")
-            required.append(
-                (
-                    _text(item.get("context"), "context"),
-                    integration if isinstance(integration, int) else None,
-                )
-            )
+    required = pr.required
     if not required:
         return Check(
             "required checks",
@@ -573,10 +588,11 @@ def _is_bot(user: object, email: object) -> bool | None:
 
 def commits(pr: PullRequest) -> Check:
     problems = []
+    sign_off = pr.sign_off
     for item in pr.commits:
         sha = str(item.get("sha", "?"))[:7]
         commit = _dict(item.get("commit"), "commit.commit")
-        if not SIGNED_OFF.search(str(commit.get("message") or "")):
+        if sign_off and not SIGNED_OFF.search(str(commit.get("message") or "")):
             problems.append(f"{sha} has no Signed-off-by")
         for role in ("author", "committer"):
             git_identity = commit.get(role)
@@ -592,7 +608,8 @@ def commits(pr: PullRequest) -> Check:
         problems.append("it has no commits")
     if problems:
         return Check("commits", False, "; ".join(problems))
-    return Check("commits", True, f"{len(pr.commits)} commit(s), each a person's and signed off")
+    ending = " and signed off" if sign_off else f"; {pr.repository} requires no sign-off"
+    return Check("commits", True, f"{len(pr.commits)} commit(s), each a person's{ending}")
 
 
 def pushed_by_author(pr: PullRequest) -> Check:
@@ -635,23 +652,26 @@ def pushed_by_author(pr: PullRequest) -> Check:
 
 
 def dependabot_commits(pr: PullRequest) -> Check:
-    """Each commit authored by Dependabot's account, committed and signed by GitHub, signed off."""
+    """Each commit authored by Dependabot's account, committed and signed by GitHub, and signed off
+    where the repository requires DCO."""
     problems = []
+    sign_off = pr.sign_off
     for item in pr.commits:
         commit = item.get("commit")
         message = commit.get("message") if isinstance(commit, dict) else None
-        if not SIGNED_OFF.search(str(message or "")):
+        if sign_off and not SIGNED_OFF.search(str(message or "")):
             problems.append(f"{str(item.get('sha', '?'))[:7]} has no Signed-off-by")
         problems.extend(dependabot.commit_problems(item))
     if not pr.commits:
         problems.append("it has no commits")
     if problems:
         return Check("Dependabot's commits", False, "; ".join(problems))
-    return Check(
-        "Dependabot's commits",
-        True,
-        f"{len(pr.commits)} commit(s), each Dependabot's, signed by GitHub and signed off",
+    each = (
+        "each Dependabot's, signed by GitHub and signed off"
+        if sign_off
+        else f"each Dependabot's and signed by GitHub; {pr.repository} requires no sign-off"
     )
+    return Check("Dependabot's commits", True, f"{len(pr.commits)} commit(s), {each}")
 
 
 def started_by_dependabot(pr: PullRequest) -> Check:

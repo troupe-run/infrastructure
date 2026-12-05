@@ -1,0 +1,892 @@
+{
+ "GET repos/troupe-run/website/actions/runs/47116511543/artifacts": {
+  "artifacts": [
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/website/actions/artifacts/15726081790/zip",
+    "created_at": "2026-12-03T13:33:33Z",
+    "digest": "sha256:897f0ce81662509a017a053737b15d1eb93e67ea665b169c2abef76a23c8df7f",
+    "expired": false,
+    "expires_at": "2027-01-02T13:33:32Z",
+    "id": 15726081790,
+    "name": "review-result",
+    "node_id": "MDg6QXJ0aWZhY3QxNTcyNjA4MTc5MA==",
+    "size_in_bytes": 230,
+    "updated_at": "2026-12-03T13:33:33Z",
+    "url": "https://api.github.com/repos/troupe-run/website/actions/artifacts/15726081790",
+    "workflow_run": {
+     "head_branch": "starlight-0-43",
+     "head_repository_id": 1408722166,
+     "head_sha": "d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63",
+     "id": 47116511543,
+     "repository_id": 1408722166
+    }
+   }
+  ],
+  "total_count": 1
+ },
+ "GET repos/troupe-run/website/actions/runs?head_sha=d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63&event=pull_request&per_page=100&page=1": {
+  "total_count": 3,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "event": "pull_request",
+    "head_sha": "d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63",
+    "id": 47116511567,
+    "name": "CI",
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   },
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "event": "pull_request",
+    "head_sha": "d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63",
+    "id": 47116511729,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   },
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "event": "pull_request",
+    "head_sha": "d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63",
+    "id": 47116511543,
+    "name": "claude review",
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/website/actions/workflows/claude-review.yml/runs?head_sha=d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63&event=pull_request&per_page=100&page=1": {
+  "total_count": 1,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "conclusion": "success",
+    "created_at": "2026-12-03T13:30:58Z",
+    "event": "pull_request",
+    "head_sha": "d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63",
+    "id": 47116511543,
+    "name": "claude review",
+    "run_attempt": 1,
+    "status": "completed",
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/website/commits/d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144290300137",
+    "id": 144290300137,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144290093883",
+    "id": 144290093883,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144290093744",
+    "id": 144290093744,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144290093151",
+    "id": 144290093151,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144290091913",
+    "id": 144290091913,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144289994170",
+    "id": 144289994170,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144289357554",
+    "id": 144289357554,
+    "name": "claude review (part 1 of 1)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144289031288",
+    "id": 144289031288,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116511567/job/144288875482",
+    "id": 144288875482,
+    "name": "test",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116511729/job/144288818893",
+    "id": 144288818893,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144288818710",
+    "id": 144288818710,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116511567/job/144288817939",
+    "id": 144288817939,
+    "name": "does it need testing?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/website/actions/runs/47116493385/job/144288756000",
+    "id": 144288756000,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 13
+ },
+ "GET repos/troupe-run/website/commits/d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63/status": {
+  "commit_url": "https://api.github.com/repos/troupe-run/website/commits/d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63",
+  "repository": {
+   "archive_url": "https://api.github.com/repos/troupe-run/website/{archive_format}{/ref}",
+   "assignees_url": "https://api.github.com/repos/troupe-run/website/assignees{/user}",
+   "blobs_url": "https://api.github.com/repos/troupe-run/website/git/blobs{/sha}",
+   "branches_url": "https://api.github.com/repos/troupe-run/website/branches{/branch}",
+   "collaborators_url": "https://api.github.com/repos/troupe-run/website/collaborators{/collaborator}",
+   "comments_url": "https://api.github.com/repos/troupe-run/website/comments{/number}",
+   "commits_url": "https://api.github.com/repos/troupe-run/website/commits{/sha}",
+   "compare_url": "https://api.github.com/repos/troupe-run/website/compare/{base}...{head}",
+   "contents_url": "https://api.github.com/repos/troupe-run/website/contents/{+path}",
+   "contributors_url": "https://api.github.com/repos/troupe-run/website/contributors",
+   "deployments_url": "https://api.github.com/repos/troupe-run/website/deployments",
+   "description": "The troupe.run website and landing page",
+   "downloads_url": "https://api.github.com/repos/troupe-run/website/downloads",
+   "events_url": "https://api.github.com/repos/troupe-run/website/events",
+   "fork": false,
+   "forks_url": "https://api.github.com/repos/troupe-run/website/forks",
+   "full_name": "troupe-run/website",
+   "git_commits_url": "https://api.github.com/repos/troupe-run/website/git/commits{/sha}",
+   "git_refs_url": "https://api.github.com/repos/troupe-run/website/git/refs{/sha}",
+   "git_tags_url": "https://api.github.com/repos/troupe-run/website/git/tags{/sha}",
+   "hooks_url": "https://api.github.com/repos/troupe-run/website/hooks",
+   "html_url": "https://github.com/troupe-run/website",
+   "id": 1408722166,
+   "issue_comment_url": "https://api.github.com/repos/troupe-run/website/issues/comments{/number}",
+   "issue_events_url": "https://api.github.com/repos/troupe-run/website/issues/events{/number}",
+   "issues_url": "https://api.github.com/repos/troupe-run/website/issues{/number}",
+   "keys_url": "https://api.github.com/repos/troupe-run/website/keys{/key_id}",
+   "labels_url": "https://api.github.com/repos/troupe-run/website/labels{/name}",
+   "languages_url": "https://api.github.com/repos/troupe-run/website/languages",
+   "merges_url": "https://api.github.com/repos/troupe-run/website/merges",
+   "milestones_url": "https://api.github.com/repos/troupe-run/website/milestones{/number}",
+   "name": "website",
+   "node_id": "R_kgDOU_dk9g",
+   "notifications_url": "https://api.github.com/repos/troupe-run/website/notifications{?since,all,participating}",
+   "owner": {
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "site_admin": false,
+    "type": "Organization",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "pulls_url": "https://api.github.com/repos/troupe-run/website/pulls{/number}",
+   "releases_url": "https://api.github.com/repos/troupe-run/website/releases{/id}",
+   "stargazers_url": "https://api.github.com/repos/troupe-run/website/stargazers",
+   "statuses_url": "https://api.github.com/repos/troupe-run/website/statuses/{sha}",
+   "subscribers_url": "https://api.github.com/repos/troupe-run/website/subscribers",
+   "subscription_url": "https://api.github.com/repos/troupe-run/website/subscription",
+   "tags_url": "https://api.github.com/repos/troupe-run/website/tags",
+   "teams_url": "https://api.github.com/repos/troupe-run/website/teams",
+   "trees_url": "https://api.github.com/repos/troupe-run/website/git/trees{/sha}",
+   "url": "https://api.github.com/repos/troupe-run/website"
+  },
+  "sha": "d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/website/commits/d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63/status"
+ },
+ "GET repos/troupe-run/website/contents/.github/guard-delivery.json?ref=main": {
+  "_links": {
+   "git": "https://api.github.com/repos/troupe-run/website/git/blobs/22304619138d87e4051fca757a18c8ebd3962391",
+   "html": "https://github.com/troupe-run/website/blob/main/.github/guard-delivery.json",
+   "self": "https://api.github.com/repos/troupe-run/website/contents/.github/guard-delivery.json?ref=main"
+  },
+  "content": "eyJmaWxlcyI6WyIuY2xhdWRlL3NldHRpbmdzLmpzb24iLCIuZ2l0aG9va3Mv\nY29tbWl0LW1zZyIsIi5naXRob29rcy9wcmUtY29tbWl0IiwiLmdpdGhvb2tz\nL3ByZS1wdXNoIiwiLmdpdGh1Yi9kZXBlbmRhYm90LnltbCIsIi5naXRodWIv\nZ3VhcmQtZGVsaXZlcnkuanNvbiIsIi5naXRodWIvd29ya2Zsb3dzL2NsYXVk\nZS1yZXZpZXcueW1sIiwiLmdpdGh1Yi93b3JrZmxvd3MvZGVwZW5kYWJvdC1k\naXNwYXRjaC55bWwiLCIuZ2l0aHViL3dvcmtmbG93cy9ndWFyZC55bWwiLCIu\nZ2l0aHViL3dvcmtmbG93cy9yZXJ1bi1jYXBhY2l0eS55bWwiLCJzY3JpcHRz\nL2d1YXJkLnB5Iiwic2NyaXB0cy9ndWFyZF9weXRlc3QucHkiLCJzY3JpcHRz\nL3F1YWxpdHlfYXVkaXQucHkiLCJzY3JpcHRzL3F1YWxpdHlfZ2F0ZXMucHki\nLCJzY3JpcHRzL3J1bm5lcl9jYXBhY2l0eS5weSJdLCJzb3VyY2UiOiJ0cm91\ncGUtcnVuL2luZnJhc3RydWN0dXJlIn0K\n",
+  "download_url": "https://raw.githubusercontent.com/troupe-run/website/main/.github/guard-delivery.json",
+  "encoding": "base64",
+  "git_url": "https://api.github.com/repos/troupe-run/website/git/blobs/22304619138d87e4051fca757a18c8ebd3962391",
+  "html_url": "https://github.com/troupe-run/website/blob/main/.github/guard-delivery.json",
+  "name": "guard-delivery.json",
+  "path": ".github/guard-delivery.json",
+  "sha": "22304619138d87e4051fca757a18c8ebd3962391",
+  "size": 474,
+  "type": "file",
+  "url": "https://api.github.com/repos/troupe-run/website/contents/.github/guard-delivery.json?ref=main"
+ },
+ "GET repos/troupe-run/website/contents/openspec/changes/starlight-0-43?ref=d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/website/issues/172": {
+  "active_lock_reason": null,
+  "assignee": null,
+  "assignees": [],
+  "author_association": "NONE",
+  "body": "Dependabot's pull request #168 updates a dependency (npm_and_yarn, `/`). Its description has the release notes.\n\nUpdate type: **minor**.\n\nOpened by `dependabot-issues` in troupe-run/infrastructure (#172). It's relinked when Dependabot supersedes the update, and closed when the pull request merges or is closed. Add notes as comments: the last line of this description, hidden on the page, says which pull request it tracks, and an issue without it is left alone.\n\n<!-- dependabot-issue: {\"dependency\": \"@astrojs/starlight\", \"directory\": \"/\", \"ecosystem\": \"npm_and_yarn\", \"pull\": 168} -->",
+  "closed_at": "2026-12-03T13:39:35Z",
+  "closed_by": {
+   "id": 160232611,
+   "login": "martin-at-hpsgd",
+   "node_id": "U_kgDOCYz0ow",
+   "site_admin": false,
+   "type": "User",
+   "user_view_type": "public"
+  },
+  "comments": 2,
+  "comments_url": "https://api.github.com/repos/troupe-run/website/issues/172/comments",
+  "created_at": "2026-11-30T00:46:38Z",
+  "events_url": "https://api.github.com/repos/troupe-run/website/issues/172/events",
+  "html_url": "https://github.com/troupe-run/website/issues/172",
+  "id": 6686438711,
+  "issue_dependencies_summary": {
+   "blocked_by": 0,
+   "blocking": 0,
+   "total_blocked_by": 0,
+   "total_blocking": 0
+  },
+  "issue_field_values": [],
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "0366d6",
+    "default": false,
+    "description": "Pull requests that update a dependency file",
+    "id": 12823428725,
+    "name": "dependencies",
+    "node_id": "LA_kwDOU_dk9s8AAAAC_FX-dQ",
+    "url": "https://api.github.com/repos/troupe-run/website/labels/dependencies"
+   }
+  ],
+  "labels_url": "https://api.github.com/repos/troupe-run/website/issues/172/labels{/name}",
+  "locked": false,
+  "milestone": null,
+  "node_id": "I_kwDOU_dk9s8AAAABjor1Nw",
+  "number": 172,
+  "performed_via_github_app": null,
+  "pinned_comment": null,
+  "reactions": {
+   "+1": 0,
+   "-1": 0,
+   "confused": 0,
+   "eyes": 0,
+   "heart": 0,
+   "hooray": 0,
+   "laugh": 0,
+   "rocket": 0,
+   "total_count": 0,
+   "url": "https://api.github.com/repos/troupe-run/website/issues/172/reactions"
+  },
+  "repository_url": "https://api.github.com/repos/troupe-run/website",
+  "state": "closed",
+  "state_reason": "completed",
+  "status": {
+   "category": "completed",
+   "id": 5,
+   "name": "Done"
+  },
+  "sub_issues_summary": {
+   "completed": 0,
+   "percent_completed": 0,
+   "total": 0
+  },
+  "timeline_url": "https://api.github.com/repos/troupe-run/website/issues/172/timeline",
+  "title": "Update @astrojs/starlight from 0.42.11 to 0.43.1",
+  "type": {
+   "color": "yellow",
+   "created_at": "2026-09-27T08:12:13Z",
+   "description": "A specific piece of work",
+   "id": 883401968,
+   "is_enabled": true,
+   "name": "Task",
+   "node_id": "IT_kwDOE-8w_M40p6Tw",
+   "updated_at": "2026-09-27T08:12:13Z"
+  },
+  "updated_at": "2026-12-04T12:51:25Z",
+  "url": "https://api.github.com/repos/troupe-run/website/issues/172",
+  "user": {
+   "id": 348590310,
+   "login": "troupe-run-dependabot[bot]",
+   "node_id": "BOT_kgDOFMcQ5g",
+   "site_admin": false,
+   "type": "Bot",
+   "user_view_type": "public"
+  }
+ },
+ "GET repos/troupe-run/website/issues/172/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/website/issues/190/comments?per_page=100&page=1": [
+  {
+   "author_association": "NONE",
+   "body": "## Claude's review of cacadf5b8f4f\n\nThis review ran 2 sessions, each reading its own part of the pull request; their findings are the inline conversations, and their summaries are below.\n\n### Part 1 of 1\n\n**Findings:** no must-fix and no decision. One nit, posted on `astro.config.mjs`: both commits carry a `Signed-off-by:` line, but CLAUDE.md says this repo takes no sign-off. Both are valid Conventional Commits.\n\n**Code:**\n- **`scopedStyleStrategy: 'where'`:** it is set in `astro.config.mjs` as `design.md` D1 describes.\n- **`ThemeProvider.astro`:** the dead `StarlightThemeProvider` stub is removed. No other reference to it exists in `src` or `tests`.\n- **`tests/e2e/scoped-styles.spec.ts`:** it reads inline and linked CSS from `/` and a docs page. It asserts there are no `[data-astro-cid-\u2026]` selectors and at least one `:where(.astro-\u2026)`. Its checks match its name.\n- **`package.json`:** Starlight goes to 0.43.1, as the PR says.\n\n**OpenSpec `starlight-0-43`:**\n- **Ticked tasks:** 1.1 to 3.2 are ticked, and the code for each is in the PR.\n- **Unticked task:** 3.3 (open the draft PR, act on the review) is still open, which is right for now.\n- **Specs:** there are no delta specs, which matches `skip_specs`.\n- **Not re-run:** I did not re-run the build, the before/after comparison or `check.py`. The 3.1 and 3.2 results rest on the PR's own account.\n\n**Issue #172:** the PR is the Starlight 0.43.1 update the issue tracks, with the fixes it needs.\n\n**Earlier findings:** there were no earlier review threads.\n\n**Read:** all 8 files on my list in full, plus the diffs for `astro.config.mjs`, `package.json` and `ThemeProvider.astro`. `package-lock.json` is on the skip list. I did not read `.org-guide/CONTRIBUTING.md`. Uses checked: I searched `src` and `tests` for `StarlightThemeProvider` and found none left. I also read the PR's commit messages through `gh`.\n\n### Follow-up 1, part 1 of 1\n\nI found nothing new in this follow-up round: no must-fix, no decision, no new nit.\n\n- **`astro.config.mjs`:** `scopedStyleStrategy: 'where'` is a valid top-level Astro option. The comment matches the diff and design D1.\n- **`ThemeProvider.astro`:** removing the `window.StarlightThemeProvider` stub is safe. A grep of the checkout finds no remaining use outside the OpenSpec prose that describes the removal.\n- **`scoped-styles.spec.ts`:** the test reads inline and linked CSS and asserts there are no `[data-astro-cid-\u2026]` selectors and at least one `:where(.astro-\u2026)` scope. Its name matches what the body checks.\n- **`package.json`:** the diff bumps Starlight to 0.43.1 and nothing else.\n- **`tasks.md`:** tasks 1.1 to 3.2 are ticked, and each has code or verification evidence in the PR. Task 3.3 is correctly unticked.\n\n**Earlier finding:** the open nit `PRRT_kwDOU_dk9s6_K6l7` (commits carry a `Signed-off-by:` line, which CLAUDE.md says not to add) is still open. The diff can't fix it and it's the author's to resolve. I didn't resolve it or change its tier.\n\n**What I read:** all 4 files on my list in full (`astro.config.mjs`, `package.json`, `ThemeProvider.astro`, `scoped-styles.spec.ts`), with their diffs. I also read `tasks.md`, `.review-threads.json` and `CLAUDE.md`, and the PR body with `gh pr view`. I did not read the issue, the org contributing guide or the other OpenSpec files.\n\n**Uses checked:** I grepped for `StarlightThemeProvider` and `scopedStyleStrategy` across the checkout.\n\n### What the review read\n\nSource and test files read in full: 4 of 4 (measured from the sessions' Read calls).\nProse not read in full: `openspec/changes/starlight-0-43/.openspec.yaml`, `openspec/changes/starlight-0-43/tasks.md`.\n",
+   "created_at": "2026-12-03T13:24:52Z",
+   "html_url": "https://github.com/troupe-run/website/pull/190#issuecomment-7379777609",
+   "id": 7379777609,
+   "issue_url": "https://api.github.com/repos/troupe-run/website/issues/190",
+   "minimized": null,
+   "node_id": "IC_kwDOU_dk9s8AAAABt954SQ",
+   "performed_via_github_app": {
+    "client_id": "Iv23liIWLSHXQlYupT89",
+    "created_at": "2026-10-26T08:12:16Z",
+    "description": "",
+    "events": [],
+    "external_url": "https://troupe.run",
+    "html_url": "https://github.com/apps/troupe-run-review",
+    "id": 5476894,
+    "name": "troupe-run-review",
+    "node_id": "A_kwHOE-8w_M4AU5Ie",
+    "owner": {
+     "id": 334442748,
+     "login": "troupe-run",
+     "node_id": "O_kgDOE-8w_A",
+     "site_admin": false,
+     "type": "Organization",
+     "user_view_type": "public"
+    },
+    "permissions": {
+     "contents": "write",
+     "metadata": "read",
+     "pull_requests": "write"
+    },
+    "slug": "troupe-run-review",
+    "updated_at": "2026-11-01T11:50:39Z"
+   },
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/troupe-run/website/issues/comments/7379777609/reactions"
+   },
+   "updated_at": "2026-12-03T13:24:52Z",
+   "url": "https://api.github.com/repos/troupe-run/website/issues/comments/7379777609",
+   "user": {
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "node_id": "BOT_kgDOFMDP4w",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   }
+  },
+  {
+   "author_association": "NONE",
+   "body": "## Claude's review of d0a75a6540de\n\nI found nothing to fix in this pull request.\n\n- **Correctness:** `scopedStyleStrategy: 'where'` is set at the top level of `defineConfig`, which is where Astro reads it. The removed `window.StarlightThemeProvider` stub has no remaining uses. A grep for `StarlightThemeProvider` finds it only in the archived OpenSpec prose. The new e2e test reads the stylesheets the browser receives. It asserts there are no `[data-astro-cid-\u2026]` selectors and at least one `:where(.astro-\u2026)` scope, so its name matches what it checks.\n- **OpenSpec change `starlight-0-43`:** it is archived. Every ticked task has code or a recorded result behind it:\n  - Task 1.1\u20131.3 (lockfile and advisory checks): `package.json` and the lockfile changed as described.\n  - Task 2.1\u20132.3 (strategy pin and e2e test): `astro.config.mjs`, the test and the `ThemeProvider` edit are in the diff.\n  - Task 3.1\u20133.2 (before/after comparison and `check.py`): the results are recorded in `tasks.md` and the PR body, and I didn't re-run them.\n  - Task 3.3 (draft PR, review, CI): the PR #190 exists, and the review thread on it was answered.\n  - `skip_specs: true` matches the diff, which has no delta specs.\n- **Issue #172:** it is Dependabot's tracking issue and has no \"Done when\". The pull request replaces #168 with the update applied, and it states why #168's `test` failed.\n- **Commits:** all three are Conventional Commits. The first two carry a `Signed-off-by:` line that CLAUDE.md says not to add. The owner chose to keep them, so I left that alone. The archive commit has no sign-off, which matches CLAUDE.md.\n- **CLAUDE.md and the org guide:** nothing else conflicts. I did not read `.org-guide/CONTRIBUTING.md` in full.\n\n**Earlier findings:**\n- Thread `PRRT_kwDOU_dk9s6_K6l7` (the sign-off nit) was already resolved and stays resolved.\n\n**What I read:** all 8 files on my list in full, with the diffs of the 3 modified files (`astro.config.mjs`, `package.json`, `ThemeProvider.astro`). `package-lock.json` is on the skip list, so I didn't open it. I also read `CLAUDE.md`, `.review-threads.json` and issue #172. I did not read `.org-guide/CONTRIBUTING.md`. I grepped for uses of `StarlightThemeProvider`.\n\n### What the review read\n\nSource and test files read in full: 4 of 4 (measured from the sessions' Read calls).\n",
+   "created_at": "2026-12-03T13:33:17Z",
+   "html_url": "https://github.com/troupe-run/website/pull/190#issuecomment-7379992343",
+   "id": 7379992343,
+   "issue_url": "https://api.github.com/repos/troupe-run/website/issues/190",
+   "minimized": null,
+   "node_id": "IC_kwDOU_dk9s8AAAABt-G_Fw",
+   "performed_via_github_app": {
+    "client_id": "Iv23liIWLSHXQlYupT89",
+    "created_at": "2026-10-26T08:12:16Z",
+    "description": "",
+    "events": [],
+    "external_url": "https://troupe.run",
+    "html_url": "https://github.com/apps/troupe-run-review",
+    "id": 5476894,
+    "name": "troupe-run-review",
+    "node_id": "A_kwHOE-8w_M4AU5Ie",
+    "owner": {
+     "id": 334442748,
+     "login": "troupe-run",
+     "node_id": "O_kgDOE-8w_A",
+     "site_admin": false,
+     "type": "Organization",
+     "user_view_type": "public"
+    },
+    "permissions": {
+     "contents": "write",
+     "metadata": "read",
+     "pull_requests": "write"
+    },
+    "slug": "troupe-run-review",
+    "updated_at": "2026-11-01T11:50:39Z"
+   },
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/troupe-run/website/issues/comments/7379992343/reactions"
+   },
+   "updated_at": "2026-12-03T13:33:17Z",
+   "url": "https://api.github.com/repos/troupe-run/website/issues/comments/7379992343",
+   "user": {
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "node_id": "BOT_kgDOFMDP4w",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   }
+  }
+ ],
+ "GET repos/troupe-run/website/pulls/190/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "comments_url": "https://api.github.com/repos/troupe-run/website/commits/94fa7ea79119384a291af57122c8e19c12cf3658/comments",
+   "commit": {
+    "author": {
+     "date": "2026-12-03T13:05:06Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-12-03T13:05:06Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "docs(openspec): propose starlight-0-43\n\nUpdate @astrojs/starlight to 0.43.1, pin scopedStyleStrategy to \"where\" so the site\nrenders as before, and drop the dead StarlightThemeProvider stub. Refs #172, #168.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01DZToCnGtoWqLXhkNRfxE4M\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "tree": {
+     "sha": "a2c9d0f9b8b69b1826181a10258e6e885e16a7c5",
+     "url": "https://api.github.com/repos/troupe-run/website/git/trees/a2c9d0f9b8b69b1826181a10258e6e885e16a7c5"
+    },
+    "url": "https://api.github.com/repos/troupe-run/website/git/commits/94fa7ea79119384a291af57122c8e19c12cf3658",
+    "verification": {
+     "payload": "tree a2c9d0f9b8b69b1826181a10258e6e885e16a7c5\nparent a6be9aad654b7d309fcd139ea428fc8b18ac0d4b\nauthor Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796303106 +1000\ncommitter Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796303106 +1000\n\ndocs(openspec): propose starlight-0-43\n\nUpdate @astrojs/starlight to 0.43.1, pin scopedStyleStrategy to \"where\" so the site\nrenders as before, and drop the dead StarlightThemeProvider stub. Refs #172, #168.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01DZToCnGtoWqLXhkNRfxE4M\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>\n",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQwnMX0c2FbQ95xGry5m4HlMqJ9wgUCaxFpAxsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQuZuB5TKifcJ66QEA28CcJvHXmigwvKDB1DCc\nOPdCzcMZgpJi7N9dBXhLF2wBAMPaL5FlmMp4/B4BVeXjjbnaLu5mN/58y2i2esZ6\nSC0B\n=Qmtc\n-----END PGP SIGNATURE-----",
+     "verified": true,
+     "verified_at": "2026-12-03T13:21:22Z"
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/website/commit/94fa7ea79119384a291af57122c8e19c12cf3658",
+   "node_id": "C_kwDOU_dk9toAKDk0ZmE3ZWE3OTExOTM4NGEyOTFhZjU3MTIyYzhlMTljMTJjZjM2NTg",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/website/commit/a6be9aad654b7d309fcd139ea428fc8b18ac0d4b",
+     "sha": "a6be9aad654b7d309fcd139ea428fc8b18ac0d4b",
+     "url": "https://api.github.com/repos/troupe-run/website/commits/a6be9aad654b7d309fcd139ea428fc8b18ac0d4b"
+    }
+   ],
+   "sha": "94fa7ea79119384a291af57122c8e19c12cf3658",
+   "url": "https://api.github.com/repos/troupe-run/website/commits/94fa7ea79119384a291af57122c8e19c12cf3658"
+  },
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "comments_url": "https://api.github.com/repos/troupe-run/website/commits/cacadf5b8f4f0cc5450cafc9cf261ef4255c3b74/comments",
+   "commit": {
+    "author": {
+     "date": "2026-12-03T13:17:56Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-12-03T13:17:56Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "fix(deps): update @astrojs/starlight to 0.43.1\n\nStarlight 0.43.0 stopped forcing Astro's scopedStyleStrategy to \"where\". Under Astro's\ndefault, \"attribute\", scoped styles outrank the global rules they were written against,\nand the landing header grows by 28px. Pin \"where\", so the site renders as before, and\nadd an e2e test that fails if the strategy changes.\n\n0.43.0 also removed the global StarlightThemeProvider API, so ThemeProvider's no-op stub\nfor it goes. i18next moves to 27.2.6 with Starlight; astro stays at 7.4.13.\n\nReplaces Dependabot's #168, whose test failed the audit gate on a pre-a5b3e8b lockfile.\n\nCloses #172\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01DZToCnGtoWqLXhkNRfxE4M\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "tree": {
+     "sha": "3264d6d17edb8d5c5258d301bb5b1e506990b665",
+     "url": "https://api.github.com/repos/troupe-run/website/git/trees/3264d6d17edb8d5c5258d301bb5b1e506990b665"
+    },
+    "url": "https://api.github.com/repos/troupe-run/website/git/commits/cacadf5b8f4f0cc5450cafc9cf261ef4255c3b74",
+    "verification": {
+     "payload": "tree 3264d6d17edb8d5c5258d301bb5b1e506990b665\nparent 94fa7ea79119384a291af57122c8e19c12cf3658\nauthor Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796303876 +1000\ncommitter Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796303876 +1000\n\nfix(deps): update @astrojs/starlight to 0.43.1\n\nStarlight 0.43.0 stopped forcing Astro's scopedStyleStrategy to \"where\". Under Astro's\ndefault, \"attribute\", scoped styles outrank the global rules they were written against,\nand the landing header grows by 28px. Pin \"where\", so the site renders as before, and\nadd an e2e test that fails if the strategy changes.\n\n0.43.0 also removed the global StarlightThemeProvider API, so ThemeProvider's no-op stub\nfor it goes. i18next moves to 27.2.6 with Starlight; astro stays at 7.4.13.\n\nReplaces Dependabot's #168, whose test failed the audit gate on a pre-a5b3e8b lockfile.\n\nCloses #172\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01DZToCnGtoWqLXhkNRfxE4M\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>\n",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQwnMX0c2FbQ95xGry5m4HlMqJ9wgUCaxFsxBsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQuZuB5TKifcIfOQEAqj+rfUQTrXn9dzm8C8+7\nmtwH+s8NMk0hwV138GtLkAUA/0uQ6DIrFxJrkO9puus+jWd1CrH2GaoUpJYko+5+\n5EUI\n=lR5+\n-----END PGP SIGNATURE-----",
+     "verified": true,
+     "verified_at": "2026-12-03T13:21:22Z"
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/website/commit/cacadf5b8f4f0cc5450cafc9cf261ef4255c3b74",
+   "node_id": "C_kwDOU_dk9toAKGNhY2FkZjViOGY0ZjBjYzU0NTBjYWZjOWNmMjYxZWY0MjU1YzNiNzQ",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/website/commit/94fa7ea79119384a291af57122c8e19c12cf3658",
+     "sha": "94fa7ea79119384a291af57122c8e19c12cf3658",
+     "url": "https://api.github.com/repos/troupe-run/website/commits/94fa7ea79119384a291af57122c8e19c12cf3658"
+    }
+   ],
+   "sha": "cacadf5b8f4f0cc5450cafc9cf261ef4255c3b74",
+   "url": "https://api.github.com/repos/troupe-run/website/commits/cacadf5b8f4f0cc5450cafc9cf261ef4255c3b74"
+  },
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "comments_url": "https://api.github.com/repos/troupe-run/website/commits/d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63/comments",
+   "commit": {
+    "author": {
+     "date": "2026-12-03T13:30:43Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-12-03T13:30:43Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "docs(openspec): archive starlight-0-43\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01DZToCnGtoWqLXhkNRfxE4M",
+    "tree": {
+     "sha": "05393e1903f7de614350ee04cd52ac5cf81ad240",
+     "url": "https://api.github.com/repos/troupe-run/website/git/trees/05393e1903f7de614350ee04cd52ac5cf81ad240"
+    },
+    "url": "https://api.github.com/repos/troupe-run/website/git/commits/d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63",
+    "verification": {
+     "payload": "tree 05393e1903f7de614350ee04cd52ac5cf81ad240\nparent cacadf5b8f4f0cc5450cafc9cf261ef4255c3b74\nauthor Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796304643 +1000\ncommitter Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796304643 +1000\n\ndocs(openspec): archive starlight-0-43\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01DZToCnGtoWqLXhkNRfxE4M\n",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQwnMX0c2FbQ95xGry5m4HlMqJ9wgUCaxFvBBsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQuZuB5TKifcI66wD9F8pLbw6SjhkXMqwFAmII\nHZkQU5N/XSieDMThJGZOsEkA/1v81m+qlEyGZgfz8AoE4V5ew/ydORqUdi4SkEnp\nA5EE\n=usyx\n-----END PGP SIGNATURE-----",
+     "verified": true,
+     "verified_at": "2026-12-03T13:30:51Z"
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/website/commit/d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63",
+   "node_id": "C_kwDOU_dk9toAKGQwYTc1YTY1NDBkZWE2YmJmMzNlZWNiOGM1MTVlMTBhZDNmNmVjNjM",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/website/commit/cacadf5b8f4f0cc5450cafc9cf261ef4255c3b74",
+     "sha": "cacadf5b8f4f0cc5450cafc9cf261ef4255c3b74",
+     "url": "https://api.github.com/repos/troupe-run/website/commits/cacadf5b8f4f0cc5450cafc9cf261ef4255c3b74"
+    }
+   ],
+   "sha": "d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63",
+   "url": "https://api.github.com/repos/troupe-run/website/commits/d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63"
+  }
+ ],
+ "GET repos/troupe-run/website/pulls/190/files?per_page=100&page=1": [
+  {
+   "additions": 5,
+   "changes": 5,
+   "deletions": 0,
+   "filename": "astro.config.mjs",
+   "status": "modified"
+  },
+  {
+   "additions": 3,
+   "changes": 3,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-03-starlight-0-43/.openspec.yaml",
+   "status": "added"
+  },
+  {
+   "additions": 63,
+   "changes": 63,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-03-starlight-0-43/design.md",
+   "status": "added"
+  },
+  {
+   "additions": 51,
+   "changes": 51,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-03-starlight-0-43/proposal.md",
+   "status": "added"
+  },
+  {
+   "additions": 52,
+   "changes": 52,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-03-starlight-0-43/tasks.md",
+   "status": "added"
+  },
+  {
+   "additions": 11,
+   "changes": 19,
+   "deletions": 8,
+   "filename": "package-lock.json",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": "package.json",
+   "status": "modified"
+  },
+  {
+   "additions": 0,
+   "changes": 1,
+   "deletions": 1,
+   "filename": "src/components/docs/ThemeProvider.astro",
+   "status": "modified"
+  },
+  {
+   "additions": 21,
+   "changes": 21,
+   "deletions": 0,
+   "filename": "tests/e2e/scoped-styles.spec.ts",
+   "status": "added"
+  }
+ ],
+ "GET repos/troupe-run/website/rules/branches/main": [
+  {
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "test",
+      "integration_id": 15368
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 60,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 5,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895455,
+   "ruleset_source": "troupe-run/website",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GRAPHQL {\"after\": null, \"name\": \"website\", \"number\": 190, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "User",
+     "login": "martin-at-hpsgd"
+    },
+    "baseRefName": "main",
+    "body": "Updates `@astrojs/starlight` from 0.42.11 to 0.43.1, with the fixes it needs. Replaces Dependabot's #168. OpenSpec change: `starlight-0-43`.\n\nCloses #172\n\n## Why #168's `test` failed\n\nThe failure was the dependency audit, not Starlight. #168 is based on f7b97fe, from before a5b3e8b moved cross-spawn to 7.1.2. Because it changes `package-lock.json`, the audit runs and finds the old cross-spawn (GHSA-ghv9-86vm-4v8m, critical). Rebased onto main, the update builds. But two of 0.43.0's breaking changes reach this site.\n\n## What changes\n\n- **Packages:** `@astrojs/starlight` 0.42.11 \u2192 0.43.1, and i18next 26.4.2 \u2192 27.2.6, which Starlight brings in. Nothing else in the lockfile changes (compared by package). astro stays at 7.4.13, starlight-blog at 0.30.2, and TypeScript isn't touched. No advisory affects either new version.\n- **`scopedStyleStrategy: 'where'`** in `astro.config.mjs`. Starlight used to force this for the whole project; 0.43 leaves Astro's default, `\"attribute\"`. Attribute selectors outrank `:where()`, so scoped styles start beating the global rules they were written against. On the landing page, the header's scoped `.bar { padding-block: 14px }` beats the global `.wrap` padding, and the header grows from 37px to 65px. Pinning `where` keeps the site as it is (design D1).\n- **`ThemeProvider` override:** its no-op `window.StarlightThemeProvider` stub goes. 0.43 removed that global API, and nothing in Starlight 0.43.1 or starlight-blog reads it. The theme still follows the system, with no picker; `theme.spec.ts` passes unchanged.\n- **New e2e test** `tests/e2e/scoped-styles.spec.ts`: the stylesheets on `/` and a docs page scope components with `:where(.astro-\u2026)`, with no `[data-astro-cid-\u2026]` selectors. Without the pin it fails, listing 9 and 36 attribute scopes.\n- i18next 27 needs no change: the site doesn't call Starlight's translation APIs.\n\n## Before and after\n\nBoth built in the worktree: main (0.42.11) and this branch.\n\n- **Files:** the built site has the same file list.\n- **HTML:** of 164 pages, 156 differ only by the removed stub line, the generator `<meta>` and the order of `aria-hidden` and `class` on Starlight's icons; 8 are identical.\n- **Screenshots:** 10 pages (`/`, `/docs/next/`, install, build-a-flow, hand-edit-config, `/blog/`, a blog post, `/status/`, `/protocol/`, 404), in light and dark, at 1280px and 390px. All 40 match pixel for pixel.\n- **With Starlight's new default instead:** the landing page is 28px taller at both widths.\n\n## Left as it is\n\n- Moving to the `\"attribute\"` strategy is a separate piece of work. Every scoped style would need checking against the global rules it competes with. Some rules, such as the header's `padding-block`, have never applied under `:where()`.\n- `npm audit` reports one moderate advisory, in fast-xml-parser (GHSA-7cfw-w2rf-f3jc). It's already on main, and this change doesn't touch it.\n\n`uv run scripts/check.py` passes: 599 unit tests and 278 e2e tests.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01DZToCnGtoWqLXhkNRfxE4M\n",
+    "changedFiles": 9,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 172,
+       "repository": {
+        "nameWithOwner": "troupe-run/website"
+       }
+      }
+     ]
+    },
+    "headRefName": "starlight-0-43",
+    "headRefOid": "d0a75a6540dea6bbf33eecb8c515e10ad3f6ec63",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/website"
+    },
+    "id": "PR_kwDOU_dk9s8AAAABT2pM_A",
+    "isDraft": false,
+    "labels": {
+     "nodes": []
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "UNKNOWN",
+    "number": 190,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [
+      {
+       "isResolved": true
+      }
+     ],
+     "pageInfo": {
+      "endCursor": "Y3Vyc29yOnYyOpK0MjAyNi0xMi0wM1QxMzoyMzowMFrOvyupew==",
+      "hasNextPage": false
+     }
+    },
+    "state": "MERGED",
+    "title": "fix(deps): update @astrojs/starlight to 0.43.1"
+   }
+  }
+ },
+ "RAW repos/troupe-run/website/actions/artifacts/15726081790/zip": {
+  "__base64__": "UEsDBBQACAAIADBsg10AAAAAAAAAAAAAAAASAAAAcmV2aWV3LXJlc3VsdC5qc29uJcsxCoAwDAXQq5TMDi21UbxNmvzqUKmIuIh3F3V98C5aIEaTI/MyJOHUe4NwziVGQPOoKSQELxYLQzlS50jbiV1mvE/bulUc+N0+k1rpfgBQSwcI8Z7xvVAAAABbAAAAUEsBAi0DFAAIAAgAMGyDXfGe8b1QAAAAWwAAABIAAAAAAAAAAAAgAKSBAAAAAHJldmlldy1yZXN1bHQuanNvblBLBQYAAAAAAQABAEAAAACQAAAAAAA="
+ }
+}

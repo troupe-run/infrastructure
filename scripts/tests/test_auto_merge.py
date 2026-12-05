@@ -235,11 +235,92 @@ def test_conversations_past_the_first_page_are_read(tape: dict[str, Any]) -> Non
 # --- Every commit is signed off, a person's, and the head was pushed by the author ---------------
 
 
-def test_a_commit_without_sign_off_isnt_queued(tape: dict[str, Any]) -> None:
+def test_a_troupe_commit_without_sign_off_isnt_queued(tape: dict[str, Any]) -> None:
+    """troupe's main rules, as recorded, require DCO."""
     tape[COMMITS][0]["commit"]["message"] = "feat: x\n\nNo trailer here."
     check = failed(tape)
     assert check.name == "commits"
     assert "has no Signed-off-by" in check.saw
+
+
+def recorded_person(name: str) -> tuple[str, int, dict[str, Any]]:
+    """A recorded pull request of a person's (fixtures/auto_merge, provenance.json), as recorded."""
+    repository, number = name.rsplit("-", 1)
+    tape: dict[str, Any] = json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))
+    return repository, int(number), tape
+
+
+def commits_key(repository: str, number: int) -> str:
+    return f"GET repos/troupe-run/{repository}/pulls/{number}/commits?per_page=100&page=1"
+
+
+def commits_check(name: str, tape: Mapping[str, object]) -> am.Check:
+    repository, number, _ = recorded_person(name)
+    rules = am.read_config(Path(__file__).resolve().parents[2]).repositories[repository]
+    return am.commits(am.PullRequest(am.Replay(tape), repository, number, rules))
+
+
+def test_a_website_commit_without_sign_off_passes_the_commits_condition() -> None:
+    """website#190's archive commit has no trailer, and website's main rules don't require DCO
+    (owner, 2026-12-05, #481)."""
+    _, _, tape = recorded_person("website-190")
+    messages = [item["commit"]["message"] for item in tape[commits_key("website", 190)]]
+    assert not all(am.SIGNED_OFF.search(message) for message in messages)
+    check = commits_check("website-190", tape)
+    assert check.ok, check.saw
+    assert check.saw == "3 commit(s), each a person's; website requires no sign-off"
+
+
+def test_an_infrastructure_commit_without_sign_off_isnt_queued() -> None:
+    """infrastructure's main rules, as recorded on #478, require DCO."""
+    _, _, tape = recorded_person("infrastructure-478")
+    first = tape[commits_key("infrastructure", 478)][0]
+    first["commit"]["message"] = am.SIGNED_OFF.sub("", first["commit"]["message"])
+    check = commits_check("infrastructure-478", tape)
+    assert not check.ok
+    assert check.saw == f"{first['sha'][:7]} has no Signed-off-by"
+
+
+def test_signed_off_infrastructure_commits_pass_the_commits_condition() -> None:
+    _, _, tape = recorded_person("infrastructure-478")
+    check = commits_check("infrastructure-478", tape)
+    assert check.ok, check.saw
+    assert check.saw == "4 commit(s), each a person's and signed off"
+
+
+def test_unreadable_rules_never_pass_the_commits_condition(tape: dict[str, Any]) -> None:
+    """Whether a sign-off is needed can't be read, so the condition errors: it never takes "can't
+    tell" as "none needed"."""
+    tape[f"GET repos/{REPO}/rules/branches/main"] = {"not": "a list"}
+    tape[COMMITS][0]["commit"]["message"] = "feat: x\n\nNo trailer here."
+    pr = am.PullRequest(am.Replay(tape), "troupe", NUMBER, RULES, lambda _: (0, 0))
+    with pytest.raises(am.AutoMergeError, match="the branch's rules"):
+        am.commits(pr)
+
+
+def test_unreadable_rules_are_the_verdicts_error(tape: dict[str, Any]) -> None:
+    tape[f"GET repos/{REPO}/rules/branches/main"] = {"__error__": "HTTP 502"}
+    assert errored(tape) == "HTTP 502"
+
+
+class CountingReplay(am.Replay):
+    def __init__(self, reads: Mapping[str, object]) -> None:
+        super().__init__(reads)
+        self.gets: list[str] = []
+
+    def get(self, path: str) -> object:
+        self.gets.append(path)
+        return super().get(path)
+
+
+def test_main_rules_are_read_once_for_the_required_checks_and_the_commits(
+    tape: dict[str, Any],
+) -> None:
+    replay = CountingReplay(tape)
+    pr = am.PullRequest(replay, "troupe", NUMBER, RULES, lambda _: (0, 0))
+    assert am.required_checks(pr).ok
+    assert am.commits(pr).ok
+    assert replay.gets.count(f"repos/{REPO}/rules/branches/main") == 1
 
 
 def test_a_commit_committed_by_the_merge_app_isnt_queued(tape: dict[str, Any]) -> None:
