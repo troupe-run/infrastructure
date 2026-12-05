@@ -49,6 +49,8 @@ None.
   infrastructure and website.
 - Nothing is delivered and nothing changes in OpenTofu: `auto_merge.py` runs only in infrastructure, from main's
   checkout. The plan should show no changes.
-- No docs change. `docs/` doesn't describe auto-merge's sign-off condition (#480 is editing `docs/`, `README.md` and
-  `CLAUDE.md` at the same time, and this change leaves them alone).
+- `docs/development-workflow.md`: one line of auto-merge's "What qualifies" list, which said every commit is signed
+  off. It now says a sign-off is needed where the repository's main rules require DCO. Nothing else in `docs/`,
+  `README.md` or `CLAUDE.md` changes, because #480 is editing them at the same time. (This proposal first said `docs/`
+  didn't describe the condition. Claude's review of d5e4048 found this line, and the orchestrator agreed the edit.)
 - Out of scope: the guard's own sign-off rules for commits, and the org guide's wording about signed commits (#483).

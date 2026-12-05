@@ -486,7 +486,7 @@ still can't merge (`owner-only`).
 - every required check is green on its head;
 - Claude's review of the head read everything (coverage `complete`, not just the floor);
 - no conversation is open;
-- every commit is signed off and is a person's;
+- every commit is a person's, and signed off where the repository's main rules require DCO (website's don't);
 - its head was pushed by its author;
 - its change is archived;
 - it closes no Decision, no `needs:owner` issue and no blocked issue;
