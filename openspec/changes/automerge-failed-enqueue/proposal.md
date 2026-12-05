@@ -49,12 +49,14 @@ None.
 - `scripts/auto_merge.py`: `act()` corrects its record when the queueing fails; the required-checks condition leaves
   out check runs from superseded workflow runs, read from the head's pull-request workflow runs, which the
   "pushed by the author" condition already reads (read once for both).
+- `scripts/auto_merge_queue.py` (new): the queueing, its record and the comment's text, moved out of
+  `auto_merge.py` because the change took that file past the size gate's 48 KiB.
 - `scripts/auto_merge_github.py`: the replay can make a mutation or a write fail, and answer a write with a recorded
   body, so tests can drive a refused queueing.
 - Tests: `scripts/tests/test_auto_merge.py`, with troupe#675's two runs of CI and their `check` runs as the
   supersession case.
 - `docs/development-workflow.md`: the "Once per head" line of auto-merge's "What stops it" says a failed queueing
-  doesn't count.
+  doesn't count, and the required-checks line of "What qualifies" says a check counts from its workflow's newest run.
 - Nothing is delivered and nothing changes in OpenTofu: `auto_merge.py` runs only in infrastructure, from main's
   checkout. The plan should show no changes.
 - troupe#675 itself: its false record stays. Once this merges, the owner can queue it by hand, or delete the App's

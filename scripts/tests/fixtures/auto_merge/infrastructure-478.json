@@ -222,7 +222,9 @@
     "name": "CI",
     "triggering_actor": {
      "login": "martin-at-hpsgd"
-    }
+    },
+    "workflow_id": 381231782,
+    "check_suite_id": 128438123786
    },
    {
     "actor": {
@@ -234,7 +236,9 @@
     "name": "claude review",
     "triggering_actor": {
      "login": "martin-at-hpsgd"
-    }
+    },
+    "workflow_id": 396753980,
+    "check_suite_id": 128438123868
    },
    {
     "actor": {
@@ -246,7 +250,9 @@
     "name": "tofu",
     "triggering_actor": {
      "login": "martin-at-hpsgd"
-    }
+    },
+    "workflow_id": 381731365,
+    "check_suite_id": 128438123918
    },
    {
     "actor": {
@@ -258,7 +264,9 @@
     "name": "mutation-pr",
     "triggering_actor": {
      "login": "martin-at-hpsgd"
-    }
+    },
+    "workflow_id": 421564017,
+    "check_suite_id": 128438123811
    },
    {
     "actor": {
@@ -270,7 +278,9 @@
     "name": "guard",
     "triggering_actor": {
      "login": "martin-at-hpsgd"
-    }
+    },
+    "workflow_id": 381595988,
+    "check_suite_id": 128438123936
    }
   ]
  },
@@ -355,7 +365,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145607898998",
     "id": 145607898998,
     "name": "guard tests",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123786
+    }
    },
    {
     "app": {
@@ -365,7 +378,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145605204416",
     "id": 145605204416,
     "name": "claude review completed",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123868
+    }
    },
    {
     "app": {
@@ -375,7 +391,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145605142990",
     "id": 145605142990,
     "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123868
+    }
    },
    {
     "app": {
@@ -385,7 +404,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145605142078",
     "id": 145605142078,
     "name": "resolve and report",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123868
+    }
    },
    {
     "app": {
@@ -395,7 +417,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145605079109",
     "id": 145605079109,
     "name": "plan follow-up 2",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123868
+    }
    },
    {
     "app": {
@@ -405,7 +430,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604883839",
     "id": 145604883839,
     "name": "delivery preview",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123786
+    }
    },
    {
     "app": {
@@ -415,7 +443,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145604718393",
     "id": 145604718393,
     "name": "claude review (follow-up 1, part 1 of 1)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123868
+    }
    },
    {
     "app": {
@@ -425,7 +456,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145604658982",
     "id": 145604658982,
     "name": "plan follow-up 1",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123868
+    }
    },
    {
     "app": {
@@ -435,7 +469,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145604426224",
     "id": 145604426224,
     "name": "claude review (part 1 of 1)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123868
+    }
    },
    {
     "app": {
@@ -445,7 +482,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664260/job/145604402356",
     "id": 145604402356,
     "name": "plan (pull request)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123918
+    }
    },
    {
     "app": {
@@ -455,7 +495,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604392394",
     "id": 145604392394,
     "name": "delivery preview (website)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123786
+    }
    },
    {
     "app": {
@@ -465,7 +508,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604392371",
     "id": 145604392371,
     "name": "delivery preview (troupe)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123786
+    }
    },
    {
     "app": {
@@ -475,7 +521,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604386860",
     "id": 145604386860,
     "name": "guard tests (macos-latest, Python 3.14)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123786
+    }
    },
    {
     "app": {
@@ -485,7 +534,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604386856",
     "id": 145604386856,
     "name": "guard tests (windows-latest, Python 3.14)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123786
+    }
    },
    {
     "app": {
@@ -495,7 +547,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604386852",
     "id": 145604386852,
     "name": "guard tests (macos-latest, Python 3.15)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123786
+    }
    },
    {
     "app": {
@@ -505,7 +560,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604386844",
     "id": 145604386844,
     "name": "guard tests (windows-latest, Python 3.15)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123786
+    }
    },
    {
     "app": {
@@ -515,7 +573,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604386833",
     "id": 145604386833,
     "name": "check",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123786
+    }
    },
    {
     "app": {
@@ -525,7 +586,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604386818",
     "id": 145604386818,
     "name": "guard tests (ubuntu-latest, Python 3.14)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123786
+    }
    },
    {
     "app": {
@@ -535,7 +599,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145604365582",
     "id": 145604365582,
     "name": "plan the review",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123868
+    }
    },
    {
     "app": {
@@ -545,7 +612,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664209/job/145604361022",
     "id": 145604361022,
     "name": "report on the pull request",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123811
+    }
    },
    {
     "app": {
@@ -555,7 +625,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664209/job/145604360907",
     "id": 145604360907,
     "name": "mutate the changes",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123811
+    }
    },
    {
     "app": {
@@ -565,7 +638,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664260/job/145604332263",
     "id": 145604332263,
     "name": "board descriptions (main)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123918
+    }
    },
    {
     "app": {
@@ -575,7 +651,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664260/job/145604331839",
     "id": 145604331839,
     "name": "drift (out of band)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123918
+    }
    },
    {
     "app": {
@@ -585,7 +664,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664260/job/145604331729",
     "id": 145604331729,
     "name": "plan (main)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123918
+    }
    },
    {
     "app": {
@@ -595,7 +677,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664260/job/145604331571",
     "id": 145604331571,
     "name": "apply (main)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123918
+    }
    },
    {
     "app": {
@@ -605,7 +690,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664260/job/145604330592",
     "id": 145604330592,
     "name": "does it need a plan?",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123918
+    }
    },
    {
     "app": {
@@ -615,7 +703,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664263/job/145604329388",
     "id": 145604329388,
     "name": "guard (workflow rules)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123936
+    }
    },
    {
     "app": {
@@ -625,7 +716,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604329298",
     "id": 145604329298,
     "name": "what does it need?",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123786
+    }
    },
    {
     "app": {
@@ -635,7 +729,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145604329231",
     "id": 145604329231,
     "name": "does this need a review",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123868
+    }
    },
    {
     "app": {
@@ -645,7 +742,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664209/job/145604329211",
     "id": 145604329211,
     "name": "is this repository mutation tested?",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123811
+    }
    },
    {
     "app": {
@@ -655,7 +755,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604329132",
     "id": 145604329132,
     "name": "which targets does the delivery change?",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438123786
+    }
    },
    {
     "app": {
@@ -665,7 +768,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/runs/145604317217",
     "id": 145604317217,
     "name": "DCO",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438108746
+    }
    },
    {
     "app": {
@@ -675,7 +781,10 @@
     "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497659944/job/145604314275",
     "id": 145604314275,
     "name": "guard (workflow rules)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 128438112056
+    }
    }
   ],
   "total_count": 33

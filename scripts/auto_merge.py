@@ -55,6 +55,11 @@ from auto_merge_github import (
     _text,
     get_all,
 )
+from auto_merge_queue import (
+    DEQUEUE,
+    comment_body,
+    queue,
+)
 from quality_gates import LANGUAGES, excluded
 
 CONFIG_NAME = "auto-merge.toml"
@@ -241,9 +246,7 @@ def read_config(root: Path) -> Config:
 
 APP_LOGIN = "troupe-run-merge[bot]"
 """The App whose comments carry the markers: only its comments count (design D5)."""
-RULE = "safe-PR rule v1 (#319)"
 HOLD = "hold"
-AUTO_MERGED = "auto-merged"
 NEEDS_OWNER = "needs:owner"
 DECISION = "Decision"
 SWITCH = "AUTO_MERGE"
@@ -251,7 +254,7 @@ SWITCH_VALUES = ("off", "dry-run", "on")
 REVIEW_WORKFLOW = "claude-review.yml"
 REVIEW_ARTIFACT = "review-result"
 DELIVERY_LIST = ".github/guard-delivery.json"
-MARKER = re.compile(r"<!-- auto-merge:(?P<kind>queued|dry-run) (?P<head>[0-9a-f]{40}) -->")
+MARKER = re.compile(r"<!-- auto-merge:(?P<kind>queued|failed|dry-run) (?P<head>[0-9a-f]{40}) -->")
 DCO_CHECK = "DCO"
 """The required check that makes a repository ask every commit for a sign-off (design D1)."""
 SIGNED_OFF = re.compile(r"^Signed-off-by: \S.* <[^>]+>\s*$", re.MULTILINE)
@@ -376,17 +379,29 @@ class PullRequest:
         listing = get_all(self.gh, f"repos/{self.full}/issues/{self.number}/comments")
         return [_dict(comment, "comment") for comment in listing]
 
-    def markers(self, kind: str) -> set[str]:
-        """The heads the App's comments mark with ``kind`` (design D5): only its own count."""
-        heads = set()
+    def _marked(self) -> list[tuple[str, str, object]]:
+        """Each marker in the App's comments (design D5: only its own count), as its kind, its head
+        and its comment's id."""
+        found = []
         for comment in self.comments:
             user = comment.get("user")
             if not isinstance(user, dict) or user.get("login") != APP_LOGIN:
                 continue
             for match in MARKER.finditer(str(comment.get("body") or "")):
-                if match.group("kind") == kind:
-                    heads.add(match.group("head"))
-        return heads
+                found.append((match.group("kind"), match.group("head"), comment.get("id")))
+        return found
+
+    def markers(self, kind: str) -> set[str]:
+        """The heads the App's comments mark with ``kind``."""
+        return {head for marked, head, _ in self._marked() if marked == kind}
+
+    def record(self, kind: str, head: str) -> int | None:
+        """The id of the App's comment marking ``head`` with ``kind``, if there is one
+        (automerge-failed-enqueue design D2)."""
+        for marked, at, comment in self._marked():
+            if marked == kind and at == head:
+                return _int(comment, "the record's comment id")
+        return None
 
     @cached_property
     def files(self) -> list[Mapping[str, object]]:
@@ -408,6 +423,17 @@ class PullRequest:
             _dict(item, "commit")
             for item in get_all(self.gh, f"repos/{self.full}/pulls/{self.number}/commits")
         ]
+
+    @cached_property
+    def workflow_runs(self) -> list[Mapping[str, object]]:
+        """The head's workflow runs from pull request events, read once for who pushed it and for
+        which runs a required check counts from (automerge-failed-enqueue design D3)."""
+        listing = get_all(
+            self.gh,
+            f"repos/{self.full}/actions/runs?head_sha={self.head}&event=pull_request",
+            "workflow_runs",
+        )
+        return [_dict(run, "workflow run") for run in listing]
 
     @cached_property
     def required(self) -> list[tuple[str, int | None]]:
@@ -516,13 +542,14 @@ def required_checks(pr: PullRequest) -> Check:
         _dict(run, "check run")
         for run in get_all(pr.gh, f"repos/{pr.full}/commits/{pr.head}/check-runs", "check_runs")
     ]
+    superseded = _superseded(pr.workflow_runs)
     statuses = _list(
         _dict(pr.gh.get(f"repos/{pr.full}/commits/{pr.head}/status"), "status").get("statuses"),
         "statuses",
     )
     failing, seen = [], []
     for context, integration in required:
-        problem, url = _required_check(context, integration, runs, statuses)
+        problem, url = _required_check(context, integration, runs, statuses, superseded)
         if problem is not None:
             failing.append(problem)
         seen.append(f"[{context}]({url})" if url else context)
@@ -533,19 +560,54 @@ def required_checks(pr: PullRequest) -> Check:
     )
 
 
+def _int(value: object, what: str) -> int:
+    if not isinstance(value, int) or isinstance(value, bool):
+        raise AutoMergeError(f"{what} isn't a number")
+    return value
+
+
+def _superseded(workflow_runs: Sequence[Mapping[str, object]]) -> dict[int, str]:
+    """The check suites of the head's pull-request workflow runs that a newer run of the same
+    workflow has replaced, each with its workflow's name. GitHub reads a required check only from a
+    workflow's newest run (automerge-failed-enqueue design D3), so these suites' checks don't
+    count."""
+    newest: dict[int, Mapping[str, object]] = {}
+    for run in workflow_runs:
+        workflow = _int(run.get("workflow_id"), "a workflow run's workflow_id")
+        _int(run.get("check_suite_id"), "a workflow run's check_suite_id")
+        if workflow not in newest or _int(run.get("id"), "a workflow run's id") > _int(
+            newest[workflow].get("id"), "a workflow run's id"
+        ):
+            newest[workflow] = run
+    return {
+        _int(run.get("check_suite_id"), "check_suite_id"): str(run.get("name"))
+        for run in workflow_runs
+        if run is not newest[_int(run.get("workflow_id"), "workflow_id")]
+    }
+
+
 def _required_check(
     context: str,
     integration: int | None,
     runs: Sequence[Mapping[str, object]],
     statuses: Sequence[object],
+    superseded: Mapping[int, str],
 ) -> tuple[str | None, str | None]:
     """Whether one required check passed on the head (None, or what's wrong), and the link to the
-    run that decided it, for the record (spec: "A queued pull request records why")."""
-    mine = [
+    run that decided it, for the record (spec: "A queued pull request records why"). A check run
+    from a superseded workflow run doesn't count (spec: "Only a workflow's newest run reports its
+    checks")."""
+    named = [
         run for run in runs
         if run.get("name") == context
         and (integration is None or _dict(run.get("app") or {}, "app").get("id") == integration)
     ]  # fmt: skip
+    suites = [_int(_dict(run.get("check_suite"), "check_suite").get("id"), "check_suite.id")
+              for run in named]  # fmt: skip
+    mine = [run for run, suite in zip(named, suites, strict=True) if suite not in superseded]
+    if named and not mine:
+        workflows = sorted({superseded[suite] for suite in suites})
+        return f"{context} hasn't reported in {' or '.join(workflows)}'s newest run", None
     if mine:
         latest = max(mine, key=lambda run: int(str(run.get("id", 0))))
         url = latest.get("html_url")
@@ -614,11 +676,7 @@ def commits(pr: PullRequest) -> Check:
 
 def pushed_by_author(pr: PullRequest) -> Check:
     """Every pull_request run for the head was started by the author (design D12)."""
-    runs = get_all(
-        pr.gh,
-        f"repos/{pr.full}/actions/runs?head_sha={pr.head}&event=pull_request",
-        "workflow_runs",
-    )
+    runs = pr.workflow_runs
     if not runs:
         return Check(
             "pushed by the author",
@@ -628,7 +686,6 @@ def pushed_by_author(pr: PullRequest) -> Check:
         )
     others = set()
     for run in runs:
-        run = _dict(run, "workflow run")
         for role in ("actor", "triggering_actor"):
             who = run.get(role)
             login = who.get("login") if isinstance(who, dict) else None
@@ -974,36 +1031,7 @@ def judge(pr: PullRequest) -> Verdict:
     return verdict
 
 
-# --- Acting on the verdict (design D5) ------------------------------------------------------------
-
-ENQUEUE = """mutation($id: ID!, $head: GitObjectID!) {
-  enqueuePullRequest(input: {pullRequestId: $id, expectedHeadOid: $head}) { mergeQueueEntry { id } }
-}"""
-DEQUEUE = """mutation($id: ID!) {
-  dequeuePullRequest(input: {id: $id}) { mergeQueueEntry { id } }
-}"""
-DOCS = (
-    "https://github.com/troupe-run/infrastructure/blob/main/docs/development-workflow.md#auto-merge"
-)
-
-
-def comment_body(pr: PullRequest, verdict: Verdict, kind: str) -> str:
-    """The record of what each condition saw (spec: "A queued pull request records why")."""
-    rule = f"{RULE}, on the Dependabot path" if pr.dependabot else RULE
-    if kind == "queued":
-        title = f"**Queued by auto-merge** at `{pr.head}`, under the {rule}."
-        after = "To stop it, add the `hold` label: the App takes it out of the queue."
-    else:
-        title = (
-            f"**Auto-merge would have queued this** at `{pr.head}`, under the {rule}. "
-            "It's in dry-run here, so nothing was queued."
-        )
-        after = "This is a record only; queue it by hand as usual."
-    rows = "\n".join(f"| {check.name} | {check.saw} |" for check in verdict.checks)
-    return (
-        f"<!-- auto-merge:{kind} {pr.head} -->\n{title}\n\n| Condition | What it saw |\n|---|---|\n"
-        f"{rows}\n\n{after} How this works: {DOCS}"
-    )
+# --- Acting on the verdict (design D5; queueing in auto_merge_queue) ---------------------------
 
 
 def act(pr: PullRequest, mode: str) -> str:
@@ -1025,15 +1053,7 @@ def act(pr: PullRequest, mode: str) -> str:
             {"body": comment_body(pr, verdict, "dry-run")},
         )
         return "qualifies (dry-run): commented"
-    # The record goes first, so a head is never queued twice even if what follows fails (D5).
-    pr.gh.write(
-        "POST",
-        f"repos/{pr.full}/issues/{pr.number}/comments",
-        {"body": comment_body(pr, verdict, "queued")},
-    )
-    pr.gh.graphql(ENQUEUE, {"id": _text(pr.data.get("id"), "id"), "head": pr.head})
-    pr.gh.write("POST", f"repos/{pr.full}/issues/{pr.number}/labels", {"labels": [AUTO_MERGED]})
-    return "queued"
+    return queue(pr, verdict)
 
 
 def switch(gh: GitHub, repository: str) -> str:

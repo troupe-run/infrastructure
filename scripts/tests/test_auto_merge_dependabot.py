@@ -22,6 +22,7 @@ from hypothesis import strategies as st
 
 import auto_merge as am
 import auto_merge_dependabot as dep
+import auto_merge_queue as amq
 import dependabot_issues
 
 pytestmark = pytest.mark.auto_merge
@@ -805,15 +806,15 @@ def test_the_comment_names_the_dependabot_path() -> None:
     recorded = Recorded("troupe-579")
     pr = recorded.pr()
     verdict = am.judge(pr)
-    body = am.comment_body(pr, verdict, "queued")
-    assert f"under the {am.RULE}, on the Dependabot path." in body
+    body = amq.comment_body(pr, verdict, "queued")
+    assert f"under the {amq.RULE}, on the Dependabot path." in body
     assert "| the update | pydantic 2.14.3 to 2.14.4 (patch)" in body
 
 
 def test_a_persons_comment_doesnt_name_the_path() -> None:
     recorded = Recorded("infrastructure-440")
     recorded.pull["author"] = {"__typename": "User", "login": "martin-at-hpsgd"}
-    body = am.comment_body(recorded.pr(), am.Verdict(True), "dry-run")
+    body = amq.comment_body(recorded.pr(), am.Verdict(True), "dry-run")
     assert "Dependabot path" not in body
 
 

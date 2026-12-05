@@ -145,7 +145,12 @@ class Tape:
 
 class Replay:
     """A GitHub answering from a tape (a dict of recorded reads), and recording writes. A read the
-    tape doesn't hold fails, so a test can't quietly depend on something it didn't record."""
+    tape doesn't hold fails, so a test can't quietly depend on something it didn't record.
+
+    Writes are recorded and succeed, answering nothing, unless the tape holds an entry for them:
+    ``MUTATION <operation>`` (such as ``MUTATION enqueuePullRequest``) or ``WRITE <method> <path>``
+    is that write's answer, and an ``__error__`` there makes it fail after it's recorded
+    (automerge-failed-enqueue design D4)."""
 
     def __init__(self, reads: Mapping[str, object]) -> None:
         self.reads = dict(reads)
@@ -170,7 +175,10 @@ class Replay:
 
     def graphql(self, query: str, variables: Mapping[str, object]) -> Mapping[str, object]:
         if query.lstrip().startswith("mutation"):
-            self.writes.append({"graphql": _operation(query), "variables": dict(variables)})
+            operation = _operation(query)
+            self.writes.append({"graphql": operation, "variables": dict(variables)})
+            if f"MUTATION {operation}" in self.reads:
+                return _dict(self._answer(f"MUTATION {operation}"), operation)
             return {}
         return _dict(
             self._answer(f"GRAPHQL {json.dumps(dict(variables), sort_keys=True)}"), "graphql"
@@ -178,6 +186,8 @@ class Replay:
 
     def write(self, method: str, path: str, body: Mapping[str, object]) -> object:
         self.writes.append({"method": method, "path": path, "body": dict(body)})
+        if f"WRITE {method} {path}" in self.reads:
+            return self._answer(f"WRITE {method} {path}")
         return None
 
 

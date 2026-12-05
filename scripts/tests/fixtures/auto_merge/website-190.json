@@ -37,7 +37,9 @@
     "name": "CI",
     "triggering_actor": {
      "login": "martin-at-hpsgd"
-    }
+    },
+    "workflow_id": 377939706,
+    "check_suite_id": 127424442214
    },
    {
     "actor": {
@@ -49,7 +51,9 @@
     "name": "guard",
     "triggering_actor": {
      "login": "martin-at-hpsgd"
-    }
+    },
+    "workflow_id": 386651926,
+    "check_suite_id": 127424442456
    },
    {
     "actor": {
@@ -61,7 +65,9 @@
     "name": "claude review",
     "triggering_actor": {
      "login": "martin-at-hpsgd"
-    }
+    },
+    "workflow_id": 396877021,
+    "check_suite_id": 127424442185
    }
   ]
  },
@@ -96,7 +102,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144290300137",
     "id": 144290300137,
     "name": "claude review completed",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424442185
+    }
    },
    {
     "app": {
@@ -106,7 +115,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144290093883",
     "id": 144290093883,
     "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424442185
+    }
    },
    {
     "app": {
@@ -116,7 +128,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144290093744",
     "id": 144290093744,
     "name": "plan follow-up 2",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424442185
+    }
    },
    {
     "app": {
@@ -126,7 +141,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144290093151",
     "id": 144290093151,
     "name": "resolve and report",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424442185
+    }
    },
    {
     "app": {
@@ -136,7 +154,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144290091913",
     "id": 144290091913,
     "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424442185
+    }
    },
    {
     "app": {
@@ -146,7 +167,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144289994170",
     "id": 144289994170,
     "name": "plan follow-up 1",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424442185
+    }
    },
    {
     "app": {
@@ -156,7 +180,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144289357554",
     "id": 144289357554,
     "name": "claude review (part 1 of 1)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424442185
+    }
    },
    {
     "app": {
@@ -166,7 +193,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144289031288",
     "id": 144289031288,
     "name": "plan the review",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424442185
+    }
    },
    {
     "app": {
@@ -176,7 +206,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116511567/job/144288875482",
     "id": 144288875482,
     "name": "test",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424442214
+    }
    },
    {
     "app": {
@@ -186,7 +219,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116511729/job/144288818893",
     "id": 144288818893,
     "name": "guard (workflow rules)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424442456
+    }
    },
    {
     "app": {
@@ -196,7 +232,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116511543/job/144288818710",
     "id": 144288818710,
     "name": "does this need a review",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424442185
+    }
    },
    {
     "app": {
@@ -206,7 +245,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116511567/job/144288817939",
     "id": 144288817939,
     "name": "does it need testing?",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424442214
+    }
    },
    {
     "app": {
@@ -216,7 +258,10 @@
     "html_url": "https://github.com/troupe-run/website/actions/runs/47116493385/job/144288756000",
     "id": 144288756000,
     "name": "guard (workflow rules)",
-    "status": "completed"
+    "status": "completed",
+    "check_suite": {
+     "id": 127424393429
+    }
    }
   ],
   "total_count": 13

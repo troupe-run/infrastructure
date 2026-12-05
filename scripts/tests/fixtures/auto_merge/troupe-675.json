@@ -1,0 +1,1321 @@
+{
+ "GET repos/troupe-run/troupe/actions/runs/47523768152/artifacts": {
+  "artifacts": [
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/15934681405/zip",
+    "created_at": "2026-12-05T13:17:43Z",
+    "digest": "sha256:da706535a416c30c52545bdb18edc03951d39523c3b15bad34efaca834c96db8",
+    "expired": false,
+    "expires_at": "2027-01-04T13:17:42Z",
+    "id": 15934681405,
+    "name": "review-result",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkzNDY4MTQwNQ==",
+    "size_in_bytes": 230,
+    "updated_at": "2026-12-05T13:17:43Z",
+    "url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/15934681405",
+    "workflow_run": {
+     "head_branch": "contributor-knowledge",
+     "head_repository_id": 1413896926,
+     "head_sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+     "id": 47523768152,
+     "repository_id": 1413896926
+    }
+   },
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/15934671421/zip",
+    "created_at": "2026-12-05T13:17:01Z",
+    "digest": "sha256:395befbe12e9f94fa465ff2b45611b59d65e85007477f4af8611e5eccf968d0d",
+    "expired": false,
+    "expires_at": "2026-12-06T13:17:00Z",
+    "id": 15934671421,
+    "name": "review-record-1-1",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkzNDY3MTQyMQ==",
+    "size_in_bytes": 2836,
+    "updated_at": "2026-12-05T13:17:01Z",
+    "url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/15934671421",
+    "workflow_run": {
+     "head_branch": "contributor-knowledge",
+     "head_repository_id": 1413896926,
+     "head_sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+     "id": 47523768152,
+     "repository_id": 1413896926
+    }
+   },
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/15934610728/zip",
+    "created_at": "2026-12-05T13:16:02Z",
+    "digest": "sha256:f74b80bc0d764d4ab2c0697203c419937dcdd9ce59c8700c3c8dcbc6102b57b7",
+    "expired": false,
+    "expires_at": "2026-12-06T13:16:02Z",
+    "id": 15934610728,
+    "name": "review-round-1",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkzNDYxMDcyOA==",
+    "size_in_bytes": 387,
+    "updated_at": "2026-12-05T13:16:02Z",
+    "url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/15934610728",
+    "workflow_run": {
+     "head_branch": "contributor-knowledge",
+     "head_repository_id": 1413896926,
+     "head_sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+     "id": 47523768152,
+     "repository_id": 1413896926
+    }
+   },
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/15934520871/zip",
+    "created_at": "2026-12-05T13:16:01Z",
+    "digest": "sha256:9ded1962ac37ffd9318d35a554911bd93869cf5ec20854c57591342f51b35e65",
+    "expired": false,
+    "expires_at": "2026-12-06T13:16:01Z",
+    "id": 15934520871,
+    "name": "review-plan",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkzNDUyMDg3MQ==",
+    "size_in_bytes": 27472,
+    "updated_at": "2026-12-05T13:16:01Z",
+    "url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/15934520871",
+    "workflow_run": {
+     "head_branch": "contributor-knowledge",
+     "head_repository_id": 1413896926,
+     "head_sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+     "id": 47523768152,
+     "repository_id": 1413896926
+    }
+   }
+  ],
+  "total_count": 4
+ },
+ "GET repos/troupe-run/troupe/actions/runs?head_sha=37db2d0609cc3aece3ec0105716c6f919dfe87ec&event=pull_request&per_page=100&page=1": {
+  "total_count": 6,
+  "workflow_runs": [
+   {
+    "id": 47524342927,
+    "name": "CI",
+    "event": "pull_request",
+    "head_sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+    "workflow_id": 381038087,
+    "check_suite_id": 128508866328,
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   },
+   {
+    "id": 47524342805,
+    "name": "mutation-pr",
+    "event": "pull_request",
+    "head_sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+    "workflow_id": 422089710,
+    "check_suite_id": 128508866015,
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   },
+   {
+    "id": 47523768054,
+    "name": "mutation-pr",
+    "event": "pull_request",
+    "head_sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+    "workflow_id": 422089710,
+    "check_suite_id": 128507337141,
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   },
+   {
+    "id": 47523768203,
+    "name": "CI",
+    "event": "pull_request",
+    "head_sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+    "workflow_id": 381038087,
+    "check_suite_id": 128507337390,
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   },
+   {
+    "id": 47523768132,
+    "name": "guard",
+    "event": "pull_request",
+    "head_sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+    "workflow_id": 381111409,
+    "check_suite_id": 128507337275,
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   },
+   {
+    "id": 47523768152,
+    "name": "claude review",
+    "event": "pull_request",
+    "head_sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+    "workflow_id": 396877051,
+    "check_suite_id": 128507337249,
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/actions/workflows/claude-review.yml/runs?head_sha=37db2d0609cc3aece3ec0105716c6f919dfe87ec&event=pull_request&per_page=100&page=1": {
+  "total_count": 1,
+  "workflow_runs": [
+   {
+    "id": 47523768152,
+    "name": "claude review",
+    "event": "pull_request",
+    "head_sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+    "workflow_id": 396877051,
+    "check_suite_id": 128507337249,
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/commits/37db2d0609cc3aece3ec0105716c6f919dfe87ec/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128508866328
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47524342927/job/145695428872",
+    "id": 145695428872,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128508866015
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47524342805/job/145687526416",
+    "id": 145687526416,
+    "name": "report on the pull request",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128508866328
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47524342927/job/145687420192",
+    "id": 145687420192,
+    "name": "check (windows-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128508866328
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47524342927/job/145687420161",
+    "id": 145687420161,
+    "name": "check (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128508866328
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47524342927/job/145687420148",
+    "id": 145687420148,
+    "name": "check (windows-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128508866328
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47524342927/job/145687420132",
+    "id": 145687420132,
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128508866328
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47524342927/job/145687420127",
+    "id": 145687420127,
+    "name": "check (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128508866328
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47524342927/job/145687420125",
+    "id": 145687420125,
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128508866015
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47524342805/job/145687413861",
+    "id": 145687413861,
+    "name": "mutate the changes",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128508866328
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47524342927/job/145687358280",
+    "id": 145687358280,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128508866015
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47524342805/job/145687358028",
+    "id": 145687358028,
+    "name": "is this repository mutation tested?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337249
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768152/job/145686924277",
+    "id": 145686924277,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337249
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768152/job/145686868518",
+    "id": 145686868518,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337249
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768152/job/145686867791",
+    "id": 145686867791,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337249
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768152/job/145686867428",
+    "id": 145686867428,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337249
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768152/job/145686867408",
+    "id": 145686867408,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337249
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768152/job/145686777202",
+    "id": 145686777202,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337249
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768152/job/145686512866",
+    "id": 145686512866,
+    "name": "claude review (part 1 of 1)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337249
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768152/job/145686022679",
+    "id": 145686022679,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337390
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768203/job/145685895610",
+    "id": 145685895610,
+    "name": "check (${{ matrix.os }}, Python ${{ matrix.python }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337390
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768203/job/145685895404",
+    "id": 145685895404,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337141
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768054/job/145685619937",
+    "id": 145685619937,
+    "name": "is this repository mutation tested?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337141
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768054/job/145685615033",
+    "id": 145685615033,
+    "name": "report on the pull request",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337141
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768054/job/145685589793",
+    "id": 145685589793,
+    "name": "mutate the changes",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337390
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768203/job/145685588564",
+    "id": 145685588564,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337249
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768152/job/145685588017",
+    "id": 145685588017,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507337275
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523768132/job/145685587997",
+    "id": 145685587997,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 1861
+    },
+    "check_suite": {
+     "id": 128507319679
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/runs/145685577389",
+    "id": 145685577389,
+    "name": "DCO",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "check_suite": {
+     "id": 128507322892
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47523762711/job/145685570868",
+    "id": 145685570868,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 29
+ },
+ "GET repos/troupe-run/troupe/commits/37db2d0609cc3aece3ec0105716c6f919dfe87ec/status": {
+  "commit_url": "https://api.github.com/repos/troupe-run/troupe/commits/37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+  "repository": {
+   "archive_url": "https://api.github.com/repos/troupe-run/troupe/{archive_format}{/ref}",
+   "assignees_url": "https://api.github.com/repos/troupe-run/troupe/assignees{/user}",
+   "blobs_url": "https://api.github.com/repos/troupe-run/troupe/git/blobs{/sha}",
+   "branches_url": "https://api.github.com/repos/troupe-run/troupe/branches{/branch}",
+   "collaborators_url": "https://api.github.com/repos/troupe-run/troupe/collaborators{/collaborator}",
+   "comments_url": "https://api.github.com/repos/troupe-run/troupe/comments{/number}",
+   "commits_url": "https://api.github.com/repos/troupe-run/troupe/commits{/sha}",
+   "compare_url": "https://api.github.com/repos/troupe-run/troupe/compare/{base}...{head}",
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/{+path}",
+   "contributors_url": "https://api.github.com/repos/troupe-run/troupe/contributors",
+   "deployments_url": "https://api.github.com/repos/troupe-run/troupe/deployments",
+   "description": "Your agents need a director. troupe runs your development process with a team of agents, asking only when it needs you.",
+   "downloads_url": "https://api.github.com/repos/troupe-run/troupe/downloads",
+   "events_url": "https://api.github.com/repos/troupe-run/troupe/events",
+   "fork": false,
+   "forks_url": "https://api.github.com/repos/troupe-run/troupe/forks",
+   "full_name": "troupe-run/troupe",
+   "git_commits_url": "https://api.github.com/repos/troupe-run/troupe/git/commits{/sha}",
+   "git_refs_url": "https://api.github.com/repos/troupe-run/troupe/git/refs{/sha}",
+   "git_tags_url": "https://api.github.com/repos/troupe-run/troupe/git/tags{/sha}",
+   "hooks_url": "https://api.github.com/repos/troupe-run/troupe/hooks",
+   "html_url": "https://github.com/troupe-run/troupe",
+   "id": 1413896926,
+   "issue_comment_url": "https://api.github.com/repos/troupe-run/troupe/issues/comments{/number}",
+   "issue_events_url": "https://api.github.com/repos/troupe-run/troupe/issues/events{/number}",
+   "issues_url": "https://api.github.com/repos/troupe-run/troupe/issues{/number}",
+   "keys_url": "https://api.github.com/repos/troupe-run/troupe/keys{/key_id}",
+   "labels_url": "https://api.github.com/repos/troupe-run/troupe/labels{/name}",
+   "languages_url": "https://api.github.com/repos/troupe-run/troupe/languages",
+   "merges_url": "https://api.github.com/repos/troupe-run/troupe/merges",
+   "milestones_url": "https://api.github.com/repos/troupe-run/troupe/milestones{/number}",
+   "name": "troupe",
+   "node_id": "R_kgDOVEZa3g",
+   "notifications_url": "https://api.github.com/repos/troupe-run/troupe/notifications{?since,all,participating}",
+   "owner": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/334442748?v=4",
+    "events_url": "https://api.github.com/users/troupe-run/events{/privacy}",
+    "followers_url": "https://api.github.com/users/troupe-run/followers",
+    "following_url": "https://api.github.com/users/troupe-run/following{/other_user}",
+    "gists_url": "https://api.github.com/users/troupe-run/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/troupe-run",
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "organizations_url": "https://api.github.com/users/troupe-run/orgs",
+    "received_events_url": "https://api.github.com/users/troupe-run/received_events",
+    "repos_url": "https://api.github.com/users/troupe-run/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/troupe-run/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/troupe-run/subscriptions",
+    "type": "Organization",
+    "url": "https://api.github.com/users/troupe-run",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "pulls_url": "https://api.github.com/repos/troupe-run/troupe/pulls{/number}",
+   "releases_url": "https://api.github.com/repos/troupe-run/troupe/releases{/id}",
+   "stargazers_url": "https://api.github.com/repos/troupe-run/troupe/stargazers",
+   "statuses_url": "https://api.github.com/repos/troupe-run/troupe/statuses/{sha}",
+   "subscribers_url": "https://api.github.com/repos/troupe-run/troupe/subscribers",
+   "subscription_url": "https://api.github.com/repos/troupe-run/troupe/subscription",
+   "tags_url": "https://api.github.com/repos/troupe-run/troupe/tags",
+   "teams_url": "https://api.github.com/repos/troupe-run/troupe/teams",
+   "trees_url": "https://api.github.com/repos/troupe-run/troupe/git/trees{/sha}",
+   "url": "https://api.github.com/repos/troupe-run/troupe"
+  },
+  "sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/troupe/commits/37db2d0609cc3aece3ec0105716c6f919dfe87ec/status"
+ },
+ "GET repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main": {
+  "_links": {
+   "git": "https://api.github.com/repos/troupe-run/troupe/git/blobs/e7819472b27f40104c0e6fae4a1f9a2d9619225e",
+   "html": "https://github.com/troupe-run/troupe/blob/main/.github/guard-delivery.json",
+   "self": "https://api.github.com/repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main"
+  },
+  "content": "eyJmaWxlcyI6WyIuY2xhdWRlL3NldHRpbmdzLmpzb24iLCIuZ2l0aG9va3Mv\nY29tbWl0LW1zZyIsIi5naXRob29rcy9wcmUtY29tbWl0IiwiLmdpdGhvb2tz\nL3ByZS1wdXNoIiwiLmdpdGh1Yi9kZXBlbmRhYm90LnltbCIsIi5naXRodWIv\nZ3VhcmQtZGVsaXZlcnkuanNvbiIsIi5naXRodWIvd29ya2Zsb3dzL2NsYXVk\nZS1yZXZpZXcueW1sIiwiLmdpdGh1Yi93b3JrZmxvd3MvZGVwZW5kYWJvdC1k\naXNwYXRjaC55bWwiLCIuZ2l0aHViL3dvcmtmbG93cy9ndWFyZC55bWwiLCIu\nZ2l0aHViL3dvcmtmbG93cy9tdXRhdGlvbi1wci55bWwiLCIuZ2l0aHViL3dv\ncmtmbG93cy9yZXJ1bi1jYXBhY2l0eS55bWwiLCJzY3JpcHRzL2d1YXJkLnB5\nIiwic2NyaXB0cy9ndWFyZF9weXRlc3QucHkiLCJzY3JpcHRzL211dGF0aW9u\nLmpzb24iLCJzY3JpcHRzL211dGF0aW9uX2NoaWxkcmVuLnB5Iiwic2NyaXB0\ncy9tdXRhdGlvbl9wci5weSIsInNjcmlwdHMvbXV0YXRpb25fcmVwb3J0LnB5\nIiwic2NyaXB0cy9tdXRhdGlvbl9ydW4ucHkiLCJzY3JpcHRzL211dGF0aW9u\nX3NldHRpbmdzLnB5Iiwic2NyaXB0cy9tdXRhdGlvbl9zaG93LnB5Iiwic2Ny\naXB0cy9tdXRhdGlvbl9zdGF0ZS5weSIsInNjcmlwdHMvcXVhbGl0eV9hdWRp\ndC5weSIsInNjcmlwdHMvcXVhbGl0eV9nYXRlcy5weSIsInNjcmlwdHMvcnVu\nbmVyX2NhcGFjaXR5LnB5Il0sInNvdXJjZSI6InRyb3VwZS1ydW4vaW5mcmFz\ndHJ1Y3R1cmUifQo=\n",
+  "download_url": "https://raw.githubusercontent.com/troupe-run/troupe/main/.github/guard-delivery.json",
+  "encoding": "base64",
+  "git_url": "https://api.github.com/repos/troupe-run/troupe/git/blobs/e7819472b27f40104c0e6fae4a1f9a2d9619225e",
+  "html_url": "https://github.com/troupe-run/troupe/blob/main/.github/guard-delivery.json",
+  "name": "guard-delivery.json",
+  "path": ".github/guard-delivery.json",
+  "sha": "e7819472b27f40104c0e6fae4a1f9a2d9619225e",
+  "size": 731,
+  "type": "file",
+  "url": "https://api.github.com/repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main"
+ },
+ "GET repos/troupe-run/troupe/contents/openspec/changes/contributor-knowledge?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/troupe/issues/674": {
+  "active_lock_reason": null,
+  "assignee": null,
+  "assignees": [],
+  "author_association": "MEMBER",
+  "body": "Contributor knowledge has built up in agent session memories instead of the repository, so each session sees a different, partly stale picture. Move everything still true and useful into the repository, so it's in one place.\n\nA review of about 60 memories (2026-12-05) checked each against origin/main and grouped the wording by target:\n\n- **CLAUDE.md** fixes:\n  - step 6: auto-merge has been on since 2026-11-28, so the owner no longer merges every PR by hand;\n  - step 5: the fold-versus-stack rule for review fixes, and the worker's own full-SHA lease push;\n  - sign-off: always `git commit -s`, never a hand-typed trailer, and subjects of 72 characters or less;\n  - the full-check slot when several worktrees run at once;\n  - step 7: check the issue closed and its card says Done.\n\n  Plus a one-line pointer to each new doc below.\n- **New docs:**\n  - `contributing/working-on-a-pr.md`: traps and recipes for commits, CI, review, the merge queue, rebasing and OpenSpec;\n  - `contributing/testing.md`: Windows CI, hypothesis, timeouts, test reach, and sizing a regression check.\n- **Additions** to `openspec/config.yaml`, `contributing/releasing.md` (lessons from the 0.2.0\u20130.5.0 releases), `quality-gates.md`, `flake-hunt.md` and `commands.md`.\n- **Owner decision (2026-12-05):** local mutation runs are allowed with limits: unit tests only, one module at a time, holding the full-check slot. Code that deals with signals or processes runs in a container. Never the full suite. Record this where the mutation docs live.\n\nStale details are corrected in the wording, not carried over:\n- `gh event listen` is now allowed;\n- the CI job timeout is 45 minutes;\n- the OpenSpec version is 2.0.0.\n\nThe org-guide sign-off fix is a separate issue in troupe-run/.github.\n\nDocumentation only. No behaviour change.\n",
+  "closed_at": null,
+  "closed_by": null,
+  "comments": 0,
+  "created_at": "2026-12-05T12:03:56Z",
+  "html_url": "https://github.com/troupe-run/troupe/issues/674",
+  "id": 6811278505,
+  "issue_dependencies_summary": {
+   "blocked_by": 0,
+   "blocking": 0,
+   "total_blocked_by": 0,
+   "total_blocking": 0
+  },
+  "issue_field_values": [],
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "1D76DB",
+    "default": false,
+    "description": "How troupe itself is built, tested, released and installed: the check, flaky tests, Python versions",
+    "id": 12840301390,
+    "name": "cap:development",
+    "node_id": "LA_kwDOVEZa3s8AAAAC_VdzTg"
+   }
+  ],
+  "locked": false,
+  "milestone": null,
+  "node_id": "I_kwDOVEZa3s8AAAABlfvcqQ",
+  "number": 674,
+  "performed_via_github_app": null,
+  "pinned_comment": null,
+  "reactions": {
+   "+1": 0,
+   "-1": 0,
+   "confused": 0,
+   "eyes": 0,
+   "heart": 0,
+   "hooray": 0,
+   "laugh": 0,
+   "rocket": 0,
+   "total_count": 0
+  },
+  "state": "open",
+  "state_reason": null,
+  "status": {
+   "category": "started",
+   "id": 8,
+   "name": "In review"
+  },
+  "sub_issues_summary": {
+   "completed": 0,
+   "percent_completed": 0,
+   "total": 0
+  },
+  "title": "Move contributor knowledge from session memories into CLAUDE.md and contributing/",
+  "type": {
+   "color": "yellow",
+   "created_at": "2026-09-27T08:12:13Z",
+   "description": "A specific piece of work",
+   "id": 883401968,
+   "is_enabled": true,
+   "name": "Task",
+   "node_id": "IT_kwDOE-8w_M40p6Tw",
+   "updated_at": "2026-09-27T08:12:13Z"
+  },
+  "updated_at": "2026-12-05T13:19:08Z",
+  "user": {
+   "gravatar_id": "",
+   "html_url": "https://github.com/martin-at-hpsgd",
+   "id": 160232611,
+   "login": "martin-at-hpsgd",
+   "node_id": "U_kgDOCYz0ow",
+   "site_admin": false,
+   "type": "User",
+   "user_view_type": "public"
+  }
+ },
+ "GET repos/troupe-run/troupe/issues/674/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/troupe/issues/675/comments?per_page=100&page=1": [
+  {
+   "author_association": "NONE",
+   "body": "## Claude's review of 0cab0cd79e80\n\nI found nothing to fix in this docs-only pull request. It has no must-fix, nit or decision findings, and I posted no inline comments.\n\n- **OpenSpec change `contributor-knowledge`:** every task is ticked and each has its content in the diff.\n  - Tasks 2.1 to 2.3 and 3.1 to 3.5 match the changes to CLAUDE.md, `openspec/config.yaml`, the README and the contributing docs.\n  - `skip_specs: true` is right, since there are no delta specs.\n  - The check run behind task 4.1 is only claimed in the pull request body. I didn't re-run it. I did confirm that the relative anchors the new docs use (`quality-gates.md#size`, `#adding-a-package-or-a-runner`) exist.\n- **Issue #674:** the \"Done when\" items are covered.\n  - CLAUDE.md steps 4 to 7, the commit line, the worktrees section and the pointers to the two new docs are there.\n  - `working-on-a-pr.md` and `testing.md` are new, and `releasing.md`, `quality-gates.md`, `commands.md` and `openspec/config.yaml` each gain their additions.\n  - The owner's 2026-12-05 limits on local mutation runs are recorded in `quality-gates.md`.\n  - The `flake-hunt.md` addition from the issue is left out on purpose, with the reason in design.md D3 and the pull request body.\n- **Facts I checked against the checkout:**\n  - `ci.yml` sets the check legs' timeout to 30 minutes, as the docs say, and the issue's 45 was stale.\n  - `scripts/mutation.json` has `max_children` 2 and `mutant_memory_mb` 2048.\n  - The contributing guide's sign-off section agrees with the `git commit -s` wording in CLAUDE.md.\n- **Commit:** the one commit is a Conventional Commit (`docs: ...`) and carries a `Signed-off-by:` line.\n- **Earlier conversations:** `.review-threads.json` is empty, so there were none to judge.\n\n**Read:** all 11 files on my list, each in full with its diff where it has one. The two JSON files in `.review-diff/` and `.review-threads.json` were also read. **Uses of changed names checked:** there are no code or signature changes. For the links and constants that changed, I checked the README row and CLAUDE.md pointers, the `releasing.md` and `quality-gates.md` anchors, and the `ci.yml` and `mutation.json` values the docs cite.\n\n### What the review read\n\nSource and test files read in full: 0 of 0 (measured from the sessions' Read calls).\n",
+   "created_at": "2026-12-05T12:33:43Z",
+   "html_url": "https://github.com/troupe-run/troupe/pull/675#issuecomment-7438041764",
+   "id": 7438041764,
+   "minimized": null,
+   "node_id": "IC_kwDOVEZa3s8AAAABu1eCpA",
+   "performed_via_github_app": {
+    "client_id": "Iv23liIWLSHXQlYupT89",
+    "created_at": "2026-10-26T08:12:16Z",
+    "description": "",
+    "events": [],
+    "html_url": "https://github.com/apps/troupe-run-review",
+    "id": 5476894,
+    "name": "troupe-run-review",
+    "node_id": "A_kwHOE-8w_M4AU5Ie",
+    "owner": {
+     "gravatar_id": "",
+     "html_url": "https://github.com/troupe-run",
+     "id": 334442748,
+     "login": "troupe-run",
+     "node_id": "O_kgDOE-8w_A",
+     "site_admin": false,
+     "type": "Organization",
+     "user_view_type": "public"
+    },
+    "permissions": {
+     "contents": "write",
+     "metadata": "read",
+     "pull_requests": "write"
+    },
+    "slug": "troupe-run-review",
+    "updated_at": "2026-11-01T11:50:39Z"
+   },
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0
+   },
+   "updated_at": "2026-12-05T12:33:43Z",
+   "user": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/apps/troupe-run-review",
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "node_id": "BOT_kgDOFMDP4w",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   }
+  },
+  {
+   "author_association": "NONE",
+   "body": "## Claude's review of 37db2d0609cc\n\nI found nothing to flag in this pull request. It moves contributor knowledge from session memories into the repository and changes no code, tests or specs.\n\n**Checks**\n- **OpenSpec change `contributor-knowledge`** (archived): all tasks are ticked, and each has its content in the diff. Task 4.1's verification is the PR body's link and anchor check plus the commit-hook check run. `skip_specs: true` fits a docs-only change, so there are no delta specs to match.\n- **Issue #674 \"Done when\":** the CLAUDE.md steps 5\u20137, sign-off and slot items are covered. Both new docs are added with pointers from CLAUDE.md and the README. The `config.yaml`, `releasing.md`, `quality-gates.md` and `commands.md` additions are in, and so is the owner's 2026-12-05 decision on local mutation runs.\n- **Left out on purpose:** the issue also lists `flake-hunt.md`, and the change omits it. `design.md` D3 gives the reason: the trap it described no longer holds.\n- **Stale details:** these are corrected as the issue asked. The CI job timeout is 30 minutes in `.github/workflows/ci.yml`, where the issue says 45. `design.md` D2 records this correction.\n- **Commits:** both are Conventional Commits and both carry `Signed-off-by`.\n- **CLAUDE.md and the org guide:** the new text is consistent with the CLAUDE.md I read, which is the base copy.\n- **Existing mismatch:** the \"Weekly\" section of `quality-gates.md` says Sunday, but the schedule is nightly. `design.md` D2 notes it and leaves it to #455. The new text says \"the next scheduled run\", so it doesn't add to the mismatch.\n\n**Earlier findings:** `.review-threads.json` is empty, so there were no conversations to resolve or re-tier.\n\n**What I read**\n- All 11 files on my list, in full, with the diffs for the 6 modified files. They are `CLAUDE.md` (the PR copy in `.claude-pr/CLAUDE.md`), `README.md`, `commands.md`, `quality-gates.md`, `releasing.md`, `testing.md`, `working-on-a-pr.md`, `openspec/config.yaml`, and the archived change's `.openspec.yaml`, `design.md`, `proposal.md` and `tasks.md`. I did not read the base-branch `CLAUDE.md` diff against `.org-guide/CONTRIBUTING.md` line by line.\n- **Names checked:** I confirmed `timeout-minutes: 30` in `ci.yml` and `max_children` and `mutant_memory_mb` in `scripts/mutation.json`, and compared the contributing files' sizes. I did not check the new docs' other citations (script names, test paths, anchors) against the repository, and I did not re-run the PR author's link check.\n\n### What the review read\n\nSource and test files read in full: 0 of 0 (measured from the sessions' Read calls).\n",
+   "created_at": "2026-12-05T13:17:33Z",
+   "html_url": "https://github.com/troupe-run/troupe/pull/675#issuecomment-7438616433",
+   "id": 7438616433,
+   "minimized": null,
+   "node_id": "IC_kwDOVEZa3s8AAAABu2BHcQ",
+   "performed_via_github_app": {
+    "client_id": "Iv23liIWLSHXQlYupT89",
+    "created_at": "2026-10-26T08:12:16Z",
+    "description": "",
+    "events": [],
+    "html_url": "https://github.com/apps/troupe-run-review",
+    "id": 5476894,
+    "name": "troupe-run-review",
+    "node_id": "A_kwHOE-8w_M4AU5Ie",
+    "owner": {
+     "gravatar_id": "",
+     "html_url": "https://github.com/troupe-run",
+     "id": 334442748,
+     "login": "troupe-run",
+     "node_id": "O_kgDOE-8w_A",
+     "site_admin": false,
+     "type": "Organization",
+     "user_view_type": "public"
+    },
+    "permissions": {
+     "contents": "write",
+     "metadata": "read",
+     "pull_requests": "write"
+    },
+    "slug": "troupe-run-review",
+    "updated_at": "2026-11-01T11:50:39Z"
+   },
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0
+   },
+   "updated_at": "2026-12-05T13:17:33Z",
+   "user": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/apps/troupe-run-review",
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "node_id": "BOT_kgDOFMDP4w",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   }
+  },
+  {
+   "author_association": "NONE",
+   "body": "<!-- auto-merge:queued 37db2d0609cc3aece3ec0105716c6f919dfe87ec -->\n**Queued by auto-merge** at `37db2d0609cc3aece3ec0105716c6f919dfe87ec`, under the safe-PR rule v1 (#319).\n\n| Condition | What it saw |\n|---|---|\n| ready | open, not a draft, on main, from this repository, no hold, no conflict |\n| queued once per head | 37db2d0 not queued by the App before |\n| required checks | all 4 green on 37db2d0: [check](https://github.com/troupe-run/troupe/actions/runs/47523768203/job/145685895404), [DCO](https://github.com/troupe-run/troupe/runs/145685577389), [guard (workflow rules)](https://github.com/troupe-run/troupe/actions/runs/47523768132/job/145685587997), [claude review completed](https://github.com/troupe-run/troupe/actions/runs/47523768152/job/145686924277) |\n| conversations | all 0 resolved, no changes requested |\n| commits | 2 commit(s), each a person's and signed off |\n| pushed by the author | all 6 run(s) for 37db2d0 started by martin-at-hpsgd |\n| archived | no active change `contributor-knowledge` at 37db2d0 |\n| closed issues | no Decision, no needs:owner, nothing blocked: troupe-run/troupe#674 |\n| protected | none of its 12 files is protected |\n| size | lines 0/800, files 12/30, max complexity 0/15, increase 0/40 |\n| review | coverage complete on 37db2d0 |\n\nTo stop it, add the `hold` label: the App takes it out of the queue. How this works: https://github.com/troupe-run/infrastructure/blob/main/docs/development-workflow.md#auto-merge",
+   "created_at": "2026-12-05T13:19:52Z",
+   "html_url": "https://github.com/troupe-run/troupe/pull/675#issuecomment-7438647104",
+   "id": 7438647104,
+   "minimized": null,
+   "node_id": "IC_kwDOVEZa3s8AAAABu2C_QA",
+   "performed_via_github_app": {
+    "client_id": "Iv23liKUpo42H7OQcQ4g",
+    "created_at": "2026-11-19T11:41:35Z",
+    "description": "",
+    "events": [],
+    "html_url": "https://github.com/apps/troupe-run-merge",
+    "id": 5832075,
+    "name": "troupe-run-merge",
+    "node_id": "A_kwHOE-8w_M4AWP2L",
+    "owner": {
+     "gravatar_id": "",
+     "html_url": "https://github.com/troupe-run",
+     "id": 334442748,
+     "login": "troupe-run",
+     "node_id": "O_kgDOE-8w_A",
+     "site_admin": false,
+     "type": "Organization",
+     "user_view_type": "public"
+    },
+    "permissions": {
+     "actions": "read",
+     "actions_variables": "read",
+     "checks": "read",
+     "contents": "write",
+     "issues": "read",
+     "merge_queues": "write",
+     "metadata": "read",
+     "pull_requests": "write"
+    },
+    "slug": "troupe-run-merge",
+    "updated_at": "2026-11-20T00:12:24Z"
+   },
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0
+   },
+   "updated_at": "2026-12-05T13:19:52Z",
+   "user": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/apps/troupe-run-merge",
+    "id": 358707182,
+    "login": "troupe-run-merge[bot]",
+    "node_id": "BOT_kgDOFWFv7g",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   }
+  }
+ ],
+ "GET repos/troupe-run/troupe/pulls/675/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/martin-at-hpsgd",
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-05T12:21:51Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-12-05T12:21:51Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "docs: move contributor knowledge from memories into the repo\n\nSession memories held workflow traps, testing lessons and release\nlessons that only some sessions could see. Each claim was re-checked\nagainst main; stale ones are corrected or left out (design.md).\n\n- CLAUDE.md: auto-merge, fold-or-stack review fixes and the lease\n  push, sign-off with -s, 72-character subjects, closing keywords,\n  the full-check slot, and pointers to the new docs.\n- contributing/working-on-a-pr.md and contributing/testing.md (new).\n- releasing.md, quality-gates.md (incl. the owner's 2026-12-05\n  limits on local mutation runs), commands.md, openspec/config.yaml.\n\nRefs #674.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "tree": {
+     "sha": "d2f914da4cbd92198708cbb5e13edb8a71d0cc4d"
+    },
+    "verification": {
+     "payload": "tree d2f914da4cbd92198708cbb5e13edb8a71d0cc4d\nparent 237a90c1d4ecde8c2476de728eb5928f6558ef09\nauthor Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796473311 +1000\ncommitter Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796473311 +1000\n\ndocs: move contributor knowledge from memories into the repo\n\nSession memories held workflow traps, testing lessons and release\nlessons that only some sessions could see. Each claim was re-checked\nagainst main; stale ones are corrected or left out (design.md).\n\n- CLAUDE.md: auto-merge, fold-or-stack review fixes and the lease\n  push, sign-off with -s, 72-character subjects, closing keywords,\n  the full-check slot, and pointers to the new docs.\n- contributing/working-on-a-pr.md and contributing/testing.md (new).\n- releasing.md, quality-gates.md (incl. the owner's 2026-12-05\n  limits on local mutation runs), commands.md, openspec/config.yaml.\n\nRefs #674.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>\n",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQwnMX0c2FbQ95xGry5m4HlMqJ9wgUCaxQEFxsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQuZuB5TKifcJyPwEAnQShgyFMeskqXpldstkt\n++EdfnplSuKZeBNcCbQtJD4A/j575g+KHtSSEylApxSa1Fi9T+AG6e5TY7HU4qGm\nX5kE\n=6lW6\n-----END PGP SIGNATURE-----",
+     "verified": true,
+     "verified_at": "2026-12-05T12:31:36Z"
+    }
+   },
+   "committer": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/martin-at-hpsgd",
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/troupe/commit/0cab0cd79e80a55a910fb5903dad0fa15a319bb8",
+   "node_id": "C_kwDOVEZa3toAKDBjYWIwY2Q3OWU4MGE1NWE5MTBmYjU5MDNkYWQwZmExNWEzMTliYjg",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/troupe/commit/237a90c1d4ecde8c2476de728eb5928f6558ef09",
+     "sha": "237a90c1d4ecde8c2476de728eb5928f6558ef09"
+    }
+   ],
+   "sha": "0cab0cd79e80a55a910fb5903dad0fa15a319bb8"
+  },
+  {
+   "author": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/martin-at-hpsgd",
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-05T13:12:32Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-12-05T13:12:32Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "docs(openspec): archive contributor-knowledge\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "tree": {
+     "sha": "04cb6b0b5de2db567315eeb03f2178749e180fef"
+    },
+    "verification": {
+     "payload": "tree 04cb6b0b5de2db567315eeb03f2178749e180fef\nparent 0cab0cd79e80a55a910fb5903dad0fa15a319bb8\nauthor Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796476352 +1000\ncommitter Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796476352 +1000\n\ndocs(openspec): archive contributor-knowledge\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>\n",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQwnMX0c2FbQ95xGry5m4HlMqJ9wgUCaxQNwRsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQuZuB5TKifcKpbwEA87w1kRs5V8DeUPgnYSZn\nb/V9b/2W9FdFdbK9XWLOvDMA/3+U5rjWBQK5ugxsCXg12KVAl1uJHYRFw4mQ1x6u\nJVgE\n=/dtD\n-----END PGP SIGNATURE-----",
+     "verified": true,
+     "verified_at": "2026-12-05T13:12:40Z"
+    }
+   },
+   "committer": {
+    "gravatar_id": "",
+    "html_url": "https://github.com/martin-at-hpsgd",
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/troupe/commit/37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "node_id": "C_kwDOVEZa3toAKDM3ZGIyZDA2MDljYzNhZWNlM2VjMDEwNTcxNmM2ZjkxOWRmZTg3ZWM",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/troupe/commit/0cab0cd79e80a55a910fb5903dad0fa15a319bb8",
+     "sha": "0cab0cd79e80a55a910fb5903dad0fa15a319bb8"
+    }
+   ],
+   "sha": "37db2d0609cc3aece3ec0105716c6f919dfe87ec"
+  }
+ ],
+ "GET repos/troupe-run/troupe/pulls/675/files?per_page=100&page=1": [
+  {
+   "additions": 37,
+   "blob_url": "https://github.com/troupe-run/troupe/blob/37db2d0609cc3aece3ec0105716c6f919dfe87ec/CLAUDE.md",
+   "changes": 45,
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/CLAUDE.md?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "deletions": 8,
+   "filename": "CLAUDE.md",
+   "raw_url": "https://github.com/troupe-run/troupe/raw/37db2d0609cc3aece3ec0105716c6f919dfe87ec/CLAUDE.md",
+   "sha": "12f4a4a0c451cda5883a9722323f0ede2c316306",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "blob_url": "https://github.com/troupe-run/troupe/blob/37db2d0609cc3aece3ec0105716c6f919dfe87ec/README.md",
+   "changes": 2,
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/README.md?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "deletions": 1,
+   "filename": "README.md",
+   "raw_url": "https://github.com/troupe-run/troupe/raw/37db2d0609cc3aece3ec0105716c6f919dfe87ec/README.md",
+   "sha": "1a2bd7e3805bf70d33ed8dbc4dd96d61e7bc3e01",
+   "status": "modified"
+  },
+  {
+   "additions": 3,
+   "blob_url": "https://github.com/troupe-run/troupe/blob/37db2d0609cc3aece3ec0105716c6f919dfe87ec/contributing%2Fcommands.md",
+   "changes": 3,
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/contributing%2Fcommands.md?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "deletions": 0,
+   "filename": "contributing/commands.md",
+   "raw_url": "https://github.com/troupe-run/troupe/raw/37db2d0609cc3aece3ec0105716c6f919dfe87ec/contributing%2Fcommands.md",
+   "sha": "361782e4b9ed27cb358083ad90a78917dcda9961",
+   "status": "modified"
+  },
+  {
+   "additions": 28,
+   "blob_url": "https://github.com/troupe-run/troupe/blob/37db2d0609cc3aece3ec0105716c6f919dfe87ec/contributing%2Fquality-gates.md",
+   "changes": 28,
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/contributing%2Fquality-gates.md?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "deletions": 0,
+   "filename": "contributing/quality-gates.md",
+   "raw_url": "https://github.com/troupe-run/troupe/raw/37db2d0609cc3aece3ec0105716c6f919dfe87ec/contributing%2Fquality-gates.md",
+   "sha": "005d9c64a255bb943bc4477657c49c774f878681",
+   "status": "modified"
+  },
+  {
+   "additions": 52,
+   "blob_url": "https://github.com/troupe-run/troupe/blob/37db2d0609cc3aece3ec0105716c6f919dfe87ec/contributing%2Freleasing.md",
+   "changes": 52,
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/contributing%2Freleasing.md?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "deletions": 0,
+   "filename": "contributing/releasing.md",
+   "raw_url": "https://github.com/troupe-run/troupe/raw/37db2d0609cc3aece3ec0105716c6f919dfe87ec/contributing%2Freleasing.md",
+   "sha": "789c8411033f810ce5b83dc6ce445f1ecb65fc90",
+   "status": "modified"
+  },
+  {
+   "additions": 77,
+   "blob_url": "https://github.com/troupe-run/troupe/blob/37db2d0609cc3aece3ec0105716c6f919dfe87ec/contributing%2Ftesting.md",
+   "changes": 77,
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/contributing%2Ftesting.md?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "deletions": 0,
+   "filename": "contributing/testing.md",
+   "raw_url": "https://github.com/troupe-run/troupe/raw/37db2d0609cc3aece3ec0105716c6f919dfe87ec/contributing%2Ftesting.md",
+   "sha": "3eaec26c389f6f4f9adac42efab4723c98475df9",
+   "status": "added"
+  },
+  {
+   "additions": 194,
+   "blob_url": "https://github.com/troupe-run/troupe/blob/37db2d0609cc3aece3ec0105716c6f919dfe87ec/contributing%2Fworking-on-a-pr.md",
+   "changes": 194,
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/contributing%2Fworking-on-a-pr.md?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "deletions": 0,
+   "filename": "contributing/working-on-a-pr.md",
+   "raw_url": "https://github.com/troupe-run/troupe/raw/37db2d0609cc3aece3ec0105716c6f919dfe87ec/contributing%2Fworking-on-a-pr.md",
+   "sha": "fa3551e2f90022d9674bf7049bbe0d4e422b903a",
+   "status": "added"
+  },
+  {
+   "additions": 3,
+   "blob_url": "https://github.com/troupe-run/troupe/blob/37db2d0609cc3aece3ec0105716c6f919dfe87ec/openspec%2Fchanges%2Farchive%2F2026-12-05-contributor-knowledge%2F.openspec.yaml",
+   "changes": 3,
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/openspec%2Fchanges%2Farchive%2F2026-12-05-contributor-knowledge%2F.openspec.yaml?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-05-contributor-knowledge/.openspec.yaml",
+   "raw_url": "https://github.com/troupe-run/troupe/raw/37db2d0609cc3aece3ec0105716c6f919dfe87ec/openspec%2Fchanges%2Farchive%2F2026-12-05-contributor-knowledge%2F.openspec.yaml",
+   "sha": "009372e3e39721b1e4c80ff60281a4c6e5435062",
+   "status": "added"
+  },
+  {
+   "additions": 56,
+   "blob_url": "https://github.com/troupe-run/troupe/blob/37db2d0609cc3aece3ec0105716c6f919dfe87ec/openspec%2Fchanges%2Farchive%2F2026-12-05-contributor-knowledge%2Fdesign.md",
+   "changes": 56,
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/openspec%2Fchanges%2Farchive%2F2026-12-05-contributor-knowledge%2Fdesign.md?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-05-contributor-knowledge/design.md",
+   "raw_url": "https://github.com/troupe-run/troupe/raw/37db2d0609cc3aece3ec0105716c6f919dfe87ec/openspec%2Fchanges%2Farchive%2F2026-12-05-contributor-knowledge%2Fdesign.md",
+   "sha": "d43f1a782325556f42f1b335342a9703a252fab3",
+   "status": "added"
+  },
+  {
+   "additions": 48,
+   "blob_url": "https://github.com/troupe-run/troupe/blob/37db2d0609cc3aece3ec0105716c6f919dfe87ec/openspec%2Fchanges%2Farchive%2F2026-12-05-contributor-knowledge%2Fproposal.md",
+   "changes": 48,
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/openspec%2Fchanges%2Farchive%2F2026-12-05-contributor-knowledge%2Fproposal.md?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-05-contributor-knowledge/proposal.md",
+   "raw_url": "https://github.com/troupe-run/troupe/raw/37db2d0609cc3aece3ec0105716c6f919dfe87ec/openspec%2Fchanges%2Farchive%2F2026-12-05-contributor-knowledge%2Fproposal.md",
+   "sha": "c7a2113061a754affec9e0ab2f64cb4d9e49dabb",
+   "status": "added"
+  },
+  {
+   "additions": 27,
+   "blob_url": "https://github.com/troupe-run/troupe/blob/37db2d0609cc3aece3ec0105716c6f919dfe87ec/openspec%2Fchanges%2Farchive%2F2026-12-05-contributor-knowledge%2Ftasks.md",
+   "changes": 27,
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/openspec%2Fchanges%2Farchive%2F2026-12-05-contributor-knowledge%2Ftasks.md?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-05-contributor-knowledge/tasks.md",
+   "raw_url": "https://github.com/troupe-run/troupe/raw/37db2d0609cc3aece3ec0105716c6f919dfe87ec/openspec%2Fchanges%2Farchive%2F2026-12-05-contributor-knowledge%2Ftasks.md",
+   "sha": "07dd76af74f0be05e75eae1b6d183c33d274d224",
+   "status": "added"
+  },
+  {
+   "additions": 16,
+   "blob_url": "https://github.com/troupe-run/troupe/blob/37db2d0609cc3aece3ec0105716c6f919dfe87ec/openspec%2Fconfig.yaml",
+   "changes": 19,
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/openspec%2Fconfig.yaml?ref=37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+   "deletions": 3,
+   "filename": "openspec/config.yaml",
+   "raw_url": "https://github.com/troupe-run/troupe/raw/37db2d0609cc3aece3ec0105716c6f919dfe87ec/openspec%2Fconfig.yaml",
+   "sha": "3250451d246dbe507dc3b6d5bc4d1a1fba1b0cf5",
+   "status": "modified"
+  }
+ ],
+ "GET repos/troupe-run/troupe/rules/branches/main": [
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "check",
+      "integration_id": 15368
+     },
+     {
+      "context": "DCO",
+      "integration_id": 1861
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 120,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 2,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GRAPHQL {\"after\": null, \"name\": \"troupe\", \"number\": 675, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "User",
+     "login": "martin-at-hpsgd"
+    },
+    "baseRefName": "main",
+    "body": "Closes #674\n\nMoves contributor knowledge that lived only in agent session memories into the repository. The source was the\n2026-12-05 memory review. I re-checked each claim against `origin/main` (repository files, infrastructure's\ndevelopment-workflow.md, the org guide) before writing it. Documentation only: no code, test or spec changes\n(`skip_specs: true`).\n\n## What changes\n\n- **CLAUDE.md:**\n  - step 4: a warning about closing keywords in prose;\n  - step 5: fold-or-stack review fixes, and the worker's full-SHA lease push, with the conditions the guard checks;\n  - step 6: auto-merge through the `troupe-run-merge` App, on since 2026-11-28;\n  - step 7: check the issue closed and its card says Done;\n  - the commit line: sign off with `git commit -s`, never by hand, and subjects of 72 characters or fewer;\n  - a new \"Several worktrees at once\" section (the orchestrator and the full-check slot), with pointers to the new\n    docs.\n- **New `contributing/working-on-a-pr.md`:** issues, proposing, OpenSpec, commits and the guard, Claude's review,\n  waiting on GitHub, reading CI, checks that don't start, picking up a fix on main, rebasing, the merge queue, and the\n  local machine.\n- **New `contributing/testing.md`:** Windows CI, timeouts, hypothesis, test reach, and sizing a regression check.\n- **`openspec/config.yaml`:**\n  - four constraints: setting precedence, documenting settings that steer state storage, asking before weakening a\n    safety rule, and required fields pre-1.0;\n  - the oob merge order (troupe first, then infrastructure).\n- **`contributing/releasing.md`:** \"After the release pull requests merge\" and \"Changing release tooling\".\n- **`contributing/quality-gates.md`:**\n  - archiving can push a spec past the size gate;\n  - a tests-only pull request's mutation comment says nothing;\n  - the owner's decision (2026-12-05) allowing local mutation runs within limits.\n- **`contributing/commands.md`:** a new error code lands with the code that raises it.\n- **README.md:** the contributing row lists the two new docs.\n\n## Corrected or left out (design.md D2, D3)\n\n- **Corrected:**\n  - The check legs' timeout is 30 minutes (`ci.yml`, since 144233bb), not 45. The new docs point at `ci.yml`.\n  - `.gitattributes` has no `-text` entries, so that claim is dropped.\n- **Left out:**\n  - The flake-hunt \"one scope at a time\" trap: `guard_pytest` now tags each test by its own directory, and the\n    campaign's default selection already mixes scopes.\n  - A `.pth` recipe that reads as a way round `edit-branch-change`. It needs the owner's word before it's documented.\n- **OpenSpec traps:** checked against the pinned CLI (2.0.0) in a scratch probe; all confirmed. One detail was added:\n  a MODIFIED requirement that grows past 500 characters is caught only after archiving.\n- **Workflow doc:** infrastructure's development-workflow.md still says mutation runs happen only in CI.\n  troupe-run/infrastructure#480 brings it in line with the same owner decision.\n\n## Verification\n\n- A script checked every relative link and anchor in the changed files: all resolve. Each code path, test name,\n  constant and command flag cited was checked against the repository.\n- A separate read-only review of the diff found 5 issues (stash wording, an ambiguous \"It merges\", an incomplete\n  force-push condition, the wrong Purpose-record path, and the rebase-fix commit rule). All 5 are fixed in this\n  commit.\n- `uv run scripts/check.py` passed in the commit hook (all gates; tests in 540 s).\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "changedFiles": 12,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 674,
+       "repository": {
+        "nameWithOwner": "troupe-run/troupe"
+       }
+      }
+     ]
+    },
+    "headRefName": "contributor-knowledge",
+    "headRefOid": "37db2d0609cc3aece3ec0105716c6f919dfe87ec",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/troupe"
+    },
+    "id": "PR_kwDOVEZa3s8AAAABUYiIsA",
+    "isDraft": false,
+    "labels": {
+     "nodes": []
+    },
+    "mergeQueueEntry": {
+     "id": "MQE_lQDOVEZa3s8AAAABUYiIsM4ABPzEzgSeMjg"
+    },
+    "mergeable": "MERGEABLE",
+    "number": 675,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "OPEN",
+    "title": "docs: move contributor knowledge from memories into the repo"
+   }
+  }
+ },
+ "RAW repos/troupe-run/troupe/actions/artifacts/15934681405/zip": {
+  "__base64__": "UEsDBBQACAAIADVqhV0AAAAAAAAAAAAAAAASAAAAcmV2aWV3LXJlc3VsdC5qc29uJctBDkAwEAXQqzSztphqtOo2NfPLglZEbMTdBduXvItmJKXBkAs6tsqeo4hLEDgIW+6C9eJztFEz+gChxpDUE3ua8D6p67bgwO/6WakFdD9QSwcIdpjT4lAAAABcAAAAUEsBAi0DFAAIAAgANWqFXXaY0+JQAAAAXAAAABIAAAAAAAAAAAAgAKSBAAAAAHJldmlldy1yZXN1bHQuanNvblBLBQYAAAAAAQABAEAAAACQAAAAAAA="
+ }
+}

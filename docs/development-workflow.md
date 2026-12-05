@@ -502,7 +502,8 @@ still can't merge (`owner-only`).
 
 **What qualifies.** Every one of these must hold:
 - the pull request isn't a draft or from a fork, and has no `hold` label;
-- every required check is green on its head;
+- every required check is green on its head, in its workflow's newest run (one reported only by an older run, such
+  as the draft's, doesn't count);
 - Claude's review of the head read everything (coverage `complete`, not just the floor);
 - no conversation is open;
 - every commit is a person's, and signed off where the repository's main rules require DCO (website's don't);
@@ -546,7 +547,8 @@ is the break-glass.
 - **A new push:** it leaves the queue.
 - **The merge group's checks:** `guard`'s `blocked-by` among them.
 - **Once per head:** the App never queues the same head twice. If the owner, or a failed group, takes it out of the
-  queue, re-queueing that head is the owner's.
+  queue, re-queueing that head is the owner's. A queueing GitHub refuses doesn't count: the App's comment then says
+  it couldn't queue the head and why, and the next run tries again, updating that comment (#491).
 
 **Queueing by hand arms rebase, never squash.** `main` allows only rebase merges. Auto-merge armed as a squash
 (GitHub's UI default; `gh pr merge` or the merge button on a pull request blocked by an open conversation; sometimes
