@@ -49,10 +49,11 @@ Questions test: what it falsifies is the exemption coming back, which is how #32
 trailer and doesn't read the setting. What it does is let a member's pull request show DCO green without sign-offs,
 so the missing trailer is found only when the queue drops the entry. Setting `members: true` (or removing the
 setting, whose default in the App is true) would fail DCO on the pull request instead, where it's cheap to fix, and
-match the guide. That's a change to what the App enforces, so it's the owner's call; it's raised on #483 and, if
-wanted, made as its own change.
+match the guide. That's a change to what the App enforces, so it was the owner's call. The owner chose it
+(2026-12-05): DCO on a pull request should block a commit without a sign-off, so nothing is queued without one. It's
+#490, a change of its own after this one.
 
 ## Risks / Trade-offs
 
-- [The App's `dco.yml` still exempts members on the PR, so the guide is stricter than the PR's check] → that's
-  deliberate: the guide describes what gets a pull request merged. D3 raises closing the gap.
+- [Until #490 lands, the App's `dco.yml` still exempts members on the PR, so the guide is stricter than the PR's
+  check] → that's deliberate: the guide describes what gets a pull request merged, and #490 closes the gap (D3).
