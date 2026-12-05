@@ -37,7 +37,9 @@
   saying website requires no sign-off (it still fails `ready`, merged, and `protected`, for its root `package.json`).
   On 2026-12-05: "ok commits: 3 commit(s), each a person's; website requires no sign-off". On main the same read said
   "FAIL commits: d0a75a6 has no Signed-off-by"
-- [ ] 3.3 Verify the pull request's plan shows no changes: nothing here is delivered or applied
+- [x] 3.3 Verify the pull request's plan shows no changes: nothing here is delivered or applied. The plan-pr job for
+  64f94ed (tofu run 47520013412) said "No changes. Your infrastructure matches the configuration.", with no modes to
+  set
 
 ## Workflow follow-up
 
