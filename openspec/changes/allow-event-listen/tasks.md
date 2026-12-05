@@ -24,11 +24,14 @@
 ## 3. Integration
 
 - [x] 3.1 Run `uv run scripts/check.py` and `openspec validate allow-event-listen --strict`, and verify both pass
-- [ ] 3.2 Verify that this session's guard (the worktree's `.claude` hook) now runs
+- [x] 3.2 Verify that this session's guard (the worktree's `.claude` hook) now runs
   `gh event listen --resource https://github.com/troupe-run/infrastructure/pull/<this PR> --event com.github.pull_request.head.changed.v1 --timeout 30s`
-  without a refusal, and record its exit status
-- [ ] 3.3 After rebasing onto `origin/main`, run `uv run scripts/tofu.py plan` and verify it shows only
-  `scripts/guard.py` updated in place in troupe and website. Keep it for the pull request
+  without a refusal, and record its exit status. On #478 with `--timeout 20s`, the hook let it run. It printed
+  "Listening for events." and "Timed out waiting for events.", and exited with status 8, as `gh help event listen`
+  says. Before the change, the same hook refused `gh event listen` (`gh-allow-list`)
+- [ ] 3.3 Verify that the plan shows only `scripts/guard.py` updated in place in troupe and website. A local
+  `uv run scripts/tofu.py plan` couldn't get 1Password's approval from this session ("authorization timeout"), so
+  the evidence is the plan-pr job's plan on the pull request, read once the owner approves that run
 
 ## Workflow follow-up
 
