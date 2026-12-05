@@ -15,13 +15,17 @@
 
 ## 3. Pull request
 
-- [ ] 3.1 Open a draft pull request that closes #483, and act on Claude's review until the review of the last push
-  leaves no must-fix or decision open. Verify the `claude review completed` check passed on the head.
-- [ ] 3.2 Mark it ready and check the plan shows only `CONTRIBUTING.md` in `troupe-run/.github` changing. Verify from
-  the plan comment on the head.
+- [x] 3.1 Open a draft pull request that closes #483, and act on Claude's review of the implementation. Verified on
+  #487's head 9c7810e, before the archive: the review found nothing, and `claude review completed` passed (run
+  47520757998).
 
 ## Workflow follow-up
 
-- Archive the change on the branch before the merge.
+- Archive the change on the branch before marking the pull request ready, so the plan the owner approves is of the
+  final head.
+- Before marking it ready, the review of the final head leaves no must-fix or decision open and
+  `claude review completed` passes on it. That review can only run after the archive is pushed, so it's tracked here.
+- Once it's ready, check the plan shows only `CONTRIBUTING.md` in `troupe-run/.github` changing, from the plan
+  comment on the head.
 - After the merge and the apply, check `troupe-run/.github`'s `CONTRIBUTING.md` has the new paragraph, and comment on
   #483 with the PR and the archived change.
