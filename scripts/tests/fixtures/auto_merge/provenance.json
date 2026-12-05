@@ -51,5 +51,17 @@
   "recorded": "2026-12-03",
   "what": "fast-xml-parser 5.12.0 to 5.12.1, an indirect dependency, package-lock.json only; metadata has no update-type; qualifies as recorded",
   "how": "uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>, from the dependabot-update-type branch, as the owner's read-only login, then trimmed as the 2026-12-01 fixtures are: patch bodies, account URL fields, check-run output and workflow-run fields other than id, name, event, head_sha and the actors removed; issues cut to labels, number, state and type; package-lock.json cut to its root entry and the named dependency's. Recorded from that branch because main's rule stops before reading the files."
+ },
+ "website-190.json": {
+  "source": "https://github.com/troupe-run/website/pull/190",
+  "recorded": "2026-12-05",
+  "what": "a person's pull request, merged by hand; its archive commit d0a75a6 has no Signed-off-by, website's rules don't require DCO, and it changes the protected root package.json",
+  "how": "uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>, from the website-automerge-no-signoff branch, as the owner's read-only login, then trimmed: patch bodies, account URL fields, check-run output, workflow-run fields other than id, name, event, head_sha and the actors (the review runs also keep status, conclusion, created_at and run_attempt), and a commit's files other than their names and status removed. The pull request had merged, so tests that judge it whole set it open and mergeable."
+ },
+ "infrastructure-478.json": {
+  "source": "https://github.com/troupe-run/infrastructure/pull/478",
+  "recorded": "2026-12-05",
+  "what": "a person's pull request, every commit signed off, infrastructure's rules require DCO; it changes protected scripts",
+  "how": "uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>, from the website-automerge-no-signoff branch, as the owner's read-only login, then trimmed: patch bodies, account URL fields, check-run output, workflow-run fields other than id, name, event, head_sha and the actors (the review runs also keep status, conclusion, created_at and run_attempt), and a commit's files other than their names and status removed. The pull request had merged, so tests that judge it whole set it open and mergeable."
  }
 }

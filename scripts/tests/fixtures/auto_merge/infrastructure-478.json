@@ -1,0 +1,1569 @@
+{
+ "GET repos/troupe-run/infrastructure/actions/runs/47490094668/artifacts": {
+  "artifacts": [
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15920660027/zip",
+    "created_at": "2026-12-05T06:41:40Z",
+    "digest": "sha256:372dd3c2a8c65e69704e39a397718ae3c46224f7e724b9de84d14fc93a78f6c4",
+    "expired": false,
+    "expires_at": "2026-12-06T06:41:39Z",
+    "id": 15920660027,
+    "name": "review-record-1-1",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkyMDY2MDAyNw==",
+    "size_in_bytes": 16069,
+    "updated_at": "2026-12-05T06:41:40Z",
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15920660027",
+    "workflow_run": {
+     "head_branch": "allow-event-listen",
+     "head_repository_id": 1414209818,
+     "head_sha": "076f7cca5e41dd108b73dc280b0ae52acfb784b2",
+     "id": 47490094668,
+     "repository_id": 1414209818
+    }
+   },
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15920590302/zip",
+    "created_at": "2026-12-05T06:40:18Z",
+    "digest": "sha256:e8bd4088b4bd5d6e54bd53440c8dd87df23665cbeda481fa6047b731d7181a04",
+    "expired": false,
+    "expires_at": "2026-12-06T06:40:17Z",
+    "id": 15920590302,
+    "name": "review-plan",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkyMDU5MDMwMg==",
+    "size_in_bytes": 16594,
+    "updated_at": "2026-12-05T06:40:18Z",
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15920590302",
+    "workflow_run": {
+     "head_branch": "allow-event-listen",
+     "head_repository_id": 1414209818,
+     "head_sha": "076f7cca5e41dd108b73dc280b0ae52acfb784b2",
+     "id": 47490094668,
+     "repository_id": 1414209818
+    }
+   },
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15920013175/zip",
+    "created_at": "2026-12-05T06:40:19Z",
+    "digest": "sha256:6f4085dd13ee7a7a10c230190a67accbbfe4d60be9f630e198bef2859926dc7f",
+    "expired": false,
+    "expires_at": "2026-12-06T06:40:18Z",
+    "id": 15920013175,
+    "name": "review-round-1",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkyMDAxMzE3NQ==",
+    "size_in_bytes": 349,
+    "updated_at": "2026-12-05T06:40:19Z",
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15920013175",
+    "workflow_run": {
+     "head_branch": "allow-event-listen",
+     "head_repository_id": 1414209818,
+     "head_sha": "076f7cca5e41dd108b73dc280b0ae52acfb784b2",
+     "id": 47490094668,
+     "repository_id": 1414209818
+    }
+   },
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15919862786/zip",
+    "created_at": "2026-12-05T06:42:17Z",
+    "digest": "sha256:d8160f070f3fc8810327a6130bb706db5b354baa4c7846188deefd1a2f6d4472",
+    "expired": false,
+    "expires_at": "2027-01-04T06:42:17Z",
+    "id": 15919862786,
+    "name": "review-result",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkxOTg2Mjc4Ng==",
+    "size_in_bytes": 230,
+    "updated_at": "2026-12-05T06:42:17Z",
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15919862786",
+    "workflow_run": {
+     "head_branch": "allow-event-listen",
+     "head_repository_id": 1414209818,
+     "head_sha": "076f7cca5e41dd108b73dc280b0ae52acfb784b2",
+     "id": 47490094668,
+     "repository_id": 1414209818
+    }
+   }
+  ],
+  "total_count": 4
+ },
+ "GET repos/troupe-run/infrastructure/actions/runs/47497664236/artifacts": {
+  "artifacts": [
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15923715252/zip",
+    "created_at": "2026-12-05T08:11:09Z",
+    "digest": "sha256:3a25c92dd347e5051c32c0e8db16a4260de8835a39c339dfdb4ab98710ba75cd",
+    "expired": false,
+    "expires_at": "2026-12-06T08:11:08Z",
+    "id": 15923715252,
+    "name": "review-round-2",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkyMzcxNTI1Mg==",
+    "size_in_bytes": 265,
+    "updated_at": "2026-12-05T08:11:09Z",
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15923715252",
+    "workflow_run": {
+     "head_branch": "allow-event-listen",
+     "head_repository_id": 1414209818,
+     "head_sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+     "id": 47497664236,
+     "repository_id": 1414209818
+    }
+   },
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15923580471/zip",
+    "created_at": "2026-12-05T08:10:56Z",
+    "digest": "sha256:c82b05a987a21738afbf22c67581fbd42c81f93d5b0ac016f63a06b2b5f19a8b",
+    "expired": false,
+    "expires_at": "2026-12-06T08:10:55Z",
+    "id": 15923580471,
+    "name": "review-record-1-1",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkyMzU4MDQ3MQ==",
+    "size_in_bytes": 1434,
+    "updated_at": "2026-12-05T08:10:56Z",
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15923580471",
+    "workflow_run": {
+     "head_branch": "allow-event-listen",
+     "head_repository_id": 1414209818,
+     "head_sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+     "id": 47497664236,
+     "repository_id": 1414209818
+    }
+   },
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15923555448/zip",
+    "created_at": "2026-12-05T08:10:05Z",
+    "digest": "sha256:a0c8338b2e7d1678ab2addcacf0412baf0dac647c6a41be9170dc58d389eda65",
+    "expired": false,
+    "expires_at": "2026-12-06T08:10:04Z",
+    "id": 15923555448,
+    "name": "review-plan",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkyMzU1NTQ0OA==",
+    "size_in_bytes": 17856,
+    "updated_at": "2026-12-05T08:10:05Z",
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15923555448",
+    "workflow_run": {
+     "head_branch": "allow-event-listen",
+     "head_repository_id": 1414209818,
+     "head_sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+     "id": 47497664236,
+     "repository_id": 1414209818
+    }
+   },
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15923163696/zip",
+    "created_at": "2026-12-05T08:12:29Z",
+    "digest": "sha256:64ed3a1ede8b66a60adf482032de7b3928b3150d35eca6d4cf201cb54962a386",
+    "expired": false,
+    "expires_at": "2026-12-06T08:12:28Z",
+    "id": 15923163696,
+    "name": "review-record-2-1",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkyMzE2MzY5Ng==",
+    "size_in_bytes": 14138,
+    "updated_at": "2026-12-05T08:12:29Z",
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15923163696",
+    "workflow_run": {
+     "head_branch": "allow-event-listen",
+     "head_repository_id": 1414209818,
+     "head_sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+     "id": 47497664236,
+     "repository_id": 1414209818
+    }
+   },
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15923133260/zip",
+    "created_at": "2026-12-05T08:13:08Z",
+    "digest": "sha256:2b3150d9f1b3740783d38ec5d1a99974472a46412959653e7a72e09163a6d595",
+    "expired": false,
+    "expires_at": "2027-01-04T08:13:07Z",
+    "id": 15923133260,
+    "name": "review-result",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkyMzEzMzI2MA==",
+    "size_in_bytes": 233,
+    "updated_at": "2026-12-05T08:13:08Z",
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15923133260",
+    "workflow_run": {
+     "head_branch": "allow-event-listen",
+     "head_repository_id": 1414209818,
+     "head_sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+     "id": 47497664236,
+     "repository_id": 1414209818
+    }
+   },
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15922889468/zip",
+    "created_at": "2026-12-05T08:10:06Z",
+    "digest": "sha256:0c58732e010a476e40f331fbcbcf453bb084963b5f593ff0f1500035cfd579b5",
+    "expired": false,
+    "expires_at": "2026-12-06T08:10:05Z",
+    "id": 15922889468,
+    "name": "review-round-1",
+    "node_id": "MDg6QXJ0aWZhY3QxNTkyMjg4OTQ2OA==",
+    "size_in_bytes": 371,
+    "updated_at": "2026-12-05T08:10:06Z",
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/actions/artifacts/15922889468",
+    "workflow_run": {
+     "head_branch": "allow-event-listen",
+     "head_repository_id": 1414209818,
+     "head_sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+     "id": 47497664236,
+     "repository_id": 1414209818
+    }
+   }
+  ],
+  "total_count": 6
+ },
+ "GET repos/troupe-run/infrastructure/actions/runs?head_sha=165a880cb58601b48e87aea3ee2b774887a02d86&event=pull_request&per_page=100&page=1": {
+  "total_count": 5,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "event": "pull_request",
+    "head_sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+    "id": 47497664204,
+    "name": "CI",
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   },
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "event": "pull_request",
+    "head_sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+    "id": 47497664236,
+    "name": "claude review",
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   },
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "event": "pull_request",
+    "head_sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+    "id": 47497664260,
+    "name": "tofu",
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   },
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "event": "pull_request",
+    "head_sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+    "id": 47497664209,
+    "name": "mutation-pr",
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   },
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "event": "pull_request",
+    "head_sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+    "id": 47497664263,
+    "name": "guard",
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/infrastructure/actions/workflows/claude-review.yml/runs?head_sha=076f7cca5e41dd108b73dc280b0ae52acfb784b2&event=pull_request&per_page=100&page=1": {
+  "total_count": 1,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "conclusion": "success",
+    "created_at": "2026-12-05T06:39:58Z",
+    "event": "pull_request",
+    "head_sha": "076f7cca5e41dd108b73dc280b0ae52acfb784b2",
+    "id": 47490094668,
+    "name": "claude review",
+    "run_attempt": 1,
+    "status": "completed",
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/infrastructure/actions/workflows/claude-review.yml/runs?head_sha=165a880cb58601b48e87aea3ee2b774887a02d86&event=pull_request&per_page=100&page=1": {
+  "total_count": 1,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "conclusion": "success",
+    "created_at": "2026-12-05T08:09:46Z",
+    "event": "pull_request",
+    "head_sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+    "id": 47497664236,
+    "name": "claude review",
+    "run_attempt": 1,
+    "status": "completed",
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    }
+   }
+  ]
+ },
+ "GET repos/troupe-run/infrastructure/commits/165a880cb58601b48e87aea3ee2b774887a02d86": {
+  "files": [
+   {
+    "filename": "openspec/changes/archive/2026-12-05-allow-event-listen/.openspec.yaml",
+    "status": "renamed"
+   },
+   {
+    "filename": "openspec/changes/archive/2026-12-05-allow-event-listen/design.md",
+    "status": "renamed"
+   },
+   {
+    "filename": "openspec/changes/archive/2026-12-05-allow-event-listen/proposal.md",
+    "status": "renamed"
+   },
+   {
+    "filename": "openspec/changes/archive/2026-12-05-allow-event-listen/specs/development-workflow/spec.md",
+    "status": "renamed"
+   },
+   {
+    "filename": "openspec/changes/archive/2026-12-05-allow-event-listen/tasks.md",
+    "status": "renamed"
+   },
+   {
+    "filename": "openspec/specs/development-workflow/spec.md",
+    "status": "modified"
+   }
+  ],
+  "sha": "165a880cb58601b48e87aea3ee2b774887a02d86"
+ },
+ "GET repos/troupe-run/infrastructure/commits/165a880cb58601b48e87aea3ee2b774887a02d86/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145607898998",
+    "id": 145607898998,
+    "name": "guard tests",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145605204416",
+    "id": 145605204416,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145605142990",
+    "id": 145605142990,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145605142078",
+    "id": 145605142078,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145605079109",
+    "id": 145605079109,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604883839",
+    "id": 145604883839,
+    "name": "delivery preview",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145604718393",
+    "id": 145604718393,
+    "name": "claude review (follow-up 1, part 1 of 1)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145604658982",
+    "id": 145604658982,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145604426224",
+    "id": 145604426224,
+    "name": "claude review (part 1 of 1)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664260/job/145604402356",
+    "id": 145604402356,
+    "name": "plan (pull request)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604392394",
+    "id": 145604392394,
+    "name": "delivery preview (website)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604392371",
+    "id": 145604392371,
+    "name": "delivery preview (troupe)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604386860",
+    "id": 145604386860,
+    "name": "guard tests (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604386856",
+    "id": 145604386856,
+    "name": "guard tests (windows-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604386852",
+    "id": 145604386852,
+    "name": "guard tests (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604386844",
+    "id": 145604386844,
+    "name": "guard tests (windows-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604386833",
+    "id": 145604386833,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604386818",
+    "id": 145604386818,
+    "name": "guard tests (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145604365582",
+    "id": 145604365582,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664209/job/145604361022",
+    "id": 145604361022,
+    "name": "report on the pull request",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664209/job/145604360907",
+    "id": 145604360907,
+    "name": "mutate the changes",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664260/job/145604332263",
+    "id": 145604332263,
+    "name": "board descriptions (main)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664260/job/145604331839",
+    "id": 145604331839,
+    "name": "drift (out of band)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664260/job/145604331729",
+    "id": 145604331729,
+    "name": "plan (main)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664260/job/145604331571",
+    "id": 145604331571,
+    "name": "apply (main)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664260/job/145604330592",
+    "id": 145604330592,
+    "name": "does it need a plan?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664263/job/145604329388",
+    "id": 145604329388,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604329298",
+    "id": 145604329298,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664236/job/145604329231",
+    "id": 145604329231,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664209/job/145604329211",
+    "id": 145604329211,
+    "name": "is this repository mutation tested?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497664204/job/145604329132",
+    "id": 145604329132,
+    "name": "which targets does the delivery change?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 1861
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/runs/145604317217",
+    "id": 145604317217,
+    "name": "DCO",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/47497659944/job/145604314275",
+    "id": 145604314275,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 33
+ },
+ "GET repos/troupe-run/infrastructure/commits/165a880cb58601b48e87aea3ee2b774887a02d86/status": {
+  "commit_url": "https://api.github.com/repos/troupe-run/infrastructure/commits/165a880cb58601b48e87aea3ee2b774887a02d86",
+  "repository": {
+   "archive_url": "https://api.github.com/repos/troupe-run/infrastructure/{archive_format}{/ref}",
+   "assignees_url": "https://api.github.com/repos/troupe-run/infrastructure/assignees{/user}",
+   "blobs_url": "https://api.github.com/repos/troupe-run/infrastructure/git/blobs{/sha}",
+   "branches_url": "https://api.github.com/repos/troupe-run/infrastructure/branches{/branch}",
+   "collaborators_url": "https://api.github.com/repos/troupe-run/infrastructure/collaborators{/collaborator}",
+   "comments_url": "https://api.github.com/repos/troupe-run/infrastructure/comments{/number}",
+   "commits_url": "https://api.github.com/repos/troupe-run/infrastructure/commits{/sha}",
+   "compare_url": "https://api.github.com/repos/troupe-run/infrastructure/compare/{base}...{head}",
+   "contents_url": "https://api.github.com/repos/troupe-run/infrastructure/contents/{+path}",
+   "contributors_url": "https://api.github.com/repos/troupe-run/infrastructure/contributors",
+   "deployments_url": "https://api.github.com/repos/troupe-run/infrastructure/deployments",
+   "description": "How the troupe-run org builds software: the org as code (OpenTofu), the development workflow and its guardrails",
+   "downloads_url": "https://api.github.com/repos/troupe-run/infrastructure/downloads",
+   "events_url": "https://api.github.com/repos/troupe-run/infrastructure/events",
+   "fork": false,
+   "forks_url": "https://api.github.com/repos/troupe-run/infrastructure/forks",
+   "full_name": "troupe-run/infrastructure",
+   "git_commits_url": "https://api.github.com/repos/troupe-run/infrastructure/git/commits{/sha}",
+   "git_refs_url": "https://api.github.com/repos/troupe-run/infrastructure/git/refs{/sha}",
+   "git_tags_url": "https://api.github.com/repos/troupe-run/infrastructure/git/tags{/sha}",
+   "hooks_url": "https://api.github.com/repos/troupe-run/infrastructure/hooks",
+   "html_url": "https://github.com/troupe-run/infrastructure",
+   "id": 1414209818,
+   "issue_comment_url": "https://api.github.com/repos/troupe-run/infrastructure/issues/comments{/number}",
+   "issue_events_url": "https://api.github.com/repos/troupe-run/infrastructure/issues/events{/number}",
+   "issues_url": "https://api.github.com/repos/troupe-run/infrastructure/issues{/number}",
+   "keys_url": "https://api.github.com/repos/troupe-run/infrastructure/keys{/key_id}",
+   "labels_url": "https://api.github.com/repos/troupe-run/infrastructure/labels{/name}",
+   "languages_url": "https://api.github.com/repos/troupe-run/infrastructure/languages",
+   "merges_url": "https://api.github.com/repos/troupe-run/infrastructure/merges",
+   "milestones_url": "https://api.github.com/repos/troupe-run/infrastructure/milestones{/number}",
+   "name": "infrastructure",
+   "node_id": "R_kgDOVEshGg",
+   "notifications_url": "https://api.github.com/repos/troupe-run/infrastructure/notifications{?since,all,participating}",
+   "owner": {
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "site_admin": false,
+    "type": "Organization",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "pulls_url": "https://api.github.com/repos/troupe-run/infrastructure/pulls{/number}",
+   "releases_url": "https://api.github.com/repos/troupe-run/infrastructure/releases{/id}",
+   "stargazers_url": "https://api.github.com/repos/troupe-run/infrastructure/stargazers",
+   "statuses_url": "https://api.github.com/repos/troupe-run/infrastructure/statuses/{sha}",
+   "subscribers_url": "https://api.github.com/repos/troupe-run/infrastructure/subscribers",
+   "subscription_url": "https://api.github.com/repos/troupe-run/infrastructure/subscription",
+   "tags_url": "https://api.github.com/repos/troupe-run/infrastructure/tags",
+   "teams_url": "https://api.github.com/repos/troupe-run/infrastructure/teams",
+   "trees_url": "https://api.github.com/repos/troupe-run/infrastructure/git/trees{/sha}",
+   "url": "https://api.github.com/repos/troupe-run/infrastructure"
+  },
+  "sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/165a880cb58601b48e87aea3ee2b774887a02d86/status"
+ },
+ "GET repos/troupe-run/infrastructure/contents/.github/guard-delivery.json?ref=main": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/infrastructure/contents/openspec/changes/allow-event-listen?ref=165a880cb58601b48e87aea3ee2b774887a02d86": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/infrastructure/issues/477": {
+  "active_lock_reason": null,
+  "assignee": null,
+  "assignees": [],
+  "author_association": "MEMBER",
+  "body": "### Outcome\n\nAgents can run `gh event listen` to wait for a pull request or issue event, rather than polling with repeated `gh pr view` / `gh run list` calls.\n\n### Context\n\n`gh` now suggests `gh event listen --resource <url> --event <types>` whenever an agent reads a pull request it's waiting on. It prints the first matching event and exits, with `--timeout` to stop waiting. The guard refuses it today because it isn't on the allow-list, so workers and the orchestrator poll instead.\n\nOwner decision (2026-12-05): listening to events is safe because it changes no state anywhere, so it should be allowed.\n\n### Scope\n\n- Add `gh event listen` to the guard's allow-list as a read-only `gh` command.\n- List it in `docs/development-workflow.md` with the other allowed read-only commands.\n- A test that the guard allows it, with and without `--timeout`.\n\n### Done when\n\nAn agent's `gh event listen --resource https://github.com/troupe-run/troupe/pull/<n> --event com.github.pull_request.state.changed.v1 --timeout 30m` runs without a guard refusal, and the workflow doc says it's allowed.\n",
+  "closed_at": "2026-12-05T09:34:30Z",
+  "closed_by": {
+   "id": 160232611,
+   "login": "martin-at-hpsgd",
+   "node_id": "U_kgDOCYz0ow",
+   "site_admin": false,
+   "type": "User",
+   "user_view_type": "public"
+  },
+  "comments": 1,
+  "comments_url": "https://api.github.com/repos/troupe-run/infrastructure/issues/477/comments",
+  "created_at": "2026-12-05T06:08:03Z",
+  "events_url": "https://api.github.com/repos/troupe-run/infrastructure/issues/477/events",
+  "html_url": "https://github.com/troupe-run/infrastructure/issues/477",
+  "id": 6807565942,
+  "issue_dependencies_summary": {
+   "blocked_by": 0,
+   "blocking": 0,
+   "total_blocked_by": 0,
+   "total_blocking": 0
+  },
+  "issue_field_values": [],
+  "labels": [],
+  "labels_url": "https://api.github.com/repos/troupe-run/infrastructure/issues/477/labels{/name}",
+  "locked": false,
+  "milestone": null,
+  "node_id": "I_kwDOVEshGs8AAAABlcM2dg",
+  "number": 477,
+  "performed_via_github_app": null,
+  "pinned_comment": null,
+  "reactions": {
+   "+1": 0,
+   "-1": 0,
+   "confused": 0,
+   "eyes": 0,
+   "heart": 0,
+   "hooray": 0,
+   "laugh": 0,
+   "rocket": 0,
+   "total_count": 0,
+   "url": "https://api.github.com/repos/troupe-run/infrastructure/issues/477/reactions"
+  },
+  "repository_url": "https://api.github.com/repos/troupe-run/infrastructure",
+  "state": "closed",
+  "state_reason": "completed",
+  "status": {
+   "category": "completed",
+   "id": 5,
+   "name": "Done"
+  },
+  "sub_issues_summary": {
+   "completed": 0,
+   "percent_completed": 0,
+   "total": 0
+  },
+  "timeline_url": "https://api.github.com/repos/troupe-run/infrastructure/issues/477/timeline",
+  "title": "Let agents run gh event listen: it only waits for events and changes nothing",
+  "type": {
+   "color": "yellow",
+   "created_at": "2026-09-27T08:12:13Z",
+   "description": "A specific piece of work",
+   "id": 883401968,
+   "is_enabled": true,
+   "name": "Task",
+   "node_id": "IT_kwDOE-8w_M40p6Tw",
+   "updated_at": "2026-09-27T08:12:13Z"
+  },
+  "updated_at": "2026-12-05T10:06:22Z",
+  "url": "https://api.github.com/repos/troupe-run/infrastructure/issues/477",
+  "user": {
+   "id": 160232611,
+   "login": "martin-at-hpsgd",
+   "node_id": "U_kgDOCYz0ow",
+   "site_admin": false,
+   "type": "User",
+   "user_view_type": "public"
+  }
+ },
+ "GET repos/troupe-run/infrastructure/issues/477/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/infrastructure/issues/478/comments?per_page=100&page=1": [
+  {
+   "author_association": "NONE",
+   "body": "## Claude's review of 27990897b8ae\n\nThis review ran 2 sessions, each reading its own part of the pull request; their findings are the inline conversations, and their summaries are below.\n\n### Part 1 of 1\n\nI found nothing to fix in this pull request, so I posted no inline comments.\n\n- **Correctness:** `(\"event\", \"listen\")` is in `GH_READS`, so it's allowed and granted with any flags. `gh event subscription` stays unlisted and is refused under `gh-allow-list`. `event` is in `GH_BUILTIN_GROUPS`, so `gh event --help` and `gh event listen --help` go ahead. The tests match their names: allowed forms, refused subscription subcommands, help requests, and a hook grant test.\n- **OpenSpec change:** Tasks 1.1\u20132.2 and 3.1 are ticked and each has code and tests behind it. Tasks 3.2 and 3.3 are unticked, and the pull request has no code for them. The delta spec matches the diff.\n- **Issue #477:** The \"Done when\" is met. The listen command runs without a refusal, and the workflow doc says it's allowed.\n- **Commits:** Both are Conventional Commits with a `Signed-off-by:` line.\n- **CLAUDE.md and the contributing guide:** No violations.\n- **Earlier conversations:** `.review-threads.json` is empty, so there are none to judge.\n\n**Read:** all 10 files on my list in full, with their diffs where they have one. I did not run the tests. I checked the uses of the changed names with Grep:\n- `GH_READS`, `GH_BUILTIN_GROUPS` and the \"gh 2.102.0\" references in `scripts/guard.py`.\n- The `gh event listen` and `gh event subscription` mentions in `docs/development-workflow.md`, at line 187 (the `gh-allow-list` row) and line 539 (a wait example).\n\n### Follow-up 1, part 1 of 1\n\n**No findings.** I found nothing to post at any tier. The earlier-review threads file is empty, so there was nothing to resolve or re-tier.\n\n**What the change does** (`scripts/guard.py`):\n- `(\"event\", \"listen\")` is added to `GH_READS`. `GH_GRANTED` is built from `GH_READS` and `GH_WORKFLOW_WRITES`, so the hook grants it too.\n- `gh event subscription \u2026` has no table entry, so it falls to `_not_listed(\"gh event subscription\")`. The new test asserts that exact refusal.\n- `event` is added to `GH_BUILTIN_GROUPS`, so `gh event --help` and `gh event listen --help` go ahead as help requests.\n\n**Checks on correctness:**\n- `event` is not in `GH_REPO_GROUPS`, so the throwaway-repository exemption can't apply to `gh event subscription`.\n- None of `gh event listen`'s flags are in `GH_FILE_FLAGS`, so the grant doesn't depend on file-path checks.\n- The grant still refuses shell syntax in the command. A `--jq` filter containing `$` or a pipe would not be granted, but it would still be allowed by the allow-list.\n- The new tests match their names:\n  - The 5 listen forms are allowed.\n  - The 4 `gh event subscription` commands are refused with `gh-allow-list` and the exact problem text.\n  - Both help requests are covered.\n  - One listen command is checked as granted in `test_guard_grants.py`.\n- The hypothesis test over commands outside the help shape now includes `event` as a group, because `TABLE_GROUPS` is built from `GH_READS`. It stays consistent, since the group is a built-in.\n\n**What I didn't do:** I didn't run the tests. I only read the code and tests. The PR body says it ran them (466 passed).\n\n**Reach:** the change reaches other repositories only through the delivery the PR describes. That belongs to the lead session's checks.\n\n**Not covered:** checks 2 to 5 (OpenSpec tasks and specs, the issue's \"Done when\", commit messages, `CLAUDE.md` and the contributing guide) belong to the lead session.\n\n**What I read:** all 3 files on my list in full, each with its diff:\n- `scripts/guard.py`: 13 reads covering 5439 lines.\n- `scripts/tests/test_guard_gh.py`: 3 reads covering 1092 lines.\n- `scripts/tests/test_guard_grants.py`: the whole file.\n\n**Uses of changed names checked:** I grepped for `GH_READS`, `GH_BUILTIN_GROUPS` and `GH_GRANTED`. Code uses are only in `guard.py` and the two test files. The other hits are the PR's own OpenSpec and doc files, archived changes, and a plan fixture.\n\n### What the review read\n\nSource and test files read in full: 3 of 3 (measured from the sessions' Read calls).\nProse not read in full: `docs/development-workflow.md`, `openspec/changes/allow-event-listen/.openspec.yaml`, `openspec/changes/allow-event-listen/design.md`, `openspec/changes/allow-event-listen/proposal.md`, `openspec/changes/allow-event-listen/specs/development-workflow/spec.md`, `openspec/changes/allow-event-listen/tasks.md`.\n",
+   "created_at": "2026-12-05T06:39:04Z",
+   "html_url": "https://github.com/troupe-run/infrastructure/pull/478#issuecomment-7433513872",
+   "id": 7433513872,
+   "issue_url": "https://api.github.com/repos/troupe-run/infrastructure/issues/478",
+   "minimized": null,
+   "node_id": "IC_kwDOVEshGs8AAAABuxJrkA",
+   "performed_via_github_app": {
+    "client_id": "Iv23liIWLSHXQlYupT89",
+    "created_at": "2026-10-26T08:12:16Z",
+    "description": "",
+    "events": [],
+    "external_url": "https://troupe.run",
+    "html_url": "https://github.com/apps/troupe-run-review",
+    "id": 5476894,
+    "name": "troupe-run-review",
+    "node_id": "A_kwHOE-8w_M4AU5Ie",
+    "owner": {
+     "id": 334442748,
+     "login": "troupe-run",
+     "node_id": "O_kgDOE-8w_A",
+     "site_admin": false,
+     "type": "Organization",
+     "user_view_type": "public"
+    },
+    "permissions": {
+     "contents": "write",
+     "metadata": "read",
+     "pull_requests": "write"
+    },
+    "slug": "troupe-run-review",
+    "updated_at": "2026-11-01T11:50:39Z"
+   },
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/issues/comments/7433513872/reactions"
+   },
+   "updated_at": "2026-12-05T06:39:04Z",
+   "url": "https://api.github.com/repos/troupe-run/infrastructure/issues/comments/7433513872",
+   "user": {
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "node_id": "BOT_kgDOFMDP4w",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   }
+  },
+  {
+   "author_association": "NONE",
+   "body": "## Claude's review of 076f7cca5e41\n\n**No findings.** Nothing to raise as a must-fix, nit or decision. The conversation list was empty, so there were no earlier findings to judge.\n\n**What I checked**\n- **Guard change:** `(\"event\", \"listen\")` is in `GH_READS`, so it is allowed with any flags and `GH_GRANTED` includes it. `gh event subscription` is not listed, so `gh_decision` refuses it under `gh-allow-list`, with the problem text the test asserts. `event` is in `GH_BUILTIN_GROUPS`. `gh event --help` and `gh event listen --help` pass `gh_help_request`, because neither command forwards `--help`. The `--timeout`, `--follow`, `--count`, `--subscription` and `--jq` flags don't match any file flag in `GH_FILE_FLAGS`, so `grantable` doesn't treat them as file reads.\n- **Tests:** the allowed forms, the four refused `subscription` forms, the two help requests and the grant test each check what their names say.\n- **OpenSpec change `allow-event-listen`:**\n  - Tasks 1.1 to 3.2 are ticked, and the code and verification for each are in the PR.\n  - Task 3.3 is unticked, and its note says the plan evidence waits for the approved `plan-pr` run, so it is consistent.\n  - The delta spec matches what the diff does.\n  - Archiving is still listed as a follow-up step, so I haven't flagged it.\n- **Issue #477:** \"Done when\" is met. The command is allowed and granted, and the workflow doc says it's allowed in both the `gh-allow-list` row and \"What the guard grants\". The owner's decision on the account-level subscription is recorded in the PR, proposal, design and code comment.\n- **Commits:** all three are Conventional Commits with a `Signed-off-by:` line.\n- **`CLAUDE.md` and the org guide:** the PR follows them (draft PR, `Closes #477`, change named after the branch).\n\n**What I read:** all 10 files on my list in full. They are `docs/development-workflow.md`, `scripts/guard.py`, `scripts/tests/test_guard_gh.py`, `scripts/tests/test_guard_grants.py` and the 5 `openspec/changes/allow-event-listen/` files. I read each diff too.\n\n**Uses of changed names checked:**\n- `GH_READS`: read in `gh_decision`, `GH_GRANTED`, and `TABLE_KEYS` in the tests.\n- `GH_BUILTIN_GROUPS`: read in `gh_help_request` only.\n- `GH_GRANTED`: read in `grantable`.\n- The `event` and `gh event` text in the scripts and docs.\n\n### What the review read\n\nSource and test files read in full: 3 of 3 (measured from the sessions' Read calls).\n",
+   "created_at": "2026-12-05T06:42:09Z",
+   "html_url": "https://github.com/troupe-run/infrastructure/pull/478#issuecomment-7433568207",
+   "id": 7433568207,
+   "issue_url": "https://api.github.com/repos/troupe-run/infrastructure/issues/478",
+   "minimized": null,
+   "node_id": "IC_kwDOVEshGs8AAAABuxM_zw",
+   "performed_via_github_app": {
+    "client_id": "Iv23liIWLSHXQlYupT89",
+    "created_at": "2026-10-26T08:12:16Z",
+    "description": "",
+    "events": [],
+    "external_url": "https://troupe.run",
+    "html_url": "https://github.com/apps/troupe-run-review",
+    "id": 5476894,
+    "name": "troupe-run-review",
+    "node_id": "A_kwHOE-8w_M4AU5Ie",
+    "owner": {
+     "id": 334442748,
+     "login": "troupe-run",
+     "node_id": "O_kgDOE-8w_A",
+     "site_admin": false,
+     "type": "Organization",
+     "user_view_type": "public"
+    },
+    "permissions": {
+     "contents": "write",
+     "metadata": "read",
+     "pull_requests": "write"
+    },
+    "slug": "troupe-run-review",
+    "updated_at": "2026-11-01T11:50:39Z"
+   },
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/issues/comments/7433568207/reactions"
+   },
+   "updated_at": "2026-12-05T06:42:09Z",
+   "url": "https://api.github.com/repos/troupe-run/infrastructure/issues/comments/7433568207",
+   "user": {
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "node_id": "BOT_kgDOFMDP4w",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   }
+  },
+  {
+   "author_association": "NONE",
+   "body": "### OpenTofu plan for 165a880\n\nPlan: 0 to add, 2 to change, 0 to destroy.\n\nMade in CI on this pull request merged onto `main` ([run](https://github.com/troupe-run/infrastructure/actions/runs/47497664260)). The apply happens after the merge, once the owner approves the plan made then.\n\n\n\n**Modes to set after the apply:** none. Every delivered file has its source's mode.\n\n<details><summary>Full plan</summary>\n\n```\n\nOpenTofu used the selected providers to generate the following execution\nplan. Resource actions are indicated with the following symbols:\n  ~ update in-place (current -> planned)\n\nOpenTofu will perform the following actions:\n\n  # github_repository_file.guard[\"troupe:scripts/guard.py\"] will be updated in-place\n  ~ resource \"github_repository_file\" \"guard\" {\n      ~ commit_message      = \"chore(guard): deliver scripts/guard.py d2cb46555ec0 from troupe-run/infrastructure\" -> \"chore(guard): deliver scripts/guard.py 02a9f2d270b9 from troupe-run/infrastructure\"\n      ~ content             = (sensitive value)\n        id                  = \"troupe:scripts/guard.py:main\"\n        # (8 unchanged attributes hidden)\n    }\n\n  # github_repository_file.guard[\"website:scripts/guard.py\"] will be updated in-place\n  ~ resource \"github_repository_file\" \"guard\" {\n      ~ commit_message      = \"chore(guard): deliver scripts/guard.py d2cb46555ec0 from troupe-run/infrastructure\" -> \"chore(guard): deliver scripts/guard.py 02a9f2d270b9 from troupe-run/infrastructure\"\n      ~ content             = (sensitive value)\n        id                  = \"website:scripts/guard.py:main\"\n        # (8 unchanged attributes hidden)\n    }\n\nPlan: 0 to add, 2 to change, 0 to destroy.\n```\n</details>\n",
+   "created_at": "2026-12-05T08:08:49Z",
+   "html_url": "https://github.com/troupe-run/infrastructure/pull/478#issuecomment-7434658793",
+   "id": 7434658793,
+   "issue_url": "https://api.github.com/repos/troupe-run/infrastructure/issues/478",
+   "minimized": null,
+   "node_id": "IC_kwDOVEshGs8AAAABuyPj6Q",
+   "performed_via_github_app": {
+    "client_id": "Iv1.05c79e9ad1f6bdfa",
+    "created_at": "2018-07-30T09:30:17Z",
+    "description": "Automate your workflow from idea to production",
+    "events": [
+     "branch_protection_rule",
+     "check_run",
+     "check_suite",
+     "create",
+     "delete",
+     "deployment",
+     "deployment_status",
+     "discussion",
+     "discussion_comment",
+     "fork",
+     "gollum",
+     "issues",
+     "issue_comment",
+     "label",
+     "merge_group",
+     "milestone",
+     "page_build",
+     "public",
+     "pull_request",
+     "pull_request_review",
+     "pull_request_review_comment",
+     "push",
+     "registry_package",
+     "release",
+     "repository",
+     "repository_dispatch",
+     "status",
+     "watch",
+     "workflow_dispatch",
+     "workflow_run"
+    ],
+    "external_url": "https://help.github.com/en/actions",
+    "html_url": "https://github.com/apps/github-actions",
+    "id": 15368,
+    "name": "GitHub Actions",
+    "node_id": "MDM6QXBwMTUzNjg=",
+    "owner": {
+     "id": 9919,
+     "login": "github",
+     "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+     "site_admin": false,
+     "type": "Organization",
+     "user_view_type": "public"
+    },
+    "permissions": {
+     "actions": "write",
+     "administration": "read",
+     "artifact_metadata": "write",
+     "attestations": "write",
+     "checks": "write",
+     "code_quality": "write",
+     "contents": "write",
+     "copilot_requests": "write",
+     "deployments": "write",
+     "discussions": "write",
+     "drives": "write",
+     "issues": "write",
+     "merge_queues": "write",
+     "metadata": "read",
+     "models": "read",
+     "packages": "write",
+     "pages": "write",
+     "pull_requests": "write",
+     "repository_hooks": "write",
+     "repository_projects": "write",
+     "security_events": "write",
+     "statuses": "write",
+     "vulnerability_alerts": "read"
+    },
+    "slug": "github-actions",
+    "updated_at": "2026-06-18T16:17:48Z"
+   },
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/issues/comments/7434658793/reactions"
+   },
+   "updated_at": "2026-12-05T08:54:01Z",
+   "url": "https://api.github.com/repos/troupe-run/infrastructure/issues/comments/7434658793",
+   "user": {
+    "id": 41898282,
+    "login": "github-actions[bot]",
+    "node_id": "MDM6Qm90NDE4OTgyODI=",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   }
+  },
+  {
+   "author_association": "NONE",
+   "body": "## Claude's review of 165a880cb586\n\nThis review ran 2 sessions, each reading its own part of the pull request; their findings are the inline conversations, and their summaries are below.\n\n### Part 1 of 1\n\n**No findings.** I found no must-fixes, decisions or nits.\n\n- **Correctness:** `(\"event\", \"listen\")` joins `GH_READS`, and `event` joins `GH_BUILTIN_GROUPS`. `gh event subscription` stays unlisted, so it is still refused under `gh-allow-list`. I found no flag in `gh event listen --help` that writes local files or touches a repository, so allowing any flags is consistent with the owner's decision. The tests cover:\n  - the allowed listen forms;\n  - the four refused subscription subcommands, including the exact problem message;\n  - both help requests;\n  - the grant case.\n- **OpenSpec `allow-event-listen`:** it is archived under `openspec/changes/archive/2026-12-05-allow-event-listen/`, and every task in its `tasks.md` is ticked. Each ticked task has its code, test or doc change in the pull request. The delta spec's two scenarios match the main spec diff and the guard behaviour.\n- **Issue #477:** the pull request does what the issue asks. The listen command is allowed and granted, subscription management is refused, and the docs are updated.\n- **Commits:** all four are Conventional Commits with `Signed-off-by`.\n- **CLAUDE.md and the contributing guide:** the docs rows in `docs/development-workflow.md` for `gh-allow-list` and \"What the guard grants\" were updated as the repository's rules require.\n- **Earlier conversations:** there were none.\n\n**What I read:** I read `session.json`, `files.json`, `CLAUDE.md`, `.review-threads.json`, every diff on my list and the archived proposal and tasks. I read the archived delta spec only up to line 40 of 73. I did not make the full Reads of the 10 target files, so the full-read requirement is not met. The unread files are `scripts/guard.py` (5439 lines), `docs/development-workflow.md`, `openspec/specs/development-workflow/spec.md`, `scripts/tests/test_guard_gh.py`, `scripts/tests/test_guard_grants.py`, the archived `design.md`, `.openspec.yaml`, and the rest of the archived delta spec and `proposal.md` (I read about 53 lines of `proposal.md` through its cat output). I did not grep other uses of `GH_READS` or `GH_BUILTIN_GROUPS` beyond what the diffs show.\n\n### Follow-up 1, part 1 of 1\n\n**No findings** on the three files I was given: `scripts/guard.py`, `scripts/tests/test_guard_gh.py` and `scripts/tests/test_guard_grants.py`. No must-fixes or decisions. There were no earlier review conversations (`.review-threads.json` is empty), so nothing was resolved or re-tiered.\n\n**What the change does:**\n- It adds `(\"event\", \"listen\")` to `GH_READS`. `GH_GRANTED` is computed from `GH_READS`, so the command is both allowed and granted.\n- It adds `\"event\"` to `GH_BUILTIN_GROUPS`, so `gh event --help` and `gh event listen --help` go ahead as help requests.\n- `gh event subscription \u2026` is not listed, so `gh_decision` refuses it as `gh-allow-list`. `event` isn't in `GH_REPO_GROUPS`, so no throwaway-repository exemption applies. The refusal message is exactly \"gh event subscription isn't on the guard's gh allow-list.\", which is what the new test asserts.\n- The new tests check each of these paths.\n- `GH_FILE_FLAGS` doesn't cover any `gh event listen` flag, so the grant adds no local file read.\n\n**Correctness:**\n- The allowed forms, the refused subscription forms and the help cases follow from the code I read.\n- The property test of the help rule still holds. `event` and `listen` enter its generated groups and subcommands, and those commands are only compared with and without the help rule.\n- The comment in `guard.py` records that the owner decided this on 2026-12-05 in #477.\n\n**Nit I didn't post:** `test_guard_grants.py` has no case that `gh event subscription \u2026` is not granted. It is covered indirectly, because the subcommand isn't in `GH_GRANTED` and is refused.\n\nI didn't judge the OpenSpec change, the issue's \"Done when\" or the commit messages. Those belong to the lead session; this one is a follow-up for the three files above.\n\n**What I read:**\n- All 3 files on my list in full: `scripts/guard.py` (every Read range, 1\u20135439), `scripts/tests/test_guard_gh.py` and `scripts/tests/test_guard_grants.py`. I also read their three diffs, `CLAUDE.md`, `files.json` and `.review-threads.json`.\n- Uses of changed names: I searched the checkout for `GH_READS`, `GH_GRANTED`, `GH_BUILTIN_GROUPS` and `gh event`. Outside `guard.py` and the tests, the only uses are in docs and OpenSpec prose. The tests that use `GH_READS` (`TABLE_KEYS` in `test_guard_gh.py` and the allow-list subset test in `test_guard_grants.py`) still hold with the new entry.\n\n### What the review read\n\nSource and test files read in full: 3 of 3 (measured from the sessions' Read calls).\nProse not read in full: `docs/development-workflow.md`, `openspec/changes/archive/2026-12-05-allow-event-listen/.openspec.yaml`, `openspec/changes/archive/2026-12-05-allow-event-listen/design.md`, `openspec/changes/archive/2026-12-05-allow-event-listen/proposal.md`, `openspec/changes/archive/2026-12-05-allow-event-listen/specs/development-workflow/spec.md`, `openspec/changes/archive/2026-12-05-allow-event-listen/tasks.md`, `openspec/specs/development-workflow/spec.md`.\n",
+   "created_at": "2026-12-05T08:12:57Z",
+   "html_url": "https://github.com/troupe-run/infrastructure/pull/478#issuecomment-7434709695",
+   "id": 7434709695,
+   "issue_url": "https://api.github.com/repos/troupe-run/infrastructure/issues/478",
+   "minimized": null,
+   "node_id": "IC_kwDOVEshGs8AAAABuySqvw",
+   "performed_via_github_app": {
+    "client_id": "Iv23liIWLSHXQlYupT89",
+    "created_at": "2026-10-26T08:12:16Z",
+    "description": "",
+    "events": [],
+    "external_url": "https://troupe.run",
+    "html_url": "https://github.com/apps/troupe-run-review",
+    "id": 5476894,
+    "name": "troupe-run-review",
+    "node_id": "A_kwHOE-8w_M4AU5Ie",
+    "owner": {
+     "id": 334442748,
+     "login": "troupe-run",
+     "node_id": "O_kgDOE-8w_A",
+     "site_admin": false,
+     "type": "Organization",
+     "user_view_type": "public"
+    },
+    "permissions": {
+     "contents": "write",
+     "metadata": "read",
+     "pull_requests": "write"
+    },
+    "slug": "troupe-run-review",
+    "updated_at": "2026-11-01T11:50:39Z"
+   },
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/issues/comments/7434709695/reactions"
+   },
+   "updated_at": "2026-12-05T08:12:57Z",
+   "url": "https://api.github.com/repos/troupe-run/infrastructure/issues/comments/7434709695",
+   "user": {
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "node_id": "BOT_kgDOFMDP4w",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   }
+  }
+ ],
+ "GET repos/troupe-run/infrastructure/pulls/478/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "comments_url": "https://api.github.com/repos/troupe-run/infrastructure/commits/8cfc5b64aacde5c6da82d9dc1472d0c530fc34f7/comments",
+   "commit": {
+    "author": {
+     "date": "2026-12-05T06:15:58Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-12-05T06:15:58Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "docs(openspec): propose allow-event-listen\n\nAgents poll pull requests because the guard refuses gh event listen. The\nowner decided on #477 that listening is safe to allow. The proposal adds\nit as a read, keeps gh event subscription refused, and records that a\nlisten creates or reuses an account-level subscription that expires in\n24 hours.\n\nRefs #477\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "tree": {
+     "sha": "d007d262bf83a41234743e7315909e9d9918c971",
+     "url": "https://api.github.com/repos/troupe-run/infrastructure/git/trees/d007d262bf83a41234743e7315909e9d9918c971"
+    },
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/git/commits/8cfc5b64aacde5c6da82d9dc1472d0c530fc34f7",
+    "verification": {
+     "payload": "tree d007d262bf83a41234743e7315909e9d9918c971\nparent e8fc382b21a976d7da80c6450f1e837a250e8920\nauthor Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796451358 +1000\ncommitter Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796451358 +1000\n\ndocs(openspec): propose allow-event-listen\n\nAgents poll pull requests because the guard refuses gh event listen. The\nowner decided on #477 that listening is safe to allow. The proposal adds\nit as a read, keeps gh event subscription refused, and records that a\nlisten creates or reuses an account-level subscription that expires in\n24 hours.\n\nRefs #477\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>\n",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQwnMX0c2FbQ95xGry5m4HlMqJ9wgUCaxOsHxsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQuZuB5TKifcL18QD/SwJOFqYJ40Pc2LnPHbVB\nSJCJ+UaP3fumI8kgzG0vP08BAPtBODJGECk5MygaIwtQgXzJTbyJFPWGzc/Rxjl/\nwW8F\n=i8J5\n-----END PGP SIGNATURE-----",
+     "verified": true,
+     "verified_at": "2026-12-05T06:35:51Z"
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/infrastructure/commit/8cfc5b64aacde5c6da82d9dc1472d0c530fc34f7",
+   "node_id": "C_kwDOVEshGtoAKDhjZmM1YjY0YWFjZGU1YzZkYTgyZDlkYzE0NzJkMGM1MzBmYzM0Zjc",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/infrastructure/commit/e8fc382b21a976d7da80c6450f1e837a250e8920",
+     "sha": "e8fc382b21a976d7da80c6450f1e837a250e8920",
+     "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/e8fc382b21a976d7da80c6450f1e837a250e8920"
+    }
+   ],
+   "sha": "8cfc5b64aacde5c6da82d9dc1472d0c530fc34f7",
+   "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/8cfc5b64aacde5c6da82d9dc1472d0c530fc34f7"
+  },
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "comments_url": "https://api.github.com/repos/troupe-run/infrastructure/commits/27990897b8ae902a6cdc2f66469df6e035f3b3f2/comments",
+   "commit": {
+    "author": {
+     "date": "2026-12-05T06:32:54Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-12-05T06:32:54Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "feat(guard): allow gh event listen as a read\n\nAgents poll pull requests with gh pr view and gh run list because the\nguard refuses gh event listen, which waits for the next event and exits.\nThe owner decided on #477 that listening is safe, including the\naccount-level subscription it creates or reuses, which expires on its\nown and touches no repository. It's added to the reads, so the hook\ngrants it with any flags; gh event subscription stays unlisted. event\njoins gh's own groups so gh event listen --help goes ahead.\n\nRefs #477\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "tree": {
+     "sha": "11e189b3e1f81edb0ae4401413f4a469646ae706",
+     "url": "https://api.github.com/repos/troupe-run/infrastructure/git/trees/11e189b3e1f81edb0ae4401413f4a469646ae706"
+    },
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/git/commits/27990897b8ae902a6cdc2f66469df6e035f3b3f2",
+    "verification": {
+     "payload": "tree 11e189b3e1f81edb0ae4401413f4a469646ae706\nparent 8cfc5b64aacde5c6da82d9dc1472d0c530fc34f7\nauthor Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796452374 +1000\ncommitter Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796452374 +1000\n\nfeat(guard): allow gh event listen as a read\n\nAgents poll pull requests with gh pr view and gh run list because the\nguard refuses gh event listen, which waits for the next event and exits.\nThe owner decided on #477 that listening is safe, including the\naccount-level subscription it creates or reuses, which expires on its\nown and touches no repository. It's added to the reads, so the hook\ngrants it with any flags; gh event subscription stays unlisted. event\njoins gh's own groups so gh event listen --help goes ahead.\n\nRefs #477\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>\n",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQwnMX0c2FbQ95xGry5m4HlMqJ9wgUCaxOwtRsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQuZuB5TKifcKM6wD/WC70/S9ZprUEhm2lDtCD\nVYwlvoYZ2f6USXKwByB7qxgA/RSIi8ta0SozINQz+pxSJX7MYggldWFgdy8damzU\n6wIM\n=HO8U\n-----END PGP SIGNATURE-----",
+     "verified": true,
+     "verified_at": "2026-12-05T06:35:51Z"
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/infrastructure/commit/27990897b8ae902a6cdc2f66469df6e035f3b3f2",
+   "node_id": "C_kwDOVEshGtoAKDI3OTkwODk3YjhhZTkwMmE2Y2RjMmY2NjQ2OWRmNmUwMzVmM2IzZjI",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/infrastructure/commit/8cfc5b64aacde5c6da82d9dc1472d0c530fc34f7",
+     "sha": "8cfc5b64aacde5c6da82d9dc1472d0c530fc34f7",
+     "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/8cfc5b64aacde5c6da82d9dc1472d0c530fc34f7"
+    }
+   ],
+   "sha": "27990897b8ae902a6cdc2f66469df6e035f3b3f2",
+   "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/27990897b8ae902a6cdc2f66469df6e035f3b3f2"
+  },
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "comments_url": "https://api.github.com/repos/troupe-run/infrastructure/commits/076f7cca5e41dd108b73dc280b0ae52acfb784b2/comments",
+   "commit": {
+    "author": {
+     "date": "2026-12-05T06:39:49Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-12-05T06:39:49Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "docs(openspec): record the live listen and where the plan comes from\n\nThe worktree's hook now lets gh event listen run on #478; it timed out\nwith status 8 as documented. A local plan can't get 1Password's approval\nfrom this session, so the plan evidence is the plan-pr job's.\n\nRefs #477\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "tree": {
+     "sha": "5583f2c75dae5c95b576413116b4c10595afd700",
+     "url": "https://api.github.com/repos/troupe-run/infrastructure/git/trees/5583f2c75dae5c95b576413116b4c10595afd700"
+    },
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/git/commits/076f7cca5e41dd108b73dc280b0ae52acfb784b2",
+    "verification": {
+     "payload": "tree 5583f2c75dae5c95b576413116b4c10595afd700\nparent 27990897b8ae902a6cdc2f66469df6e035f3b3f2\nauthor Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796452789 +1000\ncommitter Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796452789 +1000\n\ndocs(openspec): record the live listen and where the plan comes from\n\nThe worktree's hook now lets gh event listen run on #478; it timed out\nwith status 8 as documented. A local plan can't get 1Password's approval\nfrom this session, so the plan evidence is the plan-pr job's.\n\nRefs #477\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>\n",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQwnMX0c2FbQ95xGry5m4HlMqJ9wgUCaxOxtRsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQuZuB5TKifcJNwwD/ez2cVzj6S4Su6kOFdLSt\n0aGrMj5W1EbcfizvZE0j2SQBAMJGGVYWedYP3J7cYwkvSruIXpKBs6j2wu3wKnAv\nTi0A\n=cTNu\n-----END PGP SIGNATURE-----",
+     "verified": true,
+     "verified_at": "2026-12-05T06:39:53Z"
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/infrastructure/commit/076f7cca5e41dd108b73dc280b0ae52acfb784b2",
+   "node_id": "C_kwDOVEshGtoAKDA3NmY3Y2NhNWU0MWRkMTA4YjczZGMyODBiMGFlNTJhY2ZiNzg0YjI",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/infrastructure/commit/27990897b8ae902a6cdc2f66469df6e035f3b3f2",
+     "sha": "27990897b8ae902a6cdc2f66469df6e035f3b3f2",
+     "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/27990897b8ae902a6cdc2f66469df6e035f3b3f2"
+    }
+   ],
+   "sha": "076f7cca5e41dd108b73dc280b0ae52acfb784b2",
+   "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/076f7cca5e41dd108b73dc280b0ae52acfb784b2"
+  },
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "comments_url": "https://api.github.com/repos/troupe-run/infrastructure/commits/165a880cb58601b48e87aea3ee2b774887a02d86/comments",
+   "commit": {
+    "author": {
+     "date": "2026-12-05T08:09:30Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-12-05T08:09:30Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "docs(openspec): archive allow-event-listen\n\nSync the development-workflow delta into the main spec: waiting for a\npull request's events with gh event listen, with or without --timeout,\nis an allowed read, and managing event subscriptions isn't. Task 3.3\nrecords the plan-pr plan for 076f7cc: only scripts/guard.py, updated in\nplace in troupe and website.\n\nRefs #477\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "tree": {
+     "sha": "ea34b75a07607e2f39e383792a5dafce8ba73ce6",
+     "url": "https://api.github.com/repos/troupe-run/infrastructure/git/trees/ea34b75a07607e2f39e383792a5dafce8ba73ce6"
+    },
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/git/commits/165a880cb58601b48e87aea3ee2b774887a02d86",
+    "verification": {
+     "payload": "tree ea34b75a07607e2f39e383792a5dafce8ba73ce6\nparent 076f7cca5e41dd108b73dc280b0ae52acfb784b2\nauthor Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796458170 +1000\ncommitter Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com> 1796458170 +1000\n\ndocs(openspec): archive allow-event-listen\n\nSync the development-workflow delta into the main spec: waiting for a\npull request's events with gh event listen, with or without --timeout,\nis an allowed read, and managing event subscriptions isn't. Task 3.3\nrecords the plan-pr plan for 076f7cc: only scripts/guard.py, updated in\nplace in troupe and website.\n\nRefs #477\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>\n",
+     "reason": "valid",
+     "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQQwnMX0c2FbQ95xGry5m4HlMqJ9wgUCaxPGuhsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQuZuB5TKifcLjQgD+K0XAzynDmANJBppcYqjj\n/4rx+RZs14vVoUB6AIDIVC4A/REdwUjzqahlHW44Pr6MddXh7NypRp8Y4f72ExGN\nRW4E\n=ZM2q\n-----END PGP SIGNATURE-----",
+     "verified": true,
+     "verified_at": "2026-12-05T08:09:42Z"
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "node_id": "U_kgDOCYz0ow",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/troupe-run/infrastructure/commit/165a880cb58601b48e87aea3ee2b774887a02d86",
+   "node_id": "C_kwDOVEshGtoAKDE2NWE4ODBjYjU4NjAxYjQ4ZTg3YWVhM2VlMmI3NzQ4ODdhMDJkODY",
+   "parents": [
+    {
+     "html_url": "https://github.com/troupe-run/infrastructure/commit/076f7cca5e41dd108b73dc280b0ae52acfb784b2",
+     "sha": "076f7cca5e41dd108b73dc280b0ae52acfb784b2",
+     "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/076f7cca5e41dd108b73dc280b0ae52acfb784b2"
+    }
+   ],
+   "sha": "165a880cb58601b48e87aea3ee2b774887a02d86",
+   "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/165a880cb58601b48e87aea3ee2b774887a02d86"
+  }
+ ],
+ "GET repos/troupe-run/infrastructure/pulls/478/files?per_page=100&page=1": [
+  {
+   "additions": 3,
+   "changes": 5,
+   "deletions": 2,
+   "filename": "docs/development-workflow.md",
+   "status": "modified"
+  },
+  {
+   "additions": 2,
+   "changes": 2,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-05-allow-event-listen/.openspec.yaml",
+   "status": "added"
+  },
+  {
+   "additions": 84,
+   "changes": 84,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-05-allow-event-listen/design.md",
+   "status": "added"
+  },
+  {
+   "additions": 53,
+   "changes": 53,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-05-allow-event-listen/proposal.md",
+   "status": "added"
+  },
+  {
+   "additions": 73,
+   "changes": 73,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-05-allow-event-listen/specs/development-workflow/spec.md",
+   "status": "added"
+  },
+  {
+   "additions": 46,
+   "changes": 46,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-05-allow-event-listen/tasks.md",
+   "status": "added"
+  },
+  {
+   "additions": 9,
+   "changes": 9,
+   "deletions": 0,
+   "filename": "openspec/specs/development-workflow/spec.md",
+   "status": "modified"
+  },
+  {
+   "additions": 12,
+   "changes": 18,
+   "deletions": 6,
+   "filename": "scripts/guard.py",
+   "status": "modified"
+  },
+  {
+   "additions": 43,
+   "changes": 43,
+   "deletions": 0,
+   "filename": "scripts/tests/test_guard_gh.py",
+   "status": "modified"
+  },
+  {
+   "additions": 2,
+   "changes": 2,
+   "deletions": 0,
+   "filename": "scripts/tests/test_guard_grants.py",
+   "status": "modified"
+  }
+ ],
+ "GET repos/troupe-run/infrastructure/rules/branches/main": [
+  {
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "guard tests",
+      "integration_id": 15368
+     },
+     {
+      "context": "plan (pull request)",
+      "integration_id": 15368
+     },
+     {
+      "context": "delivery preview",
+      "integration_id": 15368
+     },
+     {
+      "context": "check",
+      "integration_id": 15368
+     },
+     {
+      "context": "DCO",
+      "integration_id": 1861
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 120,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 2,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GRAPHQL {\"after\": null, \"name\": \"infrastructure\", \"number\": 478, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "User",
+     "login": "martin-at-hpsgd"
+    },
+    "baseRefName": "main",
+    "body": "Closes #477\n\n## What\n\nAgents can wait for a pull request's events with `gh event listen` instead of polling `gh pr view` / `gh run list`.\n\n- `(\"event\", \"listen\")` joins `GH_READS` in `scripts/guard.py`. It's allowed with any flags (`--timeout`, `--follow`,\n  `--count`, `--subscription`, `--jq`), and the hook grants it without a prompt.\n- `gh event subscription` (`create`, `delete`, `list`, `view`) stays refused under `gh-allow-list`.\n- `event` joins `GH_BUILTIN_GROUPS` (taken from gh 2.102.0, before `event` existed), so `gh event --help` and\n  `gh event listen --help` go ahead as help requests.\n- `docs/development-workflow.md` says so in the `gh-allow-list` row and in \"What the guard grants\".\n\nOpenSpec change: `openspec/changes/allow-event-listen/`.\n\n## Owner decision\n\n`gh event listen` creates a subscription on the account for the pull request and event types, or reuses one\n(`gh help event listen`, gh 2.106.1). Subscriptions expire after 24 hours, and an account can hold only a limited\nnumber at once. A listen writes nothing to any repository, issue or pull request. Asked about this, the owner confirmed\non 2026-12-05, through the orchestrating session, that the decision on #477 covers it.\n\n## Evidence\n\n- Tests written first and run against the unchanged guard. All 5 `gh event listen` forms, both help requests and the\n  grant test failed (`gh-allow-list`, 8 failed). The 4 refused `gh event subscription` commands passed. After the\n  change, `test_guard_gh.py` and `test_guard_grants.py` pass (466 passed).\n- `uv run scripts/check.py`: all gates passed (4559 passed, 25 skipped; tflint isn't installed locally, so it's left to CI).\n- `openspec validate allow-event-listen --strict`: valid.\n\n## Delivery\n\n`scripts/guard.py` is delivered to troupe and website by the apply after the merge, once CI is green on all three OSes\nand the owner approves the plan. Sessions there are refused until that apply runs.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "changedFiles": 10,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 477,
+       "repository": {
+        "nameWithOwner": "troupe-run/infrastructure"
+       }
+      }
+     ]
+    },
+    "headRefName": "allow-event-listen",
+    "headRefOid": "165a880cb58601b48e87aea3ee2b774887a02d86",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/infrastructure"
+    },
+    "id": "PR_kwDOVEshGs8AAAABUVkc-w",
+    "isDraft": false,
+    "labels": {
+     "nodes": []
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "UNKNOWN",
+    "number": 478,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "MERGED",
+    "title": "feat(guard): allow gh event listen as a read"
+   }
+  }
+ },
+ "RAW repos/troupe-run/infrastructure/actions/artifacts/15919862786/zip": {
+  "__base64__": "UEsDBBQACAAIAEg1hV0AAAAAAAAAAAAAAAASAAAAcmV2aWV3LXJlc3VsdC5qc29uJctLCoAgEADQq8SsW4ymKd1mftbCMCLaRHePavvgXbAYKUwdYBpLEqFowak6zJwGFZ+RkSx6ksIpB/bQdyDttJ1me5+0dat22O/6GdUK9wNQSwcIn/L9FVAAAABbAAAAUEsBAi0DFAAIAAgASDWFXZ/y/RVQAAAAWwAAABIAAAAAAAAAAAAgAKSBAAAAAHJldmlldy1yZXN1bHQuanNvblBLBQYAAAAAAQABAEAAAACQAAAAAAA="
+ },
+ "RAW repos/troupe-run/infrastructure/actions/artifacts/15923133260/zip": {
+  "__base64__": "UEsDBBQACAAIAKNBhV0AAAAAAAAAAAAAAAASAAAAcmV2aWV3LXJlc3VsdC5qc29uJctLCoAgFEbhrcgdN1DzcWk3V/2pwDIimkR7j2p6Ps5FE6TQoMgEL8w6J89Bm+QYHAXSAzbF6JijaFs4UKcotxO7jHi/ec1t2SoO/FK+KrXS/QBQSwcI/nVp6lMAAABdAAAAUEsBAi0DFAAIAAgAo0GFXf51aepTAAAAXQAAABIAAAAAAAAAAAAgAKSBAAAAAHJldmlldy1yZXN1bHQuanNvblBLBQYAAAAAAQABAEAAAACTAAAAAAA="
+ }
+}

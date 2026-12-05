@@ -2,7 +2,7 @@
 
 ## 1. Recorded pull requests for each repository's person path
 
-- [ ] 1.1 Record website#190 (a person's, its archive commit d0a75a6 has no sign-off; website's rules don't require
+- [x] 1.1 Record website#190 (a person's, its archive commit d0a75a6 has no sign-off; website's rules don't require
   `DCO`) and infrastructure#478 (a person's, every commit signed off; infrastructure's rules require `DCO`) with
   `uv run scripts/auto_merge.py judge <repository> <number> --every --tape <file>`, trimmed as provenance.json says the
   other fixtures were (patch bodies, account URL fields, check-run output, workflow-run fields other than id, name,
@@ -12,16 +12,18 @@
 
 ## 2. Ask for a sign-off only where main's rules require DCO (design D1-D3)
 
-- [ ] 2.1 In `scripts/tests/test_auto_merge.py`, add: website#190 as recorded passes the commits condition and its
+- [x] 2.1 In `scripts/tests/test_auto_merge.py`, add: website#190 as recorded passes the commits condition and its
   `saw` says website requires no sign-off; infrastructure#478 with one commit's trailer removed fails it with "has no
   Signed-off-by"; infrastructure#478 as recorded passes it, "signed off"; the existing troupe#467 test still fails
   with "has no Signed-off-by"; with troupe#467's rules answer unreadable, the commits condition is an error, never a
   pass; and the rules endpoint is read once per pull request across `required_checks` and `commits`. Verify the
-  website case and the read-once case **fail** on the unchanged code, and the others pass on it
-- [ ] 2.2 In `scripts/tests/test_auto_merge_dependabot.py`, add: website-168 with its commit's trailer removed passes
+  website case and the unreadable-rules case **fail** on the unchanged code, and the troupe and infrastructure cases
+  pass on it. (The read-once case passes there too, trivially: `commits` didn't read the rules. It guards the new
+  read.)
+- [x] 2.2 In `scripts/tests/test_auto_merge_dependabot.py`, add: website-168 with its commit's trailer removed passes
   Dependabot's commits condition; infrastructure-440 and troupe-579 with the trailer removed fail it with "has no
   Signed-off-by". Verify the website case fails on the unchanged code
-- [ ] 2.3 In `scripts/auto_merge.py`, give `PullRequest` a cached `required` (the `(context, integration)` pairs from
+- [x] 2.3 In `scripts/auto_merge.py`, give `PullRequest` a cached `required` (the `(context, integration)` pairs from
   `rules/branches/main`, shape-checked as now) and a `sign_off` property (`"DCO"` among the contexts). Make
   `required_checks` use `required`, and `commits` and `dependabot_commits` check the trailer only when `sign_off`,
   saying in `saw` which case applied. Verify 2.1's and 2.2's tests pass, and
@@ -29,10 +31,12 @@
 
 ## 3. Integration
 
-- [ ] 3.1 Run `uv run scripts/check.py` and `openspec validate website-automerge-no-signoff --strict`, and verify both
+- [x] 3.1 Run `uv run scripts/check.py` and `openspec validate website-automerge-no-signoff --strict`, and verify both
   pass
-- [ ] 3.2 Run `uv run scripts/auto_merge.py judge website 190 --every` from this branch and verify `commits` is ok,
-  saying website requires no sign-off (it still fails `ready`, merged, and `protected`, for its root `package.json`)
+- [x] 3.2 Run `uv run scripts/auto_merge.py judge website 190 --every` from this branch and verify `commits` is ok,
+  saying website requires no sign-off (it still fails `ready`, merged, and `protected`, for its root `package.json`).
+  On 2026-12-05: "ok commits: 3 commit(s), each a person's; website requires no sign-off". On main the same read said
+  "FAIL commits: d0a75a6 has no Signed-off-by"
 - [ ] 3.3 Verify the pull request's plan shows no changes: nothing here is delivered or applied
 
 ## Workflow follow-up
