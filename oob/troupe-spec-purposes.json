@@ -39,5 +39,6 @@
   "settings": "Gives troupe one seam through which every setting that isn't policy is read, each with a named default and a known source, so settings can gain project, user and house levels later without anything else reading a setting its own way.",
   "stages": "Defines where an actor runs and whether troupe can enforce what it may touch there: the stage port, and the local stage, which can't enforce any effect and so runs an actor only when policy allows it.",
   "user-docs": "troupe's user documentation, which troupe.run's `/docs` is built from: where it lives, the page contract the site builds from, which reference is generated and how it's kept true, how pages describe built and unbuilt behaviour, and the vocabulary rules they follow.",
+  "value-types": "The typed values that flow inputs, tool inputs and outputs, agent outputs and questions' answers use: the eight types, how a value of each is given, parsed, checked and recorded, and how a malformed declaration or value is refused. The protocol's schema is the source of truth, and the plugin SDK holds the one implementation that core and plugins share.",
   "vcs": "The version-control port troupe reads the working tree's state through, so the event store and lineage work the same whether a theatre uses git or no version control at all."
 }
