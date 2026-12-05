@@ -12,14 +12,17 @@
   review of the last push completed with no must-fix or decision open. No local plan: CI's plan is the evidence
   (#261), checked on the final head under "Workflow follow-up".
   Done: #475. Claude's review of b505699 had no findings.
-- [ ] 1.3 Wait for troupe-run/troupe#642 to be done. Verify `gh issue view 642 -R troupe-run/troupe --json
+- [x] 1.3 Wait for troupe-run/troupe#642 to be done. Verify `gh issue view 642 -R troupe-run/troupe --json
   state,closedByPullRequestsReferences` shows it closed by a merged pull request (`gh pr view <n> -R troupe-run/troupe
   --json state` reads `MERGED`).
-- [ ] 1.4 Check 0.5.0 is empty of open issues. Verify
+  Done: troupe-run/troupe#642 closed by troupe-run/troupe#645, merged 2026-12-05 05:59Z.
+- [x] 1.4 Check 0.5.0 is empty of open issues. Verify
   `gh issue list -R troupe-run/<repo> --milestone 0.5.0 --state open` lists nothing for troupe, infrastructure and
   website. If one is still open, wait for it or ask the owner; don't close the milestone over it.
-- [ ] 1.5 Rebase this branch onto `origin/main` after its latest state commit. Verify
+  Done: 0 open in troupe, infrastructure and website, after troupe#643 merged and closed troupe#644 (2026-12-05).
+- [x] 1.5 Rebase this branch onto `origin/main` after its latest state commit. Verify
   `git rev-list --count HEAD..origin/main` is 0.
+  Done: 0 behind; origin/main is still e8fc382.
 
 ## 2. Outcomes for the issues with no milestone
 
