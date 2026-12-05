@@ -8,9 +8,10 @@
   by an agent or a flow". Rename `test_today_s_release_in_progress_is_0_5_0` to `..._is_0_6_0`, asserting `0.6.0`.
   Verify `git diff` changes only those, and `uv run scripts/check.py` passes.
   Done: see the commit's check.
-- [ ] 1.2 Open a draft pull request with `Closes #474`, using `--body-file`, and act on Claude's review. Verify that the
+- [x] 1.2 Open a draft pull request with `Closes #474`, using `--body-file`, and act on Claude's review. Verify that the
   review of the last push completed with no must-fix or decision open. No local plan: CI's plan is the evidence
   (#261), checked on the final head under "Workflow follow-up".
+  Done: #475. Claude's review of b505699 had no findings.
 - [ ] 1.3 Wait for troupe-run/troupe#642 to be done. Verify `gh issue view 642 -R troupe-run/troupe --json
   state,closedByPullRequestsReferences` shows it closed by a merged pull request (`gh pr view <n> -R troupe-run/troupe
   --json state` reads `MERGED`).
@@ -22,15 +23,18 @@
 
 ## 2. Outcomes for the issues with no milestone
 
-- [ ] 2.1 Comment on #474 with the list of open issues with no milestone
+- [x] 2.1 Comment on #474 with the list of open issues with no milestone
   (`gh issue list -R troupe-run/<repo> --state open --search no:milestone`), grouped, one line per issue, marking
   those that #423 already gave an outcome. Ask the owner (through the orchestrator) for each new one's outcome: into a
   milestone (which), `parked` (with the reason to come back), or closed as not planned. Verify the comment is on #474.
-- [ ] 2.2 Carry out each outcome the owner gives, at their word: set the milestone, add the `parked` label with a
+  Done: issuecomment-7431820595 lists 86 (`.github` left out): 49 with #423's outcomes still open, 37 new, including #474.
+- [x] 2.2 Carry out each outcome the owner gives, at their word: set the milestone, add the `parked` label with a
   comment giving the reason, or `gh issue close <n> -R troupe-run/<repo> --reason "not planned" --comment "<why>"`.
   Verify by re-running the 2.1 query: what it still lists is only issues the owner parked or kept open.
-- [ ] 2.3 Record the outcomes on #474 in one comment: each issue, its outcome, and the owner's reason where given.
+  Done: troupe#572, #588 and #589 moved into 0.6.0. The query then listed 83 (troupe 47, infrastructure 29, website 7), all kept open by the owner.
+- [x] 2.3 Record the outcomes on #474 in one comment: each issue, its outcome, and the owner's reason where given.
   Verify every issue from 2.1's list appears in it.
+  Done: issuecomment-7431847119 (owner, 2026-12-05, through the orchestrator) accounts for all 86: 49 keep #423's outcomes, 3 into 0.6.0, 33 new upkeep, #474 closed by the PR.
 
 ## Workflow follow-up
 
