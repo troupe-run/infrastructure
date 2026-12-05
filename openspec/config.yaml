@@ -59,6 +59,19 @@ context: |
     review resolves its own must-fixes (docs/development-workflow.md, "Claude's review"), and judges a reply to one
     when it's posted; if that run fails, re-run it (`gh run rerun <id>`). It also resolves its own nits once a push
     has fixed them, so a nit fixed by a push needn't be resolved by hand.
+  - A change to a delivered file names every target in `guard_targets` (tofu/guard_delivery.tf; today troupe and
+    website) in the proposal's Impact, the migration plan and the plan task. The plan shows one change per file per
+    target.
+  - Keep each requirement's text under 500 characters. Put new rules in an ADDED requirement with their own
+    scenarios, not in a sentence added to a MODIFIED one: strict validation of the change passes, and the main spec
+    fails only after the archive syncs it. After the sync, run
+    `openspec validate <capability> --type spec --strict` on the main spec too (#125).
+  - When a change brings docs or specs in line with work an open issue will finish, write only what stays true once
+    that issue lands. Don't write "still to be built" or "for now" about it, and don't raise issues for what it
+    covers. A dated record (tasks, an archived proposal) may name the issue; living docs and specs don't (#97).
+  - A claim about how a plan treats a provider's resource is checked against that provider's real plan (the pull
+    request's own plan, or `tofu/probe/`), never a `terraform_data` stand-in (#100: a `sensitive()` switch planned
+    25 in-place updates that the stand-in showed as no change).
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.

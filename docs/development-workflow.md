@@ -1,8 +1,9 @@
 # Development workflow guardrails
 
 Every repository the org builds in enforces this workflow on its own development (spec:
-`openspec/specs/development-workflow` in this repository). Today that's `troupe-run/troupe` and
-`troupe-run/infrastructure`. The path every change takes is in the org's
+`openspec/specs/development-workflow` in this repository). Today that's `troupe-run/troupe`,
+`troupe-run/infrastructure` and `troupe-run/website` (`guard_targets` in `tofu/guard_delivery.tf`). The path every
+change takes is in the org's
 [contributing guide](https://github.com/troupe-run/.github/blob/main/CONTRIBUTING.md). This page lists what the
 guardrails refuse, how an override works, and how the guard reaches each repository.
 
@@ -168,6 +169,12 @@ decision, an unlabelled finding and a person's conversation are refused, and so 
 takes more than 20 seconds. `unresolveReviewThread` is refused: reopening a conversation is the owner's. This is
 enforced only here, locally: GitHub can't tell an agent's resolve from the owner's, since they share one login (#47).
 
+**A change to the review tests itself.** `claude-review.yml` runs on `pull_request`, so a pull request that changes it
+is reviewed, and resolved, by its own copy. To check a change to the prompt or the resolve job, fix a finding the
+review raises on that pull request, and read the next run (#248). `gh run rerun` reuses the old file, so it needs a
+new pull request event. Probe what the review's tools can reach with `claude -p` locally, never on a live run, where a
+failure could post a real token.
+
 ## Rules
 
 | Rule | Layer | Refuses | Fix |
@@ -189,7 +196,7 @@ enforced only here, locally: GitHub can't tell an agent's resolve from the owner
 | `openspec-strict` | GitHub | in a repository with an `openspec/` root, a main spec or active change in scope that fails `openspec validate --strict` (#123). For a pull request or a push to a branch other than `main`, the scope is the main specs and active changes its commits change, so a spec it doesn't touch never fails it; it's everything when the commits change `scripts/guard.py` or `.github/workflows/guard.yml` (`OPENSPEC_ALL_PATHS` in `scripts/guard.py`), and on every push to `main`, deliveries included, and every merge group. Archived changes aren't validated. It names each requirement at fault by its name, and fails, rather than passes, when the OpenSpec CLI is missing, runs over `OPENSPEC_TIMEOUT_SECONDS`, or prints a result the guard can't read. The CLI is the version `.github/workflows/guard.yml` pins (`OPENSPEC_VERSION`); see "Moving the OpenSpec version". Checked only on GitHub, so it isn't overridable | run the command the refusal gives, with the version it names, and fix what it reports; for a long requirement, move examples into scenarios, or split it |
 | `capability-label` | GitHub | in troupe only (`CAPABILITY_REPOSITORIES` in `scripts/guard.py`, judged by the repository the run is in, so a fork's pull request into troupe is judged too), a spec in scope whose Purpose doesn't start with a `Capability:` line, has a malformed one, or names a label that `tofu/labels/troupe.json` on this repository's `main` doesn't declare (#153). The specs judged are the main specs the commits change, which is how an existing spec's labels change, and each delta in an active change the commits change whose spec doesn't exist yet, whose Purpose becomes the new spec's. A delta for a spec that exists isn't read: OpenSpec ignores its Purpose. The scope is everything in the same cases as `openspec-strict`. The labels are read over the network, from GitHub's contents API at `main`, with the run's token (sent to that API only, never on to a redirect), so a label is found as soon as its pull request merges; the read is skipped when no spec is in scope, and a read that fails or returns something other than a list of labels fails the rule, rather than passing it. Checked only on GitHub, so it isn't overridable, and the local hooks, which work offline, don't run it | for an undeclared label, add it as [a standard change](standard-changes.md#a-capability-label): open the label's sub-issue under the needing issue's Epic, then re-run the check once its pull request merges; or name a declared label. For a missing or malformed line, start the Purpose with ``Capability: `cap:<name>`, `cap:<name>` ``: for a proposed spec, at the top of its delta's `## Purpose` |
 | `blocked-by` | GitHub | a pull request that closes an issue blocked by an issue that's still open, in any repository (#275). The closed issues are read from the description as `pr-closes-issue` reads them, a bare `#n` being in the repository the run is in. A release pull request is exempt, as from `pr-closes-issue`: its body is release-please's changelog. Every open blocker counts, whatever its type. In a merge group, the pull request is the one the group's branch names (`gh-readonly-queue/main/pr-<n>-<sha>`), and its description is read again, so a blocker reopened after the pull request's own check still stops the merge. Reading GitHub's `dependencies/blocked_by` with the run's token (`issues: read`, `pull-requests: read` in `guard.yml`; the repositories are public, so it reads any of them), and a read that fails, or a closed issue that doesn't exist, fails the rule rather than passing it. A blocker closing doesn't re-run the check: re-run it (`gh run rerun <id>`), and the merge group checks again anyway. Checked only on GitHub, so it isn't overridable | merge the blocker first, or remove the blocked-by link if it was set wrongly, then re-run the check |
-| `guard-tamper` | Claude | running the override command, naming a path in the override directory, or editing under `.git/`. **No override unlocks this rule.** | ask the owner |
+| `guard-tamper` | Claude | running the override command, naming a path in the override directory, or editing under `.git/`. **No override unlocks this rule.** Any word without spaces that contains `troupe-guard` counts, so a scratch file named `troupe-guard.py` is refused too (owner, 2026-10-13: the rule stays broad) | ask the owner; for a scratch file, name it otherwise |
 
 ## Which commands the guard reads
 
@@ -254,6 +261,18 @@ What isn't exempt, even in a throwaway repository:
 - **The login's credentials, extensions and aliases:** `gh auth token` and
   `gh my-extension -R troupe-run/infra-probe-x` are refused, as they are anywhere.
 - **Installing the App on it**, which a ruleset needs before it can name the App as a bypass actor, is the owner's.
+
+Probing tips:
+
+- **Make it public.** On GitHub Free, a private repository's rulesets aren't enforced.
+- **A ruleset whose only bypass is GitHub Actions** (integration 15368) needs no App installed; one naming one of our
+  Apps needs the owner to install it first.
+- **A merge queue** only takes a pull request from `gh pr merge --rebase` once auto-merge is on
+  (`gh repo edit --enable-auto-merge`). `gh release create --target` needs the full SHA.
+- **release-please** can be dry-run with no App: `npx release-please@<version> release-pr --dry-run` in a workflow with
+  a read-only `GITHUB_TOKEN`; give the components real `vX` releases so the bump shows.
+- **Schedules** in a new repository didn't start within 98 minutes, not even a trivial one, so don't probe schedules
+  with one.
 
 ## What a commit runs
 
@@ -529,6 +548,16 @@ is the break-glass.
 - **Once per head:** the App never queues the same head twice. If the owner, or a failed group, takes it out of the
   queue, re-queueing that head is the owner's.
 
+**Queueing by hand arms rebase, never squash.** `main` allows only rebase merges. Auto-merge armed as a squash
+(GitHub's UI default; `gh pr merge` or the merge button on a pull request blocked by an open conversation; sometimes
+`gh pr merge --auto --rebase` itself, which then prints "The merge strategy for main is set by the merge queue") shows
+`mergeStateStatus: CLEAN` but never joins the queue, and nothing says why (#234, #420). Check with `gh api graphql` for
+`pullRequest { isInMergeQueue autoMergeRequest { mergeMethod } }`. The owner fixes it with
+`gh pr merge <n> -R <repo> --disable-auto`, then the GraphQL mutation
+`enablePullRequestAutoMerge(input:{pullRequestId:"<node id>", mergeMethod:REBASE})`, or "Merge when ready" in the
+UI. With every check green that queues it straight away, and a reply of `autoMergeRequest: null` is fine. Check
+`isInMergeQueue` after every queueing by hand. Both commands are the owner's (`owner-only`).
+
 ## What the guard grants
 
 The Claude Code hook can also answer "allow", so a command runs without a prompt or auto mode's check
@@ -563,6 +592,38 @@ granted, so auto mode still looks at it.
 
 A person's own `deny` and `ask` permission rules still apply to a granted command, whichever settings file holds them.
 
+## Working on a pull request
+
+**Review fixes: fold or stack.** Pull requests merge by rebase, so every commit reaches the release notes. After a
+review, give each fix its honest Conventional Commit type first. A fix that would add a `feat`, `fix`, `perf` or
+`revert` line for unreleased work is **folded** into the commit that introduced the code. A fix that's really a test,
+doc or refactor goes **on top** with that type (`test:`, `docs:`, `refactor:`), since those types are hidden from the
+notes. Never relabel a fix as `chore:` to hide it. Folding rewrites the branch: the worker pushes it with the lease
+push above, taking the full SHA from `git rev-parse origin/<branch>` after a fetch, never typing it. A long-iterated
+pull request is reshaped into one commit per real feature before it's marked ready. Its final tree must be identical
+to the reviewed head, and each commit passes the guard on its own (owner, 2026-12-01: squash merges declined).
+
+**Sign-off on every commit.** Where `DCO` is a required check (troupe, infrastructure), every commit carries a
+`Signed-off-by:` trailer, even when it's signed: the merge queue rebuilds commits unsigned, so a signed-commit
+exemption doesn't hold in the merge group, and the entry becomes unmergeable (troupe #328). Before asking for a queue,
+check that
+`gh pr view <n> --json commits -q '[.commits[]|select((.messageBody|test("Signed-off-by:"))|not)|.oid[:7]]'` is
+empty. Fix a branch with `git rebase --signoff origin/main` and the lease push. Let git add the trailer
+(`git commit -s`); never type a sign-off, name or email by hand: a hand-typed one put a private address in a public
+commit (troupe #545, 2026-11-28).
+
+**A re-run tests a stale merge commit.** After `main` moves, re-running a pull request's run reuses its old merge
+commit, and closing and reopening doesn't always rebuild it (troupe #505). Read the run's own "HEAD is now at … Merge
+… into …" line. A fresh push is the reliable way to get a new merge commit.
+
+**Agents working in parallel.** Each change is worked by one session in its own git worktree, on the branch named
+after the change. A session never removes the worktree it runs in, or its branch, even after the merge: it reports
+that the worktree is ready to remove, and the orchestrating session removes it once nothing is using it. In troupe,
+a full `scripts/check.py`, a commit (whose hook may run the full check) or a local mutation run is heavy, and the
+machine is shared: only one runs at a time across troupe's worktrees, holding the **full-check slot**, which the
+orchestrating session grants while the 1-minute load is under 40, and the holder keeps it until its commit lands.
+This repository's checks don't need the slot.
+
 ## Overrides
 
 Only a person can grant an override, from their own terminal, never through an agent's tool calls:
@@ -596,6 +657,11 @@ own checks (`scripts/check.py`), and any other files, stay each repository's own
 
 Before a delivery is applied, the delivery preview runs each target's own checks with it in place (see "The delivery
 preview", below).
+
+**An open pull request runs its own branch's guard.** `guard.yml` runs `scripts/guard.py` from the pull request's
+head, so a delivered rule judges an open pull request only once its branch is updated onto `main` (release-please's
+once it's rebuilt). A re-run of the old check doesn't show the new rule. To try a guard change on troupe before it's
+delivered, see README, "Writing tests and workflows here".
 
 A delivered file also keeps its source's mode, so the hooks are executable wherever they're delivered. The plan lists
 any file whose mode differs, as a change for the owner to approve, and after the apply the App sets the mode in one
@@ -696,6 +762,8 @@ other org-wide files (specs: `development-workflow`, `org-profile`).
 - **A form's issue type and labels must exist.** GitHub silently drops a type or label it doesn't know, so
   `scripts/tests/test_org_profile.py` checks each form's `type:` against `oob/issue-types.json`, and its labels
   against `tofu/labels/workflow.json`, which every managed repository gets.
+- **GraphQL's `issueTemplates` lists no YAML issue forms,** so only the new-issue page, signed in, shows that the
+  org's forms apply.
 
 ## Standard changes
 
@@ -747,7 +815,10 @@ request merges, and re-run troupe's `release` workflow: release-please reads it 
 Dependabot supersedes an update, the open issue is relinked to the new pull request rather than a second one opened.
 A pull request closed without merging closes its issue as not planned, once an hour has passed with no successor,
 and reopening the pull request reopens it. So to drop an update, close Dependabot's pull request, or comment
-`@dependabot ignore this dependency` on it, rather than closing the issue. Add notes to the issue as comments: the
+`@dependabot ignore this dependency` on it, rather than closing the issue. Closing one also makes Dependabot skip that
+release for good ("I won't notify you again about this release"), even when Dependabot asked for the close (website#44
+to #46 never came back). To get a fresh pull request for the same update, comment `@dependabot recreate`, or use
+"Create Dependabot security update" on the alert. Add notes to the issue as comments: the
 last line of its description, hidden on the page, says which pull request it tracks. Without it the workflow leaves
 that issue and its pull request alone and fails, naming it, until the line is put back from the edit history. The
 workflow reads only pull requests by `dependabot[bot]` and issues its App opened, and never checks out a pull
@@ -959,8 +1030,16 @@ first and re-enable it after (`gh workflow enable mutation.yml -R troupe-run/inf
 never judges a partial fill. The first run after a change of test selection (#394) discards the kept state, says
 so, and fails visibly: that's expected, and the next dispatch resumes from what it saved.
 
-**Mutation runs happen only in CI.** Never run them on your own machine: a `kill(-1)` mutant would kill every process
-of your login, and macOS can't contain it. The scripts' tests never run a mutant.
+**Running it locally** (owner, 2026-12-05). Never run mutation testing locally with the full test suite: a `kill(-1)`
+mutant would kill every process of your login, which macOS can't contain, and others have run away with memory. A
+worker fixing a test-quality issue may run mutmut on its machine only with the unit tests, on the one module it's
+working on, with at most 2 children, and only while holding the full-check slot ("Agents working in parallel"). A
+module that sends signals (`os.kill`, `killpg`, `signal`) or manages processes is never run locally: run it in a
+container. Run it in a throwaway clone. On macOS, `mutant_memory_mb` (setrlimit `RLIMIT_AS`) raises ValueError, which
+counts every mutant as caught: set it to null in the clone's copy of `scripts/mutation.json` only, never in the
+repository, and watch memory, since there's then no per-mutant cap. CI's report stays the judge. A tests-only pull
+request changes no mutated file, so put the local per-module scores and each survivor's reason in its body. The
+scripts' tests never run a mutant.
 
 ## Known gaps
 

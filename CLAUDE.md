@@ -13,8 +13,9 @@ Every change, however small, follows one path. The full guide is the org's
 1. **An issue** says what and why.
 2. **An OpenSpec change** says how: `/openspec-propose <name>`, on a branch named exactly `<name>`.
 3. **`/openspec-apply-change`** builds it. A task is ticked only when its verification has run and passed.
-4. **A draft pull request** closes the issue (`Closes #n`): `gh pr create --draft`. Claude reviews it; CI's legs and
-   the plan wait until it's marked ready.
+4. **A draft pull request** closes the issue (`Closes #n`): `gh pr create --draft --body-file <literal path>`, with
+   the body written to the file first. Claude reviews it; CI's legs and the plan wait until it's marked ready. Wait
+   for its events with `gh event listen`, not a polling loop.
 5. **Claude's review is acted on**, after the review of the last push: fix or answer each finding, resolve only nits,
    and raise decisions and disputed must-fixes with the owner. A must-fix fixed by a push gets no "fixed" reply;
    reply only when it needs a discussion, and then before pushing. The review resolves its own must-fixes once they're
@@ -25,25 +26,54 @@ Every change, however small, follows one path. The full guide is the org's
    if it failed, re-run the run it names, or see "Claude's review" in the workflow doc if it failed for what it read)
    and leaves no must-fix or decision open, **mark it ready** (`gh pr ready <n>`): CI runs, and posts its plan as
    evidence once the owner approves that run. A merge needs every conversation resolved ([docs/development-workflow.md](docs/development-workflow.md)).
-6. **`/openspec-archive-change`** runs on the branch before merging. The owner merges by rebase, through the merge
-   queue.
-7. **After the merge**, comment on the issue with the PR and the archived change.
+6. **`/openspec-archive-change`** runs on the branch before merging. Finish every push before asking for the plan's
+   approval: each push asks for it again (README, "Changing the org"). The owner merges by rebase, through the merge
+   queue, or the merge App queues a pull request that passes the safe-PR rule ([docs/development-workflow.md](docs/development-workflow.md),
+   "Auto-merge"). An agent never merges.
+7. **After the merge**, comment on the issue with the PR and the archived change, and check that every issue the PR
+   mentions is in the state intended.
 
-Commits are Conventional Commits, signed off, and `uv run scripts/check.py` passes before each one.
+Commits are Conventional Commits, made with `git commit -s` (never a typed `Signed-off-by:`), and
+`uv run scripts/check.py` passes before each one; run a commit in the background when its check can take minutes.
+Stage paths by name, never `git add -A`: a re-saved `tofu/terraform.tfstate` once rode along (#198). After a rebase,
+a worker updates its own pull request's branch with `git push --force-with-lease=<branch>:<full sha> origin <branch>`,
+the tip it last fetched written out; any other force-push is the owner's.
 
 **Nothing is applied to the org without the owner's approval of the saved plan.** CI applies `main` after the owner
-approves the run's `apply` job; a local apply is the break-glass (README). Test GitHub behaviour on a
-throwaway repository, never a live one. Secrets come from 1Password at run time and are never printed or pasted.
+approves the run's `apply` job; a local apply is the break-glass (README). Test GitHub behaviour on a throwaway
+repository named `troupe-run/infra-probe-<topic>`, written out in every command, never a live one
+([docs/development-workflow.md](docs/development-workflow.md), "Throwaway repositories"). Secrets come from 1Password
+at run time and are never printed or pasted. A release milestone is closed only by a pull request setting its `state`
+in `tofu/milestones.json` (CONTRIBUTING, "Milestones").
 
 ## Guardrails
 
 Git hooks and Claude Code hooks enforce the path above. [docs/development-workflow.md](docs/development-workflow.md)
 lists every rule. When one refuses an action:
 
-- **Follow its fix.** Don't look for another route to the same action. The hooks aren't a security boundary, so
-  getting round one is possible, and it's exactly the shortcut they exist to stop.
+- **Follow its fix.** Take another route to the same action only when the workflow doc, the README, a spec or a
+  standard change documents it, and say so at the time, naming both. Otherwise stop and ask the owner; if they agree,
+  raise an issue to document the route (#136, #217). The hooks aren't a security boundary, so getting round one is
+  possible, and an undocumented route is exactly the shortcut they exist to stop.
 - **If the rule seems wrong for the situation, stop and ask the owner.** Only a person, in their own terminal, can
   grant an override, and every use is logged.
 
-The guard's files here are the source of the copies in other repositories. A change to them reaches those
-repositories only by a delivery: a plan the owner approves, made from a commit whose CI is green on all three OSes.
+The guard's files here are the source of the copies in troupe and the website (`guard_targets`). A change to them
+reaches those repositories only by a delivery: a plan the owner approves, made from a commit whose CI is green on all
+three OSes and whose delivery preview passed for each target. A change to them names both targets.
+
+## Working here
+
+- **Ask open decisions directly**, with a question the owner answers, during propose or as apply's first step.
+  Running the next command isn't an answer, and a task is ticked "Done (owner)" only with what the owner said. A
+  recorded "owner keeps X" may be an agent's summary: before it sets a live value, or anything costly to undo,
+  confirm it in one line (#75 shipped the wrong value; #81 put it right).
+- **Small, safe corrections** (stale wording, a dated link, a typo) don't get an issue each. Add each as a comment on
+  the open "Minor corrections to batch" issue: file and line, what it says, what it should say. One change makes the
+  batch later, and opens the next collecting issue on the board. Anything that changes behaviour gets its own issue.
+- **Closing words close issues.** "close", "fix" or "resolve" (any form) right before an issue number, anywhere in a
+  commit message or a pull request's description, closes that issue on merge, since a rebase puts every commit on
+  `main`. For an issue that stays open, write "what finishes" or "part of" instead (#159, #288).
+- **Another session may still be writing a half-made change.** Before the first write to a change someone else
+  started, list its files again, right then. If an artifact appears, or the Write tool says it updated a file you
+  thought was new, stop and read what's there.
