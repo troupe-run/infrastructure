@@ -56,8 +56,9 @@ or this design, so the record is exactly what the check compares against. `pause
 | `cap:plugins` | tools | unchanged: `Ports, transports, the plugin SDK, and how plugins are declared, acquired and trusted` | | the tool contract's types sit beside the others; nothing new about plugins |
 
 Each proposed description is within GitHub's 100 characters. Put to the owner on 2026-12-06, per label: the proposed
-wording, their own, or keep (no change, and no plan if all three are kept). Task 1.2 applies the answer, recorded
-here when given.
+wording, their own, or keep (no change, and no plan if all three are kept). The owner chose the proposed wording for
+all three, and to keep `cap:cli`, `cap:protocol` and `cap:plugins` (owner decision through the coordinator,
+2026-12-06). Task 1.2 applies it.
 
 ### D3. troupe#677's specs join this change
 
