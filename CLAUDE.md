@@ -28,7 +28,7 @@ Every change, however small, follows one path. The full guide is the org's
    evidence, at once for a member's change to data files under `tofu/`, or once the owner approves the run when it waits for them. A merge needs every conversation resolved ([docs/development-workflow.md](docs/development-workflow.md)).
 6. **`/openspec-archive-change`** runs on the branch before merging. Finish every push before the plan runs: each push
    plans again, and asks again for the owner's approval where the plan waits for one (README, "Changing the org"). The owner merges by rebase, through the merge
-   queue, or the merge App queues a pull request that passes the safe-PR rule ([docs/development-workflow.md](docs/development-workflow.md),
+   queue, or the merge App queues a pull request that passes the safe-PR rule ([docs/pull-requests.md](docs/pull-requests.md#auto-merge),
    "Auto-merge"). An agent never merges.
 7. **After the merge**, comment on the issue with the PR and the archived change, and check that every issue the PR
    mentions is in the state intended.
