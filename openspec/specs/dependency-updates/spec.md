@@ -74,11 +74,11 @@ SHALL deliver nothing.
 
 #### Scenario: Every repository with ecosystems holds its file
 - **WHEN** the managed state is read after an apply
-- **THEN** troupe, website and infrastructure each hold `.github/dependabot.yml` with its generated content, and
-  `.github` holds none
+- **THEN** troupe, website, claude-plugins and infrastructure each hold `.github/dependabot.yml` with its generated
+  content, and `.github` holds none
 
 #### Scenario: A hand edit shows as drift
-- **WHEN** someone changes `.github/dependabot.yml` on `main` in any of the three repositories
+- **WHEN** someone changes `.github/dependabot.yml` on `main` in any of the four repositories
 - **THEN** the next plan shows the file returning to its generated content, and applying it restores that content
 
 #### Scenario: Nothing changed
@@ -86,7 +86,7 @@ SHALL deliver nothing.
 - **THEN** the plan shows no change to any `.github/dependabot.yml`
 
 #### Scenario: The file says where it comes from
-- **WHEN** someone opens `.github/dependabot.yml` in any of the three repositories
+- **WHEN** someone opens `.github/dependabot.yml` in any of the four repositories
 - **THEN** its opening lines say it is generated in `troupe-run/infrastructure` and is changed there
 
 ### Requirement: The file is changed only at its source in a repository that receives the guard

@@ -363,7 +363,7 @@ repository's `AUTO_MERGE`. An input the action warns it doesn't know SHALL still
 - **THEN** the workflow test fails, naming the declared permissions the token no longer asks for
 
 #### Scenario: A run after the switch is on
-- **WHEN** the evaluator runs with `AUTO_MERGE=on` in the three repositories
+- **WHEN** the evaluator runs with `AUTO_MERGE=on` in each of the four repositories
 - **THEN** it reads each switch without a 403, and reports each repository as `on`
 
 ### Requirement: A Dependabot pull request is judged on the Dependabot path

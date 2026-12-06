@@ -25,6 +25,9 @@ TRIGGERS = {
 }
 COMMAND = "uv run --locked scripts/auto_merge.py run"
 MINTED = "${{ steps.app-token.outputs.token }}"
+# The merge token's reach, written out so widening it is an edit here too, not only in the code
+# it guards.
+MERGE_APP_SCOPE = "troupe,infrastructure,website,claude-plugins"
 
 
 def workflow() -> dict[str, Any]:
@@ -86,7 +89,7 @@ def problems(w: dict[str, Any]) -> list[str]:
     granted = {key: value for key, value in inputs.items() if key.startswith("permission-")}
     if granted != declared_permissions():
         found.append(f"the token asks for {granted}, not the App's declared permissions")
-    if inputs.get("repositories") != ",".join(REPOSITORIES):
+    if inputs.get("repositories") != MERGE_APP_SCOPE:
         named = inputs.get("repositories")
         found.append(f"the token is for {named!r}, not the repositories auto-merge judges")
     if inputs.get("private-key") != "${{ secrets.MERGE_APP_PRIVATE_KEY }}":
@@ -103,6 +106,10 @@ def problems(w: dict[str, Any]) -> list[str]:
 
 def test_the_workflow_is_as_designed() -> None:
     assert problems(workflow()) == []
+
+
+def test_the_token_names_exactly_the_repositories_auto_merge_judges() -> None:
+    assert ",".join(REPOSITORIES) == MERGE_APP_SCOPE
 
 
 def test_the_merge_app_is_declared_with_the_probed_permissions() -> None:
