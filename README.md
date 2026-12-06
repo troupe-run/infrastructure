@@ -229,12 +229,12 @@ gh api repos/troupe-run/infrastructure/actions/artifacts/$aid/zip > <scratch>/pl
 **Why a member's plan needs no approval, and what still does.** A plan run holds the App's key and the state
 passphrase, and a plan can run code. Agents push with your login, and the guard isn't a security boundary, so a rule
 the pull request's own workflow could edit, or an environment any branch could name, would hand the secrets to any
-pushed branch. Instead the plan runs from `main`'s workflow: it routes with `main`'s `scripts/plan_route.py`, and
-`plan-pr-member` is main-only, so no branch's own workflow can reach it. Any `.tf` change still waits for you,
-because OpenTofu code can read the process environment, credentials included (`file("/proc/self/environ")`), and
-print it in an error in the public log: no rule over the code's text can be shown to catch every way, so only data
-files take the member route, and `main`'s code reads no file whose name a data file can set (design D3). Two things
-must stay as they are:
+pushed branch. Instead the plan runs from `main`'s workflow: it routes with `main`'s `scripts/plan_route.py`, and both
+its environments are main-only, so no branch's own workflow can reach either, or even ask you to approve. Any `.tf`
+change still waits for you, because OpenTofu code can read the process environment, credentials included
+(`file("/proc/self/environ")`), and print it in an error in the public log: no rule over the code's text can be shown
+to catch every way, so only data files take the member route, and `main`'s code reads no file whose name a data file
+can set (design D3). Two things must stay as they are:
 - **your org membership stays public**, or GitHub reports your pull requests as `CONTRIBUTOR` and every plan waits
   for you (it fails safe);
 - **the Actions event policy** that lets `pull_request_target` run `tofu-pr-plan.yml` alone (GitHub blocks the event
@@ -246,7 +246,7 @@ repository (owner, 2026-10-12: leave it as it is).
 
 | Environment | Who may use it | Approval | Used by |
 |---|---|---|---|
-| `plan-pr` | any branch | the owner, each run | a pull request's plan on the owner's route |
+| `plan-pr` | `main` only | the owner, each run | a pull request's plan on the owner's route |
 | `plan-pr-member` | `main` only | none | a member's pull request plan |
 | `plan-main` | `main` only | none | the plan after a merge, and manual runs |
 | `apply` | `main` only | the owner | the apply |

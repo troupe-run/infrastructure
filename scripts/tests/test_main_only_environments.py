@@ -37,6 +37,7 @@ TF_FILES = (
 # required reviewer. plan-main has no reviewer by design, so it isn't checked either way.
 MAIN_ONLY = {
     ("repo_infrastructure", "plan-main"): False,
+    ("repo_infrastructure", "plan-pr"): True,
     ("repo_infrastructure", "plan-pr-member"): False,
     ("repo_infrastructure", "apply"): True,
     ("repo_troupe", "release"): False,
@@ -525,6 +526,7 @@ def test_an_admin_bypass_on_ci_s_environments_is_named() -> None:
     texts = edited("environments.tf", CI_BYPASS, CI_BYPASS.replace("false", "true", 1))
     assert problems(texts) == [
         "plan-main: can_admins_bypass isn't false",
+        "plan-pr: can_admins_bypass isn't false",
         "plan-pr-member: can_admins_bypass isn't false",
         "apply: can_admins_bypass isn't false",
     ]
@@ -593,9 +595,12 @@ def test_apply_without_approval_is_named() -> None:
     assert problems(texts) == ["apply: the owner isn't a required reviewer"]
 
 
-def test_apply_with_no_reviewer_users_is_named() -> None:
+def test_ci_s_approved_environments_with_no_reviewer_users_are_named() -> None:
     texts = edited("environments.tf", "users = [local.owner_user_id]", "users = []")
-    assert problems(texts) == ["apply: the owner isn't a required reviewer"]
+    assert problems(texts) == [
+        "plan-pr: the owner isn't a required reviewer",
+        "apply: the owner isn't a required reviewer",
+    ]
 
 
 def test_pages_moved_to_another_repository_is_named() -> None:

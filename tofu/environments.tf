@@ -4,20 +4,19 @@
 # passphrase and the billing email, set by the owner from 1Password (README); OpenTofu never
 # manages the values.
 #
-#   plan-pr         any branch   the owner approves each run   a pull request's plan, for anyone
+#   plan-pr         main only    the owner approves each run   a pull request's plan, for anyone
 #                                                              but a member, or a change to code
 #   plan-pr-member  main only    no approval                   a member's pull request plan that
 #                                                              changes only data files under tofu/
-#                                                              (tofu-pr-plan.yml, which runs from
-#                                                              main through pull_request_target)
 #   plan-main       main only    no approval                   the plan after a merge, and manual
 #                                                              runs
 #   apply           main only    the owner approves            the apply
 #
-# plan-pr-member is main-only so that no branch's own workflow can name it: on pull_request_target
-# GitHub runs main's tofu-pr-plan.yml with the ref set to main, and refuses any other ref
-# (plan-pr-members design D5; probed in troupe-run/infra-probe-prt-env). plan-pr stays open to any
-# branch until tofu.yml's pr-plan leaves (design D7).
+# Both plan-pr environments serve tofu-pr-plan.yml, and both are main-only, so no branch's own
+# workflow can name either: on pull_request_target GitHub runs main's tofu-pr-plan.yml with the ref
+# set to main, and refuses any other ref (plan-pr-members design D5; probed in
+# troupe-run/infra-probe-prt-env). A branch can't even ask the owner to approve a plan-pr run:
+# GitHub refuses it before any review (drop-old-plan-job, task 1.1).
 #
 # The website's, which its deploy job publishes troupe.run through:
 #
@@ -30,7 +29,7 @@ locals {
   owner_user_id = 160232611
 
   ci_environments = {
-    "plan-pr"        = { approval = true, main_only = false }
+    "plan-pr"        = { approval = true, main_only = true }
     "plan-pr-member" = { approval = false, main_only = true }
     "plan-main"      = { approval = false, main_only = true }
     "apply"          = { approval = true, main_only = true }

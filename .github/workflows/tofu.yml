@@ -188,7 +188,7 @@ jobs:
         run: |
           uv run --no-config --no-project --python 3.14 scripts/tofu.py show -json main.tfplan > "$RUNNER_TEMP/plan.json"
           uv run --no-config --no-project --python 3.14 scripts/plan_secrets.py "$RUNNER_TEMP/plan.txt" "$RUNNER_TEMP/plan.json"
-      # As in pr-plan: the whole plan, linked from the summary when it's too long to show.
+      # As in tofu-pr-plan.yml: the whole plan, linked from the summary when it's too long to show.
       - name: Keep the full plan
         id: full-plan
         if: steps.target.outputs.plan == 'true' && steps.ci.outputs.superseded != 'true'
@@ -244,14 +244,14 @@ jobs:
           else
             echo "changes=false" >> "$GITHUB_OUTPUT"
           fi
-      # As in pr-plan: a failed check block becomes an annotation and a line in the summary.
+      # As in tofu-pr-plan.yml: a failed check block becomes an annotation and a line in the summary.
       - name: Check warnings
         if: steps.target.outputs.plan == 'true' && steps.ci.outputs.superseded != 'true'
         run: |
           uv run --no-config --no-project --python 3.14 scripts/plan_checks.py --plan-json "$RUNNER_TEMP/plan.json" \
             --summary "$RUNNER_TEMP/checks.md"
-      # As in pr-plan: the issues with no milestone, when this plan closes one, as they are now,
-      # read with the same App token.
+      # As in tofu-pr-plan.yml: the issues with no milestone, when this plan closes one, as they are
+      # now, read with the same App token.
       - name: Token to read the issues
         id: issues-token
         if: steps.target.outputs.plan == 'true' && steps.ci.outputs.superseded != 'true'
