@@ -77,8 +77,13 @@ request's head, and it needs a hand-made check run to be a required check.
 `route` (named `does it need a plan?`, as `changes` is today) has no environment and `contents: read`. It checks out
 `main` (the default for `pull_request_target`), fetches `refs/pull/<n>/merge` as git objects only, and runs `main`'s
 `scripts/plan_route.py`. It never runs anything from the pull request. The script reads:
-- the event's `draft`, `user.login`, `author_association`, `head.repo.full_name` and the repository;
-- the merge commit's changed paths against its first parent (`main`), and its `.tf` diff.
+- the event's `draft`, `user.login`, `author_association`, `head.repo.full_name`, `head.sha` and the repository;
+- the merge commit's changed paths against its first parent (`main`), and which of them it leaves as symlinks.
+
+GitHub remakes the merge ref after each push, asynchronously, so one fetched at once can be the previous head's. The
+fetch retries for up to a minute until the merge commit's second parent is the event's `head.sha`, and the script
+refuses any other: the route fails and the plan waits for the owner, so a plan of old code is never posted as this
+push's (review of #508).
 
 It outputs `plan` (true/false), `environment` (`plan-pr-member` or `plan-pr`), `sha` (the merge commit) and
 `reasons`, and writes them to the run's summary. `plan_needed.py`'s rules decide `plan`, as now. A draft or
@@ -96,8 +101,8 @@ refs/pull/<n>/merge` gave a merge commit whose first parent is `main`, and `acti
 checked it out. When `route` fails its `sha` output is empty, so the plan job checks out
 `refs/pull/<n>/merge` instead of `main`'s default.
 
-On the member route, the checked-out scripts equal `main`'s, because the route requires that `scripts/**` and
-`.github/**` are unchanged. On the owner's route, the pull request's own scripts run, as today.
+On the member route, the checked-out scripts and `.tf` code equal `main`'s, because the route requires that only data
+files under `tofu/` changed (D3). On the owner's route, the pull request's own scripts run, as today.
 
 ### D3. The routing rules (`scripts/plan_route.py`)
 

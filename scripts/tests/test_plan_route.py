@@ -274,7 +274,15 @@ def repo_with_merge(
     return repo, sha
 
 
-def write_event(tmp_path: Path, association: str = "MEMBER", head: str = REPO_NAME) -> Path:
+def write_event(
+    tmp_path: Path,
+    association: str = "MEMBER",
+    head: str = REPO_NAME,
+    head_sha: str | None = None,
+) -> Path:
+    """The event for repo_with_merge's pull request: its head is the `pr` branch, unless given."""
+    if head_sha is None:
+        head_sha = git(tmp_path / "repo", "rev-parse", "pr").stdout.strip()
     path = tmp_path / "event.json"
     path.write_text(
         json.dumps(
@@ -283,7 +291,7 @@ def write_event(tmp_path: Path, association: str = "MEMBER", head: str = REPO_NA
                     "draft": False,
                     "author_association": association,
                     "user": {"login": "martin-at-hpsgd"},
-                    "head": {"repo": {"full_name": head}},
+                    "head": {"repo": {"full_name": head}, "sha": head_sha},
                 }
             }
         ),
@@ -407,6 +415,17 @@ def test_a_merge_commit_that_can_t_be_read_fails(tmp_path: Path) -> None:
     result = run_cli(repo, "0" * 40, write_event(tmp_path), tmp_path / "s.md")
     assert result.returncode != 0
     assert "environment=" not in result.stdout
+
+
+def test_a_merge_commit_on_another_head_fails(tmp_path: Path) -> None:
+    """GitHub remakes the merge commit after a push: one on the previous head isn't routed or
+    planned, so its plan can't be posted for this push (review of #508)."""
+    repo, sha = repo_with_merge(tmp_path, {"tofu/dns.json": "{}\n"})
+    previous = git(repo, "rev-parse", "main~1").stdout.strip()
+    result = run_cli(repo, sha, write_event(tmp_path, head_sha=previous), tmp_path / "s.md")
+    assert result.returncode != 0
+    assert "environment=" not in result.stdout
+    assert "this push's head" in result.stderr
 
 
 def test_an_event_that_can_t_be_read_fails(tmp_path: Path) -> None:

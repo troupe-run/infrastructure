@@ -59,6 +59,7 @@ class Event:
     repository: str
     draft: bool
     login: str
+    head_sha: str = ""
 
 
 @dataclass(frozen=True)
@@ -112,6 +113,7 @@ def read_event(path: Path, repository: str) -> Event:
         repository=repository,
         draft=bool(pull["draft"]),
         login=str(pull["user"]["login"]),
+        head_sha=str(pull["head"]["sha"]),
     )
 
 
@@ -140,6 +142,17 @@ def symlinks_in(raw: str) -> list[str]:
         if modes[1] == SYMLINK_MODE:
             found.append(items[index + 1])
     return found
+
+
+def check_head(sha: str, head: str) -> None:
+    """The merge commit must be the one on this push's head: GitHub remakes it after each push, so
+    one fetched too soon is the previous head's, and its plan would be posted for this one."""
+    second = git("rev-parse", "--verify", f"{sha}^2").strip()
+    if second != head:
+        raise ValueError(
+            f"merge commit {sha[:12]} is on {second[:12]}, not this push's head {head[:12]}:"
+            " GitHub hasn't remade it yet"
+        )
 
 
 def read_change(base: str, sha: str) -> tuple[list[str], list[str]]:
@@ -181,6 +194,8 @@ def main(argv: list[str]) -> int:
     try:
         event = read_event(args.event, args.repository)
         sha = git("rev-parse", "--verify", f"{args.merge}^{{commit}}").strip()
+        if not event.draft:
+            check_head(sha, event.head_sha)
         paths, symlinks = read_change(f"{sha}^1", sha)
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError) as error:
         detail = error.stderr.strip() if isinstance(error, subprocess.CalledProcessError) else error

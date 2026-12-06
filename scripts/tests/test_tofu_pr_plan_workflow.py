@@ -57,6 +57,12 @@ def route_problems(w: dict[Any, Any]) -> list[str]:
         if uses.startswith("actions/checkout") and (step.get("with") or {}).get("ref"):
             found.append("the routing job checks out something other than main")
     text = runs(route)
+    merge: dict[str, Any] = next((st for st in route["steps"] if st.get("id") == "merge"), {})
+    if (
+        "merge^2" not in str(merge.get("run", ""))
+        or (merge.get("env") or {}).get("HEAD_SHA") != "${{ github.event.pull_request.head.sha }}"
+    ):
+        found.append("the fetch doesn't wait for the merge commit on this push's head")
     if "scripts/plan_route.py" not in text:
         found.append("the routing job doesn't run plan_route.py")
     # It may fetch the merge commit, but runs nothing from it: no checkout of it, no script from it.
@@ -134,6 +140,12 @@ BREAKS: list[tuple[Callable[[dict[Any, Any]], None], Callable[[dict[Any, Any]], 
     ),
     (
         lambda w: w["jobs"]["route"]["steps"].append({"run": "git checkout FETCH_HEAD"}),
+        route_problems,
+    ),
+    (
+        lambda w: next(s for s in w["jobs"]["route"]["steps"] if s.get("id") == "merge")["env"].pop(
+            "HEAD_SHA"
+        ),
         route_problems,
     ),
     (lambda w: w["jobs"]["plan"].update({"name": "plan"}), plan_problems),

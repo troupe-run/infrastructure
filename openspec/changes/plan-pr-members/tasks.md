@@ -20,15 +20,15 @@ This change is step 1 of design D7: its pull request closes #507, a sub-issue of
 
 ## 2. Routing (`scripts/plan_route.py`)
 
-- [x] 2.1 Write tests first for each rule in design D3: member and non-member associations, a fork, each
-  protected path, each `.tf` pattern (each with a case that must route to `plan-pr`), a local and a remote `source`,
-  an unreadable diff, a draft, Dependabot, and a pull request that needs no plan. Verify: they fail before 2.2.
-  Done: `scripts/tests/test_plan_route.py` was written before `plan_route.py` existed (it couldn't import). Forks
-  became "not planned" after the owner's decision (2026-12-06), and their tests changed with it.
-- [x] 2.2 Implement `plan_route.py`: it reads the event, the merge commit's paths and `.tf` diff against its first
-  parent, and `plan_needed.py`'s rules, and outputs `plan`, `environment`, `sha` and `reasons`, plus a summary. The
-  credential names come from `tofu.SECRETS`. Verify: the tests pass, and `mypy --strict` and ruff are
-  clean.
+- [x] 2.1 Write tests first for each rule in design D3: member and non-member associations, a fork, the paths that
+  wait for the owner, a merge commit that can't be read, a draft, Dependabot, and a pull request that needs no plan.
+  Verify: they fail before 2.2. Done: `scripts/tests/test_plan_route.py` was written before `plan_route.py` existed
+  (it couldn't import). Forks became "not planned" after the owner's decision (2026-12-06), and the first version's
+  `.tf` pattern tests were replaced in 2.4.
+- [x] 2.2 Implement `plan_route.py`: it reads the event, the merge commit's changed paths and symlinks against its
+  first parent, and `plan_needed.py`'s rules, and outputs `plan`, `environment`, `sha` and `reasons`, plus a summary.
+  Verify: the tests pass, and `mypy --strict` and ruff are clean. (The first version also read the `.tf` diff and
+  the credential names; 2.4 dropped both.)
 - [x] 2.3 Add a differential test: across `plan_needed.py`'s existing cases, `plan_route.py`'s `plan` equals
   `plan_needed.py`'s answer. Verify: the test passes on the new code. Done: a parametrized
   test over plan_needed's cases, and hypothesis property tests over generated paths and associations (78 pass).
@@ -38,7 +38,8 @@ This change is step 1 of design D7: its pull request closes #507, a sub-issue of
   and add the test that `main`'s `.tf` code reads no file whose name a data file can set. Record the
   `file("/proc/self/environ")` finding and why the pattern list was rejected. Verify: the new tests fail on the
   pattern version (18 of 19 did before B, against paths git quotes, override files, settings blocks and symlinks),
-  and the plan_route tests, `mypy --strict` and ruff pass.
+  and the plan_route tests, `mypy --strict` and ruff pass. The review of that push asked for one more: the route
+  refuses a merge commit that isn't on the event's head, and the fetch waits for GitHub to remake it (design D2).
 
 ## 3. The workflow
 
