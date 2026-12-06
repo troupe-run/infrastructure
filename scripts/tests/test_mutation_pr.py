@@ -462,3 +462,74 @@ def test_a_timing_for_an_unknown_step_is_refused_so_no_key_reaches_the_comment()
         "the pull request report's timings name '[x](https://example.invalid) @owner', "
         "not one of ['mutation', 'plan', 'total']"
     )
+
+
+def test_a_unit_whose_changed_functions_have_no_mutants_leaves_the_others_report_standing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """#496, through mutation_run.py itself with only mutmut faked: troupe-vcs-files' one change
+    is a method returning None, which mutmut makes no mutant of; troupe's change is mutated."""
+    from conftest import git
+
+    import mutation_run as run
+
+    repo = tmp_path / "repo"
+    for package, text in [
+        ("troupe", "def add(a, b):\n    return a + b\n"),
+        ("troupe-vcs-files", "class Files:\n    def name(self):\n        return 'files'\n"),
+    ]:
+        module = repo / "packages" / package / "src" / package.replace("-", "_")
+        module.mkdir(parents=True)
+        (module / "core.py").write_text(text, encoding="utf-8")
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "config", "user.email", "test@example.invalid")
+    git(repo, "config", "user.name", "Test")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "base", "--author=Test <test@example.invalid>")
+    base = git(repo, "rev-parse", "HEAD").stdout.strip()
+    (repo / "packages/troupe/src/troupe/core.py").write_text(
+        "def add(a, b):\n    return a + b + 1\n", encoding="utf-8"
+    )
+    head = commit_change(
+        repo,
+        "packages/troupe-vcs-files/src/troupe_vcs_files/core.py",
+        "class Files:\n    def name(self):\n        return 'files'\n\n"
+        "    def remote_url(self):\n        return None\n",
+    )
+    sep = "ǁ"
+    asked: list[list[str]] = []
+
+    def mutmut(
+        command: list[str], cwd: Path, timeout: float, *, tail: list[str] | None = None
+    ) -> int:
+        asked.append(command[2:])
+        meta = cwd / "mutants" / "src" / cwd.name.replace("-", "_") / "core.py.meta"
+        meta.parent.mkdir(parents=True, exist_ok=True)
+        if cwd.name == "troupe-vcs-files":
+            # What mutmut 3.8.1 leaves: the other method's mutants, its stats, and exit 1.
+            names = {f"troupe_vcs_files.core.x{sep}Files{sep}name__mutmut_1": None}
+            meta.write_text(json.dumps({"exit_code_by_key": names}), encoding="utf-8")
+            (cwd / "mutants" / "mutmut-stats.json").write_text("{}", encoding="utf-8")
+            return 1
+        codes = {"troupe.core.x_add__mutmut_1": 1, "troupe.core.x_add__mutmut_2": 1}
+        meta.write_text(json.dumps({"exit_code_by_key": codes}), encoding="utf-8")
+        return 0
+
+    monkeypatch.setattr(run, "SETTINGS", SETTINGS_THREE)
+    monkeypatch.setattr(run, "mutmut_bin", lambda: "mutmut")
+    monkeypatch.setattr(run, "shown", lambda *_: {})
+    out = tmp_path / "out" / "pr-report.json"
+    env = {"GITHUB_REPOSITORY": "troupe-run/troupe"}
+    code = pr.main(["run", base, head, str(out)], env, repo, lambda c: run.main(c[2:], mutmut))
+    assert code == 0
+    assert asked == [
+        ["troupe.core.x_add__mutmut_*"],
+        [f"troupe_vcs_files.core.x{sep}Files{sep}remote_url__mutmut_*"],
+    ]
+    fields = json.loads(out.read_text(encoding="utf-8"))
+    assert {k: fields[k] for k in ("nothing", "finished", "mutants", "caught")} == {
+        "nothing": False,
+        "finished": True,
+        "mutants": 2,
+        "caught": 2,
+    }
