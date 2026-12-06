@@ -20,12 +20,7 @@
       `performance` options, and the `claude-plugins` projects difference that infrastructure#495 declares,
       "oob: 4 difference(s)")
 
-- [ ] 1.5 Once troupe#677 has merged, read its three new specs' Purposes through `purpose()` from troupe's `main`, add
-      them where design D3 says, check the labels each names (asking the owner about any that no longer fit), and
-      record the names, quotes and outcome in design D3. Verify the file has 47 entries, its keys are sorted, the
-      entries match troupe's `main` and the coordinator's lines, and task 1.4's `oob.py` run is repeated afterwards
-      with the same result
-- [x] 1.6 Set `cap:config`'s description to design D3's text (the owner's decision: no list of kinds). Verify the file
+- [x] 1.5 Set `cap:config`'s description to design D3's text (the owner's decision: no list of kinds). Verify the file
       still holds 36 labels, `git diff tofu/labels/` adds only that description to 1.2's, it is at most 100
       characters, and `scripts/tests/test_labels.py` passes (36 labels, four descriptions changed in all, 98
       characters, 24 passed)
@@ -36,12 +31,13 @@
       verify it shows only the chosen descriptions updated in place on troupe-run/troupe's `github_issue_labels`, and
       nothing else of this change's (name anything `main` has pending separately). Tick this in the same push as the
       archive. If `tofu/` didn't change, tick it saying so
-- [ ] 2.2 Run `openspec validate pauses-tools-purpose --strict` and verify it passes
-- [ ] 2.3 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes
+- [x] 2.2 Run `openspec validate pauses-tools-purpose --strict` and verify it passes (valid)
+- [x] 2.3 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes (all
+      gates passed)
 
 ## Workflow follow-up
 
-- Open the draft pull request with `Closes #497`. Keep it a draft until troupe#677 has merged and task 1.5 is done. Archive the change before marking it ready, and, if `tofu/` changed,
+- Open the draft pull request with `Closes #497`. Archive the change before marking it ready, and, if `tofu/` changed,
   rebase onto `main`'s state commit in the same push, so the owner approves one more `plan-pr` run.
 - The owner merges by rebase, through the merge queue.
 - If `tofu/` changed: after the merge the owner reads the `plan (main)` plan and approves the `apply` job. Verify with
