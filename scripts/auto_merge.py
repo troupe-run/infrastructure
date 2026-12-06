@@ -63,7 +63,7 @@ from auto_merge_queue import (
 from quality_gates import LANGUAGES, excluded
 
 CONFIG_NAME = "auto-merge.toml"
-REPOSITORIES = ("troupe", "infrastructure", "website")
+REPOSITORIES = ("troupe", "infrastructure", "website", "claude-plugins")
 """The governed repositories auto-merge judges, each needing its own table in the config."""
 __all__ = [
     "AutoMergeError",

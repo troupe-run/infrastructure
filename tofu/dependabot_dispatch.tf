@@ -1,6 +1,6 @@
-# What troupe's and website's .github/workflows/dependabot-dispatch.yml need to start
-# infrastructure's dependabot-issues when Dependabot acts there (spec: dependabot-dispatch-credentials;
-# #195). A run's GITHUB_TOKEN covers only its own repository, so the dispatcher mints the
+# What the .github/workflows/dependabot-dispatch.yml delivered to troupe, website and claude-plugins
+# needs to start infrastructure's dependabot-issues when Dependabot acts there (spec:
+# dependabot-dispatch-credentials; #195). A run's GITHUB_TOKEN covers only its own repository, so the dispatcher mints the
 # troupe-run-dispatch App's token, which can start a workflow_dispatch run on infrastructure and
 # write nothing there (dependabot-issues-on-events design D2). The App itself is created by hand and
 # declared in oob/app-installations.json. infrastructure needs neither: Dependabot's runs there start
@@ -62,6 +62,32 @@ resource "github_repository_environment_deployment_policy" "dependabot_dispatch_
 
 resource "github_actions_variable" "dispatch_app_client_id_website" {
   repository    = module.repo_website.name
+  variable_name = "DISPATCH_APP_CLIENT_ID"
+  value         = local.dispatch_app_client_id
+}
+
+# The same, on claude-plugins (govern-claude-plugins design D6). The owner sets
+# DISPATCH_APP_PRIVATE_KEY here from the same 1Password item.
+resource "github_repository_environment" "dependabot_dispatch_claude_plugins" {
+  repository          = module.repo_claude_plugins.name
+  environment         = "dependabot-dispatch"
+  can_admins_bypass   = false
+  prevent_self_review = false
+
+  deployment_branch_policy {
+    protected_branches     = false
+    custom_branch_policies = true
+  }
+}
+
+resource "github_repository_environment_deployment_policy" "dependabot_dispatch_claude_plugins_main_only" {
+  repository     = module.repo_claude_plugins.name
+  environment    = github_repository_environment.dependabot_dispatch_claude_plugins.environment
+  branch_pattern = "main"
+}
+
+resource "github_actions_variable" "dispatch_app_client_id_claude_plugins" {
+  repository    = module.repo_claude_plugins.name
   variable_name = "DISPATCH_APP_CLIENT_ID"
   value         = local.dispatch_app_client_id
 }

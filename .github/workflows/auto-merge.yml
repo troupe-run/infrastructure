@@ -1,19 +1,20 @@
 name: auto-merge
 
 # Queues the pull requests that pass the safe-PR rule (#319; spec: auto-merge; auto-merge design).
-# For each open pull request in troupe, infrastructure and website, scripts/auto_merge.py judges
-# the rule's conditions from GitHub's API and git data, never running a pull request's code, and
-# does what that repository's AUTO_MERGE variable says: on queues it, dry-run comments that it
-# would have, and off (or unset) does nothing. auto-merge.toml holds the rule's settings.
+# For each open pull request in troupe, infrastructure, website and claude-plugins,
+# scripts/auto_merge.py judges the rule's conditions from GitHub's API and git data, never running a
+# pull request's code, and does what that repository's AUTO_MERGE variable says: on queues it,
+# dry-run comments that it would have, and off (or unset) does nothing. auto-merge.toml holds the
+# rule's settings.
 #
 #   judge   env auto-merge (main only)   scripts/auto_merge.py run, with the troupe-run-merge App's
-#                                        token for the three repositories
+#                                        token for the four repositories
 #
-# Started here by this repository's CI, guard and review runs and label changes, from troupe and
-# website by their delivered dependabot-dispatch.yml, and every 15 minutes as a backstop: resolving
-# a conversation, DCO's check and the merge queue's outcome start no workflow (design D1). Every
-# trigger runs main's copy of this file, no expression reads the event, and each run judges every
-# open pull request, so a run carries nothing from what started it.
+# Started here by this repository's CI, guard and review runs and label changes, from troupe,
+# website and claude-plugins by their delivered dependabot-dispatch.yml, and every 15 minutes as a
+# backstop: resolving a conversation, DCO's check and the merge queue's outcome start no workflow
+# (design D1). Every trigger runs main's copy of this file, no expression reads the event, and each
+# run judges every open pull request, so a run carries nothing from what started it.
 on:
   workflow_run:
     workflows: ["CI", "guard", "claude review"]
@@ -69,7 +70,7 @@ jobs:
           client-id: ${{ vars.MERGE_APP_CLIENT_ID }}
           private-key: ${{ secrets.MERGE_APP_PRIVATE_KEY }}
           owner: troupe-run
-          repositories: troupe,infrastructure,website
+          repositories: troupe,infrastructure,website,claude-plugins
           permission-actions: read
           permission-actions-variables: read
           permission-checks: read

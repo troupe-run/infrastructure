@@ -26,6 +26,6 @@
     "infrastructure": ["github-actions", "uv"],
     "troupe": ["github-actions", "uv"],
     "website": ["github-actions", "npm"],
-    "claude-plugins": []
+    "claude-plugins": ["github-actions"]
   }
 }

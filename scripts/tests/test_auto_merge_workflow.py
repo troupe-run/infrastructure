@@ -11,6 +11,8 @@ import pytest
 import yaml
 from conftest import REPO
 
+from auto_merge import REPOSITORIES
+
 pytestmark = pytest.mark.oob
 
 WORKFLOW = REPO / ".github" / "workflows" / "auto-merge.yml"
@@ -84,8 +86,9 @@ def problems(w: dict[str, Any]) -> list[str]:
     granted = {key: value for key, value in inputs.items() if key.startswith("permission-")}
     if granted != declared_permissions():
         found.append(f"the token asks for {granted}, not the App's declared permissions")
-    if inputs.get("repositories") != "troupe,infrastructure,website":
-        found.append(f"the token is for {inputs.get('repositories')!r}, not the three repositories")
+    if inputs.get("repositories") != ",".join(REPOSITORIES):
+        named = inputs.get("repositories")
+        found.append(f"the token is for {named!r}, not the repositories auto-merge judges")
     if inputs.get("private-key") != "${{ secrets.MERGE_APP_PRIVATE_KEY }}":
         found.append(f"the token is minted from {inputs.get('private-key')!r}")
     if inputs.get("client-id") != "${{ vars.MERGE_APP_CLIENT_ID }}":
@@ -150,7 +153,10 @@ def command(w: dict[str, Any]) -> dict[str, Any]:
         ),
         (lambda w: token(w).update({"permission-administration": "write"}), "declared permissions"),
         (lambda w: token(w).pop("permission-contents"), "declared permissions"),
-        (lambda w: token(w).update({"repositories": "troupe"}), "the three repositories"),
+        (
+            lambda w: token(w).update({"repositories": "troupe"}),
+            "the repositories auto-merge judges",
+        ),
         (
             lambda w: token(w).update({"private-key": "${{ secrets.TF_VAR_github_app_pem }}"}),
             "minted from",

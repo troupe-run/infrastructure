@@ -37,9 +37,9 @@ locals {
   # request on 2026-10-12 (required-checks design D1), and troupe's `check`, which reports for
   # its OS and Python legs, from troupe#117 on 2026-10-19 (require-troupe-check). Each repository
   # receiving the guard requires its `guard` check, which is tested too. website requires no DCO:
-  # it takes no sign-off (owner, 2026-10-16; govern-website D3). claude-plugins requires DCO alone
-  # until it can run its CI, the guard and Claude's review (owner, 2026-12-06; claude-plugins-repo
-  # design D2, D3).
+  # it takes no sign-off (owner, 2026-10-16; govern-website D3). claude-plugins requires its CI's
+  # `check`, read from its ci.yml (troupe-run/claude-plugins#2), with the guard, the review and DCO
+  # (owner, 2026-12-06; govern-claude-plugins design D3).
   required_checks = jsondecode(file("${path.module}/required-checks.json"))
 
   # The App that posts each check, so a status of the same name from anything else doesn't count.
