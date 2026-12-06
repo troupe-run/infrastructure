@@ -6,6 +6,10 @@ Compares each declaration in oob/ with GitHub, read with whatever login `gh` has
 or CI's read-only App token), prints every difference and every check it couldn't read, and exits
 1 if there are any. It only reads: no call writes to GitHub. --ci, used by tofu.yml's oob job,
 runs the same checks and adds error annotations and the run summary.
+
+The Actions policies need Administration write to read, so CI reads them, and nothing else, with
+a second token in OOB_POLICIES_TOKEN (drift-policy-token design D1-D3). --ci needs it; a hand run
+without it reads the policies with gh's login like every other check.
 """
 
 import base64
@@ -566,9 +570,8 @@ def policy_gh_args(href: str) -> list[str]:
 
 
 def actions_policies(fetch: Fetch, oob_dir: Path) -> list[str]:
-    """Every policy missing, extra or changed. A read that fails is an error naming the token's
-    permission: whether the drift job's read-only token may read policies is the open question in
-    plan-pr-members design D6, and a 403 must never read as "no policy"."""
+    """Every policy missing, extra or changed, read with `fetch` (in CI, the policy token's). A
+    read that fails is an error naming the token and its permission, never "no policy"."""
     declared = json.loads((oob_dir / ACTIONS_POLICIES).read_text())
     try:
         listed = fetch(ACTIONS_POLICIES_GH_ARGS)
@@ -580,8 +583,9 @@ def actions_policies(fetch: Fetch, oob_dir: Path) -> list[str]:
     except Exception as error:
         raise UnreadableError(
             f"actions policies: couldn't read {ORG}/infrastructure's Actions policies"
-            f" ({reason(error)}). GitHub's docs list Administration write for this read; if the"
-            " token was refused, see plan-pr-members design D6"
+            f" ({reason(error)}). GitHub lets only Administration write read them: CI reads them"
+            f" with {POLICIES_TOKEN}, infrastructure's Administration write token"
+            " (drift-policy-token design D1)"
         ) from error
     return differences("actions policies", "name", declared, actual)
 
@@ -605,10 +609,12 @@ def differences(name: str, key: str, declared: list[Record], actual: list[Record
     return found
 
 
-def gh(args: list[str]) -> Any:  # noqa: ANN401 (JSON)
+def gh(args: list[str], token: str | None = None) -> Any:  # noqa: ANN401 (JSON)
     """The JSON gh prints; None when GitHub sent no body (204). A 404 is NotFoundError, so a
-    caller can tell "doesn't exist" from any other failure."""
-    result = subprocess.run(["gh", *args], capture_output=True, text=True, check=False)
+    caller can tell "doesn't exist" from any other failure. A token is given to this call's gh
+    alone, as GH_TOKEN in its environment; this process's environment is left as it is."""
+    env = None if token is None else {**os.environ, "GH_TOKEN": token}
+    result = subprocess.run(["gh", *args], capture_output=True, text=True, check=False, env=env)
     if result.returncode != 0:
         if "(HTTP 404)" in result.stderr:
             raise NotFoundError(" ".join(args[:2]))
@@ -674,7 +680,16 @@ def check_declaration(check: Check, fetch: Fetch, oob_dir: Path, root: Path) -> 
     return differences(check.name, check.key, declared, actual)
 
 
-def run(fetch: Fetch, oob_dir: Path, root: Path = ROOT) -> Report:
+def token_gh(token: str) -> Fetch:
+    """gh with this token for each call, for the policy reads alone (design D2)."""
+    return partial(gh, token=token)
+
+
+def run(
+    fetch: Fetch, oob_dir: Path, root: Path = ROOT, policies_fetch: Fetch | None = None
+) -> Report:
+    """Every check, each read with `fetch` except the Actions policies, which are read with
+    `policies_fetch` when given (CI's policy token) and no other check is (design D2)."""
     report = Report()
     for check in CHECKS:
         report.attempt(check.name, partial(check_declaration, check, fetch, oob_dir, root))
@@ -695,7 +710,7 @@ def run(fetch: Fetch, oob_dir: Path, root: Path = ROOT) -> Report:
         "private vulnerability reporting", lambda: vulnerability_reporting(fetch, oob_dir)
     )
     report.attempt("repository features", lambda: repository_features(fetch, oob_dir))
-    report.attempt("actions policies", lambda: actions_policies(fetch, oob_dir))
+    report.attempt("actions policies", lambda: actions_policies(policies_fetch or fetch, oob_dir))
     report.attempt("milestones", lambda: undeclared_milestones(fetch, root))
     report.attempt("board capabilities", lambda: board_capabilities(fetch, root))
     return report
@@ -733,6 +748,26 @@ def summary(report: Report) -> str:
 
 
 USAGE = "usage: uv run scripts/oob.py [--ci]"
+POLICIES_TOKEN = "OOB_POLICIES_TOKEN"  # noqa: S105 (the variable's name, not a token)
+
+
+def policies_token(ci: bool) -> tuple[str | None, str | None]:
+    """The policy token, or why there can't be one (design D3): set but empty is malformed in any
+    mode, and --ci needs it set, since CI always passes it and a fallback would only 403."""
+    token = os.environ.get(POLICIES_TOKEN)
+    if token is not None and not token.strip():
+        return None, (
+            f"oob: {POLICIES_TOKEN} is set but empty. Set it to a token that may read "
+            "troupe-run/infrastructure's Actions policies (Administration write), or unset it to "
+            "read them with gh's login"
+        )
+    if token is None and ci:
+        return None, (
+            f"oob: --ci needs {POLICIES_TOKEN}, the token tofu.yml's oob job mints to read "
+            "troupe-run/infrastructure's Actions policies (Administration write). Nothing was "
+            "read; check that the job's policy token step still passes it"
+        )
+    return token, None
 
 
 def main(argv: list[str]) -> int:
@@ -744,7 +779,11 @@ def main(argv: list[str]) -> int:
         )
         return 2
     ci = argv == ["--ci"]
-    report = run(gh, OOB, ROOT)
+    token, refusal = policies_token(ci)
+    if refusal is not None:
+        print(refusal, file=sys.stderr)
+        return 2
+    report = run(gh, OOB, ROOT, None if token is None else token_gh(token))
     if ci:
         for line in report.differences:
             print(annotation("difference", line))

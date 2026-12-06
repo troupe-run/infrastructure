@@ -1,8 +1,12 @@
 """tofu.yml's oob job checks what OpenTofu can't manage whenever main is planned, with a token that
-only reads (spec: ci-apply; run-oob-check-daily design D1, D2).
+only reads, and the Actions policies with a second token that holds Administration write on
+infrastructure alone (spec: ci-apply; run-oob-check-daily design D1, D2; drift-policy-token design
+D1, D4).
 
 GitHub evaluates the workflow, so these tests pin what it's given: when the job runs, the
-environment that gives it the App's key, and the permissions its token and GITHUB_TOKEN get."""
+environment that gives it the App's key, the permissions its tokens and GITHUB_TOKEN get, and that
+no step but oob.py's can call GitHub with either token. oob.py's side, that it sends the policy
+token only the policy reads and each is a GET, is held by test_oob_actions_policies.py."""
 
 import copy
 import json
@@ -40,9 +44,63 @@ def needs(job: dict[str, Any]) -> list[str]:
     return [value] if isinstance(value, str) else list(value)
 
 
-def token_step(job: dict[str, Any]) -> dict[str, Any] | None:
-    steps = [s for s in job.get("steps", []) if "create-github-app-token" in str(s.get("uses", ""))]
+# The policy token: what reads infrastructure's Actions policies needs, and nothing more (D1).
+POLICY_TOKEN = {"permission-administration": "write"}
+POLICY_OUTPUT = "${{ steps.policy-token.outputs.token }}"
+# The actions the job may use; every other step only runs a command (D4).
+ACTIONS = ("actions/checkout@", "astral-sh/setup-uv@", "actions/create-github-app-token@")
+OOB_RUN = "uv run --no-config --no-project --python 3.14 scripts/oob.py --ci"
+SHA_RUN = 'echo "sha=${RUN_SHA:-$GITHUB_SHA}" >> "$GITHUB_OUTPUT"'
+
+
+def app_tokens(job: dict[str, Any]) -> list[dict[str, Any]]:
+    return [s for s in job.get("steps", []) if "create-github-app-token" in str(s.get("uses", ""))]
+
+
+def token_step(job: dict[str, Any], step_id: str = "token") -> dict[str, Any] | None:
+    steps = [s for s in app_tokens(job) if s.get("id") == step_id]
     return steps[0] if len(steps) == 1 else None
+
+
+def policy_token_problems(workflow: dict[str, Any], job: dict[str, Any]) -> list[str]:
+    """The policy token is infrastructure's Administration write alone, and only oob.py gets it."""
+    found = []
+    ids = sorted(str(s.get("id")) for s in app_tokens(job))
+    if ids != ["policy-token", "token"]:
+        found.append(f"oob mints App tokens {ids}, not exactly the read-only and policy tokens")
+    step = token_step(job, "policy-token")
+    if step is None:
+        return found
+    inputs = step.get("with", {})
+    if inputs.get("repositories") != "infrastructure":
+        found.append(f"the policy token reaches {inputs.get('repositories')!r}, not infrastructure")
+    granted = {k: v for k, v in inputs.items() if k.startswith("permission-")}
+    if granted != POLICY_TOKEN:
+        found.append(f"the policy token asks for {granted}, not {POLICY_TOKEN}")
+    uses = yaml.safe_dump(workflow).count(POLICY_OUTPUT)
+    oob_env = [s.get("env", {}) for s in job["steps"] if "oob.py" in str(s.get("run"))]
+    given = [env.get("OOB_POLICIES_TOKEN") for env in oob_env]
+    if given != [POLICY_OUTPUT] or uses != 1:
+        found.append(
+            f"the policy token is used {uses} time(s) in the workflow, and oob.py gets {given}: "
+            "it goes to oob.py as OOB_POLICIES_TOKEN and nowhere else"
+        )
+    return found
+
+
+def step_problems(job: dict[str, Any]) -> list[str]:
+    """Each step uses an action the job needs, or runs the commit-to-check echo or oob.py, so no
+    other step can call GitHub with either token (D4)."""
+    found = []
+    for step in job.get("steps", []):
+        uses, run = step.get("uses"), step.get("run")
+        if uses is not None and not str(uses).startswith(ACTIONS):
+            found.append(f"oob uses {uses!r}, not one of {list(ACTIONS)}")
+        if run is not None and str(run).strip() not in {OOB_RUN, SHA_RUN}:
+            found.append(f"oob runs {str(run).strip()!r}, not only the commit to check and oob.py")
+        if uses is None and run is None:
+            found.append(f"oob has a step that neither uses an action nor runs: {step!r}")
+    return found
 
 
 def problems(workflow: dict[str, Any]) -> list[str]:
@@ -63,9 +121,11 @@ def problems(workflow: dict[str, Any]) -> list[str]:
     for name, other in jobs.items():
         if "oob" in needs(other):
             found.append(f"{name} needs oob, so drift outside OpenTofu would stop it")
+    found += policy_token_problems(workflow, job)
+    found += step_problems(job)
     step = token_step(job)
     if step is None:
-        found.append("oob doesn't mint exactly one App token")
+        found.append("oob doesn't mint exactly one read-only App token")
         return found
     inputs = step.get("with", {})
     granted = {k for k in inputs if k.startswith("permission-")}
@@ -75,7 +135,7 @@ def problems(workflow: dict[str, Any]) -> list[str]:
         if inputs[key] != "read":
             found.append(f"oob's token asks for {key}: {inputs[key]!r}, not read")
     script = "\n".join(str(s.get("run", "")) for s in job["steps"])
-    if "scripts/oob.py --ci" not in script:
+    if OOB_RUN not in script:
         found.append("oob doesn't run scripts/oob.py --ci")
     tokens = [
         s.get("env", {}).get("GH_TOKEN") for s in job["steps"] if "oob.py" in str(s.get("run"))
@@ -123,10 +183,65 @@ def test_the_oob_job_is_as_designed() -> None:
             "doesn't run scripts/oob.py --ci",
         ),
         (
-            lambda jobs: jobs["oob"]["steps"][-1].update(
-                {"env": {"GH_TOKEN": "${{ github.token }}"}}
+            lambda jobs: jobs["oob"]["steps"][-1]["env"].update(
+                {"GH_TOKEN": "${{ github.token }}"}
             ),
             "not the read-only token",
+        ),
+        (
+            lambda jobs: jobs["oob"]["steps"][-1]["env"].update({"GH_TOKEN": POLICY_OUTPUT}),
+            "not the read-only token",
+        ),
+        (
+            lambda jobs: jobs["oob"]["steps"][-1]["env"].pop("OOB_POLICIES_TOKEN"),
+            "it goes to oob.py as OOB_POLICIES_TOKEN and nowhere else",
+        ),
+        (
+            lambda jobs: (
+                jobs["apply"]["steps"][0].setdefault("env", {}).update({"GH_TOKEN": POLICY_OUTPUT})
+            ),
+            "it goes to oob.py as OOB_POLICIES_TOKEN and nowhere else",
+        ),
+        (
+            lambda jobs: jobs["oob"]["steps"].remove(token_step(jobs["oob"], "policy-token")),
+            "not exactly the read-only and policy tokens",
+        ),
+        (
+            lambda jobs: jobs["oob"]["steps"].append(
+                copy.deepcopy(token_step(jobs["oob"], "policy-token"))
+            ),
+            "not exactly the read-only and policy tokens",
+        ),
+        (
+            lambda jobs: token_step(jobs["oob"], "policy-token")["with"].update(  # type: ignore[index]
+                {"repositories": "infrastructure,troupe"}
+            ),
+            "the policy token reaches 'infrastructure,troupe'",
+        ),
+        (
+            lambda jobs: token_step(jobs["oob"], "policy-token")["with"].update(  # type: ignore[index]
+                {"permission-contents": "read"}
+            ),
+            "the policy token asks for",
+        ),
+        (
+            lambda jobs: token_step(jobs["oob"], "policy-token")["with"].update(  # type: ignore[index]
+                {"permission-administration": "read"}
+            ),
+            "the policy token asks for",
+        ),
+        (
+            lambda jobs: jobs["oob"]["steps"].append(
+                {
+                    "run": "gh api -X DELETE repos/troupe-run/infrastructure/actions/policies/1",
+                    "env": {"GH_TOKEN": POLICY_OUTPUT},
+                }
+            ),
+            "not only the commit to check and oob.py",
+        ),
+        (
+            lambda jobs: jobs["oob"]["steps"].append({"uses": "some/action@v1"}),
+            "oob uses 'some/action@v1'",
         ),
     ],
 )
