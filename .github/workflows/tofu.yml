@@ -125,7 +125,7 @@ jobs:
     # The owner approves each run before it gets the App's key: a pull request runs its own copy of
     # this file. Look at whether it changes .github/workflows/ before approving (design D2).
     # tofu-pr-plan.yml makes the same plan from main's copy of itself, with no approval for a
-    # member's ordinary change; this job stays only until step 2 removes it (plan-pr-members D7).
+    # member's change to data files only; this job stays until step 2 removes it (plan-pr-members D7).
     environment:
       name: plan-pr
       deployment: false

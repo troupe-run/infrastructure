@@ -7,8 +7,8 @@ name: tofu (pull request)
 #                                                        scripts/plan_route.py, reading its merge
 #                                                        commit as git objects, never running it
 #   plan (pull request)    env plan-pr-member           a member's pull request from a branch here
-#                          (main only, no approval)     that changes nothing which runs with the
-#                                                        credentials; the provider lock read-only
+#                          (main only, no approval)     that, of what OpenTofu reads, changes only
+#                                                        data files under tofu/; lock read-only
 #                          env plan-pr                  any other that needs a plan, and whenever
 #                          (main only, owner approves)  the routing fails; the owner approves first
 #
@@ -23,9 +23,9 @@ name: tofu (pull request)
 # is in tofu.yml.
 #
 # Threat model (design): agents push as the owner, and the guard isn't a security boundary, so
-# nothing here trusts the pull request. The routing runs only main's code; the plan runs the pull
-# request's code only on the owner's route, or when the route found nothing that runs with the
-# credentials changed.
+# nothing here trusts the pull request. The routing runs only main's code; the plan runs a pull
+# request's changed code only on the owner's route. On the member route, the code is main's, and
+# only data files under tofu/ differ.
 on:
   pull_request_target:
     # GitHub's default types, written out because naming one replaces them, and ready_for_review:

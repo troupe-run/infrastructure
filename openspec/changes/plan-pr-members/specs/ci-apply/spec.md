@@ -143,13 +143,14 @@ request, never from whoever started or re-ran the run. Every other pull request 
 
 ### Requirement: An org member's pull request plans without an approval
 A ready pull request SHALL plan without the owner's approval when its author's association is `OWNER` or `MEMBER`,
-its head is a branch of this repository, and it changes nothing that runs with the credentials. The association and
-head SHALL be read from the pull request's event, never from whoever started or re-ran the run. The run's summary
-SHALL say which route it took and why.
+its head is a branch of this repository, and, of what OpenTofu reads, it changes only data files under `tofu/`
+(`*.json` or `*.yml`, not OpenTofu's JSON configuration or variable files) and leaves no symlink. The association
+and head SHALL be read from the pull request's event, never from whoever started or re-ran the run. The run's
+summary SHALL say which route it took and why.
 
-#### Scenario: The owner's agent opens a pull request that changes the declaration
-- **WHEN** a pull request from a branch of this repository, by a member, changes only `.tf` files and data under
-  `tofu/` in ways that add no credential use, provider or module, and is marked ready
+#### Scenario: The owner's agent opens a pull request that changes data
+- **WHEN** a pull request from a branch of this repository, by a member, changes only `tofu/labels/troupe.json` and
+  `docs/`, and is marked ready
 - **THEN** its plan is posted without the owner approving anything, and the summary says it took the member route
 
 #### Scenario: A pull request after the owner's membership is hidden
@@ -161,28 +162,28 @@ SHALL say which route it took and why.
 - **THEN** it isn't planned, its plan check is skipped and counts as passed, and the summary says forks aren't
   planned
 
-### Requirement: A pull request that changes what runs with the credentials waits for the owner
-A pull request SHALL plan only after the owner's approval when it changes `.github/**`, `scripts/**`, a provider
-lock, the provider or backend configuration, or any OpenTofu JSON configuration, or when its `.tf` changes add a
-`data "external"`, a provider, a module from anywhere but a local path, `nonsensitive(`, or a reference to a
-credential variable. The summary SHALL name each reason.
+### Requirement: A pull request that changes code waits for the owner
+A pull request SHALL plan only after the owner's approval when it changes anything OpenTofu reads other than a data
+file under `tofu/`, such as any `.tf` file, `.github/**`, `scripts/**`, the provider lock or `org-profile/`, or when it
+leaves a symlink anywhere. Any OpenTofu code can read the process environment, so no rule over the code's text decides
+this. The summary SHALL name each reason.
+
+#### Scenario: A change to the declaration
+- **WHEN** a member's pull request changes `tofu/repositories.tf`
+- **THEN** its plan waits for the owner's approval, and the summary names `tofu/repositories.tf`
 
 #### Scenario: A change to a script the plan runs
 - **WHEN** a member's pull request changes `scripts/tofu.py`
 - **THEN** its plan waits for the owner's approval, and the summary names `scripts/tofu.py`
 
-#### Scenario: A change that adds a provider
-- **WHEN** a member's pull request adds a provider to the configuration, or changes `.terraform.lock.hcl`
-- **THEN** its plan waits for the owner's approval, and the summary says why
-
-#### Scenario: A change that reads a credential
-- **WHEN** a member's pull request adds a `.tf` line naming `var.github_app_pem`, or any other credential variable
-- **THEN** its plan waits for the owner's approval, and the summary names the file
+#### Scenario: A data file that is a symlink
+- **WHEN** a member's pull request adds `tofu/labels/x.json` as a symlink
+- **THEN** its plan waits for the owner's approval, and the summary says the file is a symlink
 
 ### Requirement: A pull request that can't be routed waits for the owner
-When the routing can't decide, because the job that routes fails, the pull request's merge commit can't be read, or
-its diff can't be parsed, the plan SHALL use the owner's approval route, never the member route. A pull request with
-no merge commit, such as one with conflicts, SHALL fail its routing with a message saying so.
+When the routing can't decide, because the job that routes fails, or the pull request's merge commit or changed
+paths can't be read, the plan SHALL use the owner's approval route, never the member route. A pull request with no
+merge commit, such as one with conflicts, SHALL fail its routing with a message saying so.
 
 #### Scenario: The routing job fails
 - **WHEN** the job that decides a pull request's route fails
@@ -199,7 +200,7 @@ at the versions and checksums, that the lock on `main` names. A configuration th
 to initialise, before any credential reaches a provider.
 
 #### Scenario: A provider the lock doesn't name
-- **WHEN** a member's pull request uses a data source from a provider that isn't in the lock, without declaring it
+- **WHEN** the member route plans a configuration that needs a provider the lock on `main` doesn't name
 - **THEN** the plan fails at initialisation, naming the provider, and plans nothing
 
 ### Requirement: The event policy that allows the pull request plan is checked for drift

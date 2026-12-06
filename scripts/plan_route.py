@@ -10,16 +10,19 @@ Prints `plan`, `environment`, `sha` and `reasons` for $GITHUB_OUTPUT. Spec: ci-a
 of plan-pr-members.
 
 The member route (`plan-pr-member`, main-only, no approval) is for an org member's pull request from
-a branch of this repository that changes nothing which runs with the credentials. A fork's pull
-request isn't planned (owner, 2026-12-06): allowing it is a one-line change here, to make if outside
-contributors arrive. Every other pull request that needs a plan takes the owner's route (`plan-pr`,
-the owner approves each run), and the reasons say why. This reads the merge commit's diff and never
-runs anything from it. Anything it can't read is an error: the job fails, and the workflow then
-falls back to the owner's route.
+a branch of this repository whose every change OpenTofu reads is a data file under tofu/ (`*.json`
+or `*.yml`) that main's `.tf` code reads, and that leaves no symlink (owner, 2026-12-06: option B).
+Any `.tf` change, override file, script, workflow or other file OpenTofu reads takes the owner's
+route (`plan-pr`, the owner approves each run), and the reasons say why. It's an allowlist, not a
+list of dangerous text: any `.tf` code can read the process environment, credentials included,
+with `file("/proc/self/environ")` and print it in an error, so no pattern over HCL can be shown to
+catch every way (design D3).
 
-The `.tf` patterns match text, not parsed HCL, so they err towards the owner's route. Two things
-back them up: the credentials are ephemeral variables, which OpenTofu refuses outside provider
-configuration, and the member route initialises with the provider lock read-only (design D4).
+A fork's pull request isn't planned (owner, 2026-12-06): allowing it is a one-line change here, to
+make if outside contributors arrive. This reads the merge commit's paths as git objects and never
+runs anything from it. Paths are read NUL-separated (`-z`), so git never quotes them, and a path is
+shown escaped, so a newline in one can't add a line to $GITHUB_OUTPUT. Anything it can't read is an
+error: the job fails, and the workflow then falls back to the owner's route.
 
 Standard library only: the job runs it without installing the project, on the supported Python
 (spec: python-pin).
@@ -27,45 +30,26 @@ Standard library only: the job runs it without installing the project, on the su
 
 import argparse
 import json
-import re
 import subprocess
 import sys
-from collections.abc import Iterable, Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 import plan_needed
-import tofu
 
 MEMBER_ENVIRONMENT = "plan-pr-member"
 OWNER_ENVIRONMENT = "plan-pr"
 MEMBER_ASSOCIATIONS = frozenset({"OWNER", "MEMBER"})
 DEPENDABOT = "dependabot[bot]"
 
-# What runs with the credentials, by path: the workflows, every script (the plan job runs them),
-# a provider lock anywhere, the provider and backend configuration, and OpenTofu's JSON syntax,
-# which the line patterns below don't read.
-PROTECTED_DIRECTORIES = (".github/", "scripts/")
-PROTECTED_FILES = frozenset({"tofu/providers.tf", "tofu/versions.tf"})
-PROTECTED_NAMES = frozenset({".terraform.lock.hcl"})
-PROTECTED_SUFFIXES = (".tf.json", ".tofu.json")
-CONFIGURATION_SUFFIXES = (".tf", ".tofu")
-
-# The variables CI supplies from the environment's secrets, by name (one list: tofu.SECRETS).
-CREDENTIAL_VARIABLES = tuple(name.removeprefix("TF_VAR_") for name in tofu.SECRETS)
-
-LOCAL_SOURCE = re.compile(r'\bsource\s*=\s*"\.\.?/')
-LINE_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r'\bdata\s*"external"'), 'adds a `data "external"`'),
-    (re.compile(r'\bprovider\s*["=]'), "adds or points at a provider"),
-    (re.compile(r"\brequired_providers\b"), "changes `required_providers`"),
-    (re.compile(r"\bnonsensitive\s*\("), "adds `nonsensitive(`"),
-    (
-        re.compile(r"\b(?:" + "|".join(re.escape(n) for n in CREDENTIAL_VARIABLES) + r")\b"),
-        "names a credential variable",
-    ),
-)
-SOURCE = re.compile(r"\bsource\s*=")
+# The data files a member may change with no approval: under tofu/, read by main's `.tf` code.
+# OpenTofu reads its JSON configuration syntax (`*.tf.json`, `*.tofu.json`) as code, and loads
+# variable files (`*.tfvars.json`) on its own, ahead of the TF_VAR_ credentials: neither is data.
+DATA_DIRECTORY = "tofu/"
+DATA_SUFFIXES = (".json", ".yml")
+OPENTOFU_JSON_SUFFIXES = (".tf.json", ".tofu.json", ".tfvars.json")
+SYMLINK_MODE = "120000"
 
 
 @dataclass(frozen=True)
@@ -84,35 +68,22 @@ class Route:
     reasons: tuple[str, ...]
 
 
-def protected_path(path: str) -> bool:
-    name = path.rsplit("/", 1)[-1]
+def shown(path: str) -> str:
+    """The path as a reason shows it: escaped when it holds anything but printable characters."""
+    return path if path.isprintable() else json.dumps(path)[1:-1]
+
+
+def member_data(path: str) -> bool:
+    """A data file under tofu/ that a member may change with no approval."""
     return (
-        path.startswith(PROTECTED_DIRECTORIES)
-        or path in PROTECTED_FILES
-        or name in PROTECTED_NAMES
-        or path.endswith(PROTECTED_SUFFIXES)
+        path.startswith(DATA_DIRECTORY)
+        and path.endswith(DATA_SUFFIXES)
+        and not path.endswith(OPENTOFU_JSON_SUFFIXES)
     )
 
 
-def added_lines(diff: str) -> Iterable[tuple[str, str]]:
-    """Each (path, line) a `git diff` adds to an OpenTofu configuration file."""
-    path = ""
-    for line in diff.splitlines():
-        if line.startswith("+++ "):
-            target = line[4:]
-            path = target[2:] if target.startswith("b/") else ""
-        elif line.startswith("+") and path.endswith(CONFIGURATION_SUFFIXES):
-            yield path, line[1:]
-
-
-def line_reasons(path: str, line: str) -> list[str]:
-    found = [f"`{path}` {why}" for pattern, why in LINE_PATTERNS if pattern.search(line)]
-    if SOURCE.search(line) and not LOCAL_SOURCE.search(line):
-        found.append(f"`{path}` adds a source that isn't a local path")
-    return found
-
-
-def route(event: Event, paths: Sequence[str], diff: str) -> Route:
+def route(event: Event, paths: Sequence[str], symlinks: Collection[str] = ()) -> Route:
+    """Route by the changed paths and the paths the change leaves as symlinks."""
     changed = [path for path in paths if path.strip()]
     if event.draft or event.login == DEPENDABOT or not plan_needed.plan_needed(changed):
         return Route(plan=False, environment=OWNER_ENVIRONMENT, reasons=())
@@ -123,14 +94,11 @@ def route(event: Event, paths: Sequence[str], diff: str) -> Route:
     if event.association not in MEMBER_ASSOCIATIONS:
         reasons.append(f"the author isn't a member (association `{event.association or 'none'}`)")
     reasons += [
-        f"changes `{path}`, which runs with the credentials"
+        f"changes `{shown(path)}`, which isn't a data file under `tofu/`"
         for path in changed
-        if protected_path(path)
+        if not plan_needed.never_read(path) and not member_data(path)
     ]
-    for path, line in added_lines(diff):
-        for reason in line_reasons(path, line):
-            if reason not in reasons:
-                reasons.append(reason)
+    reasons += [f"makes `{shown(path)}` a symlink" for path in symlinks]
     environment = OWNER_ENVIRONMENT if reasons else MEMBER_ENVIRONMENT
     return Route(plan=True, environment=environment, reasons=tuple(reasons))
 
@@ -148,7 +116,38 @@ def read_event(path: Path, repository: str) -> Event:
 
 
 def git(*args: str) -> str:
-    return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+    # Strict UTF-8: a path that isn't fails the routing, and so waits for the owner.
+    return subprocess.run(
+        ["git", *args], capture_output=True, text=True, encoding="utf-8", check=True
+    ).stdout
+
+
+def nul_separated(text: str) -> list[str]:
+    return [item for item in text.split("\0") if item]
+
+
+def symlinks_in(raw: str) -> list[str]:
+    """The paths a `git diff -z --raw --no-renames` leaves as symlinks: each record is the modes,
+    object ids and status, then the path."""
+    items = nul_separated(raw)
+    if len(items) % 2:
+        raise ValueError(f"unexpected `git diff --raw` output: {len(items)} fields")
+    found = []
+    for index in range(0, len(items), 2):
+        modes = items[index].split()
+        if len(modes) < 2 or not modes[0].startswith(":"):
+            raise ValueError(f"unexpected `git diff --raw` record: {items[index]!r}")
+        if modes[1] == SYMLINK_MODE:
+            found.append(items[index + 1])
+    return found
+
+
+def read_change(base: str, sha: str) -> tuple[list[str], list[str]]:
+    """The merge commit's changed paths and the ones it leaves as symlinks, read as git objects."""
+    diff = ("diff", "--no-renames", "--no-ext-diff", "--no-textconv", "-z")
+    paths = nul_separated(git(*diff, "--name-only", base, sha))
+    symlinks = symlinks_in(git(*diff, "--raw", base, sha))
+    return paths, symlinks
 
 
 def summary(result: Route, sha: str) -> str:
@@ -162,8 +161,8 @@ def summary(result: Route, sha: str) -> str:
     if result.environment == MEMBER_ENVIRONMENT:
         return (
             f"### Pull request plan\n\nThe member route (`{MEMBER_ENVIRONMENT}`): a member's"
-            f" pull request from this repository that changes nothing which runs with the"
-            f" credentials. Planning {sha[:12]} with no approval.\n"
+            f" pull request from this repository that changes only data files under `tofu/`."
+            f" Planning {sha[:12]} with no approval.\n"
         )
     lines = "".join(f"- {reason}\n" for reason in result.reasons)
     return (
@@ -182,9 +181,7 @@ def main(argv: list[str]) -> int:
     try:
         event = read_event(args.event, args.repository)
         sha = git("rev-parse", "--verify", f"{args.merge}^{{commit}}").strip()
-        base = f"{sha}^1"
-        paths = git("diff", "--no-renames", "--name-only", base, sha).splitlines()
-        diff = git("diff", "--no-renames", "-U0", base, sha, "--", "*.tf", "*.tofu")
+        paths, symlinks = read_change(f"{sha}^1", sha)
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError) as error:
         detail = error.stderr.strip() if isinstance(error, subprocess.CalledProcessError) else error
         print(
@@ -192,7 +189,7 @@ def main(argv: list[str]) -> int:
             file=sys.stderr,
         )
         return 1
-    result = route(event, paths, diff)
+    result = route(event, paths, symlinks)
     with args.summary.open("a", encoding="utf-8") as out:
         out.write(summary(result, sha))
     print(f"plan={'true' if result.plan else 'false'}")

@@ -172,14 +172,13 @@ Changes are planned and applied by two workflows (spec `ci-apply`): `tofu (pull 
 
 1. **Open a pull request.** Once it's ready, `does it need a plan?` routes it, running `main`'s copy of the workflow
    (`pull_request_target`), so the pull request can't change the routing. Its `plan (pull request)` job then:
-   - **plans with no approval** (`plan-pr-member`) when you or an agent opened it from a branch here, and it changes
-     nothing that runs with the secrets;
-   - **waits for your approval** (`plan-pr`) when its author isn't an org member, or it changes `.github/`,
-     `scripts/`, a provider lock, `tofu/providers.tf` or `tofu/versions.tf`, OpenTofu JSON, or adds a `.tf` line that
-     could reach a credential: a `data "external"`, a provider, a module from anywhere but a local path,
-     `nonsensitive(` or a credential variable's name. The run's summary lists each reason. Read the diff for those,
-     then approve: on the run, **Review deployments**, tick `plan-pr`, **Approve and deploy**. A routing job that
-     fails also lands here;
+   - **plans with no approval** (`plan-pr-member`) when you or an agent opened it from a branch here, and of what
+     OpenTofu reads it changes only data files under `tofu/` (`*.json`, `*.yml`: labels, milestones, required checks,
+     DNS records, descriptions, Dependabot configuration), with no symlink;
+   - **waits for your approval** (`plan-pr`) when its author isn't an org member, or it changes anything else
+     OpenTofu reads: any `.tf` file, `.github/`, `scripts/`, the provider lock, OpenTofu JSON, `org-profile/`. The
+     run's summary lists each reason. Read the diff, then approve: on the run, **Review deployments**, tick `plan-pr`,
+     **Approve and deploy**. A routing job that fails also lands here;
    - **isn't planned** for a fork's pull request (owner, 2026-12-06).
 
    GitHub notifies you of each waiting run. The plan appears as one comment on the pull request, updated on each push.
@@ -228,10 +227,11 @@ gh api repos/troupe-run/infrastructure/actions/artifacts/$aid/zip > <scratch>/pl
 passphrase, and a plan can run code. Agents push with your login, and the guard isn't a security boundary, so a rule
 the pull request's own workflow could edit, or an environment any branch could name, would hand the secrets to any
 pushed branch. Instead the plan runs from `main`'s workflow: it routes with `main`'s `scripts/plan_route.py`, and
-`plan-pr-member` is main-only, so no branch's own workflow can reach it. What runs with the secrets (workflows,
-scripts, providers and their configuration) still waits for you, and the member route loads only the providers
-`main`'s lock names. The credentials are ephemeral OpenTofu variables, which a resource or output can't hold. Two
-things must stay as they are:
+`plan-pr-member` is main-only, so no branch's own workflow can reach it. Any `.tf` change still waits for you,
+because OpenTofu code can read the process environment, credentials included (`file("/proc/self/environ")`), and
+print it in an error in the public log: no rule over the code's text can be shown to catch every way, so only data
+files take the member route, and `main`'s code reads no file whose name a data file can set (design D3). Two things
+must stay as they are:
 - **your org membership stays public**, or GitHub reports your pull requests as `CONTRIBUTOR` and every plan waits
   for you (it fails safe);
 - **the Actions event policy** that lets `pull_request_target` run `tofu-pr-plan.yml` alone (GitHub blocks the event

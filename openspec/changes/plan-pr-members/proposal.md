@@ -18,12 +18,14 @@ isn't a security boundary. A probe (troupe-run/infra-probe-prt-env) showed a saf
   GitHub runs `main`'s copy of it, so a pull request can't change how it routes or what it runs before routing.
 - A job with no secrets routes each ready pull request to one of two environments:
   - `plan-pr-member` (new): no approval, **main-only**. Used when the author is an org member (`OWNER`/`MEMBER`), the
-    head is in this repository, and the diff changes nothing that runs with the secrets.
+    head is in this repository, and, of what OpenTofu reads, it changes only data files under `tofu/` (`*.json`,
+    `*.yml`), with no symlink (owner, 2026-12-06: option B).
   - `plan-pr` (as now): the owner approves each run. Used for a non-member's pull request from a branch here, and
-    for any pull request that changes `.github/**`, `scripts/**`, a provider lock, the provider or backend configuration, or `.tf`
-    that adds a `data "external"`, a new provider, a non-local module, `nonsensitive(` or a credential variable.
+    for any pull request that changes code: any `.tf` file, `.github/**`, `scripts/**`, the provider lock,
+    OpenTofu JSON or `org-profile/`. Any OpenTofu code can read the credentials from the process environment, so a
+    list of dangerous `.tf` text was rejected (design D3).
 - A fork's pull request isn't planned, as today (owner, 2026-12-06).
-- The member route plans with the lock read-only, so it can load only providers already locked on `main`.
+- The member route plans with the lock read-only as well, so it can load only providers already locked on `main`.
 - A repository Actions event policy allows `pull_request_target` for `tofu-pr-plan.yml` alone. GitHub blocks the
   event on public repositories by default. OpenTofu can't manage it: the owner creates it once with a `gh api` command,
   and `scripts/oob.py` checks it from `oob/actions-policies.json`.
