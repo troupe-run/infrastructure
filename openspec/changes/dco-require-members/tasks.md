@@ -2,11 +2,11 @@
 
 ## 1. The DCO configuration
 
-- [ ] 1.1 Add a test to `scripts/tests/test_org_profile.py` that `org-profile/.github/dco.yml`'s `require.members` is
+- [x] 1.1 Add a test to `scripts/tests/test_org_profile.py` that `org-profile/.github/dco.yml`'s `require.members` is
   `true`, and that its failure names the setting (design D2). Verify it fails against the current `members: false`.
-- [ ] 1.2 Set `require: members: true` in `org-profile/.github/dco.yml` with a comment saying why (design D1),
+- [x] 1.2 Set `require: members: true` in `org-profile/.github/dco.yml` with a comment saying why (design D1),
   keeping the source note on its first line. Verify the test from 1.1 passes and `uv run scripts/check.py` passes.
-- [ ] 1.3 Check the guide's DCO section (`org-profile/CONTRIBUTING.md`, from #487) agrees: it exempts no one and
+- [x] 1.3 Check the guide's DCO section (`org-profile/CONTRIBUTING.md`, from #487) agrees: it exempts no one and
   names the merge queue. Verify by reading it and by the #487 test passing.
 
 ## 2. Pull request

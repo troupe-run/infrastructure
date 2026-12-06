@@ -1,3 +1,6 @@
 # Source: troupe-run/infrastructure (org-profile/.github/dco.yml). Change it there; this copy is written by the App.
+# Members sign off too. The merge queue rebuilds each commit unsigned and DCO checks every trailer
+# there, so a member's commit without one has to fail on the pull request, not in the queue
+# (troupe-run/troupe#328, infrastructure#490).
 require:
-  members: false
+  members: true

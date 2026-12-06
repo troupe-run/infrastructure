@@ -491,3 +491,48 @@ def test_a_section_that_doesnt_tell_members_to_sign_off_fails_saying_so() -> Non
     assert dco_section_problems(guide) == [
         "the DCO section doesn't say members' signed commits still need the sign-off"
     ]
+
+
+# The DCO App's settings: members sign off too, so a commit without the trailer fails DCO on the
+# pull request instead of passing there and failing in the merge queue, which rebuilds commits
+# unsigned and checks every trailer whatever `members` says (spec: org-profile; dco-require-members
+# design D1 and D2, troupe#328).
+DCO_CONFIG = ORG_PROFILE / ".github" / "dco.yml"
+
+
+def dco_config_problems(text: str) -> list[str]:
+    """What dco.yml gets wrong about who must sign off. Empty when it requires everyone."""
+    loaded: Any = yaml.safe_load(text)
+    require = loaded.get("require") if isinstance(loaded, dict) else None
+    members = require.get("members") if isinstance(require, dict) else None
+    if members is not True:
+        return [
+            f"dco.yml's require.members is {members!r}, not true: members' commits would pass "
+            "DCO on the pull request without a sign-off and fail in the merge queue"
+        ]
+    return []
+
+
+def test_dco_config_requires_members_to_sign_off() -> None:
+    assert dco_config_problems(DCO_CONFIG.read_text(encoding="utf-8")) == []
+
+
+def test_dco_config_exempting_members_fails_naming_the_setting() -> None:
+    assert dco_config_problems("require:\n  members: false\n") == [
+        "dco.yml's require.members is False, not true: members' commits would pass DCO on the "
+        "pull request without a sign-off and fail in the merge queue"
+    ]
+
+
+def test_dco_config_leaving_members_to_the_apps_default_fails() -> None:
+    assert dco_config_problems("# only a note\n") == [
+        "dco.yml's require.members is None, not true: members' commits would pass DCO on the "
+        "pull request without a sign-off and fail in the merge queue"
+    ]
+
+
+def test_dco_config_with_members_as_a_string_fails() -> None:
+    assert dco_config_problems('require:\n  members: "true"\n') == [
+        "dco.yml's require.members is 'true', not true: members' commits would pass DCO on the "
+        "pull request without a sign-off and fail in the merge queue"
+    ]
