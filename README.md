@@ -35,6 +35,7 @@ that closes the issue. Specs live in `openspec/specs/`.
 | `org-profile/` | The source of `troupe-run/.github`'s files, byte for byte |
 | `scripts/guard.py`, `scripts/guard_pytest.py`, `.githooks/`, `.claude/settings.json`, `.github/workflows/guard.yml` | The guard: this repo's own, and the source of every delivered copy |
 | `docs/development-workflow.md` | Every rule the guard enforces, and how an override works |
+| `docs/pull-requests.md` | From pull request to merge: working on a pull request, linking issues, the merge gates and auto-merge |
 | `oob/` | What OpenTofu can't manage, and `scripts/oob.py`'s declarations |
 | `.github/workflows/schedules.yml`, `scripts/watch_schedules.py`, `scripts/watched-schedules.json` | The schedule watch: daily, it checks each scheduled workflow listed in `watched-schedules.json` (today, website's weekly link check) is still on and has run on its schedule, and keeps one "Scheduled workflows stopped running" issue on the board while one isn't (spec: schedule-watch, #60). A new scheduled workflow is watched by adding it to the list |
 | `.github/workflows/milestones-notice.yml` | The milestones notice: on a push to `main` that changes `tofu/milestones.json`, it dispatches the website's deploy with the docs App's token, so troupe.run's `/status/` shows the new release list (spec: milestones, #124). `/status/` reads the file on `main`, not GitHub's milestones, so it shows the change once the dispatched deploy finishes, even while the apply still waits |

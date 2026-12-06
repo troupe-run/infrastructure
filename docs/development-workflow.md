@@ -903,15 +903,15 @@ never judges a partial fill. The first run after a change of test selection (#39
 so, and fails visibly: that's expected, and the next dispatch resumes from what it saved.
 
 **Running it locally** (owner, 2026-12-05). Never run mutation testing locally with the full test suite: a `kill(-1)`
-mutant would kill every process of your login, which macOS can't contain, and others have run away with memory. A
-worker fixing a test-quality issue may run mutmut on its machine only with the unit tests, on the one module it's
-working on, with at most 2 children, and only while holding the full-check slot ("Agents working in parallel"). A
-module that sends signals (`os.kill`, `killpg`, `signal`) or manages processes is never run locally: run it in a
-container. Run it in a throwaway clone. On macOS, `mutant_memory_mb` (setrlimit `RLIMIT_AS`) raises ValueError, which
-counts every mutant as caught: set it to null in the clone's copy of `scripts/mutation.json` only, never in the
-repository, and watch memory, since there's then no per-mutant cap. CI's report stays the judge. A tests-only pull
-request changes no mutated file, so put the local per-module scores and each survivor's reason in its body. The
-scripts' tests never run a mutant.
+mutant would kill every process of your login, which macOS can't contain, and others have run away with memory. A worker
+fixing a test-quality issue may run mutmut on its machine only with the unit tests, on the one module it's working on,
+with at most 2 children, and only while holding the full-check slot ([Agents working in
+parallel](pull-requests.md#working-on-a-pull-request)). A module that sends signals (`os.kill`, `killpg`, `signal`) or
+manages processes is never run locally: run it in a container. Run it in a throwaway clone. On macOS, `mutant_memory_mb`
+(setrlimit `RLIMIT_AS`) raises ValueError, which counts every mutant as caught: set it to null in the clone's copy of
+`scripts/mutation.json` only, never in the repository, and watch memory, since there's then no per-mutant cap. CI's
+report stays the judge. A tests-only pull request changes no mutated file, so put the local per-module scores and each
+survivor's reason in its body. The scripts' tests never run a mutant.
 
 ## Known gaps
 

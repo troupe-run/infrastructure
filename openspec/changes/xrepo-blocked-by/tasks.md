@@ -16,10 +16,10 @@
 
 ## 2. The docs
 
-- [x] 2.1 Add "Linking issues" to `docs/development-workflow.md` (design D4): the URL-form command, add and remove; the
-  `owner/repo#m` form refused; a pull request can't be a blocker, so link the issue it closes; anyone may run it
-  (owner, 2026-12-06); the REST dependencies call isn't the route; the gh version probed. Verify the docs tests pass
-  and that each command shown is one the guard allows (`guard.gh_decision`).
+- [x] 2.1 Add "Linking issues" to `docs/pull-requests.md` (design D4; the split in 2.4 put it there): the URL-form
+  command, add and remove; the `owner/repo#m` form refused; a pull request can't be a blocker, so link the issue it
+  closes; anyone may run it (owner, 2026-12-06); the REST dependencies call isn't the route; the gh version probed.
+  Verify the docs tests pass and that each command shown is one the guard allows (`guard.gh_decision`).
 - [x] 2.2 In the `gh-allow-list` row, name the dependencies endpoint beside the review-reply one as a refused write
   whose fix names its `gh` command. Verify `test_guard_docs.py` passes.
 - [x] 2.3 Add the cross-repository sentence to `org-profile/CONTRIBUTING.md`'s "How issues are related", linking to the
