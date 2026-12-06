@@ -68,6 +68,22 @@ troupe#677 (S11, signal sources) adds three main specs. Rather than a second cha
 are checked against it as in D2. A description that no longer fits goes to the owner like D2's. Their names and
 quotes are recorded here when they're added.
 
+The three are `github-source`, `source-protocol` and `sources`. On troupe#677's head (9ae53ec1) their Capability
+lines name `cap:plugins`; `cap:protocol` and `cap:plugins`; and `cap:config` and `cap:plugins`.
+
+| Label | Description | Why |
+|---|---|---|
+| `cap:config` | `A theatre's config, every kind, as events with lineage, merged across branches, projected to files` (98, owner, below) | `sources` is a new config kind, and listing the kinds no longer fits in 100 characters |
+| `cap:plugins` | unchanged | a source is a plugin built on the plugin SDK |
+| `cap:protocol` | unchanged | the source contract is one more published, strict contract |
+
+`cap:config` read `A theatre's config as events with lineage, merged across branches; kinds: actors, runtimes, flows`
+(97). Adding `, sources` makes 106. The owner decided on 2026-12-06 (through the coordinator) to stop listing the
+kinds, so the description needn't change with each new kind (troupe#651 adds `theatre` next), and suggested
+"A theatre's config, every kind, as events with lineage, merged across branches and projected to files". That is 101
+characters; `, projected` in place of `and projected` keeps its meaning within 100. "projected to files" covers
+`config-files` and `config-hand-edits`, which name `cap:config` too.
+
 ## Risks / Trade-offs
 
 - **The drift job stays red until this merges** (and, with a new description, until the apply). That window is

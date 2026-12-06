@@ -22,7 +22,7 @@
   {
     "name": "cap:config",
     "color": "1D76DB",
-    "description": "A theatre's config as events with lineage, merged across branches; kinds: actors, runtimes, flows"
+    "description": "A theatre's config, every kind, as events with lineage, merged across branches, projected to files"
   },
   {
     "name": "cap:core-api",
