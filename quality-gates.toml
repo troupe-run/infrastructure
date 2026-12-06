@@ -37,7 +37,9 @@ exclude = ["**/fixtures/**", "openspec/changes/archive/**", "uv.lock", "tofu/ter
 "scripts/guard.py" = 256000
 "scripts/tests/test_claude_review_workflow.py" = 195584
 ".github/workflows/claude-review.yml" = 136192
-"openspec/specs/development-workflow/spec.md" = 116736
+# Lowered when xrepo-blocked-by (#503) moved the pull-request requirements to openspec/specs/pull-requests: its
+# new size rounded up to the next KiB (owner, 2026-12-07). The rest of the split stays on #353.
+"openspec/specs/development-workflow/spec.md" = 103424
 # Lowered when xrepo-blocked-by (#503) moved the pull-request sections to docs/pull-requests.md: its new size
 # rounded up to the next KiB (owner, 2026-12-06). The rest of the split stays on #354.
 "docs/development-workflow.md" = 99328

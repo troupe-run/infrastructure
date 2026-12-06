@@ -45,7 +45,7 @@
 - [x] 2.8 Point the citations at `pull-requests`: `scripts/guard.py`'s force-push section and `judge_force_push`, the
   headers of `test_guard_force_push.py` and `test_guard_blocked_by.py`, and the workflow doc's opening line. Verify no
   live file still cites `development-workflow` for the moved behaviour.
-- [ ] 2.9 After the archive's sync, check each moved requirement is byte-identical to main's in `pull-requests`, and
+- [x] 2.9 After the archive's sync, check each moved requirement is byte-identical to main's in `pull-requests`, and
   lower `development-workflow`'s `[size.allow]` ceiling to its new size rounded up to the next KiB. Verify the size
   gate passes.
 
