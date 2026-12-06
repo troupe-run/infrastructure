@@ -1,5 +1,5 @@
 """blocked-by: a pull request can't merge while an issue it closes is blocked by an open issue
-(spec: development-workflow; #275; auto-merge design D7).
+(spec: pull-requests; #275; auto-merge design D7).
 
 The blocked-by listings' shape is GitHub's, as read on 2026-11-19 from a throwaway repository and
 from troupe-run/troupe#286 and troupe-run/infrastructure#339 (design D7's probe): a list of issues,

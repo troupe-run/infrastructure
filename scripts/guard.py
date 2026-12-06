@@ -3036,7 +3036,7 @@ def guard_tamper(words: Sequence[str]) -> Decision:
     return ALLOW
 
 
-# --- force-pushes (spec: development-workflow; worker-force-push design D1-D5) -----------------
+# --- force-pushes (spec: pull-requests; worker-force-push design D1-D5) ----------------------
 
 FORCE_RULE = "force-push"
 """Refuses an agent's force-push but one lease on its own pull request's branch (#452)."""
@@ -3399,7 +3399,7 @@ def _github_refusal(repository: str | None, branch: str, expected: str) -> Decis
 
 def judge_force_push(words: Sequence[str], cwd: Path) -> tuple[Decision, bool]:
     """A git push that can rewrite a remote branch: allowed only as a lease on the full tip of the
-    checked-out branch's own open pull request (spec: development-workflow; design D1-D4). The
+    checked-out branch's own open pull request (spec: pull-requests; design D1-D4). The
     second value is True only for that allowed shape, which may be granted (design D5)."""
     program, args = _program(words)
     globals_, sub, rest = _git_subcommand(args)

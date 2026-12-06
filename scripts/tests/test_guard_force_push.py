@@ -1,5 +1,5 @@
 """An agent force-pushes only its own pull request's branch, with a lease on its full tip, and that
-one push is granted (spec: development-workflow; worker-force-push design D1-D5)."""
+one push is granted (spec: pull-requests; worker-force-push design D1-D5)."""
 
 import io
 import json
