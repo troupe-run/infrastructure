@@ -3,7 +3,7 @@
 ## RENAMED Requirements
 
 - FROM: `### Requirement: A pull request's run holds no credential without the owner's approval`
-- TO: `### Requirement: A pull request's run gets a credential only through main's workflow`
+- TO: `### Requirement: A pull request's run gets a credential only through main's workflow or the owner's approval`
 
 ## MODIFIED Requirements
 
@@ -29,22 +29,27 @@ be planned, and SHALL NOT ask the owner for an approval.
 - **WHEN** a pull request changes only a file this repository delivers elsewhere, such as `scripts/guard.py`
 - **THEN** it is planned like any other, and its plan shows the delivery
 
-### Requirement: A pull request's run gets a credential only through main's workflow
-A pull request's plan SHALL run the plan workflow as it is on `main`, never the pull request's copy. No workflow run
-on any other ref SHALL get a credential (the App's key, the state passphrase or the DNS host's API token) from a
-pull request's plan environments. A run that has no credential SHALL NOT plan. A pull request's run SHALL NOT be
-able to reach the credential for planning `main`.
+### Requirement: A pull request's run gets a credential only through main's workflow or the owner's approval
+A pull request's run SHALL get a credential (the App's key, the state passphrase or the DNS host's API token)
+without the owner's approval only from `main`'s copy of the pull request plan workflow, in an environment that only
+`main` may deploy to. Any other run for a pull request that gets a credential SHALL first wait for the owner's
+approval of that run. A run that has no credential SHALL NOT plan, and a pull request's run SHALL NOT reach the
+credential for planning `main`.
 
-#### Scenario: A pull request's change to the plan workflow doesn't run
-- **WHEN** a pull request changes the plan workflow, and is planned
-- **THEN** the run follows `main`'s copy of the workflow, and the pull request is routed to the owner's approval
+#### Scenario: A pull request's change to the plan workflow doesn't skip the approval
+- **WHEN** a pull request changes the pull request plan workflow, and is planned
+- **THEN** the routing follows `main`'s copy of the workflow, and the pull request is routed to the owner's approval
 
-#### Scenario: A branch's own workflow can't take the credential
-- **WHEN** a workflow on any branch but `main` names either pull request plan environment, on a push or a pull request
+#### Scenario: A branch's own workflow can't take the approval-free credential
+- **WHEN** a workflow on any branch but `main` names the member route's environment, on a push or a pull request
 - **THEN** GitHub refuses the deployment, and the run gets no secret from it
 
+#### Scenario: The pull request's own workflow, until tofu.yml stops planning pull requests
+- **WHEN** `tofu.yml`'s plan job runs the pull request's own copy of `tofu.yml` in `plan-pr`, which any branch may name
+- **THEN** it gets the credential only after the owner approves that run
+
 #### Scenario: An unapproved pull request run gets nothing
-- **WHEN** a pull request is routed to the owner's approval and the owner hasn't approved its plan run
+- **WHEN** a pull request's run needs the owner's approval and the owner hasn't approved it
 - **THEN** the run waits, and no step in it has received a secret
 
 #### Scenario: A pull request can't borrow main's plan credential
