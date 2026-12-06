@@ -37,7 +37,9 @@ locals {
   # request on 2026-10-12 (required-checks design D1), and troupe's `check`, which reports for
   # its OS and Python legs, from troupe#117 on 2026-10-19 (require-troupe-check). Each repository
   # receiving the guard requires its `guard` check, which is tested too. website requires no DCO:
-  # it takes no sign-off (owner, 2026-10-16; govern-website D3).
+  # it takes no sign-off (owner, 2026-10-16; govern-website D3). claude-plugins requires DCO alone
+  # until it can run its CI, the guard and Claude's review (owner, 2026-12-06; claude-plugins-repo
+  # design D2, D3).
   required_checks = jsondecode(file("${path.module}/required-checks.json"))
 
   # The App that posts each check, so a status of the same name from anything else doesn't count.
@@ -164,5 +166,34 @@ module "repo_website" {
   pages = { cname = "troupe.run" }
   # Every check it requires runs on merge groups: `test` in full since troupe-run/website#70, and
   # the delivered guard (#197; spec: rulesets).
+  merge_queue = true
+}
+
+# The org's Claude Code plugin marketplace (owner, 2026-12-05; #488): the agent skills used to work on
+# troupe-run, as plugins each repository enables in its own .claude/settings.json. Created empty by the
+# owner, with Apache-2.0's LICENSE, the licence troupe and infrastructure use, and adopted
+# (tofu/imports.tf; owner, 2026-12-06; claude-plugins-repo design D1).
+module "repo_claude_plugins" {
+  source      = "./modules/repository"
+  name        = "claude-plugins"
+  description = "The troupe-run org's Claude Code plugin marketplace: the agent skills used to work on troupe-run"
+  topics      = ["claude-code", "claude-code-plugins"]
+  # No Dependabot ecosystem yet, so no Dependabot labels; its CI brings github-actions (design D6).
+  labels = concat(
+    local.github_default_labels,
+    local.workflow_labels,
+    local.kind_labels,
+    local.dependabot_labels["claude-plugins"],
+  )
+  # The org's roadmap (project 1) is linked here too, and turning projects off would hide it from the
+  # repository (design D5).
+  has_projects = true
+  # So the guard can be delivered here once the repository can run it (design D2).
+  app_bypass_id = local.infrastructure_app_id
+  # DCO only, until it holds what its CI, the guard and Claude's review need to run (spec: rulesets;
+  # owner, 2026-12-06; design D2, D3).
+  required_checks = local.checks_for["claude-plugins"]
+  # DCO reports on merge groups, so the queue is on from the start, with the module's default limits,
+  # as website's: no macOS legs wait behind troupe's (design D4).
   merge_queue = true
 }

@@ -60,5 +60,11 @@
       "context": "claude review completed",
       "app": "github-actions"
     }
+  ],
+  "claude-plugins": [
+    {
+      "context": "DCO",
+      "app": "dco"
+    }
   ]
 }

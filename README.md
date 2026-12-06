@@ -8,7 +8,9 @@ How the troupe-run GitHub organisation builds software. This repo is not the pro
   checked for drift from [`oob/`](oob/README.md).
 - **The development process.** The `development-workflow` spec and its guard, which governs this repo and is
   delivered to troupe and the website. The rules are in
-  [docs/development-workflow.md](docs/development-workflow.md).
+  [docs/development-workflow.md](docs/development-workflow.md). [troupe-run/claude-plugins](https://github.com/troupe-run/claude-plugins),
+  the org's Claude Code plugin marketplace, is managed here but doesn't receive the guard yet: it requires only `DCO`
+  until it holds what the guard, its CI and Claude's review need to run (#488, #494).
 
 Work follows OpenSpec: an issue, then a change under `openspec/changes/`, on a branch named after it, then a pull request
 that closes the issue. Specs live in `openspec/specs/`.
@@ -336,7 +338,8 @@ Every other managed repository has a ruleset named "protect main" on its default
   `refs/heads/dependabot/**/*` does (#174). After adding or changing a pattern, check that
   `gh api repos/troupe-run/<repo>/rules/branches/<a real branch name>` lists its rules.
 - **Where a repository's merge queue is on, a pull request lands through it** (`merge_queue` in
-  `tofu/repositories.tf`; on in infrastructure, website and troupe, each turned on once its CI ran on the queue). Merging adds
+  `tofu/repositories.tf`; on in infrastructure, website and troupe, each turned on once its CI ran on the queue, and in
+  claude-plugins from its adoption, where `DCO`, its only required check, reports on the queue). Merging adds
   it to the queue, which tests it on top of `main` and the pull requests ahead of it, then lands exactly the commit it
   tested, by rebase. Every required check must report on that commit, so each workflow behind one runs on
   `merge_group`; `plan (pull request)` reports there as skipped, without a second approval, since `main` is planned

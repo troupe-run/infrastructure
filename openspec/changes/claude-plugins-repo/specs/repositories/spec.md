@@ -42,20 +42,16 @@ repository. Where a repository's setting differs from the rest, its declaration 
 
 ## ADDED Requirements
 
-### Requirement: A repository created here starts with a first commit and its licence
-A repository that OpenTofu creates, rather than adopts, SHALL be created with a first commit on `main`, so a pull
-request can target it from the start, and with its licence in that commit. `claude-plugins`, the org's Claude Code
-plugin marketplace, SHALL be created this way under Apache-2.0, the licence troupe and infrastructure use. The
-settings used only on creation SHALL default to off, so declaring them changes no adopted repository.
+### Requirement: claude-plugins is licensed Apache-2.0
+`claude-plugins`, the org's Claude Code plugin marketplace, SHALL be published under Apache-2.0, the licence troupe and
+infrastructure use, with the licence's text in its root `LICENSE` from its first commit. It SHALL be created empty
+on GitHub and adopted here, like every other managed repository, so its first plan can read it.
 
 #### Scenario: GitHub detects claude-plugins's licence
-- **WHEN** GitHub's licence API is asked for claude-plugins's licence after the apply that creates it
+- **WHEN** GitHub's licence API is asked for claude-plugins's licence
 - **THEN** it reports `Apache-2.0`, read from `LICENSE` on `main`
 
-#### Scenario: Adopted repositories don't change
-- **WHEN** the repository module gains the settings used only on creation, and a plan runs
-- **THEN** it shows no change to `troupe`, `.github`, `infrastructure` or `website`
-
-#### Scenario: A pull request can target the new repository's main
-- **WHEN** claude-plugins has just been created
-- **THEN** its `main` exists, protected by its ruleset, and a pull request can be opened against it
+#### Scenario: The first plan adopts it
+- **WHEN** the plan of the change that declares claude-plugins runs, after the owner has created it
+- **THEN** it imports claude-plugins's repository, labels, Actions settings, alerts and security updates, and
+  creates its ruleset and milestones, rather than creating the repository

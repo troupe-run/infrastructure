@@ -3,7 +3,8 @@
     "troupe",
     "infrastructure",
     "website",
-    ".github"
+    ".github",
+    "claude-plugins"
   ],
   "milestones": [
     {

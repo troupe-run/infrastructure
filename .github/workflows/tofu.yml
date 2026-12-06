@@ -208,7 +208,7 @@ jobs:
           app-id: 5272634
           private-key: ${{ secrets.TF_VAR_github_app_pem }}
           owner: troupe-run
-          repositories: troupe,.github,infrastructure,website
+          repositories: troupe,.github,infrastructure,website,claude-plugins
           permission-issues: read
           permission-pull-requests: read
       - name: Issues with no milestone
@@ -437,7 +437,7 @@ jobs:
           app-id: 5272634
           private-key: ${{ secrets.TF_VAR_github_app_pem }}
           owner: troupe-run
-          repositories: troupe,.github,infrastructure,website
+          repositories: troupe,.github,infrastructure,website,claude-plugins
           permission-issues: read
           permission-pull-requests: read
       - name: Issues with no milestone
@@ -536,7 +536,7 @@ jobs:
           app-id: 5272634
           private-key: ${{ secrets.TF_VAR_github_app_pem }}
           owner: troupe-run
-          repositories: troupe,.github,infrastructure,website
+          repositories: troupe,.github,infrastructure,website,claude-plugins
           permission-contents: read
           permission-issues: read
           permission-administration: read

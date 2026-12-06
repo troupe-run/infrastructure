@@ -98,8 +98,8 @@ lists below are checked by hand in each App's settings, by any change that adds,
 
 | App | Repositories | Confirmed |
 |---|---|---|
-| `troupe-run-infrastructure` | `troupe`, `.github`, `infrastructure`, `website` | 2026-10-11, owner |
-| `dco` | `troupe`, `.github`, `infrastructure` | 2026-10-11, owner |
+| `troupe-run-infrastructure` | `troupe`, `.github`, `infrastructure`, `website`, `claude-plugins` | 2026-10-11, owner; `claude-plugins` to be confirmed by the owner (#488) |
+| `dco` | `troupe`, `.github`, `infrastructure`, `claude-plugins` | 2026-10-11, owner; `claude-plugins` to be confirmed by the owner (#488) |
 | `troupe-run-release` | `troupe` | 2026-10-13, owner |
 | `troupe-run-board` | none | 2026-10-18, by the App's own token (`GET /installation/repositories` returned `[]`) |
 | `troupe-run-docs` | `website` | 2026-10-19, by the App's own token (`GET /installation/repositories` returned `website` only) |
