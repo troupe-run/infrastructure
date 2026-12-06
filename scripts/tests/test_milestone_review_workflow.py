@@ -6,7 +6,7 @@ GitHub runs the workflow, so these tests pin what it's given: in each job that s
 runs milestone_review.py on the plan's JSON after the check that it holds no key, and the step that
 shows the plan includes its section. It reads with a token from the infrastructure App that reads
 issues and pull requests on the milestone repositories, minted just before it, never the job's own
-token: `pr-plan`'s, with `pull-requests: write`, saw only the pull requests (#247;
+token: the pull request plan's, with `pull-requests: write`, saw only the pull requests (#247;
 milestone-list-token design D1). No job gains a permission for it."""
 
 import json
@@ -16,7 +16,6 @@ import pytest
 import yaml
 from conftest import REPO
 
-TOFU = REPO / ".github" / "workflows" / "tofu.yml"
 MILESTONES = REPO / "tofu" / "milestones.json"
 STEP = "Issues with no milestone"
 MINT = "Token to read the issues"
@@ -24,16 +23,30 @@ INFRASTRUCTURE_APP = "5272634"
 # What the list reads: issues, and pull requests, which open_issues_count counts too (design D1).
 TOKEN_PERMISSIONS = {"permission-issues": "read", "permission-pull-requests": "read"}
 CHECKED = "The plan holds no key"
-SHOWN = {"pr-plan": "Post the plan on the pull request", "plan": "Show the plan for approval"}
+SHOWN = {
+    "tofu-pr-plan.yml:plan": "Post the plan on the pull request",
+    "tofu.yml:plan": "Show the plan for approval",
+}
 # What each job may hold: the list adds nothing (needed-for-milestones design D4; its token is the
 # App's, milestone-list-token design D1).
-PERMISSIONS = {"pr-plan": {"contents": "read", "pull-requests": "write"}, "plan": None}
+PERMISSIONS = {
+    "tofu-pr-plan.yml:plan": {"contents": "read", "pull-requests": "write"},
+    "tofu.yml:plan": None,
+}
+
+
+WORKFLOWS = REPO / ".github" / "workflows"
 
 
 def tofu() -> dict[str, Any]:
-    loaded = yaml.safe_load(TOFU.read_text(encoding="utf-8"))
-    assert isinstance(loaded, dict)
-    return loaded
+    """Every job of tofu.yml and tofu-pr-plan.yml, keyed `<file>:<job>`, as one workflow: the
+    plan of main and the pull request's plan (drop-old-plan-job design D2)."""
+    jobs = {}
+    for name in ("tofu.yml", "tofu-pr-plan.yml"):
+        loaded = yaml.safe_load((WORKFLOWS / name).read_text(encoding="utf-8"))
+        assert isinstance(loaded, dict)
+        jobs.update({f"{name}:{job_id}": job for job_id, job in loaded["jobs"].items()})
+    return {"jobs": jobs}
 
 
 def names(job: dict[str, Any]) -> list[str]:
@@ -113,7 +126,9 @@ def test_the_shown_plan_includes_the_list() -> None:
 
 
 def test_no_plan_job_gains_a_permission() -> None:
+    for name in ("tofu.yml", "tofu-pr-plan.yml"):
+        loaded = yaml.safe_load((WORKFLOWS / name).read_text(encoding="utf-8"))
+        assert loaded["permissions"] == {"contents": "read"}, name
     workflow = tofu()
-    assert workflow["permissions"] == {"contents": "read"}
     for job_name, expected in PERMISSIONS.items():
         assert workflow["jobs"][job_name].get("permissions") == expected, job_name

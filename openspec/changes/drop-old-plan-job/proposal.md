@@ -53,7 +53,7 @@ None.
   `github_repository_environment.ci["plan-pr"]` and one new `github_repository_environment_deployment_policy`.
 - `scripts/tests/`: `test_tofu_drafts.py` and `test_tofu_dependabot.py` go; `test_tofu_merge_group.py`,
   `test_plan_needed.py`, `test_tofu_pr_plan_workflow.py`, `test_plan_display_workflow.py`,
-  `test_milestone_review_workflow.py` and `test_main_only_environments.py` change.
+  `test_milestone_review_workflow.py`, `test_main_only_environments.py` and `test_required_checks.py` change.
 - `README.md`: the environments table and the paragraph on why a member's plan needs no approval.
 - `scripts/plan_needed.py` stays: `plan_route.py` uses it.
 - No delivered file changes, so neither guard target (troupe, website) is touched.

@@ -16,7 +16,11 @@ import tofu_text
 
 TOFU = REPO / "tofu"
 FILE_CALL = re.compile(r'file(?:set)?\("\$\{path\.module\}/([^"]*)"')
-TOFU_WORKFLOW = REPO / ".github" / "workflows" / "tofu.yml"
+# Every workflow that plans or applies: main's, and the pull request's (drop-old-plan-job design
+# D2).
+TOFU_WORKFLOWS = [
+    REPO / ".github" / "workflows" / name for name in ("tofu.yml", "tofu-pr-plan.yml")
+]
 UV_RUN = re.compile(r"\buv\s+run\b(.*)")
 
 
@@ -123,9 +127,13 @@ def test_the_script_prints_a_github_output_line() -> None:
 
 
 def tofu_workflow() -> dict[str, Any]:
-    loaded = yaml.safe_load(TOFU_WORKFLOW.read_text(encoding="utf-8"))
-    assert isinstance(loaded, dict)
-    return loaded
+    """The jobs of every workflow that plans or applies, keyed `<file>:<job>`."""
+    jobs = {}
+    for path in TOFU_WORKFLOWS:
+        loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
+        assert isinstance(loaded, dict)
+        jobs.update({f"{path.name}:{job_id}": job for job_id, job in loaded["jobs"].items()})
+    return {"jobs": jobs}
 
 
 def uv_runs(workflow: dict[str, Any]) -> list[tuple[str, str, bool]]:
@@ -142,25 +150,33 @@ def uv_runs(workflow: dict[str, Any]) -> list[tuple[str, str, bool]]:
     return found
 
 
-def test_every_uv_run_in_the_tofu_workflow_passes_no_project() -> None:
+def test_every_uv_run_in_the_plan_workflows_passes_no_project() -> None:
     """pyproject.toml and uv.lock are skipped only because no plan or apply step runs in the
     project's environment (skip-plan-python-tooling design D3)."""
     runs = uv_runs(tofu_workflow())
-    assert {job for job, _, _ in runs} >= {"pr-plan", "plan", "oob", "apply"}
+    assert {job for job, _, _ in runs} >= {
+        "tofu-pr-plan.yml:route",
+        "tofu-pr-plan.yml:plan",
+        "tofu.yml:plan",
+        "tofu.yml:oob",
+        "tofu.yml:apply",
+    }
     in_project = [f"{job}: {step}" for job, step, no_project in runs if not no_project]
     assert not in_project, (
-        f"tofu.yml runs uv in the project's environment ({', '.join(in_project)}), so uv.lock "
-        "would change what a plan or an apply runs. Pass --no-project to that step, or take "
-        "pyproject.toml and uv.lock out of NEVER_READ in scripts/plan_needed.py."
+        f"A plan workflow runs uv in the project's environment ({', '.join(in_project)}), so "
+        "uv.lock would change what a plan or an apply runs. Pass --no-project to that step, or "
+        "take pyproject.toml and uv.lock out of NEVER_READ in scripts/plan_needed.py."
     )
 
 
 def test_a_uv_run_without_no_project_is_reported_naming_its_job_and_step() -> None:
     workflow = copy.deepcopy(tofu_workflow())
     step = next(
-        s for s in workflow["jobs"]["apply"]["steps"] if "--no-project" in str(s.get("run"))
+        s
+        for s in workflow["jobs"]["tofu-pr-plan.yml:plan"]["steps"]
+        if "--no-project" in str(s.get("run"))
     )
     step["run"] = step["run"].replace("--no-project ", "", 1)
     step["run"] += "\n# uv run scripts/x.py, a comment\n"
     in_project = [(job, name) for job, name, no_project in uv_runs(workflow) if not no_project]
-    assert in_project == [("apply", str(step.get("name", step.get("id"))))]
+    assert in_project == [("tofu-pr-plan.yml:plan", str(step.get("name", step.get("id"))))]
