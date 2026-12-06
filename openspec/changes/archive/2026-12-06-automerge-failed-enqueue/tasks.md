@@ -44,7 +44,10 @@
 - [x] 4.3 Run `uv run scripts/auto_merge.py judge troupe 675 --every` from this branch and verify `required checks` is
   ok, citing CI's newest run. On 2026-12-06: "ok required checks: all 4 green on 37db2d0: [check](…/actions/runs/
   47524342927/job/145695428872)", the ready run's; it still fails "queued once per head" on the false record
-- [ ] 4.4 Verify the pull request's plan shows no changes: nothing here is delivered or applied
+- [x] 4.4 Verify the pull request's plan shows no changes: nothing here is delivered or applied. The plan-pr job for
+  71c3d47 (tofu run 47589465843) said "No changes. Your infrastructure matches the configuration.", with no modes to
+  set. Since then only the rebase onto main and two shorter doc lines changed; the archived head's plan is the final
+  evidence
 
 ## Workflow follow-up
 
