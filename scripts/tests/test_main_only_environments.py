@@ -7,7 +7,7 @@ nothing refuses, and the next job that names the environment makes GitHub recrea
 branch rule and no reviewer (#61). So this test reads the declarations as text and fails when one
 of these environments is no longer declared, no longer limited to main, or open to an admin bypass.
 Removing one means changing MAIN_ONLY below, in the same diff the owner reviews. `board`, `docs` and
-`dependabot-dispatch` are each in two repositories (watch-website-link-check design D5,
+`dependabot-dispatch` are each in more than one repository (watch-website-link-check design D5,
 rebuild-site-on-milestones design D1, dependabot-issues-on-events design D2), so an environment is
 named with its repository wherever its name alone would be ambiguous.
 """
@@ -50,6 +50,7 @@ MAIN_ONLY = {
     ("repo_infrastructure", "dependabot-issues"): False,
     ("repo_troupe", "dependabot-dispatch"): False,
     ("repo_website", "dependabot-dispatch"): False,
+    ("repo_claude_plugins", "dependabot-dispatch"): False,
     ("repo_infrastructure", "mutation-issues"): False,
     ("repo_infrastructure", "auto-merge"): False,
 }
@@ -482,12 +483,35 @@ def test_a_deleted_troupe_dispatch_declaration_is_named() -> None:
     assert problems(texts) == ["dependabot-dispatch on repo_troupe: not declared"]
 
 
+DISPATCH_CLAUDE_PLUGINS = (
+    'resource "github_repository_environment" "dependabot_dispatch_claude_plugins" {'
+)
+DISPATCH_CLAUDE_PLUGINS_POLICY = (
+    'resource "github_repository_environment_deployment_policy" '
+    '"dependabot_dispatch_claude_plugins_main_only" {'
+)
+
+
+def test_a_deleted_claude_plugins_dispatch_declaration_is_named() -> None:
+    """troupe's and website's dependabot-dispatch, still declared, don't count for claude-plugins's
+    (govern-claude-plugins design D6)."""
+    texts = real_texts()
+    texts["dependabot_dispatch.tf"] = delete_block(
+        delete_block(texts["dependabot_dispatch.tf"], DISPATCH_CLAUDE_PLUGINS),
+        DISPATCH_CLAUDE_PLUGINS_POLICY,
+    )
+    assert problems(texts) == ["dependabot-dispatch on repo_claude_plugins: not declared"]
+
+
 def test_website_s_dispatch_open_to_an_admin_bypass_is_named() -> None:
     texts = real_texts()
     text = texts["dependabot_dispatch.tf"]
     start = text.index(DISPATCH_WEBSITE)
-    texts["dependabot_dispatch.tf"] = text[:start] + edit(
-        text[start:], "can_admins_bypass   = false", "can_admins_bypass   = true"
+    end = text.index("\n}\n", start)
+    texts["dependabot_dispatch.tf"] = (
+        text[:start]
+        + edit(text[start:end], "can_admins_bypass   = false", "can_admins_bypass   = true")
+        + text[end:]
     )
     assert problems(texts) == ["dependabot-dispatch on repo_website: can_admins_bypass isn't false"]
 

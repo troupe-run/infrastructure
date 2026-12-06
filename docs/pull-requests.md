@@ -60,8 +60,8 @@ request can merge.
 
 Besides its linters and tests, every governed repository's check runs four gates, decided in #321 and #271 and
 specified in the `quality-gates` spec. Their measures are `scripts/quality_gates.py` (with the audit in
-`scripts/quality_audit.py`), delivered from here with the guard's files, so troupe, website and this repository
-measure alike. Their thresholds are each repository's own, in `quality-gates.toml` at its root, which isn't delivered
+`scripts/quality_audit.py`), delivered from here with the guard's files, so every governed repository
+measures alike. Their thresholds are each repository's own, in `quality-gates.toml` at its root, which isn't delivered
 and is read strictly: a misspelt key or a missing file fails the check rather than switching a gate off.
 
 | Gate | What fails | Where it runs |
@@ -103,7 +103,7 @@ and is read strictly: a misspelt key or a missing file fails the check rather th
 
 A pull request that passes the safe-PR rule, decided in #319, is queued for merge without the owner, by the
 `troupe-run-merge` App. The rule is specified in the `auto-merge` spec, and `.github/workflows/auto-merge.yml` runs it
-here, on `main` only, for troupe, website and this repository. It never runs a pull request's code. Claude sessions
+here, on `main` only, for every governed repository. It never runs a pull request's code. Claude sessions
 still can't merge (`owner-only`).
 
 **What qualifies.** Every one of these must hold:
@@ -136,8 +136,8 @@ protected). Minor and patch updates qualify, by lockfile versions (0.42 to 0.43 
 release-please and other bots stay manual. Settings: `[dependabot]` in `auto-merge.toml`.
 
 **The switch.** Each repository's variable `AUTO_MERGE` is `off`, `dry-run` or `on`. Unset is `off`, and any other
-value is an error that does nothing. It's `on` in troupe, infrastructure and website, since the dry-run week ended
-(owner, 2026-11-28, #320). OpenTofu sets it, so a change is a plan the owner approves. Setting it to `off` on GitHub
+value is an error that does nothing. It's `on` in each, since the dry-run week ended (owner, 2026-11-28, #320;
+claude-plugins from #494). OpenTofu sets it, so a change is a plan the owner approves. Setting it to `off` on GitHub
 is the break-glass.
 
 **What you see.**

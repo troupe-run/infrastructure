@@ -2,7 +2,7 @@
 
 Every repository the org builds in enforces this workflow on its own development (specs:
 `openspec/specs/development-workflow` and `openspec/specs/pull-requests` in this repository). Today that's
-`troupe-run/troupe`, `troupe-run/infrastructure` and `troupe-run/website` (`guard_targets` in `tofu/guard_delivery.tf`).
+troupe, infrastructure, website and claude-plugins in `troupe-run` (`guard_targets` in `tofu/guard_delivery.tf`).
 The path every change takes is in the org's [contributing
 guide](https://github.com/troupe-run/.github/blob/main/CONTRIBUTING.md). This page lists what the guardrails refuse, how
 an override works, and how the guard reaches each repository.
@@ -596,10 +596,10 @@ again before the apply. All of it is `scripts/delivery_preview.py`. No list of d
 
 **What a target owes.** Each target owns its `--delivery` set: its fast checks of the files it receives, in minutes,
 not its full suite. troupe runs ruff, ruff format, mypy on `scripts/` and its `scripts` tests (troupe#622). website
-runs its `check.py` tests. The entry point runs on Linux after `uv run` alone, on a working tree the delivery has
-changed with nothing committed, and must install whatever else it needs itself. A target with no `scripts/check.py`
-fails the preview, naming the target, and a `check.py` that refuses `--delivery` fails it with its usage error. Neither
-is ever skipped.
+and claude-plugins run their `check.py` tests. The entry point runs on Linux after `uv run` alone, on a working tree
+the delivery has changed with nothing committed, and must install whatever else it needs itself. A target with no
+`scripts/check.py` fails the preview, naming the target, and a `check.py` that refuses `--delivery` fails it with its
+usage error. Neither is ever skipped.
 
 **What a pass means.** A passing preview means the target's own checks pass with the delivery in place. It doesn't mean
 every delivered behaviour was checked: a delivered function no target test reaches passes there whatever it does.
@@ -647,12 +647,12 @@ other change; what they add is the exact commands, and checks that refuse a wron
 Every managed repository has Dependabot alerts and security updates on (spec: `repositories`). When an alert has a
 fix, Dependabot opens a pull request for it.
 
-troupe, website and this repository also get weekly version updates, from a `.github/dependabot.yml` that this
+Every governed repository also gets weekly version updates, from a `.github/dependabot.yml` that this
 repository generates and delivers (spec: `dependency-updates`). Its schedule, cooldown and commit prefix are changed
 in `tofu/dependabot.json`, and so are the dependencies an ecosystem ignores (`ignore`: troupe's `uv` ignores its
 own workspace members, `troupe` and `troupe-*`, which PyPI's unrelated `troupe` would otherwise shadow, #259). A
 repository's ecosystems and labels are changed in `tofu/labels/dependabot.json`. Then run
-`uv run scripts/dependabot_config.py`. An edit to the delivered file itself is refused in troupe and website, and
+`uv run scripts/dependabot_config.py`. An edit to the delivered file itself is refused in each target, and
 reverted by the next apply everywhere. Version updates leave out the workflows the guard delivers. Those are bumped
 here, and the next apply delivers them. Their pull requests are titled `chore(deps): …` and carry only declared
 labels, and they take the same paths as security updates, below.
@@ -661,7 +661,7 @@ OpenTofu's providers here (`tofu/.terraform.lock.hcl`) get no version updates: D
 proposed nothing for a `registry.opentofu.org` lockfile when probed (deliver-dependabot design D6). Update them by
 hand with `tofu init -upgrade` in a change of their own. Its plan and apply need the owner's approval as usual.
 
-Each Dependabot pull request in troupe, website and this repository gets an issue, from the `dependabot-issues`
+Each Dependabot pull request in a governed repository gets an issue, from the `dependabot-issues`
 workflow here (spec: `dependency-updates`). The issue is opened in the pull request's
 repository by the `troupe-run-dependabot` App: type Task, label `dependencies`, and on the troupe roadmap board. A
 security update's issue also gets the release in progress (the lowest open milestone in `tofu/milestones.json`) as its
@@ -697,7 +697,7 @@ request. `uv run scripts/dependabot_issues.py` run locally only reads, and print
 
 The workflow starts when Dependabot acts, so a pull request has its issue and closing line within an hour of
 Dependabot opening or rewriting it, with nobody starting anything (#195). Each finished "Dependabot Updates" run starts
-it: here directly, and in troupe and website through their `dependabot-dispatch` workflow, which the guard delivers.
+it: here directly, and in each target through its `dependabot-dispatch` workflow, which the guard delivers.
 That workflow starts this one with the `troupe-run-dispatch` App's token, kept in a main-only environment
 (oob/README.md). A daily run, the backstop, does the same work, which includes what only time makes due, such as
 closing an issue as not planned an hour after its pull request closed. Closing a Dependabot pull request by hand starts
@@ -708,11 +708,11 @@ stays open while a cause such as a missing key is still there. The schedule watc
 reports the backstop if its schedule stops. To run the workflow by hand: `gh workflow run dependabot-issues.yml -R
 troupe-run/infrastructure`.
 
-In a governed repository (troupe, infrastructure, website), a Dependabot pull request takes one of two paths. The
+In a governed repository, a Dependabot pull request takes one of two paths. The
 `guard` check decides which (spec: `development-workflow`; dependabot-exemption).
 
 - **A minor or patch update of dependency files merges as it is.** Its `dependabot/` branch matches no OpenSpec
-  change, but `commit-branch-change` exempts it, because a ruleset in each of the three repositories lets only
+  change, but `commit-branch-change` exempts it, because a ruleset in each of these repositories lets only
   Dependabot create or update `dependabot/` branches (spec: `dependency-updates`). Every commit must change only
   `package.json`, `package-lock.json`, `pyproject.toml`, `uv.lock`, or a workflow's `uses:` lines (any other line it
   adds or removes counts, even one that begins with `--` or `++`), and name one dependency moving to a minor or patch
@@ -762,7 +762,7 @@ never blocks a merge. Every number it judges by is in `scripts/mutation.json`.
 
 **Which repositories.** `scripts/mutation.json`'s `repositories` is the one list of repositories that get coverage
 and mutation testing: the scheduled run, the pull request report and the coverage gate (owner, 2026-11-18, #332).
-Today it names troupe alone. website and infrastructure keep complexity, the audit and linting. To add a repository,
+Today it names troupe alone. The others keep complexity, the audit and linting. To add a repository,
 in one pull request here: add its entry to `repositories` (what to mutate, with mutmut or Stryker), and, for
 infrastructure itself, a `[coverage]` table in `quality-gates.toml`; another repository declares its own
 `[coverage]` in its own pull request. Once applied, the scheduled run mutates it, and if it receives the guard's files,

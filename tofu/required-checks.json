@@ -63,6 +63,18 @@
   ],
   "claude-plugins": [
     {
+      "context": "check",
+      "app": "github-actions"
+    },
+    {
+      "context": "guard (workflow rules)",
+      "app": "github-actions"
+    },
+    {
+      "context": "claude review completed",
+      "app": "github-actions"
+    },
+    {
       "context": "DCO",
       "app": "dco"
     }

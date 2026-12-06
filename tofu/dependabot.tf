@@ -30,7 +30,12 @@ resource "github_repository_file" "dependabot" {
   overwrite_on_create = false
 
   # After each repository's ruleset, which lets the App push (guard-delivery design D5).
-  depends_on = [module.repo_troupe, module.repo_website, module.repo_infrastructure]
+  depends_on = [
+    module.repo_troupe,
+    module.repo_website,
+    module.repo_infrastructure,
+    module.repo_claude_plugins,
+  ]
 
   # Changes exactly when the content does (guard-delivery design D3).
   commit_message = "chore(dependabot): deliver ${local.dependabot_path} ${substr(sha256(each.value), 0, 12)} from troupe-run/infrastructure"
@@ -71,5 +76,10 @@ resource "github_repository_ruleset" "dependabot_branches" {
     bypass_mode = "always"
   }
 
-  depends_on = [module.repo_troupe, module.repo_website, module.repo_infrastructure]
+  depends_on = [
+    module.repo_troupe,
+    module.repo_website,
+    module.repo_infrastructure,
+    module.repo_claude_plugins,
+  ]
 }

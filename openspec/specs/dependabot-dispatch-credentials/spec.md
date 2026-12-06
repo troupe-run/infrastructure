@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Declares the credential troupe and website use to start infrastructure's `dependabot-issues` workflow when Dependabot
-acts in them: the `troupe-run-dispatch` App's installation on infrastructure only, the main-only `dependabot-dispatch`
-environments in troupe and website that hold its key, and the variable that names the App.
+Declares the credential troupe, website and claude-plugins use to start infrastructure's `dependabot-issues` workflow
+when Dependabot acts in them: the `troupe-run-dispatch` App's installation on infrastructure only, the main-only
+`dependabot-dispatch` environments in those repositories that hold its key, and the variable that names the App.
 
 ## Requirements
 

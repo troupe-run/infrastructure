@@ -2,8 +2,8 @@
 
 ## Purpose
 
-Claude reviews each pull request in the governed repositories (troupe, infrastructure, website) automatically and
-posts each finding as a conversation, labelled must-fix, nit or decision for who resolves it. It can't change the code
+Claude reviews each pull request in the governed repositories (troupe, infrastructure, website, claude-plugins)
+automatically and posts each finding as a conversation, labelled must-fix, nit or decision for who resolves it. It can't change the code
 or approve; an unresolved conversation blocks the merge through the ruleset. This spec covers when it runs, what it may
 write, how its findings are tiered and resolved, the credentials it uses and how the workflow reaches each repository.
 

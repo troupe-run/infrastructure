@@ -50,7 +50,7 @@ def materialise(root: Path, files: dict[str, File]) -> None:
 def test_each_target_receives_exactly_what_its_delivered_list_names(
     delivery: delivery_preview.Delivery,
 ) -> None:
-    assert sorted(delivery) == ["troupe", "website"]
+    assert sorted(delivery) == ["claude-plugins", "troupe", "website"]
     for name, files in delivery.items():
         assert sorted(json.loads(files[LIST].content)["files"]) == sorted(files), name
         assert ".github/dependabot.yml" in files, name
@@ -268,7 +268,9 @@ def test_a_target_that_isnt_a_guard_target_is_an_error(
     delivery: delivery_preview.Delivery, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(delivery_preview, "load_delivery", lambda _source: delivery)
-    with pytest.raises(delivery_preview.PreviewError, match="the targets are troupe, website"):
+    with pytest.raises(
+        delivery_preview.PreviewError, match="the targets are claude-plugins, troupe, website"
+    ):
         delivery_preview.run(options(name="dotgithub"), {})
 
 

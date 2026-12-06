@@ -18,7 +18,11 @@ import tofu_text
 # dependabot: OpenTofu reads tofu/dependabot/ in its own process, which guard_pytest can't see.
 pytestmark = [pytest.mark.tofu, pytest.mark.mutation, pytest.mark.dependabot]
 
-TARGETS = {"module.repo_troupe.name": "troupe", "module.repo_website.name": "website"}
+TARGETS = {
+    "module.repo_troupe.name": "troupe",
+    "module.repo_website.name": "website",
+    "module.repo_claude_plugins.name": "claude-plugins",
+}
 LIST = ".github/guard-delivery.json"
 
 
@@ -47,12 +51,22 @@ def test_every_target_gets_the_guards_files_and_its_list(deliveries: dict[str, A
 
 
 def test_only_the_listed_targets_get_the_pull_request_report(deliveries: dict[str, Any]) -> None:
-    """troupe is listed and website isn't (#332), so only troupe receives the report's files."""
+    """troupe is listed and website and claude-plugins aren't (#332, #494), so only troupe receives
+    the report's files."""
     for repository in TARGETS.values():
         received = files(deliveries, repository) & report_files()
         assert received == (report_files() if repository in listed() else set()), repository
     assert "troupe" in listed()
     assert "website" not in listed()
+    assert "claude-plugins" not in listed()
+
+
+def test_the_targets_are_exactly_troupe_website_and_claude_plugins(
+    deliveries: dict[str, Any],
+) -> None:
+    """claude-plugins joined once its main could run the guard (#494); nothing else receives it."""
+    receiving = {d["repository"] for d in deliveries["deliveries"].values()}
+    assert receiving == set(TARGETS.values())
 
 
 def test_each_targets_list_names_exactly_what_it_receives(deliveries: dict[str, Any]) -> None:
