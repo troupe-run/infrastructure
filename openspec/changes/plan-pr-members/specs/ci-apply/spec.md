@@ -10,8 +10,8 @@
 ### Requirement: Every pull request is planned in CI
 A pull request into `main` SHALL get a plan made in CI, against the state on `main`, posted on the pull request,
 on the route its author and changes call for. The plan is the pull request's evidence. An update SHALL replace the
-posted plan, not add to it. A pull request that changes only files OpenTofu never reads SHALL NOT be planned, and
-SHALL NOT ask the owner for an approval.
+posted plan, not add to it. A pull request from a fork, or that changes only files OpenTofu never reads, SHALL NOT
+be planned, and SHALL NOT ask the owner for an approval.
 
 #### Scenario: A pull request that changes the org shows its plan
 - **WHEN** a pull request changes what is declared
@@ -158,7 +158,8 @@ SHALL say which route it took and why.
 
 #### Scenario: A pull request from a fork
 - **WHEN** a pull request's head is in another repository, whoever its author is
-- **THEN** its plan waits for the owner's approval, and the summary says it comes from a fork
+- **THEN** it isn't planned, its plan check is skipped and counts as passed, and the summary says forks aren't
+  planned
 
 ### Requirement: A pull request that changes what runs with the credentials waits for the owner
 A pull request SHALL plan only after the owner's approval when it changes `.github/**`, `scripts/**`, a provider

@@ -4,7 +4,7 @@ A standard change is a routine change whose steps are written here once, so it g
 nothing in it is decided afresh. It still follows the workflow every change follows (an issue, an OpenSpec change on
 its branch, a pull request that closes the issue, the archive before the merge), and the guard refuses the same
 steps it always does. What it adds is the exact commands, and checks that refuse a wrong value. The owner's part is
-approving the pull request's plan, merging it and approving the apply, plus anything only the owner can do, named in
+merging the pull request and approving the apply, and approving its plan where it waits for them, plus anything only the owner can do, named in
 the steps.
 
 Each section's steps are also its sub-issue's checklist, so whoever runs them works down the ticket.
@@ -101,7 +101,8 @@ Then `/openspec-apply-change`, and `/openspec-archive-change`, each committed as
 
 ### 5. The pull request
 
-Push, and open the pull request after the archive, so the owner approves one `plan-pr` run instead of two:
+Push, and open the pull request after the archive, so it's planned once. A label change touches only `tofu/labels/`,
+so its plan takes the member route and needs no approval:
 
 ```sh
 git push -u origin add-cap-<name>-label
@@ -110,7 +111,7 @@ gh pr create -R troupe-run/infrastructure --title "feat(labels): declare cap:<na
 ```
 
 `pr.md` says `Closes #<sub>`, quotes the description and its length, and pastes the output of `check.py` and
-`oob.py`. Once the owner approves the plan run, read its comment: it should be for the branch's head commit, say
+`oob.py`. Once the plan run has posted, read its comment: it should be for the branch's head commit, say
 `Plan: 0 to add, 1 to change, 0 to destroy.`, and show `module.repo_troupe.github_issue_labels.this` gaining one
 `+ label` block with the declared name, colour and description, and nothing else. Say on the pull request that it
 does, or what it shows instead.

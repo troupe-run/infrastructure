@@ -37,6 +37,7 @@ TF_FILES = (
 # required reviewer. plan-main has no reviewer by design, so it isn't checked either way.
 MAIN_ONLY = {
     ("repo_infrastructure", "plan-main"): False,
+    ("repo_infrastructure", "plan-pr-member"): False,
     ("repo_infrastructure", "apply"): True,
     ("repo_troupe", "release"): False,
     ("repo_website", "github-pages"): False,
@@ -503,7 +504,7 @@ def test_troupe_s_dispatch_widened_beyond_main_is_named() -> None:
 
 def test_apply_dropped_from_the_ci_environments_is_named() -> None:
     texts = edited(
-        "environments.tf", '    "apply"     = { approval = true, main_only = true }\n', ""
+        "environments.tf", '    "apply"          = { approval = true, main_only = true }\n', ""
     )
     assert problems(texts) == ["apply: not declared"]
 
@@ -511,8 +512,8 @@ def test_apply_dropped_from_the_ci_environments_is_named() -> None:
 def test_plan_main_no_longer_main_only_is_named() -> None:
     texts = edited(
         "environments.tf",
-        '"plan-main" = { approval = false, main_only = true }',
-        '"plan-main" = { approval = false, main_only = false }',
+        '"plan-main"      = { approval = false, main_only = true }',
+        '"plan-main"      = { approval = false, main_only = false }',
     )
     assert problems(texts) == [
         "plan-main: has no deployment branch policy, so any branch can deploy",
@@ -524,6 +525,7 @@ def test_an_admin_bypass_on_ci_s_environments_is_named() -> None:
     texts = edited("environments.tf", CI_BYPASS, CI_BYPASS.replace("false", "true", 1))
     assert problems(texts) == [
         "plan-main: can_admins_bypass isn't false",
+        "plan-pr-member: can_admins_bypass isn't false",
         "apply: can_admins_bypass isn't false",
     ]
 
@@ -585,8 +587,8 @@ def test_a_second_branch_policy_is_named() -> None:
 def test_apply_without_approval_is_named() -> None:
     texts = edited(
         "environments.tf",
-        '"apply"     = { approval = true, main_only = true }',
-        '"apply"     = { approval = false, main_only = true }',
+        '"apply"          = { approval = true, main_only = true }',
+        '"apply"          = { approval = false, main_only = true }',
     )
     assert problems(texts) == ["apply: the owner isn't a required reviewer"]
 

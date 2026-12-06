@@ -25,7 +25,7 @@ that closes the issue. Specs live in `openspec/specs/`.
 | `tofu/dependabot.json`, `tofu/dependabot/`, `tofu/dependabot.tf` | Each repository's Dependabot configuration. `dependabot.json` is the policy every repository shares: the weekly schedule, the cooldown before an update, the `chore(deps)` commit prefix, each ecosystem's directory, and the dependencies a repository's ecosystem ignores (troupe's `uv` ignores its own workspace members). Which ecosystems a repository has, and their labels, come from `tofu/labels/dependabot.json`. `scripts/dependabot_config.py` generates `tofu/dependabot/<repository>.yml` from them (run it after changing either; a test fails while a file is stale), and `dependabot.tf` delivers each to its repository's `.github/dependabot.yml`, this one's included |
 | `tofu/probe/` | Points the same module at a throwaway repo, to show drift behaviour without touching a live one |
 | `tofu/guard_delivery.tf` | The guard's files in each repository that receives it, and the generated list of them |
-| `tofu/environments.tf` | CI's three environments on infrastructure (`plan-pr`, `plan-main`, `apply`), and the website's `github-pages`, which only `main` may deploy through |
+| `tofu/environments.tf` | CI's four environments on infrastructure (`plan-pr`, `plan-pr-member`, `plan-main`, `apply`), and the website's `github-pages`, which only `main` may deploy through |
 | `tofu/release.tf` | What troupe's release workflow needs: the `release` environment, limited to `main`, the release App's client ID, and the ruleset that lets only the App create or update `release-please--*` branches. The App and its key are set up by hand ([oob/README.md](oob/README.md#troupes-release-app-set-up-by-hand)) |
 | `tofu/board.tf` | What the org's automated runs need to write to the troupe roadmap board, to put an issue they opened on it (website's weekly link check, and the schedule watch and `dependabot-issues` here) or to set its `Capability` options' descriptions after an approved apply: a `board` environment on website and on infrastructure, each limited to `main`, and the board App's client ID in each. The App and its key are set up by hand ([oob/README.md](oob/README.md#the-board-app-set-up-by-hand)) |
 | `tofu/docs.tf` | What troupe's release workflow and infrastructure's milestones notice need to start the website's build: a `docs` environment on troupe and on infrastructure, each limited to `main`, and the docs App's client ID in both. The App and its key are set up by hand ([oob/README.md](oob/README.md#the-docs-app-set-up-by-hand)) |
@@ -166,17 +166,27 @@ nothing.
 
 ## Changing the org
 
-Changes are planned and applied by the `tofu` workflow (`.github/workflows/tofu.yml`, spec `ci-apply`). Your part
-is two approvals:
+Changes are planned and applied by two workflows (spec `ci-apply`): `tofu (pull request)`
+(`.github/workflows/tofu-pr-plan.yml`) plans pull requests, and `tofu` (`.github/workflows/tofu.yml`) plans and applies
+`main`. Your part is the apply's approval, and a pull request's plan approval only where it still needs one:
 
-1. **Open a pull request.** Its `plan (pull request)` job waits for your approval, because a pull request runs its
-   own copy of the workflow, and an approved run holds the App's key. Look at whether the pull request changes
-   `.github/workflows/`, then approve: on the run, **Review deployments**, tick `plan-pr`, **Approve and deploy**.
-   GitHub notifies you of each waiting run. The plan appears as one comment on the pull request, updated on each
-   push. Put `scripts/oob.py`'s output in the pull request yourself.
+1. **Open a pull request.** Once it's ready, `does it need a plan?` routes it, running `main`'s copy of the workflow
+   (`pull_request_target`), so the pull request can't change the routing. Its `plan (pull request)` job then:
+   - **plans with no approval** (`plan-pr-member`) when you or an agent opened it from a branch here, and it changes
+     nothing that runs with the secrets;
+   - **waits for your approval** (`plan-pr`) when its author isn't an org member, or it changes `.github/`,
+     `scripts/`, a provider lock, `tofu/providers.tf` or `tofu/versions.tf`, OpenTofu JSON, or adds a `.tf` line that
+     could reach a credential: a `data "external"`, a provider, a module from anywhere but a local path,
+     `nonsensitive(` or a credential variable's name. The run's summary lists each reason. Read the diff for those,
+     then approve: on the run, **Review deployments**, tick `plan-pr`, **Approve and deploy**. A routing job that
+     fails also lands here;
+   - **isn't planned** for a fork's pull request (owner, 2026-12-06).
 
-   The plan is a required check: the pull request can't merge until you've approved the run and the plan has
-   succeeded. A pull request that changes only files OpenTofu never reads (`openspec/`, `docs/`, `oob/`,
+   GitHub notifies you of each waiting run. The plan appears as one comment on the pull request, updated on each push.
+   Put `scripts/oob.py`'s output in the pull request yourself.
+
+   The plan is a required check: the pull request can't merge until the plan has succeeded, after your approval where
+   it waits for one. A pull request that changes only files OpenTofu never reads (`openspec/`, `docs/`, `oob/`,
    `scripts/tests/`, `README.md`, `CLAUDE.md`, and the Python tooling's `pyproject.toml` and `uv.lock`; the list is
    in `scripts/plan_needed.py`) skips the plan, which counts as passed and asks you for nothing. So does a
    Dependabot pull request, whose run gets no secrets to plan with ("Dependabot pull requests" in
@@ -192,8 +202,8 @@ is two approvals:
 Rejecting the approval applies nothing. To plan `main` again later, for example after drift or a rejection, run
 `gh workflow run tofu.yml --ref main`.
 
-**Ask for one plan approval.** Every push to a ready pull request that changes anything OpenTofu reads starts a new
-`plan (pull request)` that waits for approval, even a push that only changes `openspec/`, because `does it need a
+**Ask for one plan approval.** On the owner's route, every push to a ready pull request that changes anything
+OpenTofu reads starts a new `plan (pull request)` that waits for approval, even a push that only changes `openspec/`, because `does it need a
 plan?` looks at the whole pull request. So do everything that pushes before marking it ready: the review's fixes, the
 archive, and a rebase onto `main` once any apply in progress has committed its state. The queue tests the merge on top
 of `main`, and `plan (main)` plans `main`'s current state either way; the rebase keeps the posted plan honest as
@@ -214,13 +224,27 @@ aid=$(gh api repos/troupe-run/infrastructure/actions/runs/<run>/artifacts --jq '
 gh api repos/troupe-run/infrastructure/actions/artifacts/$aid/zip > <scratch>/plan.txt
 ```
 
-The `plan-pr` approval on every pull request is deliberate: an approved run holds the App's key and the state
-passphrase, and a plan can run code. A read-only App for pull request plans was tried: it reads merge settings as
-missing and shows false changes on every repository (owner, 2026-10-12: leave it as it is).
+**Why a member's plan needs no approval, and what still does.** A plan run holds the App's key and the state
+passphrase, and a plan can run code. Agents push with your login, and the guard isn't a security boundary, so a rule
+the pull request's own workflow could edit, or an environment any branch could name, would hand the secrets to any
+pushed branch. Instead the plan runs from `main`'s workflow: it routes with `main`'s `scripts/plan_route.py`, and
+`plan-pr-member` is main-only, so no branch's own workflow can reach it. What runs with the secrets (workflows,
+scripts, providers and their configuration) still waits for you, and the member route loads only the providers
+`main`'s lock names. The credentials are ephemeral OpenTofu variables, which a resource or output can't hold. Two
+things must stay as they are:
+- **your org membership stays public**, or GitHub reports your pull requests as `CONTRIBUTOR` and every plan waits
+  for you (it fails safe);
+- **the Actions event policy** that lets `pull_request_target` run `tofu-pr-plan.yml` alone (GitHub blocks the event
+  on public repositories otherwise) stays as declared. `scripts/oob.py` checks it (`oob/actions-policies.json`), and
+  without it pull request plans fail to start.
+
+A read-only App for pull request plans was tried: it reads merge settings as missing and shows false changes on every
+repository (owner, 2026-10-12: leave it as it is).
 
 | Environment | Who may use it | Approval | Used by |
 |---|---|---|---|
-| `plan-pr` | any branch | the owner, each run | a pull request's plan |
+| `plan-pr` | any branch | the owner, each run | a pull request's plan on the owner's route |
+| `plan-pr-member` | `main` only | none | a member's pull request plan |
 | `plan-main` | `main` only | none | the plan after a merge, and manual runs |
 | `apply` | `main` only | the owner | the apply |
 
@@ -235,7 +259,7 @@ pem=$(op read -n "op://troupe.run/troupe-run-infrastructure/private key") &&
   passphrase=$(op read -n "op://troupe.run/troupe-run-infrastructure tofu state/password") &&
   email=$(op read -n "op://troupe.run/troupe-run-infrastructure tofu state/billing email") &&
   cloudflare=$(op read -n "op://troupe.run/troupe-run-cloudflare-dns/credential") &&
-  for env in plan-pr plan-main apply; do
+  for env in plan-pr plan-pr-member plan-main apply; do
     printf '%s' "$pem" | gh secret set TF_VAR_github_app_pem --env "$env" -R troupe-run/infrastructure
     printf '%s' "$passphrase" | gh secret set TF_VAR_state_passphrase --env "$env" -R troupe-run/infrastructure
     printf '%s' "$email" | gh secret set TF_VAR_billing_email --env "$env" -R troupe-run/infrastructure

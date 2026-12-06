@@ -1,0 +1,20 @@
+[
+  {
+    "name": "pull request plan",
+    "source_type": "Repository",
+    "source": "troupe-run/infrastructure",
+    "enforcement": "active",
+    "conditions": {
+      "workflow_path": {
+        "include": [".github/workflows/tofu-pr-plan.yml"],
+        "exclude": []
+      }
+    },
+    "rules": [
+      {
+        "type": "restrict_action_events",
+        "parameters": {"allowed_events": ["pull_request_target"]}
+      }
+    ]
+  }
+]
