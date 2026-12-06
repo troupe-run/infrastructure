@@ -25,9 +25,7 @@ QUEUE_ENTRY = """query($owner: String!, $name: String!, $number: Int!) {
 DEQUEUE = """mutation($id: ID!) {
   dequeuePullRequest(input: {id: $id}) { mergeQueueEntry { id } }
 }"""
-DOCS = (
-    "https://github.com/troupe-run/infrastructure/blob/main/docs/development-workflow.md#auto-merge"
-)
+DOCS = "https://github.com/troupe-run/infrastructure/blob/main/docs/pull-requests.md#auto-merge"
 
 
 def comment_body(pr: PullRequest, verdict: Verdict, kind: str, error: str = "") -> str:
