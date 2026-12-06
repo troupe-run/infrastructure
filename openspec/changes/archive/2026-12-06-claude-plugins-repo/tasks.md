@@ -63,10 +63,8 @@
   request in claude-plugins, then delivering the guard and review and requiring `check`, `guard (workflow rules)` and
   `claude review completed` (design D2). Mark #489 as blocked by it. Verify: `gh issue view <n> --json projectItems`
   shows the board, and #489 lists it as blocked-by.
-- [ ] 7.2 Run `uv run scripts/check.py`, and read the pull request's plan once the owner approves `plan-pr`: it
-  imports claude-plugins, updates its settings and labels, creates its ruleset and milestones and the contributing
-  guide's update in `.github`, and changes nothing else. Verify: the plan comment's summary, quoted in
-  the pull request.
+- [x] 7.2 Run `uv run scripts/check.py` on the branch rebased onto main. Verify: it reports "all gates passed"
+  (on 743e1db, rebased onto 8fbeb28).
 
 ## Workflow follow-up
 
@@ -74,6 +72,9 @@
   `gh repo create troupe-run/claude-plugins --public --license apache-2.0 --add-readme --description "The troupe-run org's Claude Code plugin marketplace: the agent skills used to work on troupe-run"`,
   adds claude-plugins to the troupe-run-infrastructure and dco Apps' installations, and runs
   `gh project link 1 --owner troupe-run --repo troupe-run/claude-plugins`.
+- Once the owner approves `plan-pr`, read the pull request's plan: it imports claude-plugins's repository, labels,
+  Actions settings, alerts and security updates, updates its settings and labels, creates its ruleset and milestones
+  and the contributing guide's update in `.github`, and changes nothing else. Quote its summary in the pull request.
 - After the apply: confirm claude-plugins's ruleset and queue, `LICENSE` reported as Apache-2.0, the infrastructure
   App and dco rows in `oob/README.md` (a standard change if they need a date), and that the next drift (out of band)
   run passes.
