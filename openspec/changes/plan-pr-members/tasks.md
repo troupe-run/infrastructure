@@ -52,8 +52,8 @@ This change is step 1 of design D7: its pull request closes #507, a sub-issue of
   or secrets and runs nothing from the pull request's checkout, the fallback environment, the pinned SHA, the
   read-only lock on the member route, the permissions, and the check name `plan (pull request)`. Verify: each test
   fails when its property is broken (a mutation by hand, recorded here).
-  Done: `BREAKS` in the test breaks each property in a copy of the workflow and asserts its check then fails (15
-  cases); 24 tests pass.
+  Done: `BREAKS` in the test breaks each property in a copy of the workflow and asserts its check then fails (16
+  cases, with the head check); 25 tests pass.
 - [x] 3.3 Update `tofu.yml`'s header and `pr-plan` comments to say the new workflow plans pull requests and
   `pr-plan` stays only until step 2. Verify: `uv run scripts/check.py` passes.
 

@@ -113,7 +113,8 @@ The member route is taken only when every one of these holds. Any failure gives 
 2. `author_association` is `OWNER` or `MEMBER`.
 3. Of what OpenTofu reads (every path `plan_needed.py` doesn't list as never read), every changed path is a data file
    under `tofu/`: it ends `.json` or `.yml`, and not `.tf.json` or `.tofu.json`, which are OpenTofu code, or
-   `.tfvars.json`, a variable file OpenTofu loads on its own, ahead of the `TF_VAR_` credentials. So any
+   `.tfvars.json`, a variable file OpenTofu loads on its own, ahead of the `TF_VAR_` credentials, and no segment of
+   it is hidden (`.terraform/` is OpenTofu's own working state). So any
    `.tf` or `.tofu` file, override file, provider lock, `.github/**`, `scripts/**`, `org-profile/**` or delivered
    file takes the owner's route (owner, 2026-12-06: option B).
 4. No path is left as a symlink, wherever it is: OpenTofu can read a file through one, and a data file that's a

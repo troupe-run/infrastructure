@@ -75,11 +75,13 @@ def shown(path: str) -> str:
 
 
 def member_data(path: str) -> bool:
-    """A data file under tofu/ that a member may change with no approval."""
+    """A data file under tofu/ that a member may change with no approval. Nothing hidden: a
+    segment starting `.`, such as OpenTofu's own `.terraform/`, isn't data main's code reads."""
     return (
         path.startswith(DATA_DIRECTORY)
         and path.endswith(DATA_SUFFIXES)
         and not path.endswith(OPENTOFU_JSON_SUFFIXES)
+        and not any(segment.startswith(".") for segment in path.split("/"))
     )
 
 

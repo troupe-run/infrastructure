@@ -118,6 +118,8 @@ def test_a_head_repository_that_can_t_be_read_counts_as_a_fork() -> None:
         "tofu/.terraform.lock.hcl",
         "tofu/secrets.env",
         "tofu/dependabot/x.yaml",
+        "tofu/.terraform/modules/modules.json",
+        "tofu/labels/.x.json",
         # What runs with the credentials, and what OpenTofu delivers.
         ".github/workflows/tofu-pr-plan.yml",
         ".github/x.json",
@@ -513,6 +515,7 @@ def test_the_member_route_needs_a_member_and_only_data_files(
                 path.startswith("tofu/")
                 and path.endswith((".json", ".yml"))
                 and not path.endswith((".tf.json", ".tfvars.json"))
+                and not any(segment.startswith(".") for segment in path.split("/"))
             )
         assert result.reasons == ()
     if result.plan and result.environment == OWNER_ROUTE:
