@@ -50,7 +50,8 @@
 
 ## 4. Evidence
 
-- [ ] 4.1 `uv run scripts/check.py` passes on the branch head, with its output summarised in the PR.
+- [x] 4.1 `uv run scripts/check.py` passes on the branch head, with its output summarised in the PR. Done: the guard's
+  commit hook ran it on adacc40: all gates passed, 4738 passed and 25 skipped (tflint skipped locally; CI runs it).
 
 ## Workflow follow-up
 
