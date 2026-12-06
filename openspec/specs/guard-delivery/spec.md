@@ -154,7 +154,7 @@ The module that measures the quality gates (spec: quality-gates) SHALL be one of
 governed repository measures coverage, complexity and advisories the same way. Each repository's
 `quality-gates.toml` SHALL NOT be delivered: its thresholds and baselines are its own.
 
-#### Scenario: The gate module reaches troupe and website
+#### Scenario: The gate module reaches every target
 - **WHEN** a change to `scripts/quality_gates.py` is merged here and its plan applied
 - **THEN** troupe, website and claude-plugins each get a delivery commit with the new content, and their delivered
   lists name it
@@ -185,11 +185,11 @@ The script that recognises a job that never got a runner, and the workflow that 
 runner-capacity), SHALL be among the guard's delivered files. Then every governed repository judges never-started
 jobs by one definition, and the definition changes only here.
 
-#### Scenario: troupe and website get the capacity files
+#### Scenario: Every target gets the capacity files
 - **WHEN** a change to `scripts/runner_capacity.py` or `.github/workflows/rerun-capacity.yml` is merged here and its
   plan applied
-- **THEN** troupe and website each get a delivery commit with the new content, and their delivered lists name both
-  files
+- **THEN** troupe, website and claude-plugins each get a delivery commit with the new content, and their delivered
+  lists name both files
 
 #### Scenario: A change to a delivered capacity file runs the guard's legs
 - **WHEN** a pull request here changes `scripts/runner_capacity.py`

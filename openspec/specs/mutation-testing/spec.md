@@ -127,7 +127,7 @@ job that only adds issues whose URL is an issue in troupe, infrastructure or web
 - **THEN** it's on the troupe roadmap board when the run finishes
 
 #### Scenario: An unexpected URL
-- **WHEN** the board job is handed something that isn't an issue URL in one of the three repositories
+- **WHEN** the board job is handed something that isn't an issue URL in one of the four repositories
 - **THEN** it adds nothing and fails, naming what it was handed
 
 ### Requirement: A dry run only reports
