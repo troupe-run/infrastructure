@@ -14,7 +14,7 @@ point at the route that works.
 
 ## What Changes
 
-- The development workflow gets a short "Linking issues" section: link a blocker in another repository with
+- The workflow docs get a short "Linking issues" section: link a blocker in another repository with
   `gh issue edit <n> -R troupe-run/<repo> --add-blocked-by https://github.com/troupe-run/<other>/issues/<m>` (and
   `--remove-blocked-by` the same way). The `owner/repo#m` form is refused by gh. The blocker must be an issue, never a
   pull request: link the issue the pull request closes. Who may run it: any session, worker or orchestrator, since the
@@ -25,6 +25,10 @@ point at the route that works.
   `gh issue edit` URL form as its fix, as the existing "one way to do each write" rule already requires for a refused
   endpoint that has an allowed way. The `addBlockedBy`/`removeBlockedBy` mutation refusals name the URL form as well.
 - The REST call is not added to the allow-list (owner, 2026-12-06).
+- `docs/development-workflow.md` was at its size ceiling, so it's split along a topic line, a slice of #354 (owner,
+  2026-12-06): "Working on a pull request", "The merge gates" and "Auto-merge" move whole to a new
+  `docs/pull-requests.md`, "From pull request to merge", with "Linking issues" among them. The workflow doc keeps
+  links, and its size ceiling is lowered to its new size (design D4).
 
 ## Capabilities
 
@@ -40,7 +44,10 @@ None.
 
 ## Impact
 
-- `docs/development-workflow.md` (new section; the `gh-allow-list` row's fix wording if needed).
+- `docs/development-workflow.md` (three sections out, a section of links in, the `gh-allow-list` row's fix wording) and
+  the new `docs/pull-requests.md`; `quality-gates.toml`'s ceiling for the workflow doc.
+- References to the moved sections: `scripts/auto_merge_queue.py` and `scripts/quality_gates.py` (messages; the
+  latter is delivered with the guard's files), README, CLAUDE.md.
 - `org-profile/CONTRIBUTING.md`, delivered to troupe-run/.github by the plan the owner approves.
 - `scripts/guard.py` (`GH_API_EQUIVALENTS`, `GH_MUTATION_EQUIVALENTS`) and its tests. The guard's files are copied to
   troupe and the website (`guard_targets`), so this reaches them by a delivery.

@@ -44,11 +44,12 @@ refused, like the review-reply `replies` endpoint.
 ### D2. The refusal of the REST write names the URL form
 
 `GH_API_EQUIVALENTS` gets `POST repos/{owner}/{repo}/issues/{n}/dependencies/blocked_by` →
-`gh issue edit {n} -R {owner}/{repo} --add-blocked-by <blocker's issue URL>`, and
-`DELETE …/dependencies/blocked_by/{id}` → `--remove-blocked-by <blocker's issue URL>`. The blocker can't be filled in:
+`gh issue edit {n} -R {owner}/{repo} --add-blocked-by <issue URL>`, and
+`DELETE …/dependencies/blocked_by/{id}` → `--remove-blocked-by <issue URL>`. The blocker can't be filled in:
 the REST call names it by its internal `issue_id`, not its number. The existing requirement already says a refused
 endpoint with an allowed way names that way, so this closes a gap in it rather than adding a rule. The
-`addBlockedBy`/`removeBlockedBy` mutation fixes become `gh issue edit <n> --add-blocked-by <m or issue URL>`.
+`addBlockedBy`/`removeBlockedBy` mutation fixes name a second command beside the number form:
+`gh issue edit <n> -R <owner>/<repo> --add-blocked-by <issue URL>` (or `--remove-blocked-by`).
 
 ### D3. Who may run it: anyone (owner, 2026-12-06)
 
@@ -61,8 +62,20 @@ change as the `addBlockedBy` one: it changes a refusal's message, not what's all
 
 ### D4. Where it's written
 
-A short "Linking issues" section in `docs/development-workflow.md`, beside "Working on a pull request", since that's
-where the workflow's how-to for agents lives. The org guide gets one sentence under "Blocked by", linking to it.
+The workflow doc was at its size ceiling (109,566 of 109,568 bytes), so any addition failed the size gate. The owner
+decided (2026-12-06, through the orchestrator) on a clean split along a topic line, as a slice of #354, rather than a
+raise: a new `docs/pull-requests.md`, "From pull request to merge", takes "Working on a pull request", "The merge
+gates" and "Auto-merge", moved whole and unchanged, with the new "Linking issues" section between the first two,
+since the `blocked-by` check is one of the gates. An "issues" doc was considered and dropped: the workflow doc has
+almost nothing about issues (types, labels, the board and relationships are in the org guide), so it would shrink
+nothing. "Claude's review" stays for a later slice: it's named in about 20 live places, the delivered guard's
+messages among them.
+
+The workflow doc keeps a short "Pull requests and merging" section of links. Its `[size.allow]` ceiling is lowered to
+its new size rounded up to the next KiB (owner). Every live reference follows the move: the in-doc cross-references
+both ways, `scripts/auto_merge_queue.py`'s and `scripts/quality_gates.py`'s messages, README, CLAUDE.md, and the org
+guide's new link. Archived changes keep their old references. No spec names the workflow doc for a moved section
+(the ones that name it are about "Claude's review"). The org guide gets one sentence under "Blocked by".
 `docs/standard-changes.md` already uses the URL form and is left as it is.
 
 ## Risks / Trade-offs
