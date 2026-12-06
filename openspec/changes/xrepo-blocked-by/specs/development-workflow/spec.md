@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: The workflow says how to link a blocker in another repository
-The development workflow SHALL say how to mark an issue as blocked by an issue in another repository: the
+The workflow docs SHALL say how to mark an issue as blocked by an issue in another repository: the
 `gh issue edit` command with the blocker written as its issue URL, and `--remove-blocked-by` to undo it. It SHALL say
 that the `owner/repo#m` form is refused, that the blocker must be an issue and not a pull request, that any session
 may run it, and that the REST dependencies call is not the route.
@@ -73,7 +73,7 @@ way, the fix SHALL name that way and SHALL NOT suggest adding to the allow-list.
 - **WHEN** an agent sends `gh api -X POST repos/troupe-run/infrastructure/issues/501/dependencies/blocked_by -F
   issue_id=<id>`, or the matching `DELETE .../dependencies/blocked_by/<id>`
 - **THEN** the command is refused, the fix names
-  `gh issue edit 501 -R troupe-run/infrastructure --add-blocked-by <blocker's issue URL>` (or `--remove-blocked-by`),
+  `gh issue edit 501 -R troupe-run/infrastructure --add-blocked-by <issue URL>` (or `--remove-blocked-by`),
   and the fix doesn't suggest asking the owner or adding to the list
 
 #### Scenario: A blocked-by mutation's fix covers another repository
