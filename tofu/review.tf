@@ -6,15 +6,16 @@
 locals {
   review_model = "claude-sonnet-5-5"
 
-  # Every repository the review runs in: this one, and the two it's delivered to.
+  # Every repository the review runs in: this one, and those it's delivered to.
   review_repositories = toset([
     module.repo_troupe.name,
     module.repo_infrastructure.name,
     module.repo_website.name,
+    module.repo_claude_plugins.name,
   ])
 }
 
-# The infrastructure App writes it with "Variables: write", which it already has on all three
+# The infrastructure App writes it with "Variables: write", which it already has on each
 # (board.tf, dependabot_dispatch.tf).
 resource "github_actions_variable" "review_model" {
   for_each = local.review_repositories

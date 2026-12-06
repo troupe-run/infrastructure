@@ -36,13 +36,15 @@ protected = ["**/*masking*.py"]
 max_lines = 100
 
 [repositories.website]
+
+[repositories.claude-plugins]
 """
 
 
 @pytest.mark.auto_merge
 def test_the_committed_config_gives_every_repository_the_owners_limits() -> None:
     config = am.read_config(REPO)
-    assert set(config.repositories) == {"troupe", "infrastructure", "website"}
+    assert set(config.repositories) == {"troupe", "infrastructure", "website", "claude-plugins"}
     for rules in config.repositories.values():
         assert rules.limits == am.Limits(800, 30, 15, 40)
 
@@ -70,12 +72,36 @@ def test_the_committed_config_protects_the_rules_own_files_and_troupes_masking()
 
 
 @pytest.mark.auto_merge
-@pytest.mark.parametrize("repository", ["troupe", "infrastructure", "website"])
+@pytest.mark.parametrize("repository", ["troupe", "infrastructure", "website", "claude-plugins"])
 def test_what_defines_green_is_protected_everywhere(repository: str) -> None:
     """Owner, 2026-11-20 (#359's review): a pull request can't make its own check pass."""
     rules = am.read_config(REPO).repositories[repository]
     for path in ("scripts/check.py", "scripts/check-paths.toml", "pyproject.toml", "package.json"):
         assert rules.is_protected(path), path
+
+
+@pytest.mark.auto_merge
+def test_claude_plugins_protects_its_check_catalogue_hooks_and_mcp_servers_not_its_skills() -> None:
+    """govern-claude-plugins design D5: what the check trusts, where plugins come from, and what a
+    plugin runs on a user's machine are the owner's to merge; a skill's text isn't."""
+    rules = am.read_config(REPO).repositories["claude-plugins"]
+    for path in (
+        "scripts/catalogue.py",
+        "scripts/tests/test_catalogue.py",
+        ".claude-plugin/marketplace.json",
+        "plugins/workflow/hooks/hooks.json",
+        "plugins/workflow/hooks/session_start.py",
+        "hooks/hooks.json",
+        "plugins/workflow/.mcp.json",
+        ".mcp.json",
+    ):
+        assert rules.is_protected(path), path
+    for path in (
+        "plugins/workflow/skills/worker/SKILL.md",
+        "plugins/workflow/.claude-plugin/plugin.json",
+        "README.md",
+    ):
+        assert not rules.is_protected(path), path
 
 
 @pytest.mark.auto_merge

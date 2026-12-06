@@ -37,9 +37,9 @@ locals {
   # request on 2026-10-12 (required-checks design D1), and troupe's `check`, which reports for
   # its OS and Python legs, from troupe#117 on 2026-10-19 (require-troupe-check). Each repository
   # receiving the guard requires its `guard` check, which is tested too. website requires no DCO:
-  # it takes no sign-off (owner, 2026-10-16; govern-website D3). claude-plugins requires DCO alone
-  # until it can run its CI, the guard and Claude's review (owner, 2026-12-06; claude-plugins-repo
-  # design D2, D3).
+  # it takes no sign-off (owner, 2026-10-16; govern-website D3). claude-plugins requires its CI's
+  # `check`, read from its ci.yml (troupe-run/claude-plugins#2), with the guard, the review and DCO
+  # (owner, 2026-12-06; govern-claude-plugins design D3).
   required_checks = jsondecode(file("${path.module}/required-checks.json"))
 
   # The App that posts each check, so a status of the same name from anything else doesn't count.
@@ -178,7 +178,7 @@ module "repo_claude_plugins" {
   name        = "claude-plugins"
   description = "The troupe-run org's Claude Code plugin marketplace: the agent skills used to work on troupe-run"
   topics      = ["claude-code", "claude-code-plugins"]
-  # No Dependabot ecosystem yet, so no Dependabot labels; its CI brings github-actions (design D6).
+  # Dependabot's labels for its github-actions ecosystem (govern-claude-plugins design D4).
   labels = concat(
     local.github_default_labels,
     local.workflow_labels,
@@ -188,12 +188,12 @@ module "repo_claude_plugins" {
   # The org's roadmap (project 1) is linked here too, and turning projects off would hide it from the
   # repository (design D5).
   has_projects = true
-  # So the guard can be delivered here once the repository can run it (design D2).
+  # So the App can deliver the guard here (design D2; govern-claude-plugins design D1).
   app_bypass_id = local.infrastructure_app_id
-  # DCO only, until it holds what its CI, the guard and Claude's review need to run (spec: rulesets;
-  # owner, 2026-12-06; design D2, D3).
+  # Its CI's `check`, the guard, Claude's review and DCO (spec: rulesets; owner, 2026-12-06;
+  # govern-claude-plugins design D3).
   required_checks = local.checks_for["claude-plugins"]
-  # DCO reports on merge groups, so the queue is on from the start, with the module's default limits,
-  # as website's: no macOS legs wait behind troupe's (design D4).
+  # Every check it requires reports on merge groups, so the queue is on, with the module's default
+  # limits, as website's: no macOS legs wait behind troupe's (design D4).
   merge_queue = true
 }

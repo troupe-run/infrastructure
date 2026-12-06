@@ -49,9 +49,9 @@ def test_a_guard_target_with_no_module_is_named() -> None:
 
 
 @pytest.mark.tofu
-def test_the_configurations_guard_targets_are_troupe_and_website() -> None:
+def test_the_configurations_guard_targets_are_troupe_website_and_claude_plugins() -> None:
     targets = tofu_text.guard_targets(
         tofu_text.GUARD_DELIVERY_TF.read_text(encoding="utf-8"),
         tofu_text.REPOSITORIES_TF.read_text(encoding="utf-8"),
     )
-    assert targets == ["troupe", "website"]
+    assert targets == ["claude-plugins", "troupe", "website"]

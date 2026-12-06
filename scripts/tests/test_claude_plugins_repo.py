@@ -71,10 +71,17 @@ def test_the_app_may_push_so_the_guard_can_be_delivered_later() -> None:
     assert setting(body(), "app_bypass_id") == "local.infrastructure_app_id"
 
 
-def test_it_requires_exactly_dco_from_the_dco_app() -> None:
+def test_it_requires_its_check_the_guard_the_review_and_dco_each_from_its_app() -> None:
+    """Once it receives the guard, claude-plugins is governed like troupe (govern-claude-plugins
+    design D3): its CI's `check`, the guard and the review from GitHub Actions, and DCO from dco."""
     assert setting(body(), "required_checks") == 'local.checks_for["claude-plugins"]'
     checks = json.loads((TOFU / "required-checks.json").read_text(encoding="utf-8"))
-    assert checks["claude-plugins"] == [{"context": "DCO", "app": "dco"}]
+    assert checks["claude-plugins"] == [
+        {"context": "check", "app": "github-actions"},
+        {"context": "guard (workflow rules)", "app": "github-actions"},
+        {"context": "claude review completed", "app": "github-actions"},
+        {"context": "DCO", "app": "dco"},
+    ]
 
 
 def imported(text: str) -> dict[str, str]:
