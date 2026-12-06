@@ -27,18 +27,18 @@
 
 ## 2. Verify
 
-- [ ] 2.1 If `tofu/` changed: once the owner approves the pull request's first `plan-pr` run, read its plan comment and
-      verify it shows only the chosen descriptions updated in place on troupe-run/troupe's `github_issue_labels`, and
-      nothing else of this change's (name anything `main` has pending separately). Tick this in the same push as the
-      archive. If `tofu/` didn't change, tick it saying so
-- [x] 2.2 Run `openspec validate pauses-tools-purpose --strict` and verify it passes (valid)
-- [x] 2.3 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes (all
+- [x] 2.1 Run `openspec validate pauses-tools-purpose --strict` and verify it passes (valid)
+- [x] 2.2 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes (all
       gates passed)
 
 ## Workflow follow-up
 
-- Open the draft pull request with `Closes #497`. Archive the change before marking it ready, and, if `tofu/` changed,
-  rebase onto `main`'s state commit in the same push, so the owner approves one more `plan-pr` run.
+- Open the draft pull request with `Closes #497`. Archive the change and rebase onto `main`'s state commit in one push,
+  so the owner approves a single `plan-pr` run, for the final head (coordinator, 2026-12-06).
+- Once the owner approves that run, read its plan comment and verify it shows only the four chosen descriptions updated
+  in place on troupe-run/troupe's `github_issue_labels`, and nothing else of this change's (name anything `main` has
+  pending separately), before asking for the pull request to be queued. This was a tracked task, moved here because
+  the plan runs only after the archive push; the result goes in a comment on the pull request.
 - The owner merges by rebase, through the merge queue.
 - If `tofu/` changed: after the merge the owner reads the `plan (main)` plan and approves the `apply` job. Verify with
   `gh label list -R troupe-run/troupe --search cap:`, and check `board descriptions (main)` succeeded.
