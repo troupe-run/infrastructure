@@ -1,0 +1,204 @@
+# Design
+
+## Context
+
+See proposal.md for why. Today `tofu.yml`'s `pr-plan` job runs on `pull_request` in `plan-pr`, an environment any
+branch may use, with the owner as its required reviewer. It holds the infrastructure App's key, the state passphrase,
+the Cloudflare token and the billing email. The first three are `ephemeral` OpenTofu variables, used only in
+`tofu/providers.tf` and the state encryption in `tofu/versions.tf`, and `scripts/plan_secrets.py` fails a plan whose
+rendering holds one.
+
+### Threat model
+
+- **Who can push.** The org has one member, the owner (public since 2026-12-06), with no outside collaborators. Every
+  agent pushes with the owner's login. So "a member's pull request" includes every agent's pull request, and an agent
+  that's wrong or prompt-injected can push anything a person can.
+- **What stands in the way.** The guard (git and Claude Code hooks) refuses an agent's push to protected paths, and
+  much else. It isn't a security boundary: it runs in the agent's own session, and the openspec config says GitHub
+  never tries to tell an agent from the owner (#47). Claude's review and the owner's merge (protected paths are never
+  auto-merged) stop a change from *landing*. They don't stop a pushed branch's workflow from *running*.
+- **What the approval guarded.** The blind click was the only thing between a push and the secrets. It came before the
+  plan, so the owner had only the diff's file list to judge by.
+- **Where the danger is.** It's code that runs with the secrets: workflows, the scripts the plan runs, providers
+  (including their configuration, which takes ephemeral values), and OpenTofu constructs that can send a value
+  somewhere or print it.
+
+### Probe (troupe-run/infra-probe-prt-env, 2026-12-06)
+
+1. Without an Actions event policy, every `pull_request_target` run failed at startup: "GitHub restricts
+   `pull_request_target` on public repositories by default. To allow the event trigger, configure an Actions policy."
+   That was true even with no environment.
+2. A repository policy (`restrict_action_events`, `allowed_events: [pull_request_target]`, `workflow_path` include
+   `.github/workflows/prt*.yml`) let those workflows run. Another workflow's `push` run still started, so a
+   path-scoped policy leaves other workflows alone.
+3. Under `pull_request_target`, main's copy of the workflow ran, not the branch's edited copy, with
+   `GITHUB_REF=refs/heads/main`. It got the secret from a main-only environment with no reviewers.
+4. A branch's own workflow naming that environment was refused on `push` (`Branch "feature" is not allowed to deploy`)
+   and on `pull_request` (`Branch "refs/pull/1/merge" is not allowed`).
+5. `author_association` read `CONTRIBUTOR` for the owner while their membership was private, and `MEMBER` once it was
+   public.
+
+## Goals / Non-Goals
+
+**Goals:**
+- No approval for a member's pull request that changes only the declaration and its data.
+- No new way for a pushed branch to reach a credential without the owner's approval.
+- The route, and each reason for it, are shown on the run.
+
+**Non-Goals:**
+- Changing the `apply` or `plan-main` environments, or the plan of `main`.
+- A read-only App and token for the member route (option C). It would shrink what a leak exposes, but needs a second
+  App and Cloudflare token from the owner. It can be added later without changing the routing.
+- Stopping a pull request from adding a decoy job named `plan (pull request)` to its own copy of a `pull_request`
+  workflow. That's possible today too, and the owner's merge is the gate for it (Risks).
+
+## Decisions
+
+### D1. `pull_request_target`, in a workflow of its own
+
+The plan moves to `.github/workflows/tofu-pr-plan.yml`, triggered by `pull_request_target` (types `opened`,
+`synchronize`, `reopened`, `ready_for_review`). The routing therefore comes from `main`, where the pull request can't
+edit it, and its environments can be main-only. Its own file is needed because the Actions event policy is an
+allowlist: one scoped to `tofu.yml` would block that file's `workflow_run`, `schedule`, `workflow_dispatch` and
+`merge_group` triggers.
+
+`merge_group` stays in `tofu.yml`, whose `pr-plan` keeps reporting `plan (pull request)` as skipped on a queue's
+commit. The new workflow doesn't take `merge_group`, so the policy allows one event only.
+
+Alternatives: a rule in `tofu.yml` on `pull_request`, or a second unapproved environment open to any branch. Both
+were refused because any pushed branch reaches the secrets (Threat model). `workflow_run` after a `pull_request`
+run was refused as well: it runs `main`'s workflow too, but it reports its check on a different commit from the pull
+request's head, and it needs a hand-made check run to be a required check.
+
+### D2. A routing job with no secrets, and a plan job in the chosen environment
+
+`route` (named `does it need a plan?`, as `changes` is today) has no environment and `contents: read`. It checks out
+`main` (the default for `pull_request_target`), fetches `refs/pull/<n>/merge` as git objects only, and runs `main`'s
+`scripts/plan_route.py`. It never runs anything from the pull request. The script reads:
+- the event's `draft`, `user.login`, `author_association`, `head.repo.full_name` and the repository;
+- the merge commit's changed paths against its first parent (`main`), and its `.tf` diff.
+
+It outputs `plan` (true/false), `environment` (`plan-pr-member` or `plan-pr`), `sha` (the merge commit) and
+`reasons`, and writes them to the run's summary. `plan_needed.py`'s rules decide `plan`, as now. A draft or
+Dependabot pull request gets `plan=false`, as now.
+
+`plan (pull request)` runs with `environment: ${{ needs.route.outputs.environment || 'plan-pr' }}`, so a failed or
+empty route uses the approved one. It checks out exactly `needs.route.outputs.sha`, so the routing and the plan see
+the same commit even if GitHub remakes the merge ref in between. Its steps are today's `pr-plan` steps. A pull request
+with no merge ref (conflicts) fails in `route` with that message, and the plan then waits for approval in `plan-pr`.
+The approval there shows the owner a run that will fail, which is acceptable for a conflicting pull request.
+
+On the member route, the checked-out scripts equal `main`'s, because the route requires that `scripts/**` and
+`.github/**` are unchanged. On the owner's route, the pull request's own scripts run, as today.
+
+### D3. The routing rules (`scripts/plan_route.py`)
+
+The member route is taken only when every one of these holds. Any failure gives `plan-pr` with a reason:
+
+1. `author_association` is `OWNER` or `MEMBER`.
+2. `head.repo.full_name` equals the repository: a branch here, not a fork.
+3. No changed path is under `.github/` or `scripts/`, is named `.terraform.lock.hcl`, is `tofu/providers.tf` or
+   `tofu/versions.tf` (provider and backend/encryption configuration), or ends `.tf.json` or `.tofu.json`.
+4. No added line in a `.tf` or `.tofu` file matches:
+   - `data\s*"external"`;
+   - `\bprovider\s*["=]` or `required_providers`;
+   - a `source\s*=` whose string isn't `./…` or `../…`;
+   - `nonsensitive\s*\(`;
+   - the name of a credential variable: the keys of `tofu.KEYS` and `billing_email`, read from `scripts/tofu.py`
+     so the list lives in one place.
+5. The diff could be read and parsed. Otherwise the plan goes to `plan-pr` (fail safe).
+
+Rule 4 matches names rather than parsing HCL, so a false positive costs one approval and a false negative is what the
+rest guards. A provider added without being declared is caught by D4. A credential can't reach a resource or output,
+because the variables are ephemeral: OpenTofu refuses it. Provider configuration, the one place an ephemeral value may
+go, is rule 3's files and rule 4's `provider` pattern.
+
+Alternatives: an allowlist of paths (only `tofu/*.tf` data) was weighed. It's stricter but would route most
+declaration pull requests that also touch `docs/` or `openspec/` to approval unless those were listed too. The
+denylist the owner chose, plus rule 4 and D4, covers what can run.
+
+### D4. The member route's lock is read-only
+
+On `plan-pr-member`, `tofu init` runs with `-lockfile=readonly`. A provider that `main`'s lock doesn't name, such as
+one that `data "http"` would install by default, fails init before any provider is configured. `scripts/tofu.py`
+passes the flag through unchanged. The owner's route keeps today's init.
+
+### D5. Environments
+
+`tofu/environments.tf`'s `ci_environments` gains `"plan-pr-member" = { approval = false, main_only = true }` with the
+same secrets as `plan-pr`, which the owner sets from 1Password (README). In step 2 (D7), `plan-pr` becomes
+`main_only = true` too, since no pull request plan runs from a branch any more, so a branch can't even ask for an
+approval. `scripts/tests/test_main_only_environments.py` covers both.
+
+### D6. The Actions event policy, made once by the owner and checked by `oob.py`
+
+The github provider has no resource for Actions policies (REST `repos/{owner}/{repo}/actions/policies`, API version
+2026-03-10). The owner creates it once:
+
+```
+gh api -X POST -H "X-GitHub-Api-Version: 2026-03-10" repos/troupe-run/infrastructure/actions/policies --input - <<'EOF'
+{"name": "pull request plan", "enforcement": "active",
+ "conditions": {"workflow_path": {"include": [".github/workflows/tofu-pr-plan.yml"], "exclude": []}},
+ "rules": [{"type": "restrict_action_events", "parameters": {"allowed_events": ["pull_request_target"]}}]}
+EOF
+```
+
+`oob/actions-policies.json` declares exactly that policy (name, enforcement, conditions, rules). `scripts/oob.py`
+gets an `actions policies` check, listing `repos/troupe-run/infrastructure/actions/policies?has_parents=true` keyed
+by name, so a policy added at the org or repository level shows too. The drift job's read-only App token already has
+`administration: read`. Apply checks whether that's enough to list policies. If it isn't, the owner grants the
+permission the 403 names, and `oob/app-installations.json` records it.
+
+### D7. Two pull requests
+
+A pull request's required check `plan (pull request)` comes from `main`'s `tofu-pr-plan.yml`, which doesn't exist
+until the first pull request merges. So:
+
+- **Step 1 (this change's pull request, "part of #505").** Add `tofu-pr-plan.yml`, `plan_route.py`, `plan-pr-member`,
+  the oob check and the docs. `tofu.yml`'s `pr-plan` keeps planning on `pull_request` with approval, so this pull
+  request gets its plan as today. After the merge, the apply, and the owner's policy, each later pull request gets two
+  runs named `plan (pull request)`: the old one, which waits for approval, and the new one.
+- **Step 2 (a follow-up pull request that closes #505).** Remove `changes` and the `pull_request` trigger from
+  `tofu.yml`, keeping its `merge_group` report, and make `plan-pr` main-only. Its own plan comes from step 1's workflow.
+
+Between the steps, the owner keeps approving the old run, so nothing is less safe than today. Apply probes how GitHub
+judges a required check with two same-named runs (one succeeded, one failed or waiting). If a success could hide a
+failure, step 2 follows step 1 straight away, and the docs say not to merge in between.
+
+Alternative: one pull request that drops `pr-plan` from `tofu.yml`. Its own required check would never report, and
+nothing may bypass it.
+
+## Risks / Trade-offs
+
+- **The member route runs a member's `.tf` with the secrets, with no one looking first.** → Rules 3–4 and D4 limit
+  what that `.tf` can do with them: ephemeral credentials can't leave provider configuration, the lock is read-only,
+  and provider configuration is routed to the owner. What's left: locked providers' data sources can send *non-secret*
+  values to GitHub or Cloudflare, and the plan still passes `plan_secrets.py` before it's posted. Option C (read-only
+  credentials) would shrink this further.
+- **`pull_request_target` runs with a token that can write.** → Its permissions are `contents: read` and
+  `pull-requests: write` (to comment), as today. The cache is read-only under this trigger, and `setup-uv` caching is
+  turned off to be sure.
+- **A fork's pull request can now be planned with secrets, after the owner's approval.** Today it can't be planned at
+  all. → The owner's approval stays required, and the run's summary and a notice say "a fork: read its diff before
+  approving". If the owner would rather forks stayed unplanned, `route` can give `plan=false` for them (a one-line
+  change; asked in the status message).
+- **The owner's membership could be made private again.** → `author_association` would read `CONTRIBUTOR`, and every
+  plan would wait for approval: it fails safe and is visible in the summary.
+- **A pull request can add a decoy `plan (pull request)` job to a `pull_request` workflow of its own.** → That's true
+  today. The owner merges, and protected `.github/**` is never auto-merged. Not changed here.
+- **The Actions policy is deleted or widened by hand.** → Plans fail to start (deleted), or the drift job fails
+  (either).
+- **Rule 4's patterns miss a construct.** → D4 and ephemerality cover providers and credentials whatever the text
+  says. The tests pin each pattern with a case that must route to the owner.
+
+## Migration Plan
+
+1. Step 1 merges. The owner approves its `plan (main)` apply, which creates `plan-pr-member`, and sets its secrets
+   from 1Password, as README's environment loop does for the others.
+2. The owner creates the Actions policy (D6), and runs `uv run scripts/oob.py` to see it match.
+3. The first member pull request after that shows the new run's plan without an approval, and the old run waiting.
+   That's the step 2 pull request itself.
+4. Step 2 merges and is applied. `plan-pr` becomes main-only, and `tofu.yml` stops planning pull requests.
+
+Rollback: delete the policy (new plans fail to start) and revert step 2. `tofu.yml`'s `pr-plan` then plans with
+approval again. `plan-pr-member` can stay; with no workflow naming it, it's unused.
