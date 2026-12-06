@@ -138,6 +138,17 @@ jobs:
         with:
           ref: ${{ needs.route.outputs.sha || format('refs/pull/{0}/merge', github.event.pull_request.number) }}
           persist-credentials: false
+      # Either way, the merge commit on this push's head, or the plan would be posted for a commit it
+      # didn't plan. Read from the commit object, since the checkout is shallow.
+      - name: The commit is on this push's head
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          second="$(git cat-file -p HEAD | awk '/^parent / { n++; if (n == 2) print $2 }')"
+          if [ "$second" != "$HEAD_SHA" ]; then
+            echo "::error::The checked-out merge commit is on ${second:-nothing}, not this push's head $HEAD_SHA: GitHub hasn't remade it yet. Re-run the job."
+            exit 1
+          fi
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           python-version: "3.14"
