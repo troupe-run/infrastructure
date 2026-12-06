@@ -35,29 +35,35 @@ def event(
     )
 
 
-def added(path: str, *lines: str) -> str:
-    """A `git diff -U0` that adds the lines to the path."""
-    body = "".join(f"+{line}\n" for line in lines)
-    head = f"diff --git a/{path} b/{path}\n--- a/{path}\n+++ b/{path}\n"
-    return f"{head}@@ -1,0 +1,{len(lines)} @@\n{body}"
+def route(paths: list[str], symlinks: tuple[str, ...] = (), **kwargs: object) -> plan_route.Route:
+    return plan_route.route(event(**kwargs), paths, symlinks)  # type: ignore[arg-type]
 
 
-def route(paths: list[str], diff: str = "", **kwargs: object) -> plan_route.Route:
-    return plan_route.route(event(**kwargs), paths, diff)  # type: ignore[arg-type]
+# A member's change to data files.
 
 
-# A member's ordinary change to the declaration.
-
-
-def test_a_member_s_change_to_the_declaration_takes_the_member_route() -> None:
-    diff = added("tofu/labels.tf", 'resource "github_issue_label" "x" {', '  name = "x"', "}")
-    result = route(["tofu/labels.tf", "tofu/labels/troupe.json", "docs/x.md"], diff)
+def test_a_member_s_change_to_data_files_takes_the_member_route() -> None:
+    result = route(["tofu/labels/troupe.json", "tofu/milestones.json", "docs/x.md"])
     assert result == plan_route.Route(plan=True, environment=MEMBER, reasons=())
 
 
 @pytest.mark.parametrize("association", ["OWNER", "MEMBER"])
 def test_owner_and_member_are_members(association: str) -> None:
-    assert route(["tofu/org.tf"], association=association).environment == MEMBER
+    assert route(["tofu/dns.json"], association=association).environment == MEMBER
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "tofu/dns.json",
+        "tofu/required-checks.json",
+        "tofu/labels/workflow.json",
+        "tofu/dependabot/troupe.yml",
+        "tofu/modules/repository/x.json",
+    ],
+)
+def test_each_data_file_under_tofu_takes_the_member_route(path: str) -> None:
+    assert route([path]).environment == MEMBER
 
 
 # Who opened it.
@@ -67,7 +73,7 @@ def test_owner_and_member_are_members(association: str) -> None:
     "association", ["CONTRIBUTOR", "COLLABORATOR", "FIRST_TIME_CONTRIBUTOR", "NONE", "member", ""]
 )
 def test_anyone_but_an_owner_or_member_waits_for_the_owner(association: str) -> None:
-    result = route(["tofu/org.tf"], association=association)
+    result = route(["tofu/dns.json"], association=association)
     assert result.plan
     assert result.environment == OWNER_ROUTE
     assert any("isn't a member" in reason for reason in result.reasons)
@@ -85,126 +91,118 @@ def test_a_fork_isn_t_planned_whoever_opened_it(association: str) -> None:
 
 
 def test_a_head_repository_that_can_t_be_read_counts_as_a_fork() -> None:
-    result = route(["tofu/org.tf"], head_repo="")
+    result = route(["tofu/dns.json"], head_repo="")
     assert not result.plan
     assert "fork" in result.reasons[0]
 
 
-# What it changes: paths.
+# What it changes: anything OpenTofu reads that isn't a data file under tofu/ waits for the owner.
 
 
 @pytest.mark.parametrize(
     "path",
     [
-        ".github/workflows/tofu-pr-plan.yml",
-        ".github/dependabot.yml",
-        "scripts/tofu.py",
-        "scripts/tests/test_x.py",
-        "tofu/.terraform.lock.hcl",
-        "tofu/probe/.terraform.lock.hcl",
+        # Any OpenTofu code: `file("/proc/self/environ")` reads the credentials (design D3).
+        "tofu/org.tf",
+        "tofu/x.tofu",
+        "tofu/modules/repository/main.tf",
+        "tofu/override.tf",
+        "tofu/x_override.tf",
         "tofu/providers.tf",
         "tofu/versions.tf",
         "tofu/extra.tf.json",
         "tofu/extra.tofu.json",
+        "tofu/terraform.tfvars.json",
+        "tofu/x.auto.tfvars.json",
+        "tofu/x.tfvars",
+        "tofu/.terraform.lock.hcl",
+        "tofu/secrets.env",
+        "tofu/dependabot/x.yaml",
+        # What runs with the credentials, and what OpenTofu delivers.
+        ".github/workflows/tofu-pr-plan.yml",
+        ".github/x.json",
+        "scripts/tofu.py",
+        "scripts/mutation.json",
+        "org-profile/README.md",
+        "infra2/x.json",
+        "x.json",
     ],
 )
-def test_a_change_to_what_runs_with_the_credentials_waits_for_the_owner(path: str) -> None:
-    result = route([path, "tofu/org.tf"])
+def test_anything_else_opentofu_reads_waits_for_the_owner(path: str) -> None:
+    result = route([path, "tofu/dns.json"])
     assert result.plan
     assert result.environment == OWNER_ROUTE
-    assert any(path in reason for reason in result.reasons)
+    assert result.reasons == (f"changes `{path}`, which isn't a data file under `tofu/`",)
 
 
-@pytest.mark.parametrize(
-    "path",
-    ["tofu/scripts/x.tf", "docs/.github/x.md", "tofu/providers.tf.bak", "tofu/myproviders.tf"],
-)
-def test_a_path_is_matched_by_its_place_not_a_substring(path: str) -> None:
-    result = route([path, "tofu/org.tf"])
-    assert result.plan
-    assert result.environment == MEMBER
-
-
-# What it changes: added .tf lines.
-
-
-@pytest.mark.parametrize(
-    "line",
-    [
-        'data "external" "x" {',
-        'data  "external"  "x" {',
-        'data"external" "x" {',
-        'provider "http" {',
-        'provider"github" {',
-        "  provider = github.other",
-        "  required_providers {",
-        '  source = "git::https://example.com/m.git"',
-        '  source = "registry.example.com/x/y/z"',
-        '  source = "hashicorp/http"',
-        "  source = local.where",
-        "  value = nonsensitive(var.x)",
-        "  value = nonsensitive (var.x)",
-        "  pem = var.github_app_pem",
-        "  x = var.state_passphrase",
-        "  x = var.cloudflare_api_token",
-        "  email = var.billing_email",
-        '  x = "${var.github_app_pem}"',
-    ],
-)
-def test_an_added_tf_line_that_can_reach_a_credential_waits_for_the_owner(line: str) -> None:
-    result = route(["tofu/x.tf"], added("tofu/x.tf", line))
-    assert result.plan
+def test_a_symlink_anywhere_waits_for_the_owner() -> None:
+    result = route(["tofu/labels/x.json"], symlinks=("tofu/labels/x.json",))
     assert result.environment == OWNER_ROUTE
-    assert any("tofu/x.tf" in reason for reason in result.reasons)
+    assert result.reasons == ("makes `tofu/labels/x.json` a symlink",)
 
 
-@pytest.mark.parametrize("suffix", [".tf", ".tofu"])
-def test_both_configuration_suffixes_are_read(suffix: str) -> None:
-    path = f"tofu/x{suffix}"
-    assert route([path], added(path, 'data "external" "x" {')).environment == OWNER_ROUTE
-
-
-@pytest.mark.parametrize(
-    "line",
-    [
-        '  source = "./modules/repo"',
-        '  source = "../shared"',
-        '  name = "external"',
-        '  description = "the provider of x"',
-        "  # data external is not used here",
-        "  value = sensitive(local.x)",
-    ],
-)
-def test_an_ordinary_added_line_keeps_the_member_route(line: str) -> None:
-    assert route(["tofu/x.tf"], added("tofu/x.tf", line)).environment == MEMBER
-
-
-def test_a_removed_line_isn_t_judged() -> None:
-    diff = (
-        "diff --git a/tofu/x.tf b/tofu/x.tf\n--- a/tofu/x.tf\n+++ b/tofu/x.tf\n"
-        "@@ -1 +0,0 @@\n-  x = var.github_app_pem\n"
+def test_a_path_with_a_newline_is_shown_escaped() -> None:
+    """A reason is printed to $GITHUB_OUTPUT, so a newline in a path mustn't start a new line."""
+    result = route(["tofu/x.tf\nenvironment=plan-pr-member"])
+    assert result.environment == OWNER_ROUTE
+    assert result.reasons == (
+        "changes `tofu/x.tf\\nenvironment=plan-pr-member`, which isn't a data file under `tofu/`",
     )
-    assert route(["tofu/x.tf"], diff).environment == MEMBER
-
-
-def test_lines_added_to_a_non_configuration_file_aren_t_judged() -> None:
-    diff = added("docs/x.md", 'provider "http" {', "var.github_app_pem")
-    assert route(["docs/x.md", "tofu/org.tf"], diff).environment == MEMBER
-
-
-def test_the_credential_names_come_from_tofu_secrets() -> None:
-    import tofu
-
-    names = {name.removeprefix("TF_VAR_") for name in tofu.SECRETS}
-    assert set(plan_route.CREDENTIAL_VARIABLES) == names
-    assert "github_app_pem" in names
 
 
 def test_every_reason_is_listed() -> None:
-    diff = added("tofu/x.tf", 'provider "http" {')
-    result = route(["scripts/tofu.py", "tofu/x.tf"], diff, association="NONE")
+    result = route(
+        ["scripts/tofu.py", "tofu/x.tf", "tofu/l.json"],
+        symlinks=("tofu/l.json",),
+        association="NONE",
+    )
     assert result.environment == OWNER_ROUTE
-    assert len(result.reasons) == 3
+    assert len(result.reasons) == 4
+
+
+@pytest.mark.tofu
+def test_main_s_tf_code_reads_no_file_whose_name_a_data_file_can_set() -> None:
+    """The member route rests on data files being only data: main's `.tf` code must not pass a
+    value from one to a function that reads a file, or a member could point it at
+    /proc/self/environ. Each call that reads a file is listed with what its path comes from; a new
+    one fails here until it's checked and listed (design D3)."""
+    import re
+
+    from conftest import REPO
+
+    reads = re.compile(r"\b(?:file|filebase64|templatefile|fileset|filesha256|filemd5)\s*\(([^)]*)")
+    found = set()
+    for path in sorted((REPO / "tofu").rglob("*.tf")):
+        if "probe" in path.relative_to(REPO / "tofu").parts:
+            continue
+        code = "\n".join(
+            line
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if not line.lstrip().startswith(("#", "//"))
+        )
+        for argument in reads.findall(code):
+            found.add(argument.strip())
+    # A literal path, or a name from fileset() over a directory a member route can't change
+    # (org-profile/), or over tofu/dependabot (each file is itself data), or `source` from
+    # guard_files and mutation_report_files (literal lists in guard_delivery.tf).
+    assert found == {
+        '"${path.module}/../org-profile", "**"',
+        '"${path.module}/../org-profile/${each.key}"',
+        '"${path.module}/dependabot", "*.yml"',
+        '"${path.module}/dependabot/${name}"',
+        '"${path.module}/../${source}"',
+        '"${path.module}/../scripts/mutation.json"',
+        '"${path.module}/labels/github-defaults.json"',
+        '"${path.module}/labels/workflow.json"',
+        '"${path.module}/labels/kinds.json"',
+        '"${path.module}/labels/dependabot.json"',
+        '"${path.module}/descriptions.json"',
+        '"${path.module}/required-checks.json"',
+        '"${path.module}/labels/troupe.json"',
+        '"${path.module}/labels/release.json"',
+        '"${path.module}/milestones.json"',
+        '"${path.module}/dns.json"',
+    }
 
 
 # Whether it plans at all.
@@ -244,7 +242,9 @@ def test_whether_it_plans_is_plan_needed_s_answer(paths: list[str]) -> None:
 # The command line, against a real merge commit.
 
 
-def repo_with_merge(tmp_path: Path, files: dict[str, str | None]) -> tuple[Path, str]:
+def repo_with_merge(
+    tmp_path: Path, files: dict[str, str | None], links: dict[str, str] | None = None
+) -> tuple[Path, str]:
     repo = tmp_path / "repo"
     repo.mkdir()
     git(repo, "init", "-q", "-b", "main")
@@ -263,6 +263,9 @@ def repo_with_merge(tmp_path: Path, files: dict[str, str | None]) -> tuple[Path,
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
+    for name, target in (links or {}).items():
+        (repo / name).parent.mkdir(parents=True, exist_ok=True)
+        (repo / name).symlink_to(target)
     git(repo, "add", "-A")
     git(repo, "commit", "-q", "-m", "change")
     git(repo, "checkout", "-q", "main")
@@ -317,7 +320,7 @@ def outputs(stdout: str) -> dict[str, str]:
 
 
 def test_the_script_routes_a_merge_commit_and_prints_github_outputs(tmp_path: Path) -> None:
-    repo, sha = repo_with_merge(tmp_path, {"tofu/org.tf": 'resource "x" "z" {}\n'})
+    repo, sha = repo_with_merge(tmp_path, {"tofu/dns.json": "{}\n"})
     summary = tmp_path / "summary.md"
     result = run_cli(repo, sha, write_event(tmp_path), summary)
     assert result.returncode == 0, result.stderr
@@ -330,17 +333,16 @@ def test_the_script_routes_a_merge_commit_and_prints_github_outputs(tmp_path: Pa
     assert "member route" in summary.read_text(encoding="utf-8")
 
 
-def test_the_script_sees_a_deleted_provider_file(tmp_path: Path) -> None:
+def test_the_script_sees_a_deleted_file(tmp_path: Path) -> None:
     repo, sha = repo_with_merge(tmp_path, {"tofu/providers.tf": None})
     result = run_cli(repo, sha, write_event(tmp_path), tmp_path / "s.md")
     assert result.returncode == 0, result.stderr
     assert outputs(result.stdout)["environment"] == OWNER_ROUTE
 
 
-def test_the_script_sees_a_provider_file_renamed_away(tmp_path: Path) -> None:
+def test_the_script_sees_a_file_renamed_to_data(tmp_path: Path) -> None:
     repo, sha = repo_with_merge(
-        tmp_path,
-        {"tofu/providers.tf": None, "tofu/other.tf": 'provider "github" {}\n'},
+        tmp_path, {"tofu/providers.tf": None, "tofu/x.json": 'provider "github" {}\n'}
     )
     result = run_cli(repo, sha, write_event(tmp_path), tmp_path / "s.md")
     assert outputs(result.stdout)["environment"] == OWNER_ROUTE
@@ -358,6 +360,38 @@ def test_the_script_names_reasons_in_its_output_and_summary(tmp_path: Path) -> N
     text = summary.read_text(encoding="utf-8")
     assert "owner's approval" in text
     assert "tofu/x.tf" in text
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["tofu/a b.tf", "tofu/é.tf", 'tofu/q"uote.tf', "tofu/t\tab.tf", ".github/workflows/é.yml"],
+)
+def test_the_script_reads_a_path_git_would_quote(tmp_path: Path, name: str) -> None:
+    """git quotes such paths, or tabs their header, unless read with -z (review of #508)."""
+    repo, sha = repo_with_merge(tmp_path, {name: "x\n"})
+    result = run_cli(repo, sha, write_event(tmp_path), tmp_path / "s.md")
+    assert result.returncode == 0, result.stderr
+    found = outputs(result.stdout)
+    assert found["environment"] == OWNER_ROUTE
+    assert plan_route.shown(name) in found["reasons"]
+
+
+@pytest.mark.parametrize("name", ["tofu/a b.json", "tofu/labels/é.json"])
+def test_the_script_takes_a_data_file_of_any_name_on_the_member_route(
+    tmp_path: Path, name: str
+) -> None:
+    repo, sha = repo_with_merge(tmp_path, {name: "{}\n"})
+    result = run_cli(repo, sha, write_event(tmp_path), tmp_path / "s.md")
+    assert outputs(result.stdout)["environment"] == MEMBER
+
+
+def test_the_script_sees_a_symlink(tmp_path: Path) -> None:
+    repo, sha = repo_with_merge(tmp_path, {}, links={"tofu/env.json": "/proc/self/environ"})
+    result = run_cli(repo, sha, write_event(tmp_path), tmp_path / "s.md")
+    assert result.returncode == 0, result.stderr
+    found = outputs(result.stdout)
+    assert found["environment"] == OWNER_ROUTE
+    assert found["reasons"] == "makes `tofu/env.json` a symlink"
 
 
 def test_a_fork_s_summary_says_forks_aren_t_planned(tmp_path: Path) -> None:
@@ -385,8 +419,8 @@ def test_an_event_that_can_t_be_read_fails(tmp_path: Path) -> None:
 
 
 # Property tests: across generated pull requests, whether it plans is plan_needed's answer for
-# anything but a draft, Dependabot's or a fork; the member route needs every condition; and adding
-# a protected path or a credential-reaching line never makes a pull request's route less strict.
+# anything but a draft, Dependabot's or a fork; the member route needs a member and only data files
+# under tofu/ among what OpenTofu reads; and adding anything else never takes the member route.
 
 SEGMENTS = st.sampled_from(
     [
@@ -412,13 +446,17 @@ NAMES = st.sampled_from(
         "versions.tf",
         ".terraform.lock.hcl",
         "x.tf.json",
+        "x.auto.tfvars.json",
         "README.md",
         "CLAUDE.md",
         "pyproject.toml",
         "uv.lock",
         "x.json",
+        "x.yml",
+        "x.yaml",
         "x.py",
         "x.md",
+        "x_override.tf",
     ]
 )
 PATHS = st.lists(
@@ -436,20 +474,38 @@ def test_whether_a_same_repository_pull_request_plans_is_plan_needed_s_answer(
 
 
 @given(paths=PATHS, association=ASSOCIATIONS)
-def test_the_member_route_needs_a_member_and_no_protected_path(
+def test_the_member_route_needs_a_member_and_only_data_files(
     paths: list[str], association: str
 ) -> None:
     result = route(paths, association=association)
     if result.plan and result.environment == MEMBER:
         assert association in {"OWNER", "MEMBER"}
-        assert not any(plan_route.protected_path(path) for path in paths)
+        for path in paths:
+            assert plan_needed.never_read(path) or (
+                path.startswith("tofu/")
+                and path.endswith((".json", ".yml"))
+                and not path.endswith((".tf.json", ".tfvars.json"))
+            )
         assert result.reasons == ()
     if result.plan and result.environment == OWNER_ROUTE:
         assert result.reasons
 
 
-@given(paths=PATHS, extra=st.sampled_from(["scripts/x.py", ".github/x.yml", "tofu/versions.tf"]))
-def test_adding_a_protected_path_never_takes_the_member_route(paths: list[str], extra: str) -> None:
+@given(
+    paths=PATHS,
+    extra=st.sampled_from(
+        ["scripts/x.py", ".github/x.yml", "tofu/versions.tf", "tofu/x.tf", "tofu/x.tf.json"]
+    ),
+)
+def test_adding_anything_but_data_never_takes_the_member_route(
+    paths: list[str], extra: str
+) -> None:
     result = route([*paths, extra])
     assert result.plan
+    assert result.environment == OWNER_ROUTE
+
+
+@given(paths=PATHS)
+def test_a_symlink_never_takes_the_member_route(paths: list[str]) -> None:
+    result = route([*paths, "tofu/x.json"], symlinks=("tofu/x.json",))
     assert result.environment == OWNER_ROUTE

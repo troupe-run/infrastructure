@@ -33,6 +33,13 @@ This change is step 1 of design D7: its pull request closes #507, a sub-issue of
   `plan_needed.py`'s answer. Verify: the test passes on the new code. Done: a parametrized
   test over plan_needed's cases, and hypothesis property tests over generated paths and associations (78 pass).
 
+- [x] 2.4 Act on Claude's review of #508 and the owner's decision (2026-12-06, option B): replace the `.tf` patterns
+  with the data-file rule of design D3, read paths with `-z`, send symlinks to the owner, escape paths in reasons,
+  and add the test that `main`'s `.tf` code reads no file whose name a data file can set. Record the
+  `file("/proc/self/environ")` finding and why the pattern list was rejected. Verify: the new tests fail on the
+  pattern version (18 of 19 did before B, against paths git quotes, override files, settings blocks and symlinks),
+  and the plan_route tests, `mypy --strict` and ruff pass.
+
 ## 3. The workflow
 
 - [x] 3.1 Add `.github/workflows/tofu-pr-plan.yml` (design D1, D2, D4): `pull_request_target` only, a per-pull-request

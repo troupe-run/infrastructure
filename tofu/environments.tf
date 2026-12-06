@@ -5,9 +5,9 @@
 # manages the values.
 #
 #   plan-pr         any branch   the owner approves each run   a pull request's plan, for anyone
-#                                                              but a member, or a change to what
-#                                                              runs with the credentials
-#   plan-pr-member  main only    no approval                   a member's pull request plan
+#                                                              but a member, or a change to code
+#   plan-pr-member  main only    no approval                   a member's pull request plan that
+#                                                              changes only data files under tofu/
 #                                                              (tofu-pr-plan.yml, which runs from
 #                                                              main through pull_request_target)
 #   plan-main       main only    no approval                   the plan after a merge, and manual

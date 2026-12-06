@@ -20,8 +20,8 @@ rendering holds one.
 - **What the approval guarded.** The blind click was the only thing between a push and the secrets. It came before the
   plan, so the owner had only the diff's file list to judge by.
 - **Where the danger is.** It's code that runs with the secrets: workflows, the scripts the plan runs, providers
-  (including their configuration, which takes ephemeral values), and OpenTofu constructs that can send a value
-  somewhere or print it.
+  (including their configuration, which takes ephemeral values), and any OpenTofu code, which can read the process
+  environment and print it (D3).
 
 ### Probe (troupe-run/infra-probe-prt-env, 2026-12-06)
 
@@ -106,25 +106,36 @@ The member route is taken only when every one of these holds. Any failure gives 
 1. `head.repo.full_name` equals the repository: a branch here, not a fork. A fork's pull request isn't planned at all
    (`plan=false`, owner 2026-12-06), so rules 2-5 apply only to branches here.
 2. `author_association` is `OWNER` or `MEMBER`.
-3. No changed path is under `.github/` or `scripts/`, is named `.terraform.lock.hcl`, is `tofu/providers.tf` or
-   `tofu/versions.tf` (provider and backend/encryption configuration), or ends `.tf.json` or `.tofu.json`.
-4. No added line in a `.tf` or `.tofu` file matches:
-   - `data\s*"external"`;
-   - `\bprovider\s*["=]` or `required_providers`;
-   - a `source\s*=` whose string isn't `./…` or `../…`;
-   - `nonsensitive\s*\(`;
-   - the name of a credential variable: the variables in `tofu.SECRETS`, read from `scripts/tofu.py`
-     so the list lives in one place.
-5. The diff could be read and parsed. Otherwise the plan goes to `plan-pr` (fail safe).
+3. Of what OpenTofu reads (every path `plan_needed.py` doesn't list as never read), every changed path is a data file
+   under `tofu/`: it ends `.json` or `.yml`, and not `.tf.json` or `.tofu.json`, which are OpenTofu code, or
+   `.tfvars.json`, a variable file OpenTofu loads on its own, ahead of the `TF_VAR_` credentials. So any
+   `.tf` or `.tofu` file, override file, provider lock, `.github/**`, `scripts/**`, `org-profile/**` or delivered
+   file takes the owner's route (owner, 2026-12-06: option B).
+4. No path is left as a symlink, wherever it is: OpenTofu can read a file through one, and a data file that's a
+   symlink to `/proc/self/environ` would be read by `main`'s code.
+5. The changed paths could be read. Otherwise the plan goes to `plan-pr` (fail safe). Paths are read NUL-separated
+   (`git diff -z`), so git never quotes them: a path with a space, a quote or non-ASCII characters is read like any
+   other (review of #508). A path that isn't UTF-8 fails the routing. A path is shown escaped in a reason, so a
+   newline in one can't add a line to `$GITHUB_OUTPUT`.
 
-Rule 4 matches names rather than parsing HCL, so a false positive costs one approval and a false negative is what the
-rest guards. A provider added without being declared is caught by D4. A credential can't reach a resource or output,
-because the variables are ephemeral: OpenTofu refuses it. Provider configuration, the one place an ephemeral value may
-go, is rule 3's files and rule 4's `provider` pattern.
+On the member route, then, the code that runs is `main`'s, and only data differs. That rests on one more property,
+which a test holds (`test_main_s_tf_code_reads_no_file_whose_name_a_data_file_can_set`): `main`'s `.tf` code never
+passes a value from a data file to a function that reads a file. Every such call is listed with where its path comes
+from, and a new one fails the test until it's checked and listed. A data file's values can still reach resources'
+arguments, and so the plan and its comment, as any data change does today.
 
-Alternatives: an allowlist of paths (only `tofu/*.tf` data) was weighed. It's stricter but would route most
-declaration pull requests that also touch `docs/` or `openspec/` to approval unless those were listed too. The
-denylist the owner chose, plus rule 4 and D4, covers what can run.
+**Why not a list of dangerous `.tf` text (the first design, rejected 2026-12-06).** The first version sent a `.tf`
+change to the member route unless an added line matched a pattern: `data "external"`, a provider, a non-local module,
+`nonsensitive(`, a credential variable's name. Claude's review of #508 found two holes: paths git quotes were never
+scanned, and state encryption's `external` key provider, written outside `versions.tf`, runs a command at init. Then a
+third, worse one: any OpenTofu code can read the process environment, where the credentials are, with
+`file("/proc/self/environ")`, and print it, transformed, in an error message, which lands in the public job log.
+Checked with OpenTofu 1.13: `tonumber(base64encode(file(...)))` prints the encoded contents in its error.
+Ephemeral variables don't help, since this never touches them. Each hole could be patched, but a list of what's
+dangerous in a language as large as HCL can't be shown complete, and the threat model's agent only needs the one
+that's missing. Option A (a longer list, with every file-reading function, string escapes and the settings words)
+and option C (B now, A kept for later) were offered, and the owner chose B: fewer pull requests skip the approval,
+since most change a `.tf` file, but the routine data edits do.
 
 ### D4. The member route's lock is read-only
 
@@ -189,11 +200,12 @@ nothing may bypass it.
 
 ## Risks / Trade-offs
 
-- **The member route runs a member's `.tf` with the secrets, with no one looking first.** → Rules 3–4 and D4 limit
-  what that `.tf` can do with them: ephemeral credentials can't leave provider configuration, the lock is read-only,
-  and provider configuration is routed to the owner. What's left: locked providers' data sources can send *non-secret*
-  values to GitHub or Cloudflare, and the plan still passes `plan_secrets.py` before it's posted. Option C (read-only
-  credentials) would shrink this further.
+- **The member route runs with the secrets, with no one looking first.** → It runs only `main`'s code, on changed
+  data (D3). A data file's values reach resources' arguments and the plan, as today, and the plan still passes
+  `plan_secrets.py` before it's posted. A future `.tf` change that passes a data value to a file-reading function would
+  undo this, and the test in D3 fails until it's checked. Option C (read-only credentials) would shrink this further.
+- **Most pull requests still wait for the owner.** → Accepted (owner, 2026-12-06): any `.tf` change does. A later
+  change could widen the member route only with a reason it's safe, which the first design couldn't give.
 - **`pull_request_target` runs with a token that can write.** → Its permissions are `contents: read` and
   `pull-requests: write` (to comment), as today. The cache is read-only under this trigger, and `setup-uv` caching is
   turned off to be sure.
@@ -207,8 +219,9 @@ nothing may bypass it.
   today. The owner merges, and protected `.github/**` is never auto-merged. Not changed here.
 - **The Actions policy is deleted or widened by hand.** → Plans fail to start (deleted), or the drift job fails
   (either).
-- **Rule 4's patterns miss a construct.** → D4 and ephemerality cover providers and credentials whatever the text
-  says. The tests pin each pattern with a case that must route to the owner.
+- **A data file that OpenTofu reads on its own.** → OpenTofu reads `*.tf.json` and `*.tofu.json` as configuration and
+  loads `*.tfvars.json` and `*.tfvars` as variable values, so rule 3 excludes each; the tests name each kind, and the
+  property tests generate them.
 
 ## Migration Plan
 
