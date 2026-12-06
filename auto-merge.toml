@@ -70,5 +70,5 @@ protected = ["**/*masking*.py", "**/*credential*.py"]
 [repositories.claude-plugins]
 # The check and its tests (what defines green), the catalogue that says where each plugin is fetched
 # from, and what a plugin runs on every machine that enables it: its hooks and its MCP servers. A
-# skill's Markdown isn't protected (govern-claude-plugins design D5; owner to confirm, 2026-12-06).
+# skill's Markdown isn't protected (owner, 2026-12-06; govern-claude-plugins design D5).
 protected = ["scripts/**", ".claude-plugin/**", "**/hooks/**", "**/.mcp.json"]
