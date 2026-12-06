@@ -52,6 +52,12 @@
       "configuration": "troupe-run baseline",
       "status": "attached",
       "dependency_graph": "on"
+    },
+    {
+      "repository": "claude-plugins",
+      "configuration": "troupe-run baseline",
+      "status": "attached",
+      "dependency_graph": "on"
     }
   ]
 }

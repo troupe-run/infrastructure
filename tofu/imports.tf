@@ -231,3 +231,32 @@ import {
   to = module.repo_website.github_actions_repository_permissions.this
   id = "website"
 }
+
+# claude-plugins, created empty by the owner on GitHub with its Apache-2.0 licence and a README, then
+# adopted here, as every other repository was: the App's installations select their repositories, so
+# a repository OpenTofu created would be outside the App's token until the owner added it (owner,
+# 2026-12-06; claude-plugins-repo design D1). Its ruleset and milestones are created by the apply.
+import {
+  to = module.repo_claude_plugins.github_repository.this
+  id = "claude-plugins"
+}
+
+import {
+  to = module.repo_claude_plugins.github_issue_labels.this
+  id = "claude-plugins"
+}
+
+import {
+  to = module.repo_claude_plugins.github_repository_vulnerability_alerts.this
+  id = "claude-plugins"
+}
+
+import {
+  to = module.repo_claude_plugins.github_repository_dependabot_security_updates.this
+  id = "claude-plugins"
+}
+
+import {
+  to = module.repo_claude_plugins.github_actions_repository_permissions.this
+  id = "claude-plugins"
+}

@@ -3,9 +3,8 @@
 ## Context
 
 See proposal.md for why. Every repository here was created by hand and then adopted with `import` blocks
-(`tofu/imports.tf`). This is the first one OpenTofu creates. The repository module (`tofu/modules/repository/`) declares
-a repository's settings, Actions permissions, Dependabot alerts and security updates, labels and `main` ruleset. It
-has no first commit, so a repository created through it would start empty, with no `main`.
+(`tofu/imports.tf`). The repository module (`tofu/modules/repository/`) declares a repository's settings, Actions
+permissions, Dependabot alerts and security updates, labels and `main` ruleset.
 
 Several lists have to name every managed repository, and `scripts/check.py` holds some of them to
 `tofu/repositories.tf`: the release milestones (spec: milestones), the Dependabot labels' repositories (spec: labels),
@@ -21,8 +20,8 @@ Two existing requirements limit what a new repository can require at first:
 ## Goals / Non-Goals
 
 **Goals:**
-- `troupe-run/claude-plugins` exists, public, created by an approved apply, and its `main` is protected from its first
-  commit: changed only through pull requests merged by rebase through a queue, with a DCO sign-off.
+- `troupe-run/claude-plugins` exists, public, adopted by an approved apply, and its `main` is protected from then
+  on: changed only through pull requests merged by rebase through a queue, with a DCO sign-off.
 - It's declared like the other repositories, and every list that names the managed repositories names it, so drift
   shows in the plan or the out-of-band check.
 - Nothing personal goes into it: no paths, accounts or emails in its settings or its first commit.
@@ -36,30 +35,32 @@ Two existing requirements limit what a new repository can require at first:
 
 ## Decisions
 
-### D1. OpenTofu creates the repository through the module, with a first commit
+### D1. The owner creates the empty repository, and this change adopts it
 
-A new `module "repo_claude_plugins"` in `tofu/repositories.tf`, with no `import` block, so the apply creates it. The
-module gains two optional variables used only when GitHub creates a repository: `auto_init` (default `false`) and
-`license_template` (default `null`). claude-plugins sets `auto_init = true` and `license_template = "apache-2.0"`, so
-GitHub's first commit on `main` holds the Apache-2.0 `LICENSE` and a README with the name and description. With the
-defaults, the existing repositories plan no change.
+The owner creates `troupe-run/claude-plugins` on GitHub, public, with GitHub's Apache-2.0 licence template and a
+README, and the description declared here, then adds it to the infrastructure App's and dco's installations. A new
+`module "repo_claude_plugins"` in `tofu/repositories.tf` declares it, and `import` blocks in `tofu/imports.tf` adopt
+its repository, labels, Actions permissions, Dependabot alerts and security updates. The apply creates its ruleset,
+the release milestones there, and the labels and topics GitHub's defaults don't have.
 
-Neither attribute forces a replacement in the provider (`integrations/github` 6.x declares both without `ForceNew`),
-and both are only read on create, so a later edit to either is a no-op on GitHub. GitHub writes the README from the
-repository's name and description, which hold nothing personal.
-
-- **Why a first commit:** the ruleset lets the owner bypass only through a pull request, and a pull request needs a
-  `main` to target. Without a first commit, only the App could start `main`, and that would mean declaring a file
-  OpenTofu then manages forever.
-- **Alternative: the owner creates it by hand (`gh repo create`) and an `import` block adopts it**, as for every other
-  repository. Kept as the fallback (Risks), not the plan: the owner asked for it to be created through OpenTofu, and an
-  approved plan is a better record than a hand step.
-- **Alternative: `github_repository_file` resources for the first files.** Rejected: OpenTofu would then own files that
-  belong to the repository's own pull requests.
+- **Why not let OpenTofu create it** (the first plan, before the owner's decision of 2026-12-06): three App-token
+  steps in `tofu.yml` name the repositories they read, the milestone review in `plan (pull request)` and
+  `plan (main)`, and the `drift (out of band)` check, and tests hold them equal to the managed repositories.
+  `create-github-app-token` fails with a 422 when a listed repository doesn't exist or isn't in the App's
+  installation, and every installation selects its repositories. So a pull request declaring a repository the apply
+  would create fails its own required plan. GitHub's docs also promise an App access to repositories it creates only
+  for the narrower "Repository creation" permission, which the infrastructure App doesn't have. Creating it in a
+  first pull request and declaring it everywhere in a second would need a temporary exception in the milestone check,
+  and two plan approvals.
+- **Why a first commit and the licence on creation:** the ruleset lets the owner bypass only through a pull request,
+  and a pull request needs a `main` to target. GitHub's licence template gives `main` the Apache-2.0 `LICENSE`, so
+  nothing has to be written by OpenTofu or bypass the ruleset.
+- **The cost:** for the minutes between the owner creating it and the apply, `main` has no ruleset. It holds only the
+  licence and README, and nobody else is expected to push in that window.
 
 ### D2. Two steps: protect now, govern once it can run the guard
 
-This change creates and protects the repository. A follow-up issue (filed with this change, on the board, blocking
+This change adopts and protects the repository. A follow-up issue (#494, filed with this change, on the board, blocking
 #489) covers the rest:
 1. a bootstrap pull request in claude-plugins: `openspec/`, a `scripts/check.py` that validates
    `.claude-plugin/marketplace.json` and each skill's frontmatter, a CI `check` that runs on pull requests and merge
@@ -116,7 +117,7 @@ The provider can't manage these, so they're recorded in `oob/` and checked by `s
   `gh project link 1 --owner troupe-run --repo troupe-run/claude-plugins` after the apply (the guard leaves it to the
   owner).
 - `code-security.json`: attached to "troupe-run baseline" with its dependency graph on. The configuration is the
-  default for new public repositories, so GitHub attaches it on creation. It also turns on private vulnerability
+  default for new public repositories, so GitHub attaches it when the owner creates it. It also turns on private vulnerability
   reporting, recorded in `private-vulnerability-reporting.json`.
 - `repository-features.json`: pull requests on, Sponsorships off.
 - `oob/README.md`'s table of the Apps' repositories: the infrastructure App and dco gain claude-plugins, confirmed by
@@ -131,17 +132,12 @@ the same apply.
 
 ## Risks / Trade-offs
 
-- **The infrastructure App may not be able to create the repository, or may not get access to it.** GitHub's docs list
-  `Administration: write` (which the App has) for `POST /orgs/{org}/repos` with an installation token, but say that an
-  App is given access to repositories it creates only for the narrower "Repository creation" permission. The App is
-  installed on selected repositories. So the apply may create the repository and then fail on its ruleset, labels and
-  settings with a 404. Recovery: the owner adds claude-plugins to the App's installation and approves another apply,
-  which carries on from the state. If creation itself is refused (403), the owner creates the repository by hand with
-  the same name, description and licence, and a follow-up commit adds an `import` block (D1's alternative). Either
-  way, the plan the owner approves says what was tried, and the PR records which happened.
-- **The out-of-band check is red until the owner's hand steps are done.** `oob/` names claude-plugins from the merge,
-  so the drift job fails on a repository that doesn't exist until the apply, and on an unlinked board until the owner
-  links it. The PR lists the steps in order, so the owner can do them straight after the apply.
+- **The plan needs the repository first.** `plan (pull request)` mints a token naming claude-plugins and imports it,
+  so it fails until the owner has created it and added it to the infrastructure App's installation. The owner does
+  both before approving the plan.
+- **The out-of-band check is red until the board is linked.** `oob/projects.json` names claude-plugins from the
+  merge, so the drift job fails until the owner runs the `gh project link` above, which can be done as soon as the
+  repository exists.
 - **Until the follow-up, its pull requests have no guard, review or CI.** Only the owner merges there, and it holds
   only a licence and a README until the follow-up's bootstrap pull request.
 - **It gets the release milestones**, as every managed repository does (spec: milestones). That's 21 milestones on a
@@ -153,8 +149,10 @@ the same apply.
 The owner chose the recommended option on each open point (relayed through the orchestrator):
 1. **DCO:** required, like troupe and infrastructure (D3).
 2. **Staging:** two steps. This change creates and protects the repository with `DCO` as its only required check, and
-   a follow-up issue on the board, blocking #489, covers the bootstrap pull request and the change here that delivers
+   a follow-up issue on the board (#494), blocking #489, covers the bootstrap pull request and the change here that delivers
    the guard and review, adds auto-merge and requires the full checks (D2).
 3. **Quality delivery:** the guard's quality-gate measures on (they come with the guard's files in the follow-up);
    coverage and mutation testing off (D7).
 4. **Licence:** Apache-2.0, from GitHub's template on the first commit (D1).
+5. **Creation:** the owner creates the empty repository by hand and adds it to the infrastructure App's and dco's
+   installations, and this change adopts it with `import` blocks, in one pull request (D1).

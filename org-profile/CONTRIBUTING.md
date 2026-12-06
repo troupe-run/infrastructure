@@ -14,6 +14,7 @@ commit:
 | [troupe](https://github.com/troupe-run/troupe) | Apache-2.0 | DCO |
 | [infrastructure](https://github.com/troupe-run/infrastructure) | Apache-2.0 | DCO |
 | [website](https://github.com/troupe-run/website) | MIT for code, CC BY 4.0 for content | None: no DCO, no CLA |
+| [claude-plugins](https://github.com/troupe-run/claude-plugins) | Apache-2.0 | DCO |
 
 You keep the copyright in your work. There's no separate agreement to sign.
 

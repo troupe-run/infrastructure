@@ -18,5 +18,10 @@
     "repository": "website",
     "hasPullRequestsEnabled": true,
     "hasSponsorshipsEnabled": false
+  },
+  {
+    "repository": "claude-plugins",
+    "hasPullRequestsEnabled": true,
+    "hasSponsorshipsEnabled": false
   }
 ]
