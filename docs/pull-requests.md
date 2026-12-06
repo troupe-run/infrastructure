@@ -1,7 +1,7 @@
 # From pull request to merge
 
 This is the part of the development workflow from an open pull request to its merge: working on the pull request,
-the gates a merge passes, and auto-merge. The guard's rules, Claude's review and the
+linking the issues it waits on, the gates a merge passes, and auto-merge. The guard's rules, Claude's review and the
 rest of the workflow are in [development-workflow.md](development-workflow.md).
 
 ## Working on a pull request
@@ -36,6 +36,25 @@ a full `scripts/check.py`, a commit (whose hook may run the full check) or a loc
 machine is shared: only one runs at a time across troupe's worktrees, holding the **full-check slot**, which the
 orchestrating session grants while the 1-minute load is under 40, and the holder keeps it until its commit lands.
 This repository's checks don't need the slot.
+
+## Linking issues
+
+**A blocker in another repository is linked by its issue URL** (#503). Run, from any session (worker or
+orchestrator; owner, 2026-12-06):
+
+```sh
+gh issue edit <n> -R troupe-run/<repo> --add-blocked-by https://github.com/troupe-run/<other>/issues/<m>
+gh issue edit <n> -R troupe-run/<repo> --remove-blocked-by https://github.com/troupe-run/<other>/issues/<m>
+```
+
+Within one repository, the number alone works (`--add-blocked-by <m>`). gh refuses the short form
+`troupe-run/<other>#<m>` ("invalid issue format"). The blocker must be an issue: a pull request fails with "Could not
+resolve to an Issue with the number of <m>" whether its URL says `/pull/` or `/issues/`, so link the issue the pull
+request closes. Check the link with `gh api repos/troupe-run/<repo>/issues/<n>/dependencies/blocked_by --jq
+'.[].html_url'`. The REST write to that endpoint (`gh api -X POST .../dependencies/blocked_by`) isn't the route: the
+guard refuses it, and its fix names the `gh issue edit` command, which does the same thing (probed with gh 2.106.1,
+2026-12-06). The `blocked-by` check (see [the rules](development-workflow.md#rules)) reads these links before a pull
+request can merge.
 
 ## The merge gates
 
