@@ -87,6 +87,18 @@ def plan_problems(w: dict[Any, Any]) -> list[str]:
     ref = str((checkout.get("with") or {}).get("ref", ""))
     if not ref.startswith("${{ needs.route.outputs.sha ||") or "refs/pull/{0}/merge" not in ref:
         found.append(f"the plan checks out {ref!r}, not the route's commit or the merge ref")
+    names = [str(st.get("name", st.get("uses", ""))) for st in plan["steps"]]
+    head_check: dict[str, Any] = next(
+        (st for st in plan["steps"] if st.get("name") == "The commit is on this push's head"), {}
+    )
+    if (
+        "The commit is on this push's head" not in names
+        or names.index("The commit is on this push's head") != names.index(checkout["uses"]) + 1
+        or (head_check.get("env") or {}).get("HEAD_SHA")
+        != "${{ github.event.pull_request.head.sha }}"
+        or "exit 1" not in str(head_check.get("run", ""))
+    ):
+        found.append("the plan doesn't check, right after checkout, that it's on this push's head")
     if plan.get("env", {}).get("MEMBER_ROUTE") != (
         "${{ needs.route.outputs.environment == 'plan-pr-member' }}"
     ):
@@ -147,6 +159,16 @@ BREAKS: list[tuple[Callable[[dict[Any, Any]], None], Callable[[dict[Any, Any]], 
             "HEAD_SHA"
         ),
         route_problems,
+    ),
+    (
+        lambda w: w["jobs"]["plan"]["steps"].remove(
+            next(
+                s
+                for s in w["jobs"]["plan"]["steps"]
+                if s.get("name") == "The commit is on this push's head"
+            )
+        ),
+        plan_problems,
     ),
     (lambda w: w["jobs"]["plan"].update({"name": "plan"}), plan_problems),
     (
