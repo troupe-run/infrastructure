@@ -39,7 +39,8 @@
 - [x] 4.1 In `docs/development-workflow.md`, make auto-merge's "Once per head" line say a queueing GitHub refused
   doesn't count, and the record says so; and its "What qualifies" line on required checks say they count from the
   workflow's newest run
-- [ ] 4.2 Run `uv run scripts/check.py` and `openspec validate automerge-failed-enqueue --strict`, and verify both pass
+- [x] 4.2 Run `uv run scripts/check.py` and `openspec validate automerge-failed-enqueue --strict`, and verify both pass.
+  On 640ac5e the commit hook's check passed in 214s, and the change validates strictly
 - [x] 4.3 Run `uv run scripts/auto_merge.py judge troupe 675 --every` from this branch and verify `required checks` is
   ok, citing CI's newest run. On 2026-12-06: "ok required checks: all 4 green on 37db2d0: [check](…/actions/runs/
   47524342927/job/145695428872)", the ready run's; it still fails "queued once per head" on the false record
