@@ -32,7 +32,7 @@
 ## 3. Docs and check
 
 - [x] 3.1 `docs/development-workflow.md`, "mutmut's limits here": a pull request's unit whose changed functions have
-      no mutants is logged and reported as nothing to mutate. `mutation_locator_check.py`'s docstring adds the facts D1
+      no mutants is logged as nothing to mutate. `mutation_locator_check.py`'s docstring adds the facts D1
       relies on (the stats file is saved only after a successful stats pass, before the filter) to what's checked
       again on a mutmut upgrade. Verify that the docs checks in `uv run scripts/check.py` pass.
 - [x] 3.2 `uv run scripts/check.py` passes in full, and `openspec validate mutation-no-mutants --strict` passes.
