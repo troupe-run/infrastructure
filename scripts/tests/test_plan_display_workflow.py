@@ -1,8 +1,10 @@
-"""tofu.yml shows each plan through plan_comment.py, linked to the full plan it uploads, and never
-cuts plan.txt with `head -c` (spec: ci-apply; truncate-long-plans design D1, D5).
+"""tofu.yml and tofu-pr-plan.yml show each plan through plan_comment.py, linked to the full plan
+they upload, and never cut plan.txt with `head -c` (spec: ci-apply; truncate-long-plans design D1,
+D5).
 
 GitHub runs the workflow, so these tests pin what it's given: which step uploads plan.txt, after
-the check that it holds no key, and which step passes that upload's link to plan_comment.py."""
+the check that it holds no key (plan_secrets.py, spec: state-and-apply), and which step passes that
+upload's link to plan_comment.py."""
 
 import copy
 from collections.abc import Callable
@@ -12,20 +14,26 @@ import pytest
 import yaml
 from conftest import REPO
 
-TOFU = REPO / ".github" / "workflows" / "tofu.yml"
-
 # Each job that shows a plan: the step that shows it, and plan_comment.py's target there.
 SHOWN = {
-    "pr-plan": ("Post the plan on the pull request", "comment"),
-    "plan": ("Show the plan for approval", "summary"),
+    "tofu-pr-plan.yml:plan": ("Post the plan on the pull request", "comment"),
+    "tofu.yml:plan": ("Show the plan for approval", "summary"),
 }
 CHECKED = "The plan holds no key"
 
 
+WORKFLOWS = REPO / ".github" / "workflows"
+
+
 def tofu() -> dict[str, Any]:
-    loaded = yaml.safe_load(TOFU.read_text(encoding="utf-8"))
-    assert isinstance(loaded, dict)
-    return loaded
+    """Every job of tofu.yml and tofu-pr-plan.yml, keyed `<file>:<job>`, as one workflow: the
+    plan of main and the pull request's plan (drop-old-plan-job design D2)."""
+    jobs = {}
+    for name in ("tofu.yml", "tofu-pr-plan.yml"):
+        loaded = yaml.safe_load((WORKFLOWS / name).read_text(encoding="utf-8"))
+        assert isinstance(loaded, dict)
+        jobs.update({f"{name}:{job_id}": job for job_id, job in loaded["jobs"].items()})
+    return {"jobs": jobs}
 
 
 def index(steps: list[dict[str, Any]], name: str) -> int | None:
@@ -58,6 +66,12 @@ def problems(workflow: dict[str, Any]) -> list[str]:
         if checked is None or shown is None:
             found.append(f"{job_name}: no single {CHECKED!r} and {shown_name!r} step")
             continue
+        key_check = " ".join(str(steps[checked].get("run", "")).split())
+        if (
+            'scripts/plan_secrets.py "$RUNNER_TEMP/plan.txt" "$RUNNER_TEMP/plan.json"'
+            not in key_check
+        ):
+            found.append(f"{job_name}: {CHECKED!r} doesn't run plan_secrets.py on the plan")
         if not checked < uploads[0] < shown:
             found.append(f"{job_name}: plan.txt isn't uploaded between {CHECKED!r} and showing it")
         step = steps[shown]
@@ -120,6 +134,11 @@ def wrong_target(workflow: dict[str, Any], job: str) -> None:
     shown["run"] = shown["run"].replace(f"--target {SHOWN[job][1]}", f"--target {other}")
 
 
+def no_key_check(workflow: dict[str, Any], job: str) -> None:
+    checked = step(workflow, job, CHECKED)
+    checked["run"] = checked["run"].replace("scripts/plan_secrets.py", "scripts/true.py")
+
+
 def no_link_passed(workflow: dict[str, Any], job: str) -> None:
     shown = step(workflow, job, SHOWN[job][0])
     shown["run"] = shown["run"].replace('--plan-url "$PLAN_URL"', '--plan-url "$RUN_URL"')
@@ -136,6 +155,7 @@ def no_link_passed(workflow: dict[str, Any], job: str) -> None:
         wrong_link,
         wrong_target,
         no_link_passed,
+        no_key_check,
     ],
 )
 def test_each_way_of_breaking_it_is_caught(

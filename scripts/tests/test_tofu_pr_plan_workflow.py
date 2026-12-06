@@ -244,17 +244,3 @@ def test_a_failed_route_still_plans_in_the_owner_s_environment() -> None:
 
 def test_the_opentofu_version_matches_tofu_yml() -> None:
     assert workflow()["env"]["OPENTOFU_VERSION"] == tofu()["env"]["OPENTOFU_VERSION"]
-
-
-def test_the_plan_steps_match_tofu_yml_s_pr_plan_after_checkout() -> None:
-    """Until step 2 removes tofu.yml's pr-plan, both plan the same way: the steps that follow the
-    toolchain, by name and command, are the same in each (design D2)."""
-
-    def tail(job: dict[str, Any]) -> list[tuple[str, str]]:
-        named = [
-            (str(s.get("name", s.get("uses", ""))), str(s.get("run", ""))) for s in job["steps"]
-        ]
-        start = next(i for i, (name, _) in enumerate(named) if name == "The plan holds no key")
-        return named[start:]
-
-    assert tail(workflow()["jobs"]["plan"]) == tail(tofu()["jobs"]["pr-plan"])

@@ -31,20 +31,26 @@ WORKFLOWS = REPO / ".github" / "workflows"
 STATE_FILE = "tofu/terraform.tfstate"
 
 # The workflows whose pull-request jobs infrastructure requires, and the jobs deliberately left
-# out: each `changes` only decides what runs, and a failure there runs everything (design D2); the
+# out: each `changes`, and the pull request plan's `route`, only decides what runs, and a failure
+# there runs everything (design D2; plan-pr-members design D2); the
 # guard's legs report through `guard tests`, because a skipped matrix job reports under its
 # unexpanded name (run-checks-by-path design D6). Of the review's jobs, only whether the review of
 # the head completed is required, never the review itself (review-completed-check design D2).
-REQUIRED_WORKFLOWS = ("ci.yml", "guard.yml", "tofu.yml", "claude-review.yml")
+REQUIRED_WORKFLOWS = ("ci.yml", "guard.yml", "tofu.yml", "tofu-pr-plan.yml", "claude-review.yml")
+# A pull request runs both: tofu-pr-plan.yml plans it on pull_request_target, from main's copy
+# (plan-pr-members design D1).
+PULL_REQUEST_EVENTS = ("pull_request", "pull_request_target")
 NOT_REQUIRED = {
     "changes",
+    "route",
     "guard-tests",
     # The delivery preview's decision and its per-target matrix: `delivery preview` reports for
     # them (delivery-preview design D4).
     "deliveries",
     "delivery-preview",
     "gate",
-    "plan",
+    # claude-review.yml's own `plan`, which plans the review; tofu-pr-plan.yml's `plan` is required.
+    "claude-review.yml:plan",
     "review",
     "follow-1",
     "review-2",
@@ -52,6 +58,12 @@ NOT_REQUIRED = {
     "review-3",
     "resolve",
 }
+
+
+def not_required(file: str, job_id: str) -> bool:
+    """Whether NOT_REQUIRED leaves a job out: by its id in every workflow, or as `<file>:<job>`."""
+    return job_id in NOT_REQUIRED or f"{file}:{job_id}" in NOT_REQUIRED
+
 
 MATRIX_REF = re.compile(r"\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}")
 EXPRESSION = re.compile(r"\$\{\{.*?\}\}")
@@ -79,7 +91,7 @@ def runs_on_pull_requests(workflow: dict[str, Any], job_id: str) -> bool:
     confine it to other events, and every job it needs runs too (a job whose needs are skipped is
     skipped). A condition that only excludes another event, as ci.yml's `changes` excludes merge
     groups (ci-once-per-commit design D2), doesn't confine it."""
-    if "pull_request" not in triggers(workflow):
+    if not set(PULL_REQUEST_EVENTS) & set(triggers(workflow)):
         return False
     job = workflow["jobs"][job_id]
     condition = str(job.get("if", ""))
@@ -165,9 +177,9 @@ def job_names(job_id: str, job: dict[str, Any]) -> list[str]:
 def pull_request_checks(workflows: dict[str, dict[str, Any]]) -> set[str]:
     return {
         name
-        for workflow in workflows.values()
+        for file, workflow in workflows.items()
         for job_id, job in workflow["jobs"].items()
-        if job_id not in NOT_REQUIRED and runs_on_pull_requests(workflow, job_id)
+        if not not_required(file, job_id) and runs_on_pull_requests(workflow, job_id)
         for name in job_names(job_id, job)
     }
 
@@ -236,7 +248,7 @@ def test_every_repository_receiving_the_review_requires_its_completed_check() ->
     wanted = {
         name
         for job_id, job in workflow["jobs"].items()
-        if job_id not in NOT_REQUIRED and runs_on_pull_requests(workflow, job_id)
+        if not not_required("claude-review.yml", job_id) and runs_on_pull_requests(workflow, job_id)
         for name in job_names(job_id, job)
     }
     assert wanted == {"claude review completed"}
@@ -290,8 +302,7 @@ def test_a_job_confined_to_other_events_isn_t_counted() -> None:
     names = pull_request_checks(workflows)
     assert "plan (main)" not in names
     assert "apply (main)" not in names
-    # Judged by the events they run on, not by NOT_REQUIRED, which also names claude-review.yml's
-    # own `plan` job (review-splits-large-prs).
+    # Judged by the events they run on, not by NOT_REQUIRED (review-splits-large-prs).
     assert not runs_on_pull_requests(workflows["tofu.yml"], "plan")
     assert not runs_on_pull_requests(workflows["tofu.yml"], "apply")
 
@@ -451,14 +462,26 @@ def merge_queue_modules(text: str | None = None) -> set[str]:
 
 def checks_not_on_merge_groups(workflows: dict[str, dict[str, Any]]) -> dict[str, str]:
     """Each required job a merge queue would wait for in vain, and its workflow: a pull-request
-    job whose workflow isn't triggered by merge_group."""
+    job whose workflow isn't triggered by merge_group, unless a job of the same name in a workflow
+    that is reports it there. A job skipped by its condition still reports, as skipped, so
+    tofu.yml's `plan (pull request)` reports for tofu-pr-plan.yml's (drop-old-plan-job design
+    D1)."""
+    on_queue = {
+        name
+        for file, workflow in workflows.items()
+        if "merge_group" in triggers(workflow)
+        for job_id, job in workflow["jobs"].items()
+        if not not_required(file, job_id)
+        for name in job_names(job_id, job)
+    }
     return {
         name: file
         for file, workflow in workflows.items()
         if "merge_group" not in triggers(workflow)
         for job_id, job in workflow["jobs"].items()
-        if job_id not in NOT_REQUIRED and runs_on_pull_requests(workflow, job_id)
+        if not not_required(file, job_id) and runs_on_pull_requests(workflow, job_id)
         for name in job_names(job_id, job)
+        if name not in on_queue
     }
 
 
@@ -482,6 +505,14 @@ def test_a_workflow_without_the_merge_group_trigger_is_named_with_its_checks() -
     del ci[True]["merge_group"]  # YAML 1.1 reads the key `on` as true
     blockers = checks_not_on_merge_groups(workflows)
     assert blockers == {"check": "ci.yml", "guard tests": "ci.yml", "delivery preview": "ci.yml"}
+
+
+def test_the_pull_request_plan_blocks_the_queue_without_tofu_yml_s_report() -> None:
+    """tofu-pr-plan.yml can't run on merge_group, so `plan (pull request)` reports on the queue's
+    commit only through tofu.yml's job of that name (drop-old-plan-job design D1)."""
+    workflows = real_workflows()
+    del workflows["tofu.yml"]["jobs"]["pr-plan"]
+    assert checks_not_on_merge_groups(workflows) == {"plan (pull request)": "tofu-pr-plan.yml"}
 
 
 def test_merge_queue_modules_reads_which_modules_turn_the_queue_on() -> None:

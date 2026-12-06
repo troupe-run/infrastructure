@@ -2,25 +2,36 @@
 
 ## 1. Probe
 
-- [ ] 1.1 In troupe-run/infra-probe-prt-env, check that a branch's workflow naming an environment that is main-only
+- [x] 1.1 In troupe-run/infra-probe-prt-env, check that a branch's workflow naming an environment that is main-only
   and has a required reviewer fails without asking for a review (the spec's "can't ask for the owner's approval").
   Verify: the run's job fails at once with GitHub's branch-protection message, and the run shows no pending review
   (`gh api repos/troupe-run/infra-probe-prt-env/actions/runs/<id>/pending_deployments` is empty). Undo the probe's
-  environment change afterwards.
+  environment change afterwards. Done (2026-12-06): environment `gated-main` (the owner as required reviewer, custom
+  branch policy `main`); a push to branch `probe-gated-main` naming it failed at once, run 47636316097, "The deployment
+  was rejected or didn't satisfy other protection rules", with `pending_deployments` and `approvals` both `[]`. The
+  environment and branch were deleted afterwards.
 
 ## 2. tofu.yml stops planning pull requests
 
-- [ ] 2.1 Remove the `pull_request` trigger and the `changes` job; reduce `pr-plan` to the never-running report of
+- [x] 2.1 Remove the `pull_request` trigger and the `changes` job; reduce `pr-plan` to the never-running report of
   design D1 (`if: ${{ false }}`, no environment, no secrets, one echo step); drop the pull request branch of the
   concurrency group and of `cancel-in-progress`; rewrite the header table and the `merge_group` comment so they
-  describe only what stays. Verify: `actionlint`/`uv run scripts/check.py` passes on the workflow.
-- [ ] 2.2 Update the tests (design D2): delete `test_tofu_drafts.py` and `test_tofu_dependabot.py`; in
+  describe only what stays. Verify: `actionlint`/`uv run scripts/check.py` passes on the workflow. Done:
+  `uv run scripts/check.py`, all gates passed (4738 passed, 25 skipped).
+- [x] 2.2 Update the tests (design D2): delete `test_tofu_drafts.py` and `test_tofu_dependabot.py`; in
   `test_tofu_merge_group.py` keep the merge-group test, add that `pr-plan` runs on no event and holds no environment
   or secret, move the "evaluation can say yes" test to `plan`, and drop the `pr-7` case; in
   `test_tofu_pr_plan_workflow.py` drop the step comparison; key `test_plan_display_workflow.py` and
   `test_milestone_review_workflow.py` by workflow and job (`tofu.yml`'s `plan`, `tofu-pr-plan.yml`'s `plan`); make
   `test_plan_needed.py`'s `--no-project` check read both workflows. Verify: each changed test fails when the property
-  it names is broken (break it by hand once), and `uv run scripts/check.py` passes.
+  it names is broken (break it by hand once), and `uv run scripts/check.py` passes. Done: also
+  `test_required_checks.py` (design D2), and the display test now checks the key check's command. Broken by hand:
+  the milestone token's `permission-issues: write` in `tofu-pr-plan.yml` failed
+  `test_the_token_is_the_infrastructure_app_s_reading_issues_and_pull_requests_only`; dropping `--no-project` from its
+  key check failed `test_every_uv_run_in_the_plan_workflows_passes_no_project`; the merge-group, display and
+  required-checks files carry their own breakage tests (`test_a_pr_plan_that_could_plan_is_named`, `no_key_check`,
+  `test_the_pull_request_plan_blocks_the_queue_without_tofu_yml_s_report`). `uv run scripts/check.py`: all gates
+  passed.
 
 ## 3. plan-pr is main-only
 

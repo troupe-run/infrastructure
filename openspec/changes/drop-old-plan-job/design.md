@@ -52,6 +52,15 @@ and the queue alike; splitting that changes `tofu/required-checks.json` and the 
 - `test_tofu_pr_plan_workflow.py`'s step comparison with `pr-plan` goes: there's nothing left to compare with, and
   the display and milestone tests now pin those steps directly.
 - `test_main_only_environments.py` gains `("repo_infrastructure", "plan-pr")`.
+- `test_required_checks.py` read `plan (pull request)` from `tofu.yml`'s `pr-plan`, as a pull request job. It now
+  reads `tofu-pr-plan.yml` too, counting `pull_request_target` as a pull request event, and leaves out its `route` as
+  it does each `changes`. `NOT_REQUIRED`'s `plan` was claude-review.yml's own job, so it's named by file
+  (`claude-review.yml:plan`) and no longer hides the pull request plan. A required check counts as reported on the
+  merge queue when any job of that name runs in a workflow the queue triggers, skipped or not, which is how
+  `tofu.yml`'s `pr-plan` reports for `tofu-pr-plan.yml`'s; a test shows that deleting `pr-plan` names
+  `plan (pull request)` as blocking the queue.
+- The display test also checks that `The plan holds no key` runs `plan_secrets.py` on both renderings, in both plan
+  jobs. Before, only the step comparison tied the pull request plan's key check to `tofu.yml`'s.
 
 ### D3. Open pull requests rebase after the merge
 
