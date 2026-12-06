@@ -161,17 +161,21 @@ def test_every_reason_is_listed() -> None:
 
 
 @pytest.mark.tofu
-def test_main_s_tf_code_reads_no_file_whose_name_a_data_file_can_set() -> None:
+def test_main_s_tf_code_calls_only_the_listed_file_functions_and_data_sources() -> None:
     """The member route rests on data files being only data: main's `.tf` code must not pass a
-    value from one to a function that reads a file, or a member could point it at
-    /proc/self/environ. Each call that reads a file is listed with what its path comes from; a new
-    one fails here until it's checked and listed (design D3)."""
+    value from one to anything that reads a file or reaches out, or a member could point it at
+    /proc/self/environ. This lists each call of a file-reading function, with what its path comes
+    from, and each data source; a new one fails here until it's checked and listed (design D3).
+    It matches text, so it doesn't see a provider-defined function (`provider::`), which would
+    need a provider change, and so the owner's route."""
     import re
 
     from conftest import REPO
 
     reads = re.compile(r"\b(?:file|filebase64|templatefile|fileset|filesha256|filemd5)\s*\(([^)]*)")
+    data_sources = re.compile(r'^\s*data\s+"?([\w-]+)"?\s+"?([\w-]+)"?', re.MULTILINE)
     found = set()
+    sources = set()
     for path in sorted((REPO / "tofu").rglob("*.tf")):
         if "probe" in path.relative_to(REPO / "tofu").parts:
             continue
@@ -182,6 +186,11 @@ def test_main_s_tf_code_reads_no_file_whose_name_a_data_file_can_set() -> None:
         )
         for argument in reads.findall(code):
             found.add(argument.strip())
+        sources.update(data_sources.findall(code))
+    assert sources == {
+        ("cloudflare_zone", "troupe_run"),
+        ("cloudflare_dns_records", "troupe_run"),
+    }
     # A literal path, or a name from fileset() over a directory a member route can't change
     # (org-profile/), or over tofu/dependabot (each file is itself data), or `source` from
     # guard_files and mutation_report_files (literal lists in guard_delivery.tf).

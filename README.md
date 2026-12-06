@@ -80,9 +80,10 @@ Claude Code session turns the hooks on too, and its hooks refuse the same shortc
 - **After rebasing a workflow change**, check every new step's `if:` and `steps.<id>` against the step ids that still
   exist. A condition naming a removed step merges cleanly, reads as `''`, and skips the step silently (#177). Give a
   new step a test that it shares its gating step's condition, as `scripts/tests/test_board_job.py` does.
-- **Never gate a workflow on `author_association`.** troupe-run's members are private, so the owner comments as
-  `CONTRIBUTOR`, like any outsider who once had a pull request merged. Ask
-  `repos/<repo>/collaborators/<login>/permission`, as `claude-review.yml`'s gate does (#208).
+- **Gate a workflow on `author_association` only where a wrong answer fails safe.** It reads `MEMBER` only while
+  that membership is public; a private member shows as `CONTRIBUTOR`, like any outsider who once had a pull request
+  merged. `tofu-pr-plan.yml`'s route uses it that way: if the owner's membership turns private, every plan waits for
+  the owner. Otherwise ask `repos/<repo>/collaborators/<login>/permission`, as `claude-review.yml`'s gate does (#208).
 - **To see what a guard change does in troupe before it's delivered,** clone troupe fresh into a scratch directory
   (never a shared checkout) and run the branch's guard over it:
   `GITHUB_REPOSITORY=troupe-run/troupe CLAUDE_PROJECT_DIR=$PWD uv run --no-project --python 3.14 <worktree>/scripts/guard.py ci --base <sha> --head HEAD --branch main`
