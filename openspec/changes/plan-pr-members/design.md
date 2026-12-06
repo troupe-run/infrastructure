@@ -124,9 +124,11 @@ The member route is taken only when every one of these holds. Any failure gives 
    newline in one can't add a line to `$GITHUB_OUTPUT`.
 
 On the member route, then, the code that runs is `main`'s, and only data differs. That rests on one more property,
-which a test holds (`test_main_s_tf_code_reads_no_file_whose_name_a_data_file_can_set`): `main`'s `.tf` code never
-passes a value from a data file to a function that reads a file. Every such call is listed with where its path comes
-from, and a new one fails the test until it's checked and listed. A data file's values can still reach resources'
+which a test holds (`test_main_s_tf_code_calls_only_the_listed_file_functions_and_data_sources`): `main`'s `.tf`
+code never passes a value from a data file to a file-reading function or a data source. Every call of a file-reading
+function is listed with where its path comes from, and every data source is listed, and a new one fails the test
+until it's checked and listed. It matches text, so a provider-defined function isn't seen, but adding one changes a
+provider, which takes the owner's route. A data file's values can still reach resources'
 arguments, and so the plan and its comment, as any data change does today.
 
 **Why not a list of dangerous `.tf` text (the first design, rejected 2026-12-06).** The first version sent a `.tf`
