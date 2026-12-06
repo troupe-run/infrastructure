@@ -6,16 +6,19 @@
       them to `oob/troupe-spec-purposes.json` where design D1 says. Verify the file has 44 entries, its keys are
       sorted, the entries match #497's quotes, and `git diff` shows only those two added lines (troupe `main`
       40e96d0b: 44 entries, sorted, #497's quotes, two lines added)
-- [ ] 1.2 Apply the owner's answer on `cap:cues`, `cap:flows` and `cap:performance` (design D2) to
+- [x] 1.2 Apply the owner's answer on `cap:cues`, `cap:flows` and `cap:performance` (design D2) to
       `tofu/labels/troupe.json`, and record it in design D2. Verify the file still holds 36 labels, `git diff
       tofu/labels/` shows only the descriptions the owner chose to change, each is at most 100 characters, and
-      `scripts/tests/test_labels.py` passes
-- [ ] 1.3 Check `cap:cli`, `cap:protocol` and `cap:plugins` against the Purposes (design D2), and leave them unchanged.
-      Verify `git diff tofu/labels/` changes none of them
-- [ ] 1.4 Fast-forward onto `origin/main` and run `uv run scripts/oob.py`. Verify it reports nothing about troupe's
+      `scripts/tests/test_labels.py` passes (owner: the proposed wording for all three; 36 labels, three descriptions
+      changed, 99, 99 and 85 characters, 24 passed)
+- [x] 1.3 Check `cap:cli`, `cap:protocol` and `cap:plugins` against the Purposes (design D2), and leave them unchanged.
+      Verify `git diff tofu/labels/` changes none of them (none of the three changed)
+- [x] 1.4 Fast-forward onto `origin/main` and run `uv run scripts/oob.py`. Verify it reports nothing about troupe's
       specs or Purposes, and nothing else of this change's but the board's options for any description changed in
       1.2. Keep the output for the pull request. Stop and revise the change if it reports anything else of this
-      change's
+      change's (0 behind `origin/main` 02aa8de: the board's `cues`, `flows` and
+      `performance` options, and the `claude-plugins` projects difference that infrastructure#495 declares,
+      "oob: 4 difference(s)")
 
 - [ ] 1.5 Once troupe#677 has merged, read its three new specs' Purposes through `purpose()` from troupe's `main`, add
       them where design D3 says, check the labels each names (asking the owner about any that no longer fit), and

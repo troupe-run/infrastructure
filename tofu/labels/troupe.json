@@ -32,7 +32,7 @@
   {
     "name": "cap:cues",
     "color": "1D76DB",
-    "description": "Open requests addressed to a role, with a brief, raised by gates and escalations"
+    "description": "What a performance waits on: a time, or a request to a role, raised by gates, tools and escalations"
   },
   {
     "name": "cap:development",
@@ -57,7 +57,7 @@
   {
     "name": "cap:flows",
     "color": "1D76DB",
-    "description": "How actors are arranged: in sequence, in parallel with fork and join, in loops, and as swarms"
+    "description": "How actors and tools are arranged: in sequence, in parallel with fork and join, in loops, as swarms"
   },
   {
     "name": "cap:gates",
@@ -102,7 +102,7 @@
   {
     "name": "cap:performance",
     "color": "1D76DB",
-    "description": "One run of a process: starting, following and ending a performance"
+    "description": "One run of a process: starting, following, pausing, resuming and ending a performance"
   },
   {
     "name": "cap:platform",
