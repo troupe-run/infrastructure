@@ -1,11 +1,11 @@
 # Development workflow guardrails
 
-Every repository the org builds in enforces this workflow on its own development (spec:
-`openspec/specs/development-workflow` in this repository). Today that's `troupe-run/troupe`,
-`troupe-run/infrastructure` and `troupe-run/website` (`guard_targets` in `tofu/guard_delivery.tf`). The path every
-change takes is in the org's
-[contributing guide](https://github.com/troupe-run/.github/blob/main/CONTRIBUTING.md). This page lists what the
-guardrails refuse, how an override works, and how the guard reaches each repository.
+Every repository the org builds in enforces this workflow on its own development (specs:
+`openspec/specs/development-workflow` and `openspec/specs/pull-requests` in this repository). Today that's
+`troupe-run/troupe`, `troupe-run/infrastructure` and `troupe-run/website` (`guard_targets` in `tofu/guard_delivery.tf`).
+The path every change takes is in the org's [contributing
+guide](https://github.com/troupe-run/.github/blob/main/CONTRIBUTING.md). This page lists what the guardrails refuse, how
+an override works, and how the guard reaches each repository.
 
 Four layers enforce the rules. All of them call the same rule functions in `scripts/guard.py`, so they can't
 drift apart:
