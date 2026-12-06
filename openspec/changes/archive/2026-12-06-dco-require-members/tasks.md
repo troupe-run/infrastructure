@@ -11,8 +11,9 @@
 
 ## 2. Pull request
 
-- [ ] 2.1 Open a draft pull request that closes #490, and act on Claude's review until a pass leaves no must-fix or
-  decision open. Verify `claude review completed` passes on the head.
+- [x] 2.1 Open a draft pull request that closes #490, and act on Claude's review until a pass leaves no must-fix or
+  decision open. Verify `claude review completed` passes on the head. Verified on #493's head 31285d2, before the
+  archive: the review found nothing, and `claude review completed` passed (run 47585772513).
 
 ## Workflow follow-up
 
