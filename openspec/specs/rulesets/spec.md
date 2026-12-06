@@ -109,8 +109,8 @@ of the same name posted by anything else doesn't count. A check that is skipped 
 Each repository with a `main` ruleset SHALL require the checks that run on its pull requests:
 - `infrastructure`: its CI check, its `guard tests` check, the `guard` check, DCO, and its pull request's plan;
 - `troupe`: its CI `check`, not its legs, the `guard` check and DCO;
-- `website`: its CI test and the `guard` check. It SHALL NOT require DCO: its contributions are accepted under its
-  own licences, with no sign-off (owner, 2026-10-16).
+- `website`: its CI test and the `guard` check, and not DCO (owner, 2026-10-16);
+- `claude-plugins`: its CI `check`, the `guard` check and DCO.
 
 The required names SHALL be declared in one place.
 
@@ -154,14 +154,24 @@ The required names SHALL be declared in one place.
 - **WHEN** any check leg on a troupe pull request's latest commit has failed
 - **THEN** its `check` fails, and GitHub refuses to merge it, naming `check`
 
+#### Scenario: A claude-plugins pull request needs its CI check
+- **WHEN** a signed-off pull request into claude-plugins's `main` has passed `guard`, DCO and the review, but its
+  `check` has failed or not reported
+- **THEN** GitHub refuses to merge it, naming `check`
+
+#### Scenario: claude-plugins's declared checks
+- **WHEN** `tofu/required-checks.json` is read
+- **THEN** claude-plugins requires exactly `check`, `guard (workflow rules)` and `claude review completed` from
+  GitHub Actions, and `DCO` from the dco App
+
 ### Requirement: Each repository receiving the review requires that it completed
-troupe, infrastructure and website SHALL each require `claude review completed`, the review workflow's check that the
-review of a pull request's head completed (spec: pr-review), and none of the review workflow's other jobs. It SHALL be
-declared with the other required checks.
+troupe, infrastructure, website and claude-plugins SHALL each require `claude review completed`, the review
+workflow's check that the review of a pull request's head completed (spec: pr-review), and none of the review
+workflow's other jobs. It SHALL be declared with the other required checks.
 
 #### Scenario: A pull request whose last review didn't complete
-- **WHEN** a pull request into troupe, infrastructure or website has passed every other required check, but the last
-  review of its head was cancelled
+- **WHEN** a pull request into troupe, infrastructure, website or claude-plugins has passed every other required
+  check, but the last review of its head was cancelled
 - **THEN** GitHub refuses to merge it, naming `claude review completed`
 
 #### Scenario: The declared names match the delivered review workflow
@@ -235,11 +245,10 @@ can't report.
 - **WHEN** a repository's queue is declared off
 - **THEN** its `main` ruleset has no merge queue rule, and its pull requests merge by rebase as before
 
-### Requirement: troupe, infrastructure and website merge through the queue
+### Requirement: Each repository that takes pull requests merges through the queue
 Each repository whose `main` takes pull requests (troupe, infrastructure, website and claude-plugins) SHALL have its
 merge queue turned on. A product repository's switch SHALL go on only once every check it requires runs on merge
 groups on its `main`, since its CI workflows live in that repository and this one's tests can't read them.
-claude-plugins's queue SHALL be on from its creation, since `DCO`, its only required check, reports on merge groups.
 
 #### Scenario: Each repository's ruleset has the queue
 - **WHEN** the `protect main` ruleset of troupe, infrastructure, website or claude-plugins is read from GitHub
@@ -256,13 +265,14 @@ claude-plugins's queue SHALL be on from its creation, since `DCO`, its only requ
 - **THEN** that repository's switch stays off until a pull request there fixes the workflow
 
 #### Scenario: claude-plugins's first pull request lands through its queue
-- **WHEN** the owner merges a signed-off pull request in claude-plugins
-- **THEN** it joins the queue, `DCO` reports on the merge group, and `main`'s new head is the commit the queue tested
+- **WHEN** the owner merges a signed-off pull request in claude-plugins after the guard is delivered there
+- **THEN** it joins the queue, `check`, `guard (workflow rules)`, `claude review completed` and `DCO` each report on
+  the merge group, and `main`'s new head is the commit the queue tested
 
 ### Requirement: Pull requests merge only when every review conversation is resolved
-On troupe, infrastructure and website, a pull request into `main` SHALL NOT be mergeable, or join the merge queue,
-while any review conversation on it is unresolved, whoever opened it. The owner's pull-request bypass SHALL still
-merge past it. The setting SHALL be declared once, in the repository module.
+On troupe, infrastructure, website and claude-plugins, a pull request into `main` SHALL NOT be mergeable, or join the
+merge queue, while any review conversation on it is unresolved, whoever opened it. The owner's pull-request bypass
+SHALL still merge past it. The setting SHALL be declared once, in the repository module.
 
 #### Scenario: An open finding
 - **WHEN** a pull request's required checks have passed but a conversation the review opened is unresolved

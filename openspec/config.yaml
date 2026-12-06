@@ -59,9 +59,9 @@ context: |
     review resolves its own must-fixes (docs/development-workflow.md, "Claude's review"), and judges a reply to one
     when it's posted; if that run fails, re-run it (`gh run rerun <id>`). It also resolves its own nits once a push
     has fixed them, so a nit fixed by a push needn't be resolved by hand.
-  - A change to a delivered file names every target in `guard_targets` (tofu/guard_delivery.tf; today troupe and
-    website) in the proposal's Impact, the migration plan and the plan task. The plan shows one change per file per
-    target.
+  - A change to a delivered file names every target in `guard_targets` (tofu/guard_delivery.tf; today troupe, website
+    and claude-plugins) in the proposal's Impact, the migration plan and the plan task. The plan shows one change per
+    file per target.
   - Keep each requirement's text under 500 characters. Put new rules in an ADDED requirement with their own
     scenarios, not in a sentence added to a MODIFIED one: strict validation of the change passes, and the main spec
     fails only after the archive syncs it. After the sync, run

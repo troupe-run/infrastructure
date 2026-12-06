@@ -51,9 +51,17 @@
 
 - [x] 5.1 `uv run scripts/check.py` passes.
 - [x] 5.2 `tofu fmt -check` and `tofu validate` pass.
-- [ ] 5.3 The pull request's `delivery preview (claude-plugins)`, `delivery preview (troupe)` and
+- [x] 5.3 The pull request's `delivery preview (claude-plugins)`, `delivery preview (troupe)` and
   `delivery preview (website)` jobs pass.
-- [ ] 5.4 The pull request's plan shows what the design's Migration Plan step 2 lists, and nothing else.
-- [ ] 5.5 Owner (before the merge): the Apps installed and secrets widened (Migration Plan step 1), and the App
-  table's dates recorded.
-- [ ] 5.6 Owner (after the apply): `DISPATCH_APP_PRIVATE_KEY` set in claude-plugins, checked by name.
+- [x] 5.4 The pull request's plan shows what the design's Migration Plan step 2 lists, and nothing else. Plan of
+  6d84666: 21 to add, 10 to change, 0 to destroy, each one in step 2's list.
+- [x] 5.5 Owner (before the merge): the Apps installed and secrets widened (Migration Plan step 1), and the App
+  table's dates recorded. Done (owner): the merge, Dependabot and review Apps installed and the dco and infrastructure
+  Apps confirmed (2026-12-06); both review secrets list exactly the four repositories (2026-12-07).
+
+## Follow-up
+
+- After the merge and the owner's apply: the owner sets `DISPATCH_APP_PRIVATE_KEY` in claude-plugins's
+  `dependabot-dispatch` environment (`oob/README.md`, "The dispatch App"), checked by name (was task 5.6, which can
+  only run after the apply).
+- After the merge, comment on #494 with the PR and the archived change, and check its card says Done.
