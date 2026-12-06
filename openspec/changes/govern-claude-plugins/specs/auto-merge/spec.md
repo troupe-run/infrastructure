@@ -42,7 +42,7 @@ change to the declaration and a plan the owner approves; setting one to `off` on
 In claude-plugins, auto-merge SHALL treat as protected, besides the defaults: `scripts/**`, the check and its tests;
 `.claude-plugin/**`, the catalogue that says where each plugin is fetched from; and any plugin's hooks (`**/hooks/**`)
 and MCP servers (`**/.mcp.json`), which run commands on every machine that enables the plugin. A skill's Markdown
-SHALL NOT be protected by this.
+SHALL NOT be protected by this (owner, 2026-12-06).
 
 #### Scenario: A change to the catalogue
 - **WHEN** a qualifying claude-plugins pull request changes `.claude-plugin/marketplace.json`

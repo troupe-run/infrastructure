@@ -60,13 +60,13 @@ its board step's URL pattern gains the name.
 
 `auto_merge.py` refuses to start if a repository in `REPOSITORIES` has no table in `auto-merge.toml`, so both
 change together. The merge App's token in `auto-merge.yml` names the repositories, so it gains claude-plugins.
-`AUTO_MERGE` is declared `on`, as in the other three (owner to confirm; asked 2026-12-06).
+`AUTO_MERGE` is declared `on`, as in the other three (owner, 2026-12-06).
 
 The table's `protected` list adds `scripts/**` (the catalogue validator and its tests: what defines green, as for
 infrastructure), `.claude-plugin/**` (the catalogue, which names where each plugin is fetched from), and
 `**/hooks/**` and `**/.mcp.json` (a plugin's hooks and MCP servers run commands on every machine that enables it).
-A skill's Markdown stays mergeable. Owner to confirm (asked 2026-12-06, with "`scripts/**` only" and "nothing
-extra" as the alternatives).
+A skill's Markdown stays mergeable. The owner chose this over "`scripts/**` only" and "nothing extra"
+(2026-12-06).
 
 ### D6. The dispatcher's environment, not the dispatch App
 
@@ -119,5 +119,4 @@ deletes the delivered files and lifts the required checks.
 
 ## Open Questions
 
-- The protected paths and `AUTO_MERGE` value (D5), asked 2026-12-06. Built with the recommendation; a different
-  answer changes `auto-merge.toml`, `tofu/auto_merge.tf` and the auto-merge delta only.
+None. The protected paths and `AUTO_MERGE` value (D5) were decided by the owner on 2026-12-06.
