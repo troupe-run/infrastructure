@@ -108,14 +108,38 @@ lists below are checked by hand in each App's settings, by any change that adds,
 | `troupe-run-release` | `troupe` | 2026-10-13, owner |
 | `troupe-run-board` | none | 2026-10-18, by the App's own token (`GET /installation/repositories` returned `[]`) |
 | `troupe-run-docs` | `website` | 2026-10-19, by the App's own token (`GET /installation/repositories` returned `website` only) |
-| `troupe-run-dependabot` | `troupe`, `infrastructure`, `website` | 2026-10-27, by the App's own token (`GET /installation/repositories`, after the probe repository was deleted) |
-| `troupe-run-review` | `troupe`, `infrastructure`, `website` | 2026-10-26, owner |
+| `troupe-run-dependabot` | `troupe`, `infrastructure`, `website`, `claude-plugins` | 2026-10-27, by the App's own token (`GET /installation/repositories`, after the probe repository was deleted); `claude-plugins` to be confirmed by the owner (#494) |
+| `troupe-run-review` | `troupe`, `infrastructure`, `website`, `claude-plugins` | 2026-10-26, owner; `claude-plugins` to be confirmed by the owner (#494) |
 | `troupe-run-dispatch` | `infrastructure` | 2026-10-27, by the App's own token (`GET /installation/repositories`, after the probe repository was deleted) |
 | `troupe-run-test-quality` | `troupe`, `infrastructure`, `website` | 2026-11-18, owner |
-| `troupe-run-merge` | `troupe`, `infrastructure`, `website` | 2026-11-19, owner (a probe repository was added for an hour, then deleted) |
+| `troupe-run-merge` | `troupe`, `infrastructure`, `website`, `claude-plugins` | 2026-11-19, owner (a probe repository was added for an hour, then deleted); `claude-plugins` to be confirmed by the owner (#494) |
 
 A repository the infrastructure App isn't installed on shows only its public view to OpenTofu (merge settings read as
 off, no security settings), so the first plan after adding one will show that it's missing from this list.
+
+## Governing claude-plugins (the owner's steps, #494)
+
+claude-plugins receives the guard and Claude's review, and is judged by auto-merge and `dependabot-issues`
+(govern-claude-plugins). Each of these runs with an App's token, so the Apps reach it first. In this order:
+
+1. **Before the pull request merges.** `auto-merge.yml` mints the merge App's token for claude-plugins from the first
+   run after the merge, and fails for every repository until the App is installed there.
+   - In the org's settings, under GitHub Apps, add `claude-plugins` to the installations of `troupe-run-merge`,
+     `troupe-run-dependabot` and `troupe-run-review` ("Only select repositories"). Don't add it to
+     `troupe-run-dispatch`: claude-plugins's dispatcher mints a token for infrastructure's installation.
+   - Confirm that `troupe-run-infrastructure` and `dco` already list it (#488 left both to confirm).
+   - Widen the review's two org secrets to it, by running both commands in "The review App and the Claude token"
+     below, which name four repositories, and check each lists exactly those four.
+   - Record each confirmation's date in the table above, in place of "to be confirmed".
+2. **Approve the plan of `main`** once the pull request merges. It requires `check`, `guard (workflow rules)` and
+   `claude review completed` on claude-plugins, delivers the guard's files and `.github/dependabot.yml` there, and
+   creates its `dependabot-dispatch` environment.
+3. **After the apply,** set `DISPATCH_APP_PRIVATE_KEY` in that environment with the command in "The dispatch App"
+   below (it sets all three; setting troupe's and website's again changes nothing), and check it by name.
+
+If the apply lands before step 1 is done, every claude-plugins pull request waits on `claude review completed`, and
+the review fails naming its missing credential. Until step 3 is done, a Dependabot run there starts a dispatcher run that fails, and
+the daily `dependabot-issues` backstop gives its pull requests their issues instead.
 
 ## troupe's release App (set up by hand)
 
@@ -294,13 +318,13 @@ gh api repos/troupe-run/infrastructure/environments/mutation-issues/secrets --jq
 
 ## The Dependabot issues App (set up by hand)
 
-`.github/workflows/dependabot-issues.yml` gives every Dependabot pull request in troupe, website and infrastructure its
-issue, and adds `Closes #<n>` to the pull request's description (spec: dependency-updates, dependabot-issue-credentials,
-#172). `GITHUB_TOKEN` can't write the other repositories, and its edits start no workflow, so the closing line wouldn't
-re-run `guard`. So the run writes with the `troupe-run-dependabot` App's token, which can write issues and pull
-requests' descriptions, and can't push or merge (probed 2026-10-27: both refused with 403). GitHub has no API for
-creating an App, and OpenTofu never holds a secret, so these steps are the owner's. The App's IDs are recorded on
-#172. `tofu/dependabot_issues.tf` declares a `dependabot-issues` environment and the client-ID variable on
+`.github/workflows/dependabot-issues.yml` gives every Dependabot pull request in troupe, website, infrastructure and
+claude-plugins its issue, and adds `Closes #<n>` to the pull request's description (spec: dependency-updates,
+dependabot-issue-credentials, #172). `GITHUB_TOKEN` can't write the other repositories, and its edits start no workflow,
+so the closing line wouldn't re-run `guard`. So the run writes with the `troupe-run-dependabot` App's token, which can
+write issues and pull requests' descriptions, and can't push or merge (probed 2026-10-27: both refused with 403). GitHub
+has no API for creating an App, and OpenTofu never holds a secret, so these steps are the owner's. The App's IDs are
+recorded on #172. `tofu/dependabot_issues.tf` declares a `dependabot-issues` environment and the client-ID variable on
 infrastructure. The board card is added with the board App's token, in the `board` environment.
 
 **Creating it** (done 2026-10-27). In the org's settings, under GitHub Apps, create a new App:
@@ -312,8 +336,8 @@ infrastructure. The board card is added with the board App's token, in the `boar
   gets a milestone (added 2026-10-30, needed-for-milestones design D2). The `dependabot-issues` workflow's token asks
   for each of these by name, and `scripts/check.py` holds it to `app-installations.json`, so a permission added here
   needs the workflow too (#238);
-- install it with "Only select repositories" and select `troupe`, `infrastructure` and `website`. The run's token
-  names no repositories, so it covers exactly these.
+- install it with "Only select repositories" and select `troupe`, `infrastructure`, `website` and `claude-plugins`.
+  The run's token names no repositories, so it covers exactly these.
 
 Its installation is checked by `oob.py` against `app-installations.json`. Its client ID goes in
 `tofu/dependabot_issues.tf`.
@@ -344,29 +368,29 @@ both keys are valid until the old one is deleted.
 
 ## The dispatch App (set up by hand)
 
-When Dependabot acts in troupe or website, `.github/workflows/dependabot-dispatch.yml` there starts infrastructure's
-`dependabot-issues` (spec: dependency-updates, dependabot-dispatch-credentials, #195). A run's `GITHUB_TOKEN` covers
-only its own repository, so the dispatcher mints the `troupe-run-dispatch` App's token. That token can start a
-`workflow_dispatch` run on infrastructure. It can't write contents, change an issue or pull request, or act in another
-repository (probed 2026-10-27, each refused with 403). Like any account, it can open a new issue in a public
+When Dependabot acts in troupe, website or claude-plugins, `.github/workflows/dependabot-dispatch.yml` there starts
+infrastructure's `dependabot-issues` (spec: dependency-updates, dependabot-dispatch-credentials, #195). A run's
+`GITHUB_TOKEN` covers only its own repository, so the dispatcher mints the `troupe-run-dispatch` App's token. That token
+can start a `workflow_dispatch` run on infrastructure. It can't write contents, change an issue or pull request, or act
+in another repository (probed 2026-10-27, each refused with 403). Like any account, it can open a new issue in a public
 repository, which needs no permission. GitHub has no API for creating an App, and OpenTofu never holds a secret, so
 these steps are the owner's. The App's IDs are recorded on #195. `tofu/dependabot_dispatch.tf` declares a
-`dependabot-dispatch` environment and the client-ID variable on troupe and on website.
+`dependabot-dispatch` environment and the client-ID variable on troupe, website and claude-plugins.
 
 **Creating it** (done 2026-10-27). In the org's settings, under GitHub Apps, create a new App:
 - name `troupe-run-dispatch`, installable only on this account, webhook off;
 - repository permission "Actions: read and write", and nothing else: no organisation or account permissions. GitHub
   adds "Metadata: read";
-- install it with "Only select repositories" and select `infrastructure` only. It isn't installed on troupe or
-  website: their runs mint a token for infrastructure's installation.
+- install it with "Only select repositories" and select `infrastructure` only. It isn't installed on troupe,
+  website or claude-plugins: their runs mint a token for infrastructure's installation.
 
 Its installation is checked by `oob.py` against `app-installations.json`. Its client ID goes in
 `tofu/dependabot_dispatch.tf`.
 
 **Its key.** Generate a private key in the App's settings. Store it in 1Password as an SSH Key item named
 `troupe-run-dispatch` in vault `troupe.run`, by importing the downloaded `.pem`, then delete the file. Once the
-`dependabot-dispatch` environment exists on troupe and on website (after the apply that creates each), set the secret
-in both. Nothing is printed:
+`dependabot-dispatch` environment exists on troupe, website and claude-plugins (after the apply that creates each), set
+the secret in each. Nothing is printed:
 
 ```sh
 export OP_ACCOUNT=l-a-u.1password.com
@@ -374,7 +398,8 @@ export OP_ACCOUNT=l-a-u.1password.com
 key=$(op read -n "op://troupe.run/troupe-run-dispatch/private key") &&
   case "$key" in "-----BEGIN RSA PRIVATE KEY-----"*|"-----BEGIN PRIVATE KEY-----"*) ;; *) false ;; esac &&
   printf '%s' "$key" | gh secret set DISPATCH_APP_PRIVATE_KEY --env dependabot-dispatch -R troupe-run/troupe &&
-  printf '%s' "$key" | gh secret set DISPATCH_APP_PRIVATE_KEY --env dependabot-dispatch -R troupe-run/website
+  printf '%s' "$key" | gh secret set DISPATCH_APP_PRIVATE_KEY --env dependabot-dispatch -R troupe-run/website &&
+  printf '%s' "$key" | gh secret set DISPATCH_APP_PRIVATE_KEY --env dependabot-dispatch -R troupe-run/claude-plugins
 unset key
 ```
 
@@ -383,9 +408,10 @@ Check each by name, never by value:
 ```sh
 gh api repos/troupe-run/troupe/environments/dependabot-dispatch/secrets --jq '.secrets[].name'
 gh api repos/troupe-run/website/environments/dependabot-dispatch/secrets --jq '.secrets[].name'
+gh api repos/troupe-run/claude-plugins/environments/dependabot-dispatch/secrets --jq '.secrets[].name'
 ```
 
-Until both are set, a Dependabot run in that repository starts a dispatcher run that fails, and a later run, the daily
+Until each is set, a Dependabot run in that repository starts a dispatcher run that fails, and a later run, the daily
 backstop at the latest, reports any pull request it left without its issue or closing line.
 
 **Rotating the key.** Generate a new key in the App's settings, replace the 1Password item's key with it, and run the
@@ -394,7 +420,7 @@ command above again. Then delete the old key in the App's settings.
 ## The merge App (set up by hand)
 
 `.github/workflows/auto-merge.yml` queues the pull requests that pass the safe-PR rule (spec: auto-merge,
-merge-credentials; #319, #320). It mints the `troupe-run-merge` App's token to read the three governed
+merge-credentials; #319, #320). It mints the `troupe-run-merge` App's token to read the governed
 repositories' pull requests, checks, issues, runs and variables, to comment on and label pull requests, and to add
 them to or take them out of the merge queue.
 
@@ -412,7 +438,9 @@ declares the `auto-merge` environment on infrastructure and the client-ID variab
   - "Merge queues: read and write";
   - "Issues", "Checks", "Actions" and "Variables": read;
   - no organisation or account permissions. GitHub adds "Metadata: read";
-- install it with "Only select repositories" and select `troupe`, `infrastructure` and `website`.
+- install it with "Only select repositories" and select `troupe`, `infrastructure`, `website` and `claude-plugins`:
+  the repositories in `REPOSITORIES` (`scripts/auto_merge.py`), which its token names. Until it's installed on each,
+  every run fails at minting its token.
 
 Its installation is checked by `oob.py` against `app-installations.json`. Its client ID goes in `tofu/auto_merge.tf`.
 
@@ -447,13 +475,13 @@ difference.
 
 ## The review App and the Claude token (set up by hand)
 
-`.github/workflows/claude-review.yml` reviews each member's pull request in troupe, infrastructure and website with
-Claude (spec: pr-review, #154). It needs two credentials, and OpenTofu never holds a secret, so these steps are the
-owner's. Its comments come from `troupe-run-review[bot]`: the run writes only with tokens for the `troupe-run-review`
-App. The job Claude runs in mints one that can read code and write on pull requests and nothing else. The job that
-resolves review conversations, which needs contents write, mints one that can also write contents; Claude never runs
-there (review-findings-by-severity design D4a). It doesn't use Anthropic's Claude GitHub App, whose token can write
-contents in the job Claude runs in, whatever the workflow asks for (claude-pr-review design D1).
+`.github/workflows/claude-review.yml` reviews each member's pull request in troupe, infrastructure, website and
+claude-plugins with Claude (spec: pr-review, #154). It needs two credentials, and OpenTofu never holds a secret, so
+these steps are the owner's. Its comments come from `troupe-run-review[bot]`: the run writes only with tokens for the
+`troupe-run-review` App. The job Claude runs in mints one that can read code and write on pull requests and nothing
+else. The job that resolves review conversations, which needs contents write, mints one that can also write contents;
+Claude never runs there (review-findings-by-severity design D4a). It doesn't use Anthropic's Claude GitHub App, whose
+token can write contents in the job Claude runs in, whatever the workflow asks for (claude-pr-review design D1).
 
 **Creating the App** (done 2026-10-26). In the org's settings, under GitHub Apps, create a new App:
 - name `troupe-run-review`, installable only on this account, webhook off;
@@ -461,17 +489,17 @@ contents in the job Claude runs in, whatever the workflow asks for (claude-pr-re
   adds "Metadata: read". No organisation or account permissions. Contents was read only until 2026-10-28, when
   resolving conversations needed write (owner, #194); widening it needs the org to accept the change on the
   installation;
-- install it with "Only select repositories" and select `troupe`, `infrastructure` and `website`, and add its row to
-  the table above.
+- install it with "Only select repositories" and select `troupe`, `infrastructure`, `website` and `claude-plugins`,
+  and add its row to the table above.
 
 Its installation is checked by `oob.py` against `app-installations.json`. Its client ID isn't secret, and it's
 written in the workflow (`client-id`), so a pull request's run can use it before its merge (design D3).
 
 **Its key.** Generate a private key in the App's settings. Store it in 1Password as an SSH Key item named
 `troupe-run-review` in vault `troupe.run`, by importing the downloaded `.pem`, then delete the file. It's an org
-secret visible to the three repositories only: not in an environment, because the pull request runs that need it
+secret visible to the four repositories only: not in an environment, because the pull request runs that need it
 aren't on `main`. Any member's pull request run can reach it, which gives contents and pull request write on
-three public repositories: a member who edits the workflow in a pull request could mint a token that pushes. A member
+four public repositories: a member who edits the workflow in a pull request could mint a token that pushes. A member
 can push already, and the guard refuses an agent's edit of a delivered file (#47). Nothing is printed:
 
 ```sh
@@ -480,7 +508,7 @@ export OP_ACCOUNT=l-a-u.1password.com
 key=$(op read -n "op://troupe.run/troupe-run-review/private key") &&
   case "$key" in "-----BEGIN RSA PRIVATE KEY-----"*|"-----BEGIN PRIVATE KEY-----"*) ;; *) false ;; esac &&
   printf '%s' "$key" | gh secret set REVIEW_APP_PRIVATE_KEY --org troupe-run \
-    --visibility selected --repos troupe,infrastructure,website
+    --visibility selected --repos troupe,infrastructure,website,claude-plugins
 unset key
 ```
 
@@ -494,23 +522,23 @@ export OP_ACCOUNT=l-a-u.1password.com
 # gh runs only once op has read the token, so a failed read can't set an empty secret.
 token=$(op read -n "op://troupe.run/troupe-run-claude-review/credential") &&
   printf '%s' "$token" | gh secret set CLAUDE_CODE_OAUTH_TOKEN --org troupe-run \
-    --visibility selected --repos troupe,infrastructure,website
+    --visibility selected --repos troupe,infrastructure,website,claude-plugins
 unset token
 ```
 
-Check each by name, never by value. Each should list exactly `infrastructure`, `troupe` and `website`:
+Check each by name, never by value. Each should list exactly `claude-plugins`, `infrastructure`, `troupe` and `website`:
 
 ```sh
 gh api orgs/troupe-run/actions/secrets/REVIEW_APP_PRIVATE_KEY/repositories --jq '.repositories[].name'
 gh api orgs/troupe-run/actions/secrets/CLAUDE_CODE_OAUTH_TOKEN/repositories --jq '.repositories[].name'
 ```
 
-**Rotating them.** For the key: generate a new one in the App's settings, replace the 1Password item's key, run its
-set command, then delete the old key in the App's settings. For the token: before it expires, run `claude setup-token`
+**Rotating them.** For the key: generate a new one in the App's settings, replace the 1Password item's key, run its set
+command, then delete the old key in the App's settings. For the token: before it expires, run `claude setup-token`
 again, replace the 1Password item's credential, and run its set command. A missing or expired credential fails the
-review, and so its required check `claude review completed`: no member's pull request in troupe, infrastructure or
-website can merge until the credential is set and each run re-run (`gh run rerun <id>`, named in the check), or the
-owner bypasses the rules (review-completed-check, #242).
+review, and so its required check `claude review completed`: no member's pull request in troupe, infrastructure, website
+or claude-plugins can merge until the credential is set and each run re-run (`gh run rerun <id>`, named in the check),
+or the owner bypasses the rules (review-completed-check, #242).
 
 ## troupe.run's DNS (set up by hand)
 

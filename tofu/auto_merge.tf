@@ -1,6 +1,6 @@
 # What .github/workflows/auto-merge.yml needs to queue the pull requests that pass the safe-PR rule
 # (spec: merge-credentials, auto-merge; #319, #320). The judge job mints the troupe-run-merge App's
-# token, which can read the three governed repositories' pull requests, checks, issues, runs and
+# token, which can read the governed repositories' pull requests, checks, issues, runs and
 # variables, comment on and label pull requests, and add them to or take them out of the merge
 # queue. Queueing needs contents write, which also lets it push a branch, but never main, a setting
 # or a variable, and auto-merge never queues a push of its own (auto-merge design D10, D12). The App
@@ -12,13 +12,15 @@ locals {
   merge_app_client_id = "Iv23liKUpo42H7OQcQ4g"
 
   # Each governed repository's switch (spec: auto-merge, "A repository variable switches it per
-  # repository"): off, dry-run or on; unset reads as off. On in all three since the dry-run week
-  # (owner, 2026-11-28, #320; auto-merge-on). scripts/tests/test_auto_merge_switches.py holds these
-  # values, and off set on GitHub is the break-glass.
+  # repository"): off, dry-run or on; unset reads as off. On in troupe, infrastructure and website
+  # since the dry-run week (owner, 2026-11-28, #320; auto-merge-on), and in claude-plugins from its
+  # governance (#494; govern-claude-plugins design D5). scripts/tests/test_auto_merge_switches.py
+  # holds these values, and off set on GitHub is the break-glass.
   auto_merge_switches = {
-    troupe         = "on"
-    infrastructure = "on"
-    website        = "on"
+    troupe           = "on"
+    infrastructure   = "on"
+    website          = "on"
+    "claude-plugins" = "on"
   }
 }
 
@@ -58,5 +60,10 @@ resource "github_actions_variable" "auto_merge" {
   variable_name = "AUTO_MERGE"
   value         = each.value
 
-  depends_on = [module.repo_troupe, module.repo_website, module.repo_infrastructure]
+  depends_on = [
+    module.repo_troupe,
+    module.repo_website,
+    module.repo_infrastructure,
+    module.repo_claude_plugins,
+  ]
 }

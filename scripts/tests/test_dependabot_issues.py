@@ -543,7 +543,7 @@ def test_no_open_milestone_is_an_error() -> None:
 @pytest.mark.labels
 def test_the_repositories_are_those_with_dependabot_ecosystems() -> None:
     text = (REPO / "tofu" / "labels" / "dependabot.json").read_text(encoding="utf-8")
-    assert di.repositories(text) == ["infrastructure", "troupe", "website"]
+    assert di.repositories(text) == ["infrastructure", "troupe", "website", "claude-plugins"]
 
 
 # Security updates (spec: dependency-updates, "A security update is told by the repository's open

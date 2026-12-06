@@ -30,6 +30,7 @@ ACCEPTED = [
     "https://github.com/troupe-run/troupe/issues/1",
     "https://github.com/troupe-run/website/issues/12",
     "https://github.com/troupe-run/infrastructure/issues/123",
+    "https://github.com/troupe-run/claude-plugins/issues/7",
 ]
 REFUSED = [
     "",
@@ -345,7 +346,11 @@ Change = Callable[[dict[str, Any]], object]
         ),
         (
             lambda w: script(w["jobs"]).update(
-                {"run": script(w["jobs"])["run"].replace("(troupe|website|infrastructure)", ".+")}
+                {
+                    "run": script(w["jobs"])["run"].replace(
+                        "(troupe|website|infrastructure|claude-plugins)", ".+"
+                    )
+                }
             ),
             "board's check accepts 'https://github.com/troupe-run/.github/issues/12'",
         ),

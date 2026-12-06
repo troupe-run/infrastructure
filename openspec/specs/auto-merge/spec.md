@@ -2,7 +2,7 @@
 
 ## Purpose
 Queues the pull requests that pass the safe-PR rule decided in #319 into the merge queue without the owner, in troupe,
-infrastructure and website, and records on each pull request what the rule saw, with switches the owner controls.
+infrastructure, website and claude-plugins, and records on each pull request what the rule saw, with switches the owner controls.
 
 ## Requirements
 

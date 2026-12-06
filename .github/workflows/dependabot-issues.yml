@@ -13,8 +13,8 @@ name: dependabot-issues
 #   board    env board (main only)               adds each open issue that isn't on the troupe
 #                                                roadmap board, with the board App's token
 #
-# Dependabot's own runs start it: "Dependabot Updates" here, and the same runs in troupe and website
-# through their delivered dependabot-dispatch.yml (spec: dependency-updates; #195;
+# Dependabot's own runs start it: "Dependabot Updates" here, and the same runs in troupe, website and
+# claude-plugins through their delivered dependabot-dispatch.yml (spec: dependency-updates; #195;
 # dependabot-issues-on-events design D1, D2). A daily schedule is the backstop, for what only time
 # makes due. Every run, whatever started it, reports a pull request still missing its issue or line
 # an hour after it last changed as a missed event (design D4). Every trigger runs main's file, so nothing a pull request carries is
@@ -116,7 +116,7 @@ jobs:
           fi
           mapfile -t urls < <(jq -r '.[]' <<<"$ISSUE_URLS")
           for ISSUE_URL in "${urls[@]}"; do
-            if [[ ! "$ISSUE_URL" =~ ^https://github\.com/troupe-run/(troupe|website|infrastructure)/issues/[0-9]+$ ]]; then
+            if [[ ! "$ISSUE_URL" =~ ^https://github\.com/troupe-run/(troupe|website|infrastructure|claude-plugins)/issues/[0-9]+$ ]]; then
               printf '::error::issue-urls holds something that is not an issue it serves: %q\n' "$ISSUE_URL"
               exit 1
             fi

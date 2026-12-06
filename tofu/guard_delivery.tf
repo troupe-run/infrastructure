@@ -9,7 +9,11 @@
 locals {
   # Each governed repository other than this one, which is the source. A repository joins only
   # once its main holds openspec/ and scripts/check.py (spec: guard-delivery; govern-website D1).
-  guard_targets = toset([module.repo_troupe.name, module.repo_website.name])
+  guard_targets = toset([
+    module.repo_troupe.name,
+    module.repo_website.name,
+    module.repo_claude_plugins.name,
+  ])
 
   guard_files = toset([
     "scripts/guard.py",
@@ -119,6 +123,7 @@ resource "github_repository_file" "guard" {
   depends_on = [
     module.repo_troupe,
     module.repo_website,
+    module.repo_claude_plugins,
     github_repository_ruleset.dependabot_branches,
     github_actions_variable.review_model,
   ]
