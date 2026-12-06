@@ -191,7 +191,7 @@ failure could post a real token.
 | `command-unparseable` | Claude | a `git` or `gh` command that can't be parsed (for example, unbalanced quotes), or one the guard finds but can't read (see "Which commands the guard reads"): `gh` or `git` given to a program it doesn't know to treat them as data (`xargs`, `sudo`, `find -exec`, `docker`), a program named by an expansion (`$G auth token`, `& $c`), a shell reading its commands from a pipe or here-string, an alias, a `case` inside a substitution, a wrapper option it doesn't know (`env -S`), or commands nested more than 16 deep. A command that never mentions `git` or `gh` isn't refused for this (read-nested-commands, design D5) | run the `git` or `gh` command on its own, as a separate command, not through another program, a variable or a pipe into a shell; for unbalanced quotes, simplify the command |
 | `delivered-file` | git | in a repository that receives the guard, a commit that changes a file listed in `.github/guard-delivery.json`, judged on what the commit contains, including with `git commit -a` or `git commit <path>` (the Claude Code hook refuses the edit too, and the `guard` check fails such a commit unless its author is the infrastructure App; one that gets past them shows in the daily plan) | change the file in `troupe-run/infrastructure`, and deliver it from there |
 | `owner-only` | Claude | a `gh` command doing what only the owner does, in any repository: merging a pull request (`gh pr merge`, with or without `--admin`, and through the API, GraphQL's `enablePullRequestAutoMerge` and `enqueuePullRequest` included: on a pull request blocked by an open conversation, `gh pr merge` turns on auto-merge, which would land it later without the owner looking again; review-findings-by-severity design D5a), approving or rejecting a deployment, changing a ruleset, branch protection or environment, org and repository administration (secrets, variables, labels, repository settings, Pages, issue types, project definitions, transfers), and the login's credentials (`gh auth token`, `auth status --show-token`, login and logout), and lifting a hold: removing the `hold` label from a pull request or issue (`gh pr edit` or `gh issue edit` with `--remove-label hold`, alone or in a list; `gh api -X DELETE .../issues/<n>/labels/hold` or `.../labels`; or a `gh api -X PATCH` of the issue that sets `labels`, by a field or an `--input` file), since the label is what stops auto-merge for that pull request; adding it is allowed. The throwaway repositories `troupe-run/infra-probe-*`, `spike-*` and `bakeoff-*` are exempt when the command writes their name out, except deleting, archiving, unarchiving or renaming a `spike-*` or `bakeoff-*` record: see "Throwaway repositories". The list is `GH_OWNER_ONLY`, `GH_API_OWNER_ONLY` and `GH_MUTATIONS_OWNER_ONLY` in `scripts/guard.py`. Its help (`gh repo edit --help`) isn't refused: see `gh-allow-list` | ask the owner, or change it in `troupe-run/infrastructure` through a pull request |
-| `gh-allow-list` | Claude | any other `gh` command not on the allow-list (reads, and the everyday pull request, issue, comment, sub-issue, project-item and workflow-run writes). Waiting for a pull request's events with `gh event listen`, with any flags (`--timeout`, `--follow`, `--count`, `--subscription`), is a read: it creates or reuses a subscription on the account, which expires after 24 hours and touches no repository (owner, 2026-12-05, #477). `gh event subscription` isn't listed. Refused: an unknown subcommand, an extension, an alias, an unlisted `gh api` write, any GraphQL mutation (each everyday write has one way to do it, its `gh` command: guard-issue-mutations, design D1) but `resolveReviewThread` on a nit (see "Claude's review" above), and a GraphQL query that can't be read before it runs (stdin, or a file not yet written). A throwaway repository's writes are exempt, but not its GraphQL mutations: see "Throwaway repositories". The list is the `GH_*` tables in `scripts/guard.py`, built from the commands agents ran in earlier sessions (refuse-admin-merge, design D4). A request for a built-in command's help goes ahead whatever the command would be refused for: `gh`, one of gh's own groups (`GH_BUILTIN_GROUPS`), words that aren't flags, and `--help` or `-h` as the last word (refuse-substituted-pr-body, design D4). `--help` after a flag, or followed by anything (a redirection included), is judged as the command it is; an extension, an alias and `gh extension exec` aren't help requests. A help request is granted only when the command it asks about is | for a GraphQL mutation, the refusal names it; for a mutation or `gh api` write that has an allowed way, the fix names that way and nothing else: its `gh` command (`updateIssueIssueType` → `gh issue edit <n> --type <name>`), or, for a write `gh` has no command for, its one `gh api` call (a review reply; guard-names-thread-reply-route, design D3); otherwise ask the owner, or add it to the list in `troupe-run/infrastructure`; a read with fields needs `-X GET` |
+| `gh-allow-list` | Claude | any other `gh` command not on the allow-list (reads, and the everyday pull request, issue, comment, sub-issue, project-item and workflow-run writes). Waiting for a pull request's events with `gh event listen`, with any flags (`--timeout`, `--follow`, `--count`, `--subscription`), is a read: it creates or reuses a subscription on the account, which expires after 24 hours and touches no repository (owner, 2026-12-05, #477). `gh event subscription` isn't listed. Refused: an unknown subcommand, an extension, an alias, an unlisted `gh api` write, any GraphQL mutation (each everyday write has one way to do it, its `gh` command: guard-issue-mutations, design D1) but `resolveReviewThread` on a nit (see "Claude's review" above), and a GraphQL query that can't be read before it runs (stdin, or a file not yet written). A throwaway repository's writes are exempt, but not its GraphQL mutations: see "Throwaway repositories". The list is the `GH_*` tables in `scripts/guard.py`, built from the commands agents ran in earlier sessions (refuse-admin-merge, design D4). A request for a built-in command's help goes ahead whatever the command would be refused for: `gh`, one of gh's own groups (`GH_BUILTIN_GROUPS`), words that aren't flags, and `--help` or `-h` as the last word (refuse-substituted-pr-body, design D4). `--help` after a flag, or followed by anything (a redirection included), is judged as the command it is; an extension, an alias and `gh extension exec` aren't help requests. A help request is granted only when the command it asks about is | for a GraphQL mutation, the refusal names it; for a mutation or `gh api` write that has an allowed way, the fix names that way and nothing else: its `gh` command (`updateIssueIssueType` → `gh issue edit <n> --type <name>`), or, for a write `gh` has no command for, its one `gh api` call (a review reply; guard-names-thread-reply-route, design D3); a REST `dependencies/blocked_by` write's fix names `gh issue edit <n> -R <owner>/<repo> --add-blocked-by <issue URL>` (or `--remove-blocked-by`; see [Linking issues](pull-requests.md#linking-issues)); otherwise ask the owner, or add it to the list in `troupe-run/infrastructure`; a read with fields needs `-X GET` |
 | `force-push` | Claude | a `git push` that can rewrite a remote branch: `-f`, `--force`, `--mirror`, `--force-if-includes`, a `+` refspec, a short cluster with `f` (`-uf`), or any prefix git reads as one of those (`--forc`), unless it's exactly `git [-C <worktree>] push --force-with-lease=<branch>:<full sha> [--force-if-includes] origin <branch>` (or `origin HEAD:<branch>`). That push is allowed, and granted (see "What the guard grants"), only when all of these hold: `<branch>` is the branch checked out where it runs; `origin` is a repository on github.com; `<branch>` isn't the default branch and GitHub reports no ruleset or branch protection on it, which leaves out release-please's and Dependabot's branches; it has an open pull request from that same repository; and `<sha>` (40 or 64 hex digits) is its tip on GitHub now. A bare `--force-with-lease`, or one naming a ref or a short SHA, is refused: git checks it against `origin/<branch>`, which any fetch quietly brings up to date, so it doesn't prove the agent saw the tip it overwrites. The guard reads the default branch, the tip, the rules and the open pull requests in one GraphQL query through the session's `gh` (`PUSH_TARGET_QUERY`, with `REVIEW_LOOKUP_TIMEOUT_SECONDS`), and only for a push that passed the offline checks; a read that fails refuses the push. An ordinary push isn't judged, and the git hooks don't judge force at all, so the owner's own terminal can still force-push. A deletable throwaway repository (`infra-probe-*`) is exempt; `spike-*` and `bakeoff-*` aren't (worker-force-push) | run the command the refusal gives: the branch and the SHA of `origin/<branch>`, the tip you last fetched, written out (fetch first when there's none). If the tip moved on GitHub, fetch, look at what's new (`git log <sha>..origin/<branch>`) and rebase onto it before leasing the new tip. For the default, a protected or another branch, or one with no open pull request here, ask the owner |
 | `openspec-strict` | GitHub | in a repository with an `openspec/` root, a main spec or active change in scope that fails `openspec validate --strict` (#123). For a pull request or a push to a branch other than `main`, the scope is the main specs and active changes its commits change, so a spec it doesn't touch never fails it; it's everything when the commits change `scripts/guard.py` or `.github/workflows/guard.yml` (`OPENSPEC_ALL_PATHS` in `scripts/guard.py`), and on every push to `main`, deliveries included, and every merge group. Archived changes aren't validated. It names each requirement at fault by its name, and fails, rather than passes, when the OpenSpec CLI is missing, runs over `OPENSPEC_TIMEOUT_SECONDS`, or prints a result the guard can't read. The CLI is the version `.github/workflows/guard.yml` pins (`OPENSPEC_VERSION`); see "Moving the OpenSpec version". Checked only on GitHub, so it isn't overridable | run the command the refusal gives, with the version it names, and fix what it reports; for a long requirement, move examples into scenarios, or split it |
 | `capability-label` | GitHub | in troupe only (`CAPABILITY_REPOSITORIES` in `scripts/guard.py`, judged by the repository the run is in, so a fork's pull request into troupe is judged too), a spec in scope whose Purpose doesn't start with a `Capability:` line, has a malformed one, or names a label that `tofu/labels/troupe.json` on this repository's `main` doesn't declare (#153). The specs judged are the main specs the commits change, which is how an existing spec's labels change, and each delta in an active change the commits change whose spec doesn't exist yet, whose Purpose becomes the new spec's. A delta for a spec that exists isn't read: OpenSpec ignores its Purpose. The scope is everything in the same cases as `openspec-strict`. The labels are read over the network, from GitHub's contents API at `main`, with the run's token (sent to that API only, never on to a redirect), so a label is found as soon as its pull request merges; the read is skipped when no spec is in scope, and a read that fails or returns something other than a list of labels fails the rule, rather than passing it. Checked only on GitHub, so it isn't overridable, and the local hooks, which work offline, don't run it | for an undeclared label, add it as [a standard change](standard-changes.md#a-capability-label): open the label's sub-issue under the needing issue's Epic, then re-run the check once its pull request merges; or name a declared label. For a missing or malformed line, start the Purpose with ``Capability: `cap:<name>`, `cap:<name>` ``: for a proposed spec, at the top of its delta's `## Purpose` |
@@ -450,114 +450,15 @@ rule, and is delivered with the guard.
   `gh pr merge <n> -R <repo> --auto --rebase`. Re-queuing it stays the owner's act: nothing enqueues a pull request
   automatically.
 
-## The merge gates
+## Pull requests and merging
 
-Besides its linters and tests, every governed repository's check runs four gates, decided in #321 and #271 and
-specified in the `quality-gates` spec. Their measures are `scripts/quality_gates.py` (with the audit in
-`scripts/quality_audit.py`), delivered from here with the guard's files, so troupe, website and this repository
-measure alike. Their thresholds are each repository's own, in `quality-gates.toml` at its root, which isn't delivered
-and is read strictly: a misspelt key or a missing file fails the check rather than switching a gate off.
+These are in [pull-requests.md](pull-requests.md), "From pull request to merge":
 
-| Gate | What fails | Where it runs |
-|---|---|---|
-| complexity | a function the change adds or edits whose cyclomatic complexity (lizard) is above `[complexity] block_above` and is new or higher than before | every check, local and CI |
-| size | a file the change adds or changes that is above `[size] block_above` bytes (or its own ceiling in `[size.allow]`) and is new or larger than before; above `warn_above` it's only noted | every check, local and CI, where `[size]` is declared |
-| coverage | a package whose branch coverage is below its `baseline` by more than `tolerance`, or below `floor` with no baseline; a source file in no package | CI's coverage leg only, in the repositories that get coverage and mutation testing |
-| audit | a changed lock file with an advisory whose severity is in `[audit] block` (or unknown) and that has a fix | CI's coverage leg only |
-
-- **Complexity** judges the work against where it left `origin/main` locally (staged, unstaged and new files
-  included), or the base CI names. Existing complex functions can be edited, but not made more complex: split them
-  first. Tests and generated code are excluded in each repository's config.
-- **Size** keeps each file short enough for a review to read whole: Claude's review reads every changed file, and one
-  Read holds about 25,000 tokens (#271). The owner set the limits on 2026-11-19: noted above 32 KiB, blocked above
-  48 KiB. A file already over the limit is listed in `[size.allow]` with its own ceiling, its size then plus 16 KiB,
-  and has an issue to split it; an entry for a file that's back under the limit fails the check, so the list only
-  shrinks. Fixtures, archived changes, lock files and binary files aren't measured, and CRLF counts as LF. The fix
-  when it fails: split the file. `[size]` is optional until troupe and website declare it.
-- **Delivered files are left out by the gates themselves.** The complexity, size and coverage gates read the
-  repository's `.github/guard-delivery.json` and skip the files it names, which are measured here, at their source
-  (#333); the audit works from lock files and doesn't read it. A repository writes no pattern for them in
-  `quality-gates.toml` or its coverage settings. A list that can't be read fails the gate rather than counting as
-  empty.
-- **Coverage applies only to the repositories that get mutation testing too**: those `scripts/mutation.json`'s
-  `repositories` names (owner, 2026-11-18, #332; see "Mutation testing" below). Only they declare `[coverage]`;
-  the rest leave it out, and their coverage leg says coverage isn't measured there. Today that's troupe alone, so this
-  repository has no `[coverage]`, and a test fails if its table and the list disagree.
-- **Coverage is never measured locally**, not even on request (owner, 2026-11-18). CI's coverage leg sets
-  `QUALITY_GATES_LEG=true`, and `check.py` refuses that variable outside GitHub Actions. Here the leg is the `check`
-  job, on Linux with Python 3.15, which runs the audit. Where coverage is measured, the leg prints every package's
-  measurement against its baseline. When a package has risen, the check says so; raise its `baseline` by hand in a
-  pull request. A baseline never moves by itself, and lowering one shows in the diff.
-- **The audit** runs only when a lock file changed. Severity comes from OSV (pip-audit doesn't give it) or npm. A
-  network failure fails the leg rather than passing it. Everything else, any severity, with or without a fix, goes in
-  the weekly "Dependency advisories" issue (`.github/workflows/dependency-report.yml`), which is opened, updated and
-  closed by itself, and put on the board.
-
-## Auto-merge
-
-A pull request that passes the safe-PR rule, decided in #319, is queued for merge without the owner, by the
-`troupe-run-merge` App. The rule is specified in the `auto-merge` spec, and `.github/workflows/auto-merge.yml` runs it
-here, on `main` only, for troupe, website and this repository. It never runs a pull request's code. Claude sessions
-still can't merge (`owner-only`).
-
-**What qualifies.** Every one of these must hold:
-- the pull request isn't a draft or from a fork, and has no `hold` label;
-- every required check is green on its head, in its workflow's newest run;
-- Claude's review of the head read everything (coverage `complete`, not just the floor);
-- no conversation is open;
-- every commit is a person's, and signed off where the repository's main rules require DCO (website's don't);
-- its head was pushed by its author;
-- its change is archived;
-- it closes no Decision, no `needs:owner` issue and no blocked issue;
-- it changes nothing protected;
-- it's within the limits.
-
-The protected list and the limits are in `auto-merge.toml`: 800 changed code lines (lock files, fixtures,
-`openspec/`, `docs/` and Markdown left out), 30 files, a cyclomatic complexity of 15 for any function it adds or makes
-more complex, and a total rise of 40. A refactor that lowers complexity, or an edit that adds no branching, never
-counts. The protected list covers:
-- `.github/`, the guard and every delivered file;
-- the merge gates' config and release configuration;
-- what defines green: `scripts/check.py`, `scripts/check-paths.toml`, and the root `pyproject.toml` and `package.json`;
-- in this repository, `tofu/`, `oob/` and every script, the rule's own included;
-- in troupe, credential and masking code;
-- deleting a component (a `pyproject.toml`, a `package.json` or a spec).
-
-**Dependabot's updates** (#447) take their own path, chosen from the author's account, where three conditions above
-are swapped: a person's commits, the author's push and the review become Dependabot's GitHub-signed commits, runs it
-started, and a diff of only manifests and lockfiles, each manifest only in named versions (a root one is then not
-protected). Minor and patch updates qualify, by lockfile versions (0.42 to 0.43 is minor). Majors, Actions bumps,
-release-please and other bots stay manual. Settings: `[dependabot]` in `auto-merge.toml`.
-
-**The switch.** Each repository's variable `AUTO_MERGE` is `off`, `dry-run` or `on`. Unset is `off`, and any other
-value is an error that does nothing. It's `on` in troupe, infrastructure and website, since the dry-run week ended
-(owner, 2026-11-28, #320). OpenTofu sets it, so a change is a plan the owner approves. Setting it to `off` on GitHub
-is the break-glass.
-
-**What you see.**
-- **Queued:** the `auto-merged` label, and one comment from `troupe-run-merge[bot]` listing what each condition saw.
-- **Dry-run:** one "would have queued" comment per head, with no label.
-- **Not qualifying:** nothing is posted on the pull request. The workflow run's summary names the first condition
-  that failed.
-
-**What stops it.**
-- **`hold`:** adding it to a pull request keeps it out of the queue, and takes it out if the App queued it. Anyone may
-  add it. Only the owner removes it (`owner-only`).
-- **A new push:** it leaves the queue.
-- **The merge group's checks:** `guard`'s `blocked-by` among them.
-- **Once per head:** the App never queues the same head twice. If the owner, or a failed group, takes it out of the
-  queue, re-queueing that head is the owner's. A queueing GitHub refuses doesn't count: the comment says why, and the
-  next run retries (#491).
-
-**Queueing by hand arms rebase, never squash.** `main` allows only rebase merges. Auto-merge armed as a squash
-(GitHub's UI default; `gh pr merge` or the merge button on a pull request blocked by an open conversation; sometimes
-`gh pr merge --auto --rebase` itself, which then prints "The merge strategy for main is set by the merge queue") shows
-`mergeStateStatus: CLEAN` but never joins the queue, and nothing says why (#234, #420). Check with `gh api graphql` for
-`pullRequest { isInMergeQueue autoMergeRequest { mergeMethod } }`. The owner fixes it with
-`gh pr merge <n> -R <repo> --disable-auto`, then the GraphQL mutation
-`enablePullRequestAutoMerge(input:{pullRequestId:"<node id>", mergeMethod:REBASE})`, or "Merge when ready" in the
-UI. With every check green that queues it straight away, and a reply of `autoMergeRequest: null` is fine. Check
-`isInMergeQueue` after every queueing by hand. Both commands are the owner's (`owner-only`).
+- [Working on a pull request](pull-requests.md#working-on-a-pull-request): fold or stack review fixes, sign-off,
+  stale merge commits, agents working in parallel.
+- [Linking issues](pull-requests.md#linking-issues): a blocker in another repository, linked by its issue URL.
+- [The merge gates](pull-requests.md#the-merge-gates): the four quality gates every check runs, and their limits.
+- [Auto-merge](pull-requests.md#auto-merge): when the merge App queues a pull request.
 
 ## What the guard grants
 
@@ -593,38 +494,6 @@ granted, so auto mode still looks at it.
 
 A person's own `deny` and `ask` permission rules still apply to a granted command, whichever settings file holds them.
 
-## Working on a pull request
-
-**Review fixes: fold or stack.** Pull requests merge by rebase, so every commit reaches the release notes. After a
-review, give each fix its honest Conventional Commit type first. A fix that would add a `feat`, `fix`, `perf` or
-`revert` line for unreleased work is **folded** into the commit that introduced the code. A fix that's really a test,
-doc or refactor goes **on top** with that type (`test:`, `docs:`, `refactor:`), since those types are hidden from the
-notes. Never relabel a fix as `chore:` to hide it. Folding rewrites the branch: the worker pushes it with the lease
-push above, taking the full SHA from `git rev-parse origin/<branch>` after a fetch, never typing it. A long-iterated
-pull request is reshaped into one commit per real feature before it's marked ready. Its final tree must be identical
-to the reviewed head, and each commit passes the guard on its own (owner, 2026-12-01: squash merges declined).
-
-**Sign-off on every commit.** Where `DCO` is a required check (troupe, infrastructure), every commit carries a
-`Signed-off-by:` trailer, even when it's signed: the merge queue rebuilds commits unsigned, so a signed-commit
-exemption doesn't hold in the merge group, and the entry becomes unmergeable (troupe #328). Before asking for a queue,
-check that
-`gh pr view <n> --json commits -q '[.commits[]|select((.messageBody|test("Signed-off-by:"))|not)|.oid[:7]]'` is
-empty. Fix a branch with `git rebase --signoff origin/main` and the lease push. Let git add the trailer
-(`git commit -s`); never type a sign-off, name or email by hand: a hand-typed one put a private address in a public
-commit (troupe #545, 2026-11-28).
-
-**A re-run tests a stale merge commit.** After `main` moves, re-running a pull request's run reuses its old merge
-commit, and closing and reopening doesn't always rebuild it (troupe #505). Read the run's own "HEAD is now at … Merge
-… into …" line. A fresh push is the reliable way to get a new merge commit.
-
-**Agents working in parallel.** Each change is worked by one session in its own git worktree, on the branch named
-after the change. A session never removes the worktree it runs in, or its branch, even after the merge: it reports
-that the worktree is ready to remove, and the orchestrating session removes it once nothing is using it. In troupe,
-a full `scripts/check.py`, a commit (whose hook may run the full check) or a local mutation run is heavy, and the
-machine is shared: only one runs at a time across troupe's worktrees, holding the **full-check slot**, which the
-orchestrating session grants while the 1-minute load is under 40, and the holder keeps it until its commit lands.
-This repository's checks don't need the slot.
-
 ## Overrides
 
 Only a person can grant an override, from their own terminal, never through an agent's tool calls:
@@ -647,7 +516,8 @@ copies that the infrastructure App delivers straight to its `main`, after the ow
 
 - `scripts/guard.py`, `scripts/guard_pytest.py`, `.githooks/`, `.claude/settings.json` and
   `.github/workflows/guard.yml`;
-- `scripts/quality_gates.py` and `scripts/quality_audit.py`, the merge gates' measures (see "The merge gates");
+- `scripts/quality_gates.py` and `scripts/quality_audit.py`, the merge gates' measures (see [The merge
+  gates](pull-requests.md#the-merge-gates));
 - `.github/guard-delivery.json`, which lists the delivered files. Its presence is what marks a repository as one that
   receives the guard.
 
@@ -1033,15 +903,15 @@ never judges a partial fill. The first run after a change of test selection (#39
 so, and fails visibly: that's expected, and the next dispatch resumes from what it saved.
 
 **Running it locally** (owner, 2026-12-05). Never run mutation testing locally with the full test suite: a `kill(-1)`
-mutant would kill every process of your login, which macOS can't contain, and others have run away with memory. A
-worker fixing a test-quality issue may run mutmut on its machine only with the unit tests, on the one module it's
-working on, with at most 2 children, and only while holding the full-check slot ("Agents working in parallel"). A
-module that sends signals (`os.kill`, `killpg`, `signal`) or manages processes is never run locally: run it in a
-container. Run it in a throwaway clone. On macOS, `mutant_memory_mb` (setrlimit `RLIMIT_AS`) raises ValueError, which
-counts every mutant as caught: set it to null in the clone's copy of `scripts/mutation.json` only, never in the
-repository, and watch memory, since there's then no per-mutant cap. CI's report stays the judge. A tests-only pull
-request changes no mutated file, so put the local per-module scores and each survivor's reason in its body. The
-scripts' tests never run a mutant.
+mutant would kill every process of your login, which macOS can't contain, and others have run away with memory. A worker
+fixing a test-quality issue may run mutmut on its machine only with the unit tests, on the one module it's working on,
+with at most 2 children, and only while holding the full-check slot ([Agents working in
+parallel](pull-requests.md#working-on-a-pull-request)). A module that sends signals (`os.kill`, `killpg`, `signal`) or
+manages processes is never run locally: run it in a container. Run it in a throwaway clone. On macOS, `mutant_memory_mb`
+(setrlimit `RLIMIT_AS`) raises ValueError, which counts every mutant as caught: set it to null in the clone's copy of
+`scripts/mutation.json` only, never in the repository, and watch memory, since there's then no per-mutant cap. CI's
+report stays the judge. A tests-only pull request changes no mutated file, so put the local per-module scores and each
+survivor's reason in its body. The scripts' tests never run a mutant.
 
 ## Known gaps
 

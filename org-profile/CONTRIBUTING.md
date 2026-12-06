@@ -99,7 +99,9 @@ repositories it's in. Each relationship answers one question:
 
 - **Sub-issue of an Epic:** the parts of one outcome, in any repository. It answers "is the outcome done?" An issue
   with sub-issues is an Epic, and it's done when every sub-issue is.
-- **Blocked by:** a real prerequisite, a Decision included. It answers "can this start?"
+- **Blocked by:** a real prerequisite, a Decision included. It answers "can this start?" A blocker in another repository
+  is linked by its issue URL, and a pull request can't be a blocker: link the issue it closes ([linking
+  issues](https://github.com/troupe-run/infrastructure/blob/main/docs/pull-requests.md#linking-issues)).
 - **"Arose from" in the body:** where a follow-up came from, as a line such as
   `Arose from troupe-run/troupe#139.` The milestone rule below reads it.
 

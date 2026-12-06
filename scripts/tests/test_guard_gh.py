@@ -250,6 +250,7 @@ SAMPLES = {
     "<item>": "PVTI_1", "<field>": "PVTF_1", "<project>": "PVT_1", "<value>": "x",
     "<title>": "t", "<file>": "body.md", "<owner>": "troupe-run", "<repo>": "troupe",
     "<comment id>": "3012345678", "<text>": "Fixed.",
+    "<issue URL>": "https://github.com/troupe-run/troupe/issues/656",
 }  # fmt: skip
 
 
@@ -330,6 +331,63 @@ def test_a_rest_refusal_s_message_is_unchanged() -> None:
         "gh api POST repos/troupe-run/troupe/git/refs isn't on the guard's gh allow-list."
     )
     assert found.fix == guard.NOT_LISTED_FIX
+
+
+# A blocked-by link across repositories has one way, gh issue edit with the blocker's issue URL
+# (xrepo-blocked-by design D1, D2)
+
+
+@pytest.mark.parametrize(
+    ("mutation", "flag"),
+    [("addBlockedBy", "--add-blocked-by"), ("removeBlockedBy", "--remove-blocked-by")],
+)
+def test_a_blocked_by_mutation_s_fix_names_the_url_form_for_another_repository(
+    mutation: str, flag: str
+) -> None:
+    found = refusal(graphql(mutation))
+    assert found is not None
+    assert f"gh issue edit <n> -R <owner>/<repo> {flag} <issue URL>" in found.fix
+
+
+@pytest.mark.parametrize(
+    ("command", "fix"),
+    [
+        (
+            "gh api -X POST repos/troupe-run/infrastructure/issues/501/dependencies/blocked_by "
+            "-F issue_id=4321",
+            "gh issue edit 501 -R troupe-run/infrastructure --add-blocked-by <issue URL>",
+        ),
+        (
+            "gh api -X DELETE "
+            "repos/troupe-run/infrastructure/issues/501/dependencies/blocked_by/4321",
+            "gh issue edit 501 -R troupe-run/infrastructure --remove-blocked-by <issue URL>",
+        ),
+    ],
+)
+def test_a_rest_blocked_by_write_is_refused_and_its_fix_names_gh_issue_edit(
+    command: str, fix: str
+) -> None:
+    found = refusal(command)
+    assert found is not None
+    assert found.rule == "gh-allow-list"
+    assert fix in found.fix
+    assert "add it to the list" not in found.fix
+    assert "Ask the owner" not in found.fix
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "gh issue edit 501 -R troupe-run/infrastructure "
+        "--add-blocked-by https://github.com/troupe-run/troupe/issues/656",
+        "gh issue edit 501 -R troupe-run/infrastructure "
+        "--remove-blocked-by https://github.com/troupe-run/troupe/issues/656",
+        "gh api repos/troupe-run/infrastructure/issues/501/dependencies/blocked_by",
+        "gh api repos/troupe-run/troupe/issues/656 --jq .id",
+    ],
+)
+def test_a_blocked_by_link_across_repositories_and_its_reads_are_allowed(command: str) -> None:
+    assert rule(command) is None
 
 
 def filled(command: str) -> str:
