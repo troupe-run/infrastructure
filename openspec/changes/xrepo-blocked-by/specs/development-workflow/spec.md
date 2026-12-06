@@ -1,29 +1,3 @@
-## ADDED Requirements
-
-### Requirement: The workflow says how to link a blocker in another repository
-The workflow docs SHALL say how to mark an issue as blocked by an issue in another repository: the
-`gh issue edit` command with the blocker written as its issue URL, and `--remove-blocked-by` to undo it. It SHALL say
-that the `owner/repo#m` form is refused, that the blocker must be an issue and not a pull request, that any session
-may run it, and that the REST dependencies call is not the route.
-
-#### Scenario: A worker's issue waits on an issue in another repository
-- **WHEN** a worker's infrastructure issue can't start until a troupe issue is done
-- **THEN** the workflow tells it to run
-  `gh issue edit <n> -R troupe-run/infrastructure --add-blocked-by https://github.com/troupe-run/troupe/issues/<m>`,
-  and says the worker may run it itself
-
-#### Scenario: The blocker is a pull request
-- **WHEN** the work being waited on is a pull request
-- **THEN** the workflow says a pull request can't be a blocker, and to link the issue that pull request closes
-
-#### Scenario: The short form
-- **WHEN** someone writes the blocker as `troupe-run/troupe#<m>`
-- **THEN** the workflow has already said that gh refuses that form, and to write the issue's URL
-
-#### Scenario: The REST dependencies call
-- **WHEN** someone reaches for `gh api -X POST repos/<owner>/<repo>/issues/<n>/dependencies/blocked_by`
-- **THEN** the workflow has already said it isn't the route, the guard refuses it, and `gh issue edit` does the same
-
 ## MODIFIED Requirements
 
 ### Requirement: Each everyday gh write has one way to do it
@@ -80,3 +54,37 @@ way, the fix SHALL name that way and SHALL NOT suggest adding to the allow-list.
 - **WHEN** an agent sends `addBlockedBy` or `removeBlockedBy` as a GraphQL mutation
 - **THEN** the fix names `gh issue edit <n> --add-blocked-by` (or `--remove-blocked-by`) with the blocker as its
   number or, for another repository, its issue URL
+
+## REMOVED Requirements
+
+### Requirement: An agent force-pushes only its own pull request's branch, with a lease on its tip
+**Reason**: Moved, word for word, to the `pull-requests` capability (#503; a slice of #353, owner 2026-12-07).
+**Migration**: None: the requirement is unchanged in `pull-requests`.
+
+### Requirement: A force-push the guard can't check against GitHub is refused
+**Reason**: Moved, word for word, to the `pull-requests` capability (#503; a slice of #353, owner 2026-12-07).
+**Migration**: None: the requirement is unchanged in `pull-requests`.
+
+### Requirement: The guard grants an agent's lease push of its own pull request's branch
+**Reason**: Moved, word for word, to the `pull-requests` capability (#503; a slice of #353, owner 2026-12-07).
+**Migration**: None: the requirement is unchanged in `pull-requests`.
+
+### Requirement: A pull request can't merge while an issue it closes is blocked
+**Reason**: Moved, word for word, to the `pull-requests` capability (#503; a slice of #353, owner 2026-12-07).
+**Migration**: None: the requirement is unchanged in `pull-requests`.
+
+### Requirement: The merge queue re-checks blocked issues
+**Reason**: Moved, word for word, to the `pull-requests` capability (#503; a slice of #353, owner 2026-12-07).
+**Migration**: None: the requirement is unchanged in `pull-requests`.
+
+### Requirement: An unreadable dependency fails the blocked-by check
+**Reason**: Moved, word for word, to the `pull-requests` capability (#503; a slice of #353, owner 2026-12-07).
+**Migration**: None: the requirement is unchanged in `pull-requests`.
+
+### Requirement: A merge group is re-checked as main is
+**Reason**: Moved, word for word, to the `pull-requests` capability (#503; a slice of #353, owner 2026-12-07).
+**Migration**: None: the requirement is unchanged in `pull-requests`.
+
+### Requirement: A merge queue's branch push isn't judged as a branch
+**Reason**: Moved, word for word, to the `pull-requests` capability (#503; a slice of #353, owner 2026-12-07).
+**Migration**: None: the requirement is unchanged in `pull-requests`.

@@ -78,6 +78,20 @@ guide's new link. Archived changes keep their old references. No spec names the 
 (the ones that name it are about "Claude's review"). The org guide gets one sentence under "Blocked by".
 `docs/standard-changes.md` already uses the URL form and is left as it is.
 
+### D5. The spec splits too (owner, 2026-12-07)
+
+Archiving merged this change's deltas into `openspec/specs/development-workflow/spec.md`, taking it to 117,127 bytes,
+over its 116,736 ceiling. Options put to the owner: raise the ceiling, split the spec like the doc, or move only the
+blocked-by requirements. The owner chose the split, a slice of #353: a new `pull-requests` capability takes nine
+requirements, word for word. Those are the lease push of an agent's own branch (three), the new linking requirement,
+the `blocked-by` gate (three) and the merge queue's re-check (two). The doc's other two topics already have specs
+(`quality-gates`, `auto-merge`), and the review's requirements stay, as "Claude's review" stayed in the doc. The
+eight existing requirements are REMOVED from `development-workflow` (Reason: moved; Migration: none) and ADDED to
+`pull-requests`. Each is checked byte-identical after the archive's sync. The `development-workflow` spec's ceiling
+is lowered to its new size rounded up to the next KiB (owner). Citations that name the spec for the moved behaviour
+follow: `scripts/guard.py`'s force-push section, the force-push and blocked-by tests' headers, and the workflow doc's
+opening line.
+
 ## Risks / Trade-offs
 
 - [gh changes how it resolves URLs] → The section names the gh version probed. The refusal's fix is a fixed string,

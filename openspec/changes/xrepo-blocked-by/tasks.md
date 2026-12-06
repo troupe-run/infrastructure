@@ -37,6 +37,18 @@
 - [x] 2.6 Lower the workflow doc's `[size.allow]` ceiling to its new size rounded up to the next KiB. Verify the size
   gate passes.
 
+## 2c. The spec split (owner, 2026-12-07; design D5)
+
+- [x] 2.7 Write the `pull-requests` delta: a Purpose and the nine requirements as ADDED, taken from the main spec and
+  this change's linking requirement; and list the eight existing ones as REMOVED from `development-workflow`, each
+  with its Reason and Migration. Verify `openspec validate xrepo-blocked-by --strict` passes.
+- [x] 2.8 Point the citations at `pull-requests`: `scripts/guard.py`'s force-push section and `judge_force_push`, the
+  headers of `test_guard_force_push.py` and `test_guard_blocked_by.py`, and the workflow doc's opening line. Verify no
+  live file still cites `development-workflow` for the moved behaviour.
+- [ ] 2.9 After the archive's sync, check each moved requirement is byte-identical to main's in `pull-requests`, and
+  lower `development-workflow`'s `[size.allow]` ceiling to its new size rounded up to the next KiB. Verify the size
+  gate passes.
+
 ## 3. Integration
 
 - [x] 3.1 Run `uv run scripts/check.py` and verify it passes.

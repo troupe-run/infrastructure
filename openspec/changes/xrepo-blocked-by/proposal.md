@@ -34,12 +34,14 @@ point at the route that works.
 
 ### New Capabilities
 
-None.
+- `pull-requests`: what happens to a pull request between its review and its merge. It takes nine requirements, word
+  for word: the lease push of an agent's own branch (three), the new cross-repository linking one, the `blocked-by`
+  gate (three) and the merge queue's re-check (two). It's a slice of #353 (owner, 2026-12-07; design D5).
 
 ### Modified Capabilities
 
-- `development-workflow`: the workflow documents cross-repository blocked-by links, and the guard's refusal of the
-  REST dependencies write names the `gh issue edit` URL form.
+- `development-workflow`: the guard's refusal of the REST dependencies write names the `gh issue edit` URL form, and
+  the eight existing requirements that move to `pull-requests` are removed from it.
 - `org-profile`: the guide says how to link a blocker in another repository (a new requirement).
 
 ## Impact
