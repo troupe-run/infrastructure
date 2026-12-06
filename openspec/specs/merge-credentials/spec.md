@@ -21,9 +21,10 @@ the drift check.
 - **WHEN** the App has exactly the declared permissions and repository selection
 - **THEN** the drift check reports no difference for it
 
-### Requirement: The merge App is installed on the three governed repositories
-The App's installation SHALL select repositories, and SHALL cover exactly troupe-run/troupe, troupe-run/infrastructure
-and troupe-run/website. Its repository list SHALL be confirmed by hand, as for every App (spec: teams-and-access).
+### Requirement: The merge App is installed on the repositories auto-merge judges
+The App's installation SHALL select repositories, and SHALL cover exactly troupe-run/troupe, troupe-run/infrastructure,
+troupe-run/website and troupe-run/claude-plugins. Its repository list SHALL be confirmed by hand, as for every App
+(spec: teams-and-access).
 
 #### Scenario: The merge App is switched to all repositories
 - **WHEN** the App's installation is changed to all repositories

@@ -139,10 +139,10 @@ If Dependabot isn't shown to, there SHALL be no such entry, and the docs SHALL s
   provider updates are made by hand
 
 ### Requirement: Every Dependabot pull request has its issue
-Every open pull request by `dependabot[bot]` in troupe, website or infrastructure SHALL have an issue, opened in the
-same repository by the Dependabot issues App. The issue SHALL be of type Task, carry the `dependencies` label, and be
-on the troupe roadmap board. It SHALL have the release in progress as its milestone when its pull request is a security
-update, and no milestone otherwise. One issue SHALL serve one pull request at a time.
+Every open pull request by `dependabot[bot]` in troupe, website, infrastructure or claude-plugins SHALL have an issue,
+opened in the same repository by the Dependabot issues App. The issue SHALL be of type Task, carry the `dependencies`
+label, and be on the troupe roadmap board. It SHALL have the release in progress as its milestone when its pull
+request is a security update, and no milestone otherwise. One issue SHALL serve one pull request at a time.
 
 #### Scenario: A new Dependabot pull request
 - **WHEN** Dependabot opens a version update in website and the next run of `dependabot-issues` ends
@@ -161,6 +161,12 @@ update, and no milestone otherwise. One issue SHALL serve one pull request at a 
 #### Scenario: Pull requests open before the workflow
 - **WHEN** the first run happens while website #44, #45 and #46 are open
 - **THEN** each of the three gets its own issue in website
+
+#### Scenario: An Actions update in claude-plugins
+- **WHEN** Dependabot opens a `github-actions` version update in claude-plugins and the next run of
+  `dependabot-issues` ends
+- **THEN** claude-plugins has an open issue for it, of type Task, labelled `dependencies`, and on the troupe roadmap
+  board
 
 ### Requirement: A Dependabot pull request closes its issue
 Each open Dependabot pull request's description SHALL contain the line `Closes #<n>`, where `#<n>` is its issue. A run
@@ -284,10 +290,10 @@ SHALL neither be reused nor closed.
 - **THEN** the run still opens the App's issue for it and adds its own closing line
 
 ### Requirement: The workflow never runs the pull requests' code
-`dependabot-issues` SHALL run from infrastructure's `main` only: when a "Dependabot Updates" run completes, when
-troupe or website dispatch it, once a day, and by hand. It SHALL check out only infrastructure's `main`, and read the
-pull requests through the API: their author, number, branch, title, state and description. It SHALL NOT check out,
-fetch or run any file of a pull request, or read anything from its triggering event.
+`dependabot-issues` SHALL run from infrastructure's `main` only: when a "Dependabot Updates" run completes, when a
+repository that receives the guard dispatches it, once a day, and by hand. It SHALL check out only infrastructure's
+`main`, and read the pull requests through the API: their author, number, branch, title, state and description. It
+SHALL NOT check out, fetch or run any file of a pull request, or read anything from its triggering event.
 
 #### Scenario: What the workflow checks out
 - **WHEN** the workflow file is read
@@ -344,8 +350,8 @@ so delete-on-merge removes the branch. A change to the ruleset on GitHub SHALL s
 
 #### Scenario: Every repository with a configuration has the ruleset
 - **WHEN** the declared rulesets are read
-- **THEN** troupe, website and infrastructure each have one covering `refs/heads/dependabot/**/*`, refusing creation
-  and update, whose only bypass actor is Dependabot, and `.github` has none
+- **THEN** troupe, website, infrastructure and claude-plugins each have one covering `refs/heads/dependabot/**/*`,
+  refusing creation and update, whose only bypass actor is Dependabot, and `.github` has none
 
 #### Scenario: An owner creates a Dependabot branch
 - **WHEN** an org owner pushes a new branch named `dependabot/npm_and_yarn/anything` to website
@@ -369,10 +375,10 @@ so delete-on-merge removes the branch. A change to the ruleset on GitHub SHALL s
 - **THEN** the next plan shows the ruleset returning to its declared bypass actors
 
 ### Requirement: Dependabot's runs start the workflow
-Each completed "Dependabot Updates" run in troupe, website or infrastructure SHALL start `dependabot-issues` on
-infrastructure's `main`, whatever the run's conclusion or what asked for it. A run SHALL be recognised by its workflow,
-not its title. A Dependabot pull request that run opened or rewrote SHALL have its issue and closing line within an
-hour of the run completing, with nobody starting the workflow by hand.
+Each completed "Dependabot Updates" run in troupe, website, infrastructure or claude-plugins SHALL start
+`dependabot-issues` on infrastructure's `main`, whatever the run's conclusion or what asked for it. A run SHALL be
+recognised by its workflow, not its title. A Dependabot pull request that run opened or rewrote SHALL have its issue
+and closing line within an hour of the run completing, with nobody starting the workflow by hand.
 
 #### Scenario: Dependabot opens a pull request in website
 - **WHEN** a "Dependabot Updates" run in website opens a pull request and completes
@@ -399,11 +405,11 @@ hour of the run completing, with nobody starting the workflow by hand.
 - **THEN** no two `dependabot-issues` runs are in progress at once, and a run starts after the last of them
   completes
 
-### Requirement: The dispatch from troupe and website only starts the workflow
-In troupe and website, the workflow that starts `dependabot-issues` SHALL run from that repository's `main` only. It
-SHALL check out nothing, SHALL NOT pass anything from its triggering event to the run it starts, and SHALL do nothing
-but start `dependabot-issues` or `auto-merge` on infrastructure's `main`. It SHALL be one of the guard's delivered
-files.
+### Requirement: The dispatch from a repository that receives the guard only starts the workflow
+In each repository that receives the guard, the workflow that starts `dependabot-issues` SHALL run from that
+repository's `main` only. It SHALL check out nothing, SHALL NOT pass anything from its triggering event to the run it
+starts, and SHALL do nothing but start `dependabot-issues` or `auto-merge` on infrastructure's `main`. It SHALL be one
+of the guard's delivered files.
 
 #### Scenario: What the dispatcher does
 - **WHEN** the dispatcher's workflow file is read
@@ -666,9 +672,9 @@ ecosystem that isn't declared for Dependabot, or gives one an empty list or the 
 - **THEN** `scripts/check.py` fails, naming troupe, `uv` and `troupe`
 
 ### Requirement: The dispatcher starts auto-merge when a pull request changes state
-In troupe and website, the dispatcher SHALL start infrastructure's `auto-merge.yml` on `main`, with no inputs, when a
-run of CI, `guard` or the review completes for a pull request, and when a pull request's labels change. In
-infrastructure it SHALL do nothing for these events, since `auto-merge.yml` runs on them directly.
+In each repository that receives the guard, the dispatcher SHALL start infrastructure's `auto-merge.yml` on `main`,
+with no inputs, when a run of CI, `guard` or the review completes for a pull request, and when a pull request's labels
+change. In infrastructure it SHALL do nothing for these events, since `auto-merge.yml` runs on them directly.
 
 #### Scenario: CI completes in website
 - **WHEN** website's CI completes on a pull request
@@ -681,6 +687,10 @@ infrastructure it SHALL do nothing for these events, since `auto-merge.yml` runs
 #### Scenario: Dependabot's run
 - **WHEN** a "Dependabot Updates" run completes in troupe
 - **THEN** the dispatcher starts `dependabot-issues.yml` as before, and not `auto-merge.yml`
+
+#### Scenario: CI completes in claude-plugins
+- **WHEN** claude-plugins's CI, the workflow named `CI` whose job is `check`, completes on a pull request
+- **THEN** the dispatcher starts `auto-merge.yml` on infrastructure's `main`, with no inputs
 
 ### Requirement: A Dependabot pull request reused for a newer update gets a new issue
 When an open Dependabot pull request's issue was closed as completed and the pull request now proposes a different
