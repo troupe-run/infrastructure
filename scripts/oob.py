@@ -542,6 +542,50 @@ def board_capabilities(fetch: Fetch, root: Path) -> list[str]:
     return found
 
 
+ACTIONS_POLICIES = "actions-policies.json"
+API = "https://api.github.com/"
+ACTIONS_POLICIES_VERSION = ["-H", "X-GitHub-Api-Version: 2026-03-10"]
+# The Actions event policies that apply to infrastructure, its own and any set at the org level
+# (has_parents). The one declared lets pull_request_target run tofu-pr-plan.yml, and that file only
+# (spec: ci-apply; plan-pr-members design D6). The list answers each policy's name and link but
+# null conditions and rules, so each is then read by its link.
+ACTIONS_POLICIES_GH_ARGS = [
+    "api",
+    f"repos/{ORG}/infrastructure/actions/policies?has_parents=true",
+    *ACTIONS_POLICIES_VERSION,
+    "--jq",
+    "[.policies[] | {name, href: ._links.self.href}]",
+]
+POLICY_FIELDS = "{name, source_type, source, enforcement, conditions, rules}"
+
+
+def policy_gh_args(href: str) -> list[str]:
+    if not href.startswith(API):
+        raise UnreadableError(f"actions policies: a policy's link {href!r} isn't GitHub's API")
+    return ["api", href.removeprefix(API), *ACTIONS_POLICIES_VERSION, "--jq", POLICY_FIELDS]
+
+
+def actions_policies(fetch: Fetch, oob_dir: Path) -> list[str]:
+    """Every policy missing, extra or changed. A read that fails is an error naming the token's
+    permission: whether the drift job's read-only token may read policies is the open question in
+    plan-pr-members design D6, and a 403 must never read as "no policy"."""
+    declared = json.loads((oob_dir / ACTIONS_POLICIES).read_text())
+    try:
+        listed = fetch(ACTIONS_POLICIES_GH_ARGS)
+        if not isinstance(listed, list):
+            raise UnreadableError(f"actions policies: listed {listed!r}, not a list of policies")
+        actual = [fetch(policy_gh_args(str(item["href"]))) for item in listed]
+    except UnreadableError:
+        raise
+    except Exception as error:
+        raise UnreadableError(
+            f"actions policies: couldn't read {ORG}/infrastructure's Actions policies"
+            f" ({reason(error)}). GitHub's docs list Administration write for this read; if the"
+            " token was refused, see plan-pr-members design D6"
+        ) from error
+    return differences("actions policies", "name", declared, actual)
+
+
 def differences(name: str, key: str, declared: list[Record], actual: list[Record]) -> list[str]:
     """Every item missing, extra or changed, in a stable order."""
     want = {item[key]: item for item in declared}
@@ -651,6 +695,7 @@ def run(fetch: Fetch, oob_dir: Path, root: Path = ROOT) -> Report:
         "private vulnerability reporting", lambda: vulnerability_reporting(fetch, oob_dir)
     )
     report.attempt("repository features", lambda: repository_features(fetch, oob_dir))
+    report.attempt("actions policies", lambda: actions_policies(fetch, oob_dir))
     report.attempt("milestones", lambda: undeclared_milestones(fetch, root))
     report.attempt("board capabilities", lambda: board_capabilities(fetch, root))
     return report

@@ -5,7 +5,10 @@ name: tofu
 #   pull request          changes   no environment                 does it touch what OpenTofu reads?
 #                                                                  a draft: no, till it's marked ready
 #                                                                  Dependabot's: no, it has no secrets
-#                         pr-plan   env plan-pr (owner approves)   plan posted on the PR, unless not
+#                         pr-plan   env plan-pr (owner approves)   plan posted on the PR, unless not;
+#                                                                  tofu-pr-plan.yml plans it too, and
+#                                                                  this pair leaves in step 2 of
+#                                                                  plan-pr-members (design D7)
 #   CI green on main  --> plan      env plan-main (main only)      plan in the run summary, with the
 #   or a manual run                                                board's descriptions to set; a
 #   or daily at 06:00 UTC                                          daily or manual run waits for green
@@ -121,6 +124,8 @@ jobs:
     timeout-minutes: 15
     # The owner approves each run before it gets the App's key: a pull request runs its own copy of
     # this file. Look at whether it changes .github/workflows/ before approving (design D2).
+    # tofu-pr-plan.yml makes the same plan from main's copy of itself, with no approval for a
+    # member's ordinary change; this job stays only until step 2 removes it (plan-pr-members D7).
     environment:
       name: plan-pr
       deployment: false

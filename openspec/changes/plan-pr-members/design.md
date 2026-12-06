@@ -48,7 +48,9 @@ rendering holds one.
 **Non-Goals:**
 - Changing the `apply` or `plan-main` environments, or the plan of `main`.
 - A read-only App and token for the member route (option C). It would shrink what a leak exposes, but needs a second
-  App and Cloudflare token from the owner. It can be added later without changing the routing.
+  App and Cloudflare token from the owner. It can be added later without changing the routing. A read-only App for
+  pull request plans was tried once before: it read merge settings as missing, and showed false changes on every
+  repository (README; owner, 2026-10-12). Option C would have to solve that first.
 - Stopping a pull request from adding a decoy job named `plan (pull request)` to its own copy of a `pull_request`
   workflow. That's possible today too, and the owner's merge is the gate for it (Risks).
 
@@ -88,6 +90,12 @@ the same commit even if GitHub remakes the merge ref in between. Its steps are t
 with no merge ref (conflicts) fails in `route` with that message, and the plan then waits for approval in `plan-pr`.
 The approval there shows the owner a run that will fail, which is acceptable for a conflicting pull request.
 
+Probe (task 1.2): a `pull_request_target` job with `environment: ${{ needs.route.outputs.env || 'plan-member' }}`
+took the fallback, with its secret, when `route` failed, and the routed one when it didn't. `git fetch origin
+refs/pull/<n>/merge` gave a merge commit whose first parent is `main`, and `actions/checkout` with `ref:` set to its SHA
+checked it out. When `route` fails its `sha` output is empty, so the plan job checks out
+`refs/pull/<n>/merge` instead of `main`'s default.
+
 On the member route, the checked-out scripts equal `main`'s, because the route requires that `scripts/**` and
 `.github/**` are unchanged. On the owner's route, the pull request's own scripts run, as today.
 
@@ -95,8 +103,9 @@ On the member route, the checked-out scripts equal `main`'s, because the route r
 
 The member route is taken only when every one of these holds. Any failure gives `plan-pr` with a reason:
 
-1. `author_association` is `OWNER` or `MEMBER`.
-2. `head.repo.full_name` equals the repository: a branch here, not a fork.
+1. `head.repo.full_name` equals the repository: a branch here, not a fork. A fork's pull request isn't planned at all
+   (`plan=false`, owner 2026-12-06), so rules 2-5 apply only to branches here.
+2. `author_association` is `OWNER` or `MEMBER`.
 3. No changed path is under `.github/` or `scripts/`, is named `.terraform.lock.hcl`, is `tofu/providers.tf` or
    `tofu/versions.tf` (provider and backend/encryption configuration), or ends `.tf.json` or `.tofu.json`.
 4. No added line in a `.tf` or `.tofu` file matches:
@@ -104,7 +113,7 @@ The member route is taken only when every one of these holds. Any failure gives 
    - `\bprovider\s*["=]` or `required_providers`;
    - a `source\s*=` whose string isn't `./…` or `../…`;
    - `nonsensitive\s*\(`;
-   - the name of a credential variable: the keys of `tofu.KEYS` and `billing_email`, read from `scripts/tofu.py`
+   - the name of a credential variable: the variables in `tofu.SECRETS`, read from `scripts/tofu.py`
      so the list lives in one place.
 5. The diff could be read and parsed. Otherwise the plan goes to `plan-pr` (fail safe).
 
@@ -143,27 +152,37 @@ gh api -X POST -H "X-GitHub-Api-Version: 2026-03-10" repos/troupe-run/infrastruc
 EOF
 ```
 
-`oob/actions-policies.json` declares exactly that policy (name, enforcement, conditions, rules). `scripts/oob.py`
-gets an `actions policies` check, listing `repos/troupe-run/infrastructure/actions/policies?has_parents=true` keyed
-by name, so a policy added at the org or repository level shows too. The drift job's read-only App token already has
-`administration: read`. Apply checks whether that's enough to list policies. If it isn't, the owner grants the
-permission the 403 names, and `oob/app-installations.json` records it.
+`oob/actions-policies.json` declares exactly that policy (name, source, enforcement, conditions, rules).
+`scripts/oob.py` gets an `actions policies` check. It lists
+`repos/troupe-run/infrastructure/actions/policies?has_parents=true`, so a policy added at the org or repository level
+shows too. Then it reads each policy by its `_links.self.href`, because the list answers `conditions` and `rules` as
+null (seen on the probe's policy). Policies are keyed by name.
+
+**Open question: can the drift job's token read them?** GitHub's permissions table lists the org-level list under
+Administration **write** for App installation tokens. The repository rows weren't legible to check. The drift job's
+token is read-only (`administration: read`). Owner, 2026-12-06: ship with the read-only token (option c). The check
+treats any failed read as an error that names the check and the permission, never as "no policy". If the first CI
+drift run after the merge gets a 403, the two options go back to the owner:
+- (a) a second token from the same key, scoped to infrastructure with `administration: write`, used for this read
+  only;
+- (b) checking the policy only in hand runs.
 
 ### D7. Two pull requests
 
 A pull request's required check `plan (pull request)` comes from `main`'s `tofu-pr-plan.yml`, which doesn't exist
 until the first pull request merges. So:
 
-- **Step 1 (this change's pull request, "part of #505").** Add `tofu-pr-plan.yml`, `plan_route.py`, `plan-pr-member`,
+- **Step 1 (this change's pull request, which closes #507, a sub-issue of #505).** Add `tofu-pr-plan.yml`, `plan_route.py`, `plan-pr-member`,
   the oob check and the docs. `tofu.yml`'s `pr-plan` keeps planning on `pull_request` with approval, so this pull
   request gets its plan as today. After the merge, the apply, and the owner's policy, each later pull request gets two
   runs named `plan (pull request)`: the old one, which waits for approval, and the new one.
-- **Step 2 (a follow-up pull request that closes #505).** Remove `changes` and the `pull_request` trigger from
+- **Step 2 (#506, blocked by #507; its pull request closes #506 and #505).** Remove `changes` and the `pull_request` trigger from
   `tofu.yml`, keeping its `merge_group` report, and make `plan-pr` main-only. Its own plan comes from step 1's workflow.
 
-Between the steps, the owner keeps approving the old run, so nothing is less safe than today. Apply probes how GitHub
-judges a required check with two same-named runs (one succeeded, one failed or waiting). If a success could hide a
-failure, step 2 follows step 1 straight away, and the docs say not to merge in between.
+Between the steps, the owner keeps approving the old run, so nothing is less safe than today. Probe (task 1.1): with
+a ruleset requiring a check, a pull request with two same-named runs stayed `BLOCKED` both when one failed and when one
+waited for approval, even though the successful run finished last. So a success never hides a failed or waiting run of
+the same name, and the window between the steps is safe.
 
 Alternative: one pull request that drops `pr-plan` from `tofu.yml`. Its own required check would never report, and
 nothing may bypass it.
@@ -178,10 +197,10 @@ nothing may bypass it.
 - **`pull_request_target` runs with a token that can write.** → Its permissions are `contents: read` and
   `pull-requests: write` (to comment), as today. The cache is read-only under this trigger, and `setup-uv` caching is
   turned off to be sure.
-- **A fork's pull request can now be planned with secrets, after the owner's approval.** Today it can't be planned at
-  all. → The owner's approval stays required, and the run's summary and a notice say "a fork: read its diff before
-  approving". If the owner would rather forks stayed unplanned, `route` can give `plan=false` for them (a one-line
-  change; asked in the status message).
+- **`pull_request_target` would give a fork's pull request the secrets once approved.** → A fork's pull request isn't
+  planned at all, as today: `route` gives `plan=false` with a summary saying forks aren't planned (owner, 2026-12-06).
+  If outside contributors arrive, allowing an approved plan for them is a one-line change in `plan_route.py`, which
+  would send them to `plan-pr`.
 - **The owner's membership could be made private again.** → `author_association` would read `CONTRIBUTOR`, and every
   plan would wait for approval: it fails safe and is visible in the summary.
 - **A pull request can add a decoy `plan (pull request)` job to a `pull_request` workflow of its own.** → That's true

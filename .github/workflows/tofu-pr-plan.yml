@@ -1,0 +1,224 @@
+name: tofu (pull request)
+
+# Plans a pull request against the state on main, and posts the plan on it (spec: ci-apply;
+# plan-pr-members design D1-D4).
+#
+#   does it need a plan?   no environment, no secrets   routes the pull request with main's
+#                                                        scripts/plan_route.py, reading its merge
+#                                                        commit as git objects, never running it
+#   plan (pull request)    env plan-pr-member           a member's pull request from a branch here
+#                          (main only, no approval)     that changes nothing which runs with the
+#                                                        credentials; the provider lock read-only
+#                          env plan-pr                  any other that needs a plan, and whenever
+#                          (main only, owner approves)  the routing fails; the owner approves first
+#
+# Not planned: a draft (until it's marked ready), Dependabot's, a fork's (owner, 2026-12-06), or one
+# that changes only what OpenTofu never reads. The check reports as skipped, which counts as passed.
+#
+# pull_request_target runs this file as it is on main, so a pull request can't change how it's
+# routed, and both environments can be main-only: a branch's own workflow can't name either. GitHub
+# blocks the event on public repositories unless an Actions event policy allows it; the owner made
+# one for this file alone, and scripts/oob.py checks it (oob/actions-policies.json). Keep this file
+# to this one event: the policy is an allowlist. The merge queue's report of `plan (pull request)`
+# is in tofu.yml.
+#
+# Threat model (design): agents push as the owner, and the guard isn't a security boundary, so
+# nothing here trusts the pull request. The routing runs only main's code; the plan runs the pull
+# request's code only on the owner's route, or when the route found nothing that runs with the
+# credentials changed.
+on:
+  pull_request_target:
+    # GitHub's default types, written out because naming one replaces them, and ready_for_review:
+    # a draft asks for no plan, and marking it ready does (ci-once-per-commit design D2).
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+env:
+  # As in tofu.yml (scripts/tests/test_tofu_pr_plan_workflow.py checks they match).
+  OPENTOFU_VERSION: 1.13.1
+
+# A pull request's plan is replaced by its next.
+concurrency:
+  group: tofu-pr-plan-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  route:
+    name: does it need a plan?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      plan: ${{ steps.route.outputs.plan }}
+      environment: ${{ steps.route.outputs.environment }}
+      sha: ${{ steps.route.outputs.sha }}
+    steps:
+      # main, the default for pull_request_target: the routing is main's code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # uv runs the script on the supported Python, never the runner's own (spec: python-pin).
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+      # The merge commit GitHub made for the pull request on top of main, as git objects only:
+      # nothing from it runs here. None when the pull request conflicts with main.
+      - name: The pull request's merge commit
+        id: merge
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+        run: |
+          if [ "$DRAFT" = "true" ]; then
+            echo "sha=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! git fetch --no-tags -q origin "+refs/pull/$PR/merge:refs/remotes/pull/merge"; then
+            echo "::error::GitHub has no merge commit for this pull request: resolve its conflicts with main, and push."
+            exit 1
+          fi
+          echo "sha=$(git rev-parse refs/remotes/pull/merge)" >> "$GITHUB_OUTPUT"
+      - name: Route the plan
+        id: route
+        env:
+          SHA: ${{ steps.merge.outputs.sha || github.sha }}
+        run: >-
+          uv run --no-config --no-project --python 3.14 scripts/plan_route.py --event "$GITHUB_EVENT_PATH"
+          --repository "$GITHUB_REPOSITORY" --merge "$SHA" --summary "$GITHUB_STEP_SUMMARY"
+          >> "$GITHUB_OUTPUT"
+
+  plan:
+    name: plan (pull request)
+    # A required check (tofu/required-checks.json). Skipped, which counts as passed and asks for no
+    # approval, only when the routing succeeded and found nothing to plan.
+    needs: route
+    if: ${{ !cancelled() && (needs.route.result != 'success' || needs.route.outputs.plan == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The route's environment; plan-pr, which the owner approves, whenever the route gave none.
+    environment:
+      name: ${{ needs.route.outputs.environment || 'plan-pr' }}
+      deployment: false
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      TF_VAR_github_app_pem: ${{ secrets.TF_VAR_github_app_pem }}
+      TF_VAR_state_passphrase: ${{ secrets.TF_VAR_state_passphrase }}
+      TF_VAR_billing_email: ${{ secrets.TF_VAR_billing_email }}
+      TF_VAR_cloudflare_api_token: ${{ secrets.TF_VAR_cloudflare_api_token }}
+      MEMBER_ROUTE: ${{ needs.route.outputs.environment == 'plan-pr-member' }}
+    steps:
+      # Forks and Dependabot aren't planned, so a run here always has the secrets. Missing ones fail
+      # the check rather than pass it with no plan.
+      - name: Secrets available?
+        run: |
+          if [ -z "$TF_VAR_state_passphrase" ]; then
+            echo "::error::No secrets in this environment, so no plan. The owner sets them from 1Password (README)."
+            exit 1
+          fi
+      # The commit the route read, so both see the same one even if GitHub remakes the merge ref.
+      # When the route failed it named none: the merge ref, never main's default.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.route.outputs.sha || format('refs/pull/{0}/merge', github.event.pull_request.number) }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.14"
+          enable-cache: false
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: ${{ env.OPENTOFU_VERSION }}
+          tofu_wrapper: false
+      # On the member route, only the providers main's lock names, at their checksums (design D4).
+      - name: Plan
+        run: |
+          lockfile=()
+          if [ "$MEMBER_ROUTE" = "true" ]; then
+            lockfile=(-lockfile=readonly)
+          fi
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py init -input=false -no-color "${lockfile[@]}"
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py plan -input=false -no-color -lock=false -out=pr.tfplan
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py show -no-color pr.tfplan > "$RUNNER_TEMP/plan.txt"
+      # No rendering of the plan holds a key: the App's, the DNS token or the state passphrase
+      # (spec: state-and-apply; ephemeral-state-passphrase D2). Before anything else reads plan.json.
+      - name: The plan holds no key
+        run: |
+          uv run --no-config --no-project --python 3.14 scripts/tofu.py show -json pr.tfplan > "$RUNNER_TEMP/plan.json"
+          uv run --no-config --no-project --python 3.14 scripts/plan_secrets.py "$RUNNER_TEMP/plan.txt" "$RUNNER_TEMP/plan.json"
+      # The whole plan, which the comment links to when it's too long to show (spec: ci-apply;
+      # truncate-long-plans D5). Unzipped, so the artifact is plan.txt itself. Only after the check above.
+      - name: Keep the full plan
+        id: full-plan
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/plan.txt
+          archive: false
+          if-no-files-found: error
+      # The delivered files' modes this plan would leave to set (spec: guard-delivery;
+      # executable-hooks design D3). Evidence only: it reads the targets, and writes nothing.
+      - name: Modes to set after the apply
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          uv run --no-config --no-project --python 3.14 scripts/hook_modes.py plan --plan-json "$RUNNER_TEMP/plan.json" \
+            --out "$RUNNER_TEMP/mode-plan.json" --summary "$RUNNER_TEMP/modes.md"
+      # A failed check block is only a warning, and `tofu show` leaves it out of plan.txt (spec: dns;
+      # manage-dns-as-code design D5). Annotate the run with each one, and summarise them below.
+      - name: Check warnings
+        run: |
+          uv run --no-config --no-project --python 3.14 scripts/plan_checks.py --plan-json "$RUNNER_TEMP/plan.json" \
+            --summary "$RUNNER_TEMP/checks.md"
+      # A plan that closes a milestone lists the open issues with no milestone (spec: milestones;
+      # needed-for-milestones design D4), read with the infrastructure App's token, never this
+      # job's own (#247; milestone-list-token design D1, D2).
+      - name: Token to read the issues
+        id: issues-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: 5272634
+          private-key: ${{ secrets.TF_VAR_github_app_pem }}
+          owner: troupe-run
+          repositories: troupe,.github,infrastructure,website,claude-plugins
+          permission-issues: read
+          permission-pull-requests: read
+      - name: Issues with no milestone
+        env:
+          GH_TOKEN: ${{ steps.issues-token.outputs.token }}
+        run: |
+          uv run --no-config --no-project --python 3.14 scripts/milestone_review.py --plan-json "$RUNNER_TEMP/plan.json" \
+            --summary "$RUNNER_TEMP/review.md"
+      - name: Post the plan on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PLAN_URL: ${{ steps.full-plan.outputs.artifact-url }}
+        run: |
+          head="$RUNNER_TEMP/head.md"
+          body="$RUNNER_TEMP/comment.md"
+          {
+            echo "### OpenTofu plan for ${HEAD_SHA:0:7}"
+            echo
+            echo "$(grep -E '^(Plan:|No changes)' "$RUNNER_TEMP/plan.txt" | head -1)"
+            echo
+            echo "Made in CI on this pull request merged onto \`main\` ([run]($RUN_URL)). The apply happens after the merge, once the owner approves the plan made then."
+            echo
+            cat "$RUNNER_TEMP/checks.md"
+            echo
+            cat "$RUNNER_TEMP/review.md"
+            echo
+            cat "$RUNNER_TEMP/modes.md"
+            echo
+          } > "$head"
+          # Whole if it fits in a comment, otherwise cut at a line with a note and a link to the full
+          # plan, every resource change kept (spec: ci-apply; truncate-long-plans D1-D4).
+          uv run --no-config --no-project --python 3.14 scripts/plan_comment.py --target comment --head "$head" \
+            --plan "$RUNNER_TEMP/plan.txt" --plan-url "$PLAN_URL" --out "$body"
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body-file "$body"

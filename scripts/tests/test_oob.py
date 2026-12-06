@@ -65,6 +65,9 @@ CATEGORIES = [
     {"name": "Ideas", "slug": "ideas", "isAnswerable": False},
     {"name": "Q&A", "slug": "q-a", "isAnswerable": True},
 ]
+POLICY_PATH = "repos/troupe-run/infrastructure/actions/policies"
+# A copy of oob/actions-policies.json, which test_oob_actions_policies checks it against.
+POLICIES = json.loads((Path(__file__).parent / "fixtures" / "actions-policies.json").read_text())
 BOARD: dict[str, Any] = {
     "__typename": "ProjectV2SingleSelectField",
     "options": [
@@ -76,6 +79,11 @@ BOARD: dict[str, Any] = {
 
 @pytest.fixture
 def oob_dir(tmp_path: Path) -> Path:
+    return make_oob_dir(tmp_path)
+
+
+def make_oob_dir(tmp_path: Path) -> Path:
+    """Every declaration, as the fake GitHub below answers it."""
     (tmp_path / "issue-types.json").write_text(json.dumps(TYPES))
     (tmp_path / "projects.json").write_text(json.dumps(PROJECTS))
     (tmp_path / "org-settings.json").write_text(json.dumps(SETTINGS))
@@ -93,6 +101,7 @@ def oob_dir(tmp_path: Path) -> Path:
     (tmp_path / "private-vulnerability-reporting.json").write_text(json.dumps(REPORTING))
     (tmp_path / "discussion-categories.json").write_text(json.dumps(CATEGORIES))
     (tmp_path / "repository-features.json").write_text(json.dumps(FEATURES))
+    (tmp_path / "actions-policies.json").write_text(json.dumps(POLICIES))
     return tmp_path
 
 
@@ -116,6 +125,7 @@ def fake_github(
     reporting: dict[str, Any] | None = None,
     categories: list[Any] = CATEGORIES,
     features: dict[str, Any] | None = None,
+    policies: list[Any] | None = None,
 ) -> oob.Fetch:
     """GitHub as declared. attachments maps a repository to its attachment (None: 204, nothing
     attached); graphs maps a repository to what reading its dependency graph raises; failures
@@ -135,6 +145,15 @@ def fake_github(
         for piece, failure in (failures or {}).items():
             if piece in args[1]:
                 raise failure
+        if "/actions/policies?" in args[1]:
+            found = POLICIES if policies is None else policies
+            return [
+                {"name": p["name"], "href": f"{oob.API}{POLICY_PATH}/{i}"}
+                for i, p in enumerate(found)
+            ]
+        if POLICY_PATH in args[1]:
+            found = POLICIES if policies is None else policies
+            return found[int(args[1].rsplit("/", 1)[1])]
         if args[1] == "graphql" and "projectV2(number:" in " ".join(args):
             if isinstance(board, BaseException):
                 raise board
@@ -812,6 +831,7 @@ EVERY_CHECK = [
     "code security",
     "private vulnerability reporting",
     "repository features",
+    "actions policies",
     "milestones",
     "board capabilities",
 ]
