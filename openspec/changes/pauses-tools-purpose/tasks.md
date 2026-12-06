@@ -2,9 +2,10 @@
 
 ## 1. Record the Purposes and the descriptions
 
-- [ ] 1.1 Read the `pauses` and `tools` Purposes through `scripts/oob.py`'s `purpose()` from troupe's `main`, and add
+- [x] 1.1 Read the `pauses` and `tools` Purposes through `scripts/oob.py`'s `purpose()` from troupe's `main`, and add
       them to `oob/troupe-spec-purposes.json` where design D1 says. Verify the file has 44 entries, its keys are
-      sorted, the entries match #497's quotes, and `git diff` shows only those two added lines
+      sorted, the entries match #497's quotes, and `git diff` shows only those two added lines (troupe `main`
+      40e96d0b: 44 entries, sorted, #497's quotes, two lines added)
 - [ ] 1.2 Apply the owner's answer on `cap:cues`, `cap:flows` and `cap:performance` (design D2) to
       `tofu/labels/troupe.json`, and record it in design D2. Verify the file still holds 36 labels, `git diff
       tofu/labels/` shows only the descriptions the owner chose to change, each is at most 100 characters, and
