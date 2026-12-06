@@ -17,6 +17,9 @@ reports both as unrecorded and the `drift (out of band)` job fails, as it did fo
   specs add (a cue that is a time raised by a tool, steps that are tools, pausing and resuming a performance); the
   owner chooses whether each is reworded and to what.
 - **No label is added, removed or renamed.**
+- **troupe#677's three new specs are recorded in this change too** (signal sources, S11), once it merges: their
+  Purposes are read from troupe's `main` the same way, and the labels they name checked (design D3; coordinator,
+  2026-12-06). The pull request isn't marked ready until then.
 
 Out of scope:
 - `scripts/oob.py`, `oob/README.md` and `docs/standard-changes.md`, whose rules this change follows unchanged.
@@ -38,9 +41,9 @@ None. The edit is data under an existing requirement (the `labels` spec's Purpos
 
 ## Impact
 
-- `oob/troupe-spec-purposes.json`: two entries added.
+- `oob/troupe-spec-purposes.json`: two entries added, and three more once troupe#677 merges.
 - `tofu/labels/troupe.json`: up to three descriptions changed, as the owner chooses. If any changes, the pull request
   carries a plan, and the board's matching options are reported by `oob.py` until the apply and
   `board descriptions (main)` have run.
-- The drift job is red from troupe#676's merge until this merges.
+- The drift job is red from troupe#676's merge (and troupe#677's) until this merges.
 - #497 is closed by this change's pull request.

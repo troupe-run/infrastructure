@@ -59,6 +59,14 @@ Each proposed description is within GitHub's 100 characters. Put to the owner on
 wording, their own, or keep (no change, and no plan if all three are kept). Task 1.2 applies the answer, recorded
 here when given.
 
+### D3. troupe#677's specs join this change
+
+troupe#677 (S11, signal sources) adds three main specs. Rather than a second change for them, they're recorded here
+(coordinator, 2026-12-06): the pull request stays a draft until troupe#677 merges, then each Purpose is read through
+`purpose()` from troupe's `main` as in D1, placed to keep the keys sorted, and the labels its Capability line names
+are checked against it as in D2. A description that no longer fits goes to the owner like D2's. Their names and
+quotes are recorded here when they're added.
+
 ## Risks / Trade-offs
 
 - **The drift job stays red until this merges** (and, with a new description, until the apply). That window is
