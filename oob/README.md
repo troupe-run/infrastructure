@@ -103,16 +103,16 @@ lists below are checked by hand in each App's settings, by any change that adds,
 
 | App | Repositories | Confirmed |
 |---|---|---|
-| `troupe-run-infrastructure` | `troupe`, `.github`, `infrastructure`, `website`, `claude-plugins` | 2026-10-11, owner; `claude-plugins` to be confirmed by the owner (#488) |
-| `dco` | `troupe`, `.github`, `infrastructure`, `claude-plugins` | 2026-10-11, owner; `claude-plugins` to be confirmed by the owner (#488) |
+| `troupe-run-infrastructure` | `troupe`, `.github`, `infrastructure`, `website`, `claude-plugins` | 2026-10-11, owner; `claude-plugins` 2026-12-06, owner (#488, #494) |
+| `dco` | `troupe`, `.github`, `infrastructure`, `claude-plugins` | 2026-10-11, owner; `claude-plugins` 2026-12-06, owner (#488, #494) |
 | `troupe-run-release` | `troupe` | 2026-10-13, owner |
 | `troupe-run-board` | none | 2026-10-18, by the App's own token (`GET /installation/repositories` returned `[]`) |
 | `troupe-run-docs` | `website` | 2026-10-19, by the App's own token (`GET /installation/repositories` returned `website` only) |
-| `troupe-run-dependabot` | `troupe`, `infrastructure`, `website`, `claude-plugins` | 2026-10-27, by the App's own token (`GET /installation/repositories`, after the probe repository was deleted); `claude-plugins` to be confirmed by the owner (#494) |
-| `troupe-run-review` | `troupe`, `infrastructure`, `website`, `claude-plugins` | 2026-10-26, owner; `claude-plugins` to be confirmed by the owner (#494) |
+| `troupe-run-dependabot` | `troupe`, `infrastructure`, `website`, `claude-plugins` | 2026-10-27, by the App's own token (`GET /installation/repositories`, after the probe repository was deleted); `claude-plugins` 2026-12-06, owner (#494) |
+| `troupe-run-review` | `troupe`, `infrastructure`, `website`, `claude-plugins` | 2026-10-26, owner; `claude-plugins` 2026-12-06, owner (#494) |
 | `troupe-run-dispatch` | `infrastructure` | 2026-10-27, by the App's own token (`GET /installation/repositories`, after the probe repository was deleted) |
 | `troupe-run-test-quality` | `troupe`, `infrastructure`, `website` | 2026-11-18, owner |
-| `troupe-run-merge` | `troupe`, `infrastructure`, `website`, `claude-plugins` | 2026-11-19, owner (a probe repository was added for an hour, then deleted); `claude-plugins` to be confirmed by the owner (#494) |
+| `troupe-run-merge` | `troupe`, `infrastructure`, `website`, `claude-plugins` | 2026-11-19, owner (a probe repository was added for an hour, then deleted); `claude-plugins` 2026-12-06, owner (#494) |
 
 A repository the infrastructure App isn't installed on shows only its public view to OpenTofu (merge settings read as
 off, no security settings), so the first plan after adding one will show that it's missing from this list.
