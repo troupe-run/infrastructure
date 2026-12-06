@@ -9,11 +9,12 @@ The report's own rule is that only its failure to run fails it, and this is ordi
 
 ## What Changes
 
-- In a pull request run (`--only`), when mutmut stops for a unit with exit 1 and its exact "Filtered for specific
-  mutants, but nothing matches" message, `mutation_run.py` counts that unit as having no mutants on the changed code:
-  it logs a line naming the unit and why, adds no modules for it, and goes on to the next unit.
-- The message is recognised exactly, pinned to mutmut 3.8.1 beside the existing "could not find any test case" words,
-  so another mutmut failure, or the message with another exit code, still fails the run.
+- In a pull request run (`--only`), when mutmut exits 1 for a unit after its stats pass, and none of the mutants it
+  generated matches the unit's changed functions, `mutation_run.py` counts that unit as having nothing to mutate: it
+  logs a line naming the unit and why, adds no modules for it, and goes on to the next unit.
+- It's recognised from the files mutmut writes (its generated mutant names and its stats file), not from its message's
+  wording, so a mutmut upgrade that rewords the message doesn't bring the failure back. Any other mutmut failure still
+  fails the run.
 - The scheduled run is unchanged: it passes mutmut no names, so mutmut never filters there.
 
 ## Capabilities

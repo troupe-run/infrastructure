@@ -21,8 +21,11 @@ text and takes the results from the report, so no mutant runs.
 
 Run them again whenever `scripts/mutation.json` moves mutmut to a new version, and check that the
 new mutmut still says `mutation_run.UNREACHED`, word for word, when a unit's tests reach none of
-its code (#399). Its other command, `diffs <file> [<text>]`, prints mutmut's diffs for a file's
-mutants as JSON, which is how the locator's test fixtures were made
+its code (#399). Check too that, given names matching no mutant, it still writes every generated
+name into `mutants/**/*.py.meta` and saves `mutants/mutmut-stats.json` only once its stats pass
+succeeds, before it filters by name and exits 1, which is how `mutation_run.none_matched` knows a
+unit had nothing to mutate (#496). Its other command, `diffs <file> [<text>]`, prints mutmut's
+diffs for a file's mutants as JSON, which is how the locator's test fixtures were made
 (scripts/tests/fixtures/mutation/locator/).
 """
 
