@@ -77,7 +77,9 @@ def policy_token_problems(workflow: dict[str, Any], job: dict[str, Any]) -> list
     granted = {k: v for k, v in inputs.items() if k.startswith("permission-")}
     if granted != POLICY_TOKEN:
         found.append(f"the policy token asks for {granted}, not {POLICY_TOKEN}")
-    uses = yaml.safe_dump(workflow).count(POLICY_OUTPUT)
+    # Any reference to the step names its id, however it's written (`steps.policy-token`,
+    # `steps['policy-token']`), so the id appears twice: the step's own, and the one use.
+    uses = yaml.safe_dump(workflow).count("policy-token") - 1
     oob_env = [s.get("env", {}) for s in job["steps"] if "oob.py" in str(s.get("run"))]
     given = [env.get("OOB_POLICIES_TOKEN") for env in oob_env]
     if given != [POLICY_OUTPUT] or uses != 1:
@@ -211,6 +213,14 @@ def test_the_oob_job_is_as_designed() -> None:
                 copy.deepcopy(token_step(jobs["oob"], "policy-token"))
             ),
             "not exactly the read-only and policy tokens",
+        ),
+        (
+            lambda jobs: (
+                jobs["apply"]["steps"][0]
+                .setdefault("env", {})
+                .update({"GH_TOKEN": "${{ steps['policy-token'].outputs['token'] }}"})
+            ),
+            "it goes to oob.py as OOB_POLICIES_TOKEN and nowhere else",
         ),
         (
             lambda jobs: token_step(jobs["oob"], "policy-token")["with"].update(  # type: ignore[index]
