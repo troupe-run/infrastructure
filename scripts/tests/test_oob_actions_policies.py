@@ -126,3 +126,24 @@ def test_a_refused_read_of_one_policy_is_unreadable(oob_dir: Path) -> None:
     report = REPORT(fake_github(TYPES, PROJECTS, [], failures=failures), oob_dir)
     assert [line.split(":")[0] for line in report.unreadable] == ["actions policies"]
     assert "Administration" in report.unreadable[0]
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        oob.ACTIONS_POLICIES_GH_ARGS,
+        oob.policy_gh_args(
+            "https://api.github.com/repos/troupe-run/infrastructure/actions/policies/1"
+        ),
+    ],
+    ids=["list", "get"],
+)
+def test_each_policy_read_is_a_read(args: list[str]) -> None:
+    """As test_oob's test_every_github_call_is_a_read, which counts `-H` as a write flag: the only
+    header here is the API version, so that pair is set aside and the rest checked the same way."""
+    assert args[0] == "api"
+    index = args.index("-H")
+    assert args[index : index + 2] == oob.ACTIONS_POLICIES_VERSION
+    rest = args[:index] + args[index + 2 :]
+    write_flags = {"-X", "--method", "-F", "--field", "--input", "-H", "-f", "--raw-field"}
+    assert not write_flags & set(rest)
