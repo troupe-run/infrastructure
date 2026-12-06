@@ -17,6 +17,12 @@
       1.2. Keep the output for the pull request. Stop and revise the change if it reports anything else of this
       change's
 
+- [ ] 1.5 Once troupe#677 has merged, read its three new specs' Purposes through `purpose()` from troupe's `main`, add
+      them where design D3 says, check the labels each names (asking the owner about any that no longer fit), and
+      record the names, quotes and outcome in design D3. Verify the file has 47 entries, its keys are sorted, the
+      entries match troupe's `main` and the coordinator's lines, and task 1.4's `oob.py` run is repeated afterwards
+      with the same result
+
 ## 2. Verify
 
 - [ ] 2.1 If `tofu/` changed: once the owner approves the pull request's first `plan-pr` run, read its plan comment and
@@ -28,7 +34,7 @@
 
 ## Workflow follow-up
 
-- Open the draft pull request with `Closes #497`. Archive the change before marking it ready, and, if `tofu/` changed,
+- Open the draft pull request with `Closes #497`. Keep it a draft until troupe#677 has merged and task 1.5 is done. Archive the change before marking it ready, and, if `tofu/` changed,
   rebase onto `main`'s state commit in the same push, so the owner approves one more `plan-pr` run.
 - The owner merges by rebase, through the merge queue.
 - If `tofu/` changed: after the merge the owner reads the `plan (main)` plan and approves the `apply` job. Verify with
