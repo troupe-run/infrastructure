@@ -79,14 +79,17 @@ This change is step 1 of design D7: its pull request closes #507, a sub-issue of
 
 ## 6. Evidence
 
-- [ ] 6.1 The pull request's own plan (through `tofu.yml`'s `pr-plan`, after the owner's approval) shows one
-  environment, `plan-pr-member`, created and nothing else. No delivered file changes, so troupe and website get
-  nothing. Verify: the plan comment, quoted in the pull request.
 - [x] 6.2 Raise the step 2 issue (on the board): remove `changes` and the `pull_request` trigger from `tofu.yml`, keep
   its `merge_group` report, make `plan-pr` main-only, and close #505. It says what it arose from. Verify: `gh issue view
   <n> --json projectItems`. Done: troupe-run/infrastructure#506, on the board as Todo.
 
 ## Workflow follow-up
+
+- The pull request's own plan (through `tofu.yml`'s `pr-plan`, after the owner's approval) should show one
+  environment, `plan-pr-member`, created and nothing else; no delivered file changes, so troupe and website get
+  nothing. The change is archived before that plan runs, so one approval covers the archived head, and the plan is
+  quoted in the pull request's description once it's posted (orchestrator, 2026-12-06). This was task 6.1; it isn't
+  ticked here because its evidence comes after the archive.
 
 - After the merge and apply: the owner sets `plan-pr-member`'s secrets, creates the Actions policy (design D6), and
   runs `uv run scripts/oob.py`.

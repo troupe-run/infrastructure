@@ -44,10 +44,6 @@ credential for planning `main`.
 - **WHEN** a workflow on any branch but `main` names the member route's environment, on a push or a pull request
 - **THEN** GitHub refuses the deployment, and the run gets no secret from it
 
-#### Scenario: The pull request's own workflow, until tofu.yml stops planning pull requests
-- **WHEN** `tofu.yml`'s plan job runs the pull request's own copy of `tofu.yml` in `plan-pr`, which any branch may name
-- **THEN** it gets the credential only after the owner approves that run
-
 #### Scenario: An unapproved pull request run gets nothing
 - **WHEN** a pull request's run needs the owner's approval and the owner hasn't approved it
 - **THEN** the run waits, and no step in it has received a secret
