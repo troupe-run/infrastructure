@@ -35,13 +35,18 @@
 
 ## 3. plan-pr is main-only
 
-- [ ] 3.1 Set `plan-pr` to `main_only = true` in `tofu/environments.tf` and rewrite its header table and note; add
+- [x] 3.1 Set `plan-pr` to `main_only = true` in `tofu/environments.tf` and rewrite its header table and note; add
   `("repo_infrastructure", "plan-pr")` to `test_main_only_environments.py`. Verify: the test fails with `plan-pr`
-  set back to `main_only = false`, and passes as changed; `tofu fmt -check` and `tofu validate` pass.
-- [ ] 3.2 Update `README.md`: the environments table shows `plan-pr` as `main` only, and the paragraph on why a
+  set back to `main_only = false`, and passes as changed; `tofu fmt -check` and `tofu validate` pass. Done: with
+  `main_only = false`, `test_the_declared_environments_are_main_only` failed; with `approval = false`, it named
+  "plan-pr: the owner isn't a required reviewer". The admin-bypass and no-reviewer tests now list `plan-pr` too.
+  `tofu fmt -check` and `tofu validate` passed.
+- [x] 3.2 Update `README.md`: the environments table shows `plan-pr` as `main` only, and the paragraph on why a
   member's plan needs no approval says both pull request plan environments are main-only. Verify: a grep for
   `any branch`, `pr-plan`, `changes` job and `step 2` across `README.md`, `docs/`, `CLAUDE.md`, `.github/` and
-  `tofu/` shows no text that says `tofu.yml` plans pull requests or `plan-pr` is open to branches.
+  `tofu/` shows no text that says `tofu.yml` plans pull requests or `plan-pr` is open to branches. Done: the grep
+  found three "As in pr-plan" comments in `tofu.yml`, now "As in tofu-pr-plan.yml"; its other hits describe
+  `tofu-pr-plan.yml`'s routing job, the remaining `pr-plan` report job, or (README) the threat the design avoids.
 
 ## 4. Evidence
 
