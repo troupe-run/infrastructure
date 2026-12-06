@@ -20,9 +20,9 @@
 
 ## 3. Docs
 
-- [ ] 3.1 `README.md` and `oob/README.md` say the drift job's two tokens, what each reads, and why the policy token can
+- [x] 3.1 `README.md` and `oob/README.md` say the drift job's two tokens, what each reads, and why the policy token can
   write. Verify by reading them against design D1-D3, and `uv run scripts/check.py` passes.
-- [ ] 3.2 `openspec validate drift-policy-token --strict` passes.
+- [x] 3.2 `openspec validate drift-policy-token --strict` passes.
 
 ## Workflow follow-up
 
