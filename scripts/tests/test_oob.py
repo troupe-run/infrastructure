@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from oob_support import ci_main, ci_token, no_policies_token  # noqa: F401 (an autouse fixture)
 
 import oob
 
@@ -845,6 +846,7 @@ def test_ci_reads_the_org_s_installations_and_lists_every_check(
     monkeypatch.setattr(oob, "OOB", oob_dir)
     monkeypatch.setattr(oob, "ROOT", oob_dir)
     monkeypatch.setattr(oob, "gh", fake_github(TYPES, PROJECTS, calls))
+    ci_token(monkeypatch, fake_github(TYPES, PROJECTS, calls))
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
     assert oob.main(["--ci"]) == 0
     assert any(c[1] == "orgs/troupe-run/installations" for c in calls)
@@ -865,17 +867,6 @@ def test_any_other_argument_exits_2_before_reading_anything(
 
 # run-oob-check-daily design D5: under --ci, each difference and unreadable check is an error
 # annotation, and the run's summary lists what was found, what ran and what was left to a person.
-
-
-def ci_main(
-    oob_dir: Path, monkeypatch: pytest.MonkeyPatch, fetch: oob.Fetch, argv: list[str] | None = None
-) -> tuple[int, Path]:
-    summary = oob_dir / "summary.md"
-    monkeypatch.setattr(oob, "OOB", oob_dir)
-    monkeypatch.setattr(oob, "ROOT", oob_dir)
-    monkeypatch.setattr(oob, "gh", fetch)
-    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
-    return oob.main(["--ci"] if argv is None else argv), summary
 
 
 def test_ci_annotates_each_difference_and_each_unreadable_check(

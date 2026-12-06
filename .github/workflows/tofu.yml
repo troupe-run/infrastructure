@@ -548,9 +548,22 @@ jobs:
           permission-organization-administration: read
           permission-organization-projects: read
           permission-issue-types: read
+      # GitHub lets only Administration write read a repository's Actions policies, so they alone are
+      # read with this token: infrastructure only, that one permission (drift-policy-token design
+      # D1). oob.py sends it only the policy reads, each a GET, and no other step gets it (D2, D4).
+      - name: A token for the Actions policies
+        id: policy-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: 5272634
+          private-key: ${{ secrets.TF_VAR_github_app_pem }}
+          owner: troupe-run
+          repositories: infrastructure
+          permission-administration: write
       - name: Check what OpenTofu can't manage
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
+          OOB_POLICIES_TOKEN: ${{ steps.policy-token.outputs.token }}
         run: uv run --no-config --no-project --python 3.14 scripts/oob.py --ci
 
   apply:

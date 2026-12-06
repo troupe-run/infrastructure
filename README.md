@@ -122,8 +122,10 @@ doesn't reach a remote session), ask them to run the command in their own termin
 CI also plans `main` every day at 06:00 UTC, so drift (a change made on GitHub rather than declared here) shows within
 a day. A plan with changes waits for your approval like any plan of `main`; one with none asks nothing. Beside each
 plan of `main`, the `drift (out of band)` job runs `scripts/oob.py --ci`, and fails on any difference in what OpenTofu
-can't manage ([oob/README.md](oob/README.md)). GitHub pauses a public repository's scheduled workflows after 60 days
-without activity in it. `gh workflow enable tofu.yml` turns the daily plan and that check back on.
+can't manage ([oob/README.md](oob/README.md)). It reads with a token that can only read, except infrastructure's
+Actions policies, which only Administration write may read: those alone go with a second token that holds just that,
+on infrastructure alone. GitHub pauses a public repository's scheduled workflows after 60 days without activity in it.
+`gh workflow enable tofu.yml` turns the daily plan and that check back on.
 
 GitHub starts scheduled runs late here, often by hours (the 06:00 plan has started around 12:00 to 15:00). Before
 saying no scheduled run fell in a window, list the runs

@@ -3,10 +3,13 @@ that lets pull_request_target run tofu-pr-plan.yml, and that file only. Split fr
 size; it uses that file's fake GitHub."""
 
 import json
+import os
+import subprocess
 from pathlib import Path
 from typing import Any
 
 import pytest
+from oob_support import ci_token, no_policies_token  # noqa: F401 (an autouse fixture)
 from test_oob import (
     POLICIES,
     POLICY_PATH,
@@ -89,7 +92,8 @@ def test_a_refused_policy_read_is_unreadable_naming_the_check_and_the_permission
     assert len(report.unreadable) == 1
     assert report.unreadable[0].startswith("actions policies: couldn't read")
     assert "HTTP 403" in report.unreadable[0]
-    assert "Administration" in report.unreadable[0]
+    assert "Administration write" in report.unreadable[0]
+    assert oob.POLICIES_TOKEN in report.unreadable[0]
     assert "actions policies" not in report.ran
 
 
@@ -147,3 +151,135 @@ def test_each_policy_read_is_a_read(args: list[str]) -> None:
     rest = args[:index] + args[index + 2 :]
     write_flags = {"-X", "--method", "-F", "--field", "--input", "-H", "-f", "--raw-field"}
     assert not write_flags & set(rest)
+
+
+# drift-policy-token design D2: the policy token reads the policies, and nothing else does or is.
+
+
+def is_policy_read(args: list[str]) -> bool:
+    return POLICY_PATH in args[1]
+
+
+def test_only_the_policy_reads_go_to_the_policy_fetch(oob_dir: Path) -> None:
+    main_calls: list[list[str]] = []
+    policy_calls: list[list[str]] = []
+    report = oob.run(
+        fake_github(TYPES, PROJECTS, main_calls),
+        oob_dir,
+        root=oob_dir,
+        policies_fetch=fake_github(TYPES, PROJECTS, policy_calls),
+    )
+    assert report.unreadable == []
+    assert "actions policies" in report.ran
+    assert [call[1] for call in policy_calls] == [
+        oob.ACTIONS_POLICIES_GH_ARGS[1],
+        f"{POLICY_PATH}/0",
+    ]
+    assert policy_calls[1] == oob.policy_gh_args(f"{oob.API}{POLICY_PATH}/0")
+    assert main_calls
+    assert not any(is_policy_read(call) for call in main_calls)
+
+
+def test_without_a_policy_fetch_the_policies_are_read_like_every_other_check(
+    oob_dir: Path,
+) -> None:
+    calls: list[list[str]] = []
+    oob.run(fake_github(TYPES, PROJECTS, calls), oob_dir, root=oob_dir)
+    assert [call[1] for call in calls if is_policy_read(call)] == [
+        oob.ACTIONS_POLICIES_GH_ARGS[1],
+        f"{POLICY_PATH}/0",
+    ]
+
+
+class FakeRun:
+    """subprocess.run as gh sees it: records each call's environment and answers JSON."""
+
+    def __init__(self) -> None:
+        self.envs: list[dict[str, str] | None] = []
+
+    def __call__(self, cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:  # noqa: ANN401
+        self.envs.append(kwargs.get("env"))
+        return subprocess.CompletedProcess(cmd, 0, "[]", "")
+
+
+def test_gh_gives_a_token_to_that_call_alone(monkeypatch: pytest.MonkeyPatch) -> None:
+    fake = FakeRun()
+    monkeypatch.setattr(subprocess, "run", fake)
+    policy, read_only = "policy", "read-only"
+    monkeypatch.setenv("GH_TOKEN", read_only)
+    before = dict(os.environ)
+    oob.token_gh(policy)(oob.ACTIONS_POLICIES_GH_ARGS)
+    oob.gh(oob.ACTIONS_POLICIES_GH_ARGS)
+    given, plain = fake.envs
+    assert given is not None
+    assert given["GH_TOKEN"] == policy
+    assert {k: v for k, v in given.items() if k != "GH_TOKEN"} == {
+        k: v for k, v in before.items() if k != "GH_TOKEN"
+    }
+    assert plain is None
+    assert dict(os.environ) == before
+    assert os.environ["GH_TOKEN"] == read_only
+
+
+# drift-policy-token design D3: a missing or empty policy token refuses before anything is read.
+
+
+def hand_main(oob_dir: Path, monkeypatch: pytest.MonkeyPatch, calls: list[list[str]]) -> None:
+    monkeypatch.setattr(oob, "OOB", oob_dir)
+    monkeypatch.setattr(oob, "ROOT", oob_dir)
+    monkeypatch.setattr(oob, "gh", fake_github(TYPES, PROJECTS, calls))
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(oob_dir / "summary.md"))
+
+
+def test_ci_without_the_policy_token_exits_2_before_reading_anything(
+    oob_dir: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    calls: list[list[str]] = []
+    hand_main(oob_dir, monkeypatch, calls)
+    assert oob.main(["--ci"]) == 2
+    assert calls == []
+    err = capsys.readouterr().err
+    assert f"--ci needs {oob.POLICIES_TOKEN}" in err
+    assert "Nothing was read" in err
+
+
+@pytest.mark.parametrize("argv", [[], ["--ci"]], ids=["hand", "ci"])
+@pytest.mark.parametrize("value", ["", "  "], ids=["empty", "blank"])
+def test_an_empty_policy_token_exits_2_before_reading_anything(
+    argv: list[str],
+    value: str,
+    oob_dir: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    calls: list[list[str]] = []
+    hand_main(oob_dir, monkeypatch, calls)
+    monkeypatch.setenv(oob.POLICIES_TOKEN, value)
+    assert oob.main(argv) == 2
+    assert calls == []
+    assert f"{oob.POLICIES_TOKEN} is set but empty" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("argv", [[], ["--ci"]], ids=["hand", "ci"])
+def test_a_set_policy_token_reads_the_policies_and_nothing_else(
+    argv: list[str], oob_dir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    main_calls: list[list[str]] = []
+    policy_calls: list[list[str]] = []
+    hand_main(oob_dir, monkeypatch, main_calls)
+    asked = ci_token(monkeypatch, fake_github(TYPES, PROJECTS, policy_calls), token="t0ken")  # noqa: S106 (a stand-in)
+    assert oob.main(argv) == 0
+    assert asked == ["t0ken"]
+    assert policy_calls
+    assert all(is_policy_read(call) for call in policy_calls)
+    assert not any(is_policy_read(call) for call in main_calls)
+
+
+def test_a_hand_run_without_the_policy_token_reads_the_policies_with_gh_s_login(
+    oob_dir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[list[str]] = []
+    hand_main(oob_dir, monkeypatch, calls)
+    monkeypatch.setattr(oob, "token_gh", lambda token: pytest.fail(f"asked for {token!r}"))
+    assert oob.main([]) == 0
+    assert any(is_policy_read(call) for call in calls)
