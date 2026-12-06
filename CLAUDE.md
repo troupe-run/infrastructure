@@ -25,7 +25,7 @@ Every change, however small, follows one path. The full guide is the org's
    read every changed source and test file in full; prose it didn't read is a warning, and data is left to its tests;
    if it failed, re-run the run it names, or see "Claude's review" in the workflow doc if it failed for what it read)
    and leaves no must-fix or decision open, **mark it ready** (`gh pr ready <n>`): CI runs, and posts its plan as
-   evidence, at once for a member's ordinary change, or once the owner approves the run when it waits for them. A merge needs every conversation resolved ([docs/development-workflow.md](docs/development-workflow.md)).
+   evidence, at once for a member's change to data files under `tofu/`, or once the owner approves the run when it waits for them. A merge needs every conversation resolved ([docs/development-workflow.md](docs/development-workflow.md)).
 6. **`/openspec-archive-change`** runs on the branch before merging. Finish every push before the plan runs: each push
    plans again, and asks again for the owner's approval where the plan waits for one (README, "Changing the org"). The owner merges by rebase, through the merge
    queue, or the merge App queues a pull request that passes the safe-PR rule ([docs/development-workflow.md](docs/development-workflow.md),
