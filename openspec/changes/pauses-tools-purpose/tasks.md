@@ -25,6 +25,10 @@
       record the names, quotes and outcome in design D3. Verify the file has 47 entries, its keys are sorted, the
       entries match troupe's `main` and the coordinator's lines, and task 1.4's `oob.py` run is repeated afterwards
       with the same result
+- [x] 1.6 Set `cap:config`'s description to design D3's text (the owner's decision: no list of kinds). Verify the file
+      still holds 36 labels, `git diff tofu/labels/` adds only that description to 1.2's, it is at most 100
+      characters, and `scripts/tests/test_labels.py` passes (36 labels, four descriptions changed in all, 98
+      characters, 24 passed)
 
 ## 2. Verify
 
