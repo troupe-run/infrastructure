@@ -137,6 +137,29 @@ def test_anything_else_opentofu_reads_waits_for_the_owner(path: str) -> None:
     assert result.reasons == (f"changes `{path}`, which isn't a data file under `tofu/`",)
 
 
+@pytest.mark.parametrize(
+    "path",
+    [
+        "tofu/claude-settings/troupe.json",
+        "tofu/claude-settings/website.json",
+        "tofu/claude-settings/new-target.json",
+        "tofu/claude-plugins.json",
+    ],
+)
+def test_the_source_of_delivered_claude_settings_waits_for_the_owner(path: str) -> None:
+    result = route([path, "tofu/dns.json"])
+    assert result.plan
+    assert result.environment == OWNER_ROUTE
+    assert result.reasons == (
+        f"changes `{path}`, the source of a file delivered to another repository",
+    )
+
+
+@pytest.mark.parametrize("path", ["tofu/claude-plugins.yml", "tofu/claude-settings.json"])
+def test_data_named_like_the_delivered_sources_still_takes_the_member_route(path: str) -> None:
+    assert route([path]).environment == MEMBER
+
+
 def test_a_symlink_anywhere_waits_for_the_owner() -> None:
     result = route(["tofu/labels/x.json"], symlinks=("tofu/labels/x.json",))
     assert result.environment == OWNER_ROUTE

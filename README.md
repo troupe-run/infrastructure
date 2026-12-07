@@ -178,7 +178,8 @@ Changes are planned and applied by two workflows (spec `ci-apply`): `tofu (pull 
      OpenTofu reads it changes only data files under `tofu/` (`*.json`, `*.yml`: labels, milestones, required checks,
      DNS records, descriptions, Dependabot configuration), with no symlink;
    - **waits for your approval** (`plan-pr`) when its author isn't an org member, or it changes anything else
-     OpenTofu reads: any `.tf` file, `.github/`, `scripts/`, the provider lock, OpenTofu JSON, `org-profile/`. The
+     OpenTofu reads: any `.tf` file, `.github/`, `scripts/`, the provider lock, OpenTofu JSON, `org-profile/`, or the
+     delivered Claude settings' sources (`tofu/claude-settings/`, `tofu/claude-plugins.json`). The
      run's summary lists each reason. Read the diff, then approve: on the run, **Review deployments**, tick `plan-pr`,
      **Approve and deploy**. A routing job that fails also lands here;
    - **isn't planned** for a fork's pull request (owner, 2026-12-06).

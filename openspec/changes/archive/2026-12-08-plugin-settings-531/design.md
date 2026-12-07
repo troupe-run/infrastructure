@@ -112,6 +112,22 @@ delivered content.
 With both plugins at `0.1.0` until #521, auto-update would find nothing to update. Owner decision (2026-12-07):
 leave it out now and decide it with #521, once versions move; the policy takes the flag, so that is a one-line change.
 
+### D7. The delivered settings' sources take the owner's plan route
+
+Claude's review of 18389eea raised it as a decision: `tofu/claude-settings/*.json` and `tofu/claude-plugins.json` are
+`.json` under `tofu/`, so a member's pull request changing only them took the member route, whose plan runs with no
+approval (`plan_route.member_data`). Until this change, every delivered file's source was under `scripts/`,
+`.githooks/`, `.claude/` or `.github/`, all on the owner's route. These files now decide what runs in every session in
+troupe, website and claude-plugins.
+
+The owner decided (2026-12-08): they take the owner's route. `plan_route.DELIVERED_SOURCES` names them, and a change
+to one adds a reason naming it as the source of a delivered file (spec: claude-plugins; `ci-apply`'s spec is at its
+size limit). The alternative, accepting the member route because the merge and the apply are the owner's anyway and
+the check holds each copy to the generator, was rejected: it costs one plan approval on changes whose apply needs the
+owner's approval in any case, and it keeps "every delivered file's source plans on the owner's route" true.
+`plan_route.py` runs from `main`'s checkout, so the rule applies from this pull request's merge. It doesn't change
+what is delivered, so the owner's 0/3/0 plan stands.
+
 ## Risks / Trade-offs
 
 - [Before #521, `0.1.0` names whatever `main` held at install time] → Two people's `0.1.0` can differ, and neither
