@@ -152,6 +152,8 @@ REFUSED_INPUTS = {
     "display_report",
     "use_commit_signing",
     "ssh_signing_key",
+    # It can set another permission mode (review-permission-mode design D2).
+    "settings",
 }
 # Read the pull request and the checkout, comment inline, nothing else (design D4). No Edit,
 # Write, git or `gh pr review`, which is what keeps the review advisory, and no `gh pr comment`:
@@ -172,6 +174,9 @@ TOOLS = {
 # in the owner's terminal, and they grant gh writes the review mustn't have (owner, 2026-10-26;
 # design D8).
 SETTING_SOURCES = "user"
+# Set once, after the action's own `auto`, which let calls outside --allowedTools run (#527).
+# dontAsk refuses them (review-permission-mode design D1, D2).
+PERMISSION_MODE = ["--permission-mode dontAsk"]
 PINNED = re.compile(r"^[\w.-]+/[\w.-]+@[0-9a-f]{40}$")
 # The org's contributing guide, checked out where Read(./**) reaches it, keeping no token: the
 # review has no tool that fetches a URL (review-denials-and-guide design D4).
@@ -332,6 +337,14 @@ PROMPT_READS = [
     "Give yours in the structured output's `summary`",
 ]
 PROMPT_NOT = "Read the diff with"
+# .claude-pr/ isn't the tree, and the review runs no code (review-permission-mode design D3).
+PROMPT_NOT_RUN = [
+    "`.claude-pr/` isn't part of the repository's tree",
+    "read the pull request's version of a restored path there",
+    "leave `.claude-pr/` out when you count or walk the tree with Grep or Glob",
+    "You don't run the repository's tests, checks or any of its code: CI's `check` does",
+    "never report a result you didn't see",
+]
 # Long enough for MAX_TURNS' cap (D5).
 REVIEW_TIMEOUT = 90
 # The report job's outputs, which the check judges (review-splits-large-prs design D9).
@@ -486,7 +499,7 @@ def review() -> dict[str, Any]:
 
 def claude_args(inputs: dict[str, Any]) -> tuple[set[str], str | None, list[str]]:
     """The allowed tools, the setting sources, and every other flag, in the action's claude_args.
-    The --json-schema is read by json_schema."""
+    The --json-schema is read by json_schema, and the permission mode by permission_modes."""
     # The expressions GitHub substitutes before the action reads them, as one word each.
     text = str(inputs.get("claude_args", "")).replace(MAX_TURNS, "MAX_TURNS")
     text = text.replace(MODEL_ARG, "MODEL")
@@ -507,10 +520,27 @@ def claude_args(inputs: dict[str, Any]) -> tuple[set[str], str | None, list[str]
         elif words[i] == "--setting-sources" and i + 1 < len(words):
             sources = words[i + 1]
             i += 2
+        elif words[i] == "--permission-mode":
+            i += 2
+        elif words[i].startswith("--permission-mode="):
+            i += 1
         else:
             others.append(words[i])
             i += 1
     return tools, sources, others
+
+
+def permission_modes(inputs: dict[str, Any]) -> list[str]:
+    """Each permission mode in the action's claude_args, as it's written: `--permission-mode x`,
+    or `--permission-mode=x`."""
+    words = shlex.split(str(inputs.get("claude_args", "")))
+    modes = []
+    for i, word in enumerate(words):
+        if word == "--permission-mode":
+            modes.append(" ".join(words[i : i + 2]))
+        elif word.startswith("--permission-mode="):
+            modes.append(word)
+    return modes
 
 
 def json_schema(inputs: dict[str, Any]) -> object:
@@ -730,7 +760,7 @@ def action_problems(step: dict[str, Any]) -> list[str]:
     if GUIDE_URL in prompt:
         found.append("the prompt names the guide by URL, which the review has no tool to fetch")
     flat = " ".join(prompt.split())
-    for sentence in PROMPT_READS:
+    for sentence in [*PROMPT_READS, *PROMPT_NOT_RUN]:
         if sentence not in flat:
             found.append(f"the prompt doesn't say {sentence!r}")
     if PROMPT_NOT in flat:
@@ -747,10 +777,16 @@ def action_problems(step: dict[str, Any]) -> list[str]:
         found.append(f"Claude loads settings from {sources!r}, not {SETTING_SOURCES!r} only")
     if tools != TOOLS:
         found.append(f"Claude's tools add {sorted(tools - TOOLS)} and drop {sorted(TOOLS - tools)}")
+    modes = permission_modes(inputs)
+    if modes != PERMISSION_MODE:
+        found.append(
+            f"Claude's permission mode is set by {modes!r}, not once by {PERMISSION_MODE[0]!r}, "
+            "so the action's own mode can let calls outside --allowedTools run"
+        )
     if others:
         found.append(
             f"claude_args has {others!r} besides --allowedTools, --max-turns, --model, "
-            "--setting-sources and --json-schema"
+            "--setting-sources, --permission-mode and --json-schema"
         )
     if "--max-turns" not in str(inputs.get("claude_args", "")):
         found.append("claude_args has no --max-turns")
@@ -876,6 +912,40 @@ def capacity_problems(checkout: dict[str, Any], capacity: dict[str, Any]) -> lis
     return found
 
 
+def restored(w: dict[str, Any]) -> set[str] | None:
+    """The plan step's RESTORED, or None if it can't be found."""
+    plans = [
+        s for s in (w.get("jobs") or {}).get("plan", {}).get("steps") or [] if label(s) == PLAN_NAME
+    ]
+    match = re.search(
+        r"^ *RESTORED = (\{.*?\})$", str(plans[0].get("run")) if plans else "", re.M | re.S
+    )
+    if not match:
+        return None
+    paths = ast.literal_eval(match.group(1))
+    return {str(path) for path in paths} if isinstance(paths, set) else None
+
+
+def restored_problems(w: dict[str, Any]) -> list[str]:
+    """The prompt names each restored path (review-permission-mode design D3)."""
+    paths = restored(w)
+    if paths is None:
+        return ["the plan step lists no RESTORED paths for the prompt to name"]
+    actions = [
+        s
+        for s in (w.get("jobs") or {}).get("review", {}).get("steps") or []
+        if label(s) == "action"
+    ]
+    flat = " ".join(
+        str((actions[0].get("with") or {}).get("prompt", "") if actions else "").split()
+    )
+    return [
+        f"the prompt doesn't name {path}, which the action restores"
+        for path in sorted(paths)
+        if f"`{path}`" not in flat and f"`{path}/`" not in flat
+    ]
+
+
 def problems(workflow: dict[str, Any]) -> list[str]:
     found = []
     on = workflow.get("on") or {}
@@ -916,6 +986,7 @@ def problems(workflow: dict[str, Any]) -> list[str]:
         found += planner_job_problems(name, jobs[name])
     found += resolve_job_problems(jobs["resolve"])
     found += completed_job_problems(jobs["completed"])
+    found += restored_problems(workflow)
     return found
 
 
@@ -1386,11 +1457,55 @@ CASES: list[tuple[Change, str]] = [
     (lambda w: sources(w, ""), "from None"),
     (lambda w: sources(w, "--setting-sources user,project"), "from 'user,project'"),
     (lambda w: sources(w, "--setting-sources project"), "from 'project'"),
+    # The permission mode, set once by the review (review-permission-mode design D2).
+    (lambda w: claude(w, " --permission-mode dontAsk", ""), "permission mode is set by []"),
+    (
+        lambda w: claude(w, "--permission-mode dontAsk", "--permission-mode auto"),
+        "'--permission-mode auto'",
+    ),
+    (
+        lambda w: claude(w, "--permission-mode dontAsk", "--permission-mode bypassPermissions"),
+        "'--permission-mode bypassPermissions'",
+    ),
+    (
+        lambda w: claude(w, "--permission-mode dontAsk", "--permission-mode=dontAsk"),
+        "'--permission-mode=dontAsk'",
+    ),
+    (
+        lambda w: claude(
+            w, "--permission-mode dontAsk", "--permission-mode dontAsk --permission-mode auto"
+        ),
+        "'--permission-mode dontAsk', '--permission-mode auto'",
+    ),
+    (
+        lambda w: claude(
+            w, "--permission-mode dontAsk", "--permission-mode dontAsk --permission-mode dontAsk"
+        ),
+        "permission mode is set by ['--permission-mode dontAsk', '--permission-mode dontAsk']",
+    ),
+    (
+        lambda w: action(w).update({"settings": '{"permissions": {"defaultMode": "auto"}}'}),
+        "given settings",
+    ),
     # What the prompt says about reading (D7, D7a; review-splits-large-prs design D5, D6).
     *[
         (lambda w, s=sentence: prompt(w, s, ""), f"the prompt doesn't say {sentence!r}")
         for sentence in PROMPT_READS
     ],
+    # review-permission-mode design D3.
+    *[
+        (lambda w, s=sentence: prompt(w, s, ""), f"the prompt doesn't say {sentence!r}")
+        for sentence in PROMPT_NOT_RUN
+    ],
+    (lambda w: prompt(w, "`.husky/`, ", ""), "the prompt doesn't name .husky, which the action"),
+    (lambda w: prompt(w, "`CLAUDE.local.md`, ", ""), "doesn't name CLAUDE.local.md, which"),
+    (
+        lambda w: plan_script(
+            w, '"CLAUDE.local.md", ".husky"}', '"CLAUDE.local.md", ".husky", ".vscode"}'
+        ),
+        "the prompt doesn't name .vscode, which the action restores",
+    ),
+    (lambda w: plan_script(w, "RESTORED = {", "RESTORED_PATHS = {"), "lists no RESTORED paths"),
     (
         lambda w: action(w).update(
             {"prompt": str(action(w)["prompt"]) + "\nRead the diff with `gh pr diff`.\n"}
