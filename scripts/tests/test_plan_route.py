@@ -195,13 +195,15 @@ def test_main_s_tf_code_calls_only_the_listed_file_functions_and_data_sources() 
     }
     # A literal path, or a name from fileset() over a directory a member route can't change
     # (org-profile/), or over tofu/dependabot (each file is itself data), or `source` from
-    # guard_files and mutation_report_files (literal lists in guard_delivery.tf).
+    # guard_files and mutation_report_files (literal lists in guard_delivery.tf), or `repository`
+    # from guard_targets (module names in guard_delivery.tf) for its own generated Claude settings.
     assert found == {
         '"${path.module}/../org-profile", "**"',
         '"${path.module}/../org-profile/${each.key}"',
         '"${path.module}/dependabot", "*.yml"',
         '"${path.module}/dependabot/${name}"',
         '"${path.module}/../${source}"',
+        '"${path.module}/claude-settings/${repository}.json"',
         '"${path.module}/../scripts/mutation.json"',
         '"${path.module}/labels/github-defaults.json"',
         '"${path.module}/labels/workflow.json"',

@@ -31,6 +31,7 @@ def uncovered(files: list[str]) -> list[str]:
         "scripts/guard_pytest.py",
         ".githooks/pre-commit",
         ".claude/settings.json",
+        "tofu/claude-settings/troupe.json",
         ".github/workflows/guard.yml",
         "scripts/tests/test_guard_git_hooks.py",
         "scripts/tests/conftest.py",

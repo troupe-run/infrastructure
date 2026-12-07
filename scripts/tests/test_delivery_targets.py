@@ -15,8 +15,14 @@ from conftest import REPO
 import delivery_preview
 import tofu_text
 
-# dependabot: OpenTofu reads tofu/dependabot/ in its own process, which guard_pytest can't see.
-pytestmark = [pytest.mark.tofu, pytest.mark.mutation, pytest.mark.dependabot]
+# dependabot, claude_plugins: OpenTofu reads tofu/dependabot/ and tofu/claude-settings/ in its own
+# process, which guard_pytest can't see.
+pytestmark = [
+    pytest.mark.tofu,
+    pytest.mark.mutation,
+    pytest.mark.dependabot,
+    pytest.mark.claude_plugins,
+]
 
 TARGETS = {
     "module.repo_troupe.name": "troupe",
@@ -89,6 +95,10 @@ def test_each_delivery_is_keyed_by_repository_and_file_and_carries_its_source(
 ) -> None:
     for key, delivery in deliveries["deliveries"].items():
         assert key == f"{delivery['repository']}:{delivery['file']}"
-        if delivery["file"] != LIST:
+        if delivery["file"] == ".claude/settings.json":
+            # Each target's own generated copy (spec: claude-plugins).
+            copy = REPO / "tofu" / "claude-settings" / f"{delivery['repository']}.json"
+            assert delivery["content"] == copy.read_text(encoding="utf-8"), key
+        elif delivery["file"] != LIST:
             source = (REPO / delivery["file"]).read_text(encoding="utf-8")
             assert delivery["content"] == source, key

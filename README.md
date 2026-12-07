@@ -459,11 +459,17 @@ The probe showed how this behaves (design D3 and D8 of the `development-workflow
   forgery: a change that gets past it is drift like any other (docs/development-workflow.md, Known gaps);
 - an unchanged file is never recommitted.
 
+**Each target's `.claude/settings.json` is its own.** It holds the guard's hooks from this repository's
+`.claude/settings.json` and the Claude Code plugins `tofu/claude-plugins.json` gives that repository. Change either,
+then run `uv run scripts/claude_settings.py`, which writes this repository's file and each target's copy in
+`tofu/claude-settings/` (docs/claude-plugins.md).
+
 **To add a repository,** its `main` must first hold `openspec/`, a `scripts/check.py` that runs its checks and
 accepts `--delivery` (its fast checks of the delivered files, for the delivery preview), and docs that say to install
 uv, through its own pull request, and none of the delivered paths (spec: `guard-delivery`). Then
-add it to `guard_targets` and `depends_on`, give its module `app_bypass_id`, and require `guard (workflow rules)` in
-`tofu/required-checks.json` (`scripts/tests/test_required_checks.py` fails without it).
+add it to `guard_targets` and `depends_on` and to `tofu/claude-plugins.json`, run `uv run scripts/claude_settings.py`,
+give its module `app_bypass_id`, and require `guard (workflow rules)` in `tofu/required-checks.json`
+(`scripts/tests/test_required_checks.py` fails without it).
 
 **If a delivery breaks a repository,** fix the source here and deliver again: no hook there can block a delivery. A
 person can also grant themselves a local override in a clone of it.

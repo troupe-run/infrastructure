@@ -36,6 +36,11 @@ paths = ["tofu/labels/**"]
 [scopes.dependabot]
 paths = ["tofu/dependabot.json", "tofu/dependabot/**"]
 
+# The plugin policy and the Claude settings generated from it (spec: claude-plugins). Their delivery,
+# tofu/guard_delivery.tf, is in `tofu`; the generator also reads it and .claude/settings.json, which is in no scope.
+[scopes.claude_plugins]
+paths = ["tofu/claude-plugins.json", "tofu/claude-settings/**"]
+
 # Mutation testing's settings (spec: mutation-testing; lint-mutation design D3, D6).
 [scopes.mutation]
 paths = ["scripts/mutation.json"]
