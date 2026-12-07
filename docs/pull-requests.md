@@ -29,13 +29,27 @@ commit (troupe #545, 2026-11-28).
 commit, and closing and reopening doesn't always rebuild it (troupe #505). Read the run's own "HEAD is now at … Merge
 … into …" line. A fresh push is the reliable way to get a new merge commit.
 
+**Bypassing the queue.** When the owner merges a pull request by bypassing the merge queue, the queue's run, which
+tests the merge on top of `main`, doesn't happen. So before asking for a bypass, the worker rebases the pull request
+onto the current `main`, runs the full check on that head, and waits for CI to pass on it. CI still running, or red,
+on the rebased head means it isn't ready. The request to the owner says all three are done.
+
+**Waiting on GitHub.** Wait for a review, a push, a merge or CI with
+`gh event listen --resource <pull request URL> --event <type>` rather than polling. The guard runs from the
+worktree's own `scripts/guard.py`, so a branch from before the change that allows it (63161f75 here; troupe's delivery
+cfffcde9) refuses it: `git merge-base --is-ancestor <commit> HEAD` fails there. On such a branch, poll every 60 to 90
+seconds (several sessions share one account's quota), and don't rebase only to get the newer guard.
+
 **Agents working in parallel.** Each change is worked by one session in its own git worktree, on the branch named
 after the change. A session never removes the worktree it runs in, or its branch, even after the merge: it reports
 that the worktree is ready to remove, and the orchestrating session removes it once nothing is using it. In troupe,
 a full `scripts/check.py`, a commit (whose hook may run the full check) or a local mutation run is heavy, and the
 machine is shared: only one runs at a time across troupe's worktrees, holding the **full-check slot**, which the
 orchestrating session grants while the 1-minute load is under 40, and the holder keeps it until its commit lands.
-This repository's checks don't need the slot.
+A flaky-test hunt in troupe runs only with `scripts/flake_hunt.py`, under the slot, never with load made
+by hand; its limits are in troupe's
+[flake-hunt.md](https://github.com/troupe-run/troupe/blob/main/contributing/flake-hunt.md). This repository's checks
+don't need the slot.
 
 ## Linking issues
 
