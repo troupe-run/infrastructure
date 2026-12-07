@@ -42,7 +42,7 @@ None.
 ## Impact
 
 - `docs/pull-requests.md` and `README.md` (prose only; both under the size gate's block limit).
-- troupe: `contributing/flake-hunt.md`, by a separate pull request from its own worktree (task 3).
+- troupe: `contributing/flake-hunt.md`, by a separate pull request from its own worktree (tasks section 2).
 - troupe-run/claude-plugins: once this merges, the `worker` and `orchestrator` skills can point to these sections
   instead of stating the rules. The pull request lists what each can drop; changing the plugin is its own issue.
 - No code, guard or OpenTofu change, so no plan changes and nothing is delivered.

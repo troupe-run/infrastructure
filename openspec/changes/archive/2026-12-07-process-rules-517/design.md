@@ -51,8 +51,9 @@ commit for the repository it's in, so both are named. Checking whether a branch 
 ### D4. A must-fix after the approval
 
 The owner's rule covers nits. A must-fix found after the approval still has to be fixed, which means a push and a
-second approval. The docs say so, and that the worker tells the owner before pushing. This is my reading of the
-rule; the status message to the owner asks them to confirm it.
+second approval. The docs say so, and that the worker tells the owner before pushing. Owner decision, 2026-12-07:
+a must-fix after the approval is still fixed, and the worker tells the owner (through the orchestrator) before
+pushing; late nits go to a follow-up issue, with no push.
 
 ## Risks / Trade-offs
 
