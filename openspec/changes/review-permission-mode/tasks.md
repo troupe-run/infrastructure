@@ -47,9 +47,15 @@
 - [x] 4.1 Run `uv run scripts/check.py` on the finished branch and record the result.
   Result: the guard's pre-commit check of fab9073f passed every gate: 4,790 tests passed, 25 skipped; ruff, `mypy
   --strict`, size (after trimming the docs and the test file under their `size.allow` ceilings), `tofu validate`.
-- [ ] 4.2 Delivered file (design, Migration Plan): verify `test_delivery_targets.py` passes, and that a local plan
+- [x] 4.2 Delivered file (design, Migration Plan): verify `test_delivery_targets.py` passes, and that a local plan
   shows `.github/workflows/claude-review.yml` changing in **troupe**, **website** and **claude-plugins**, one change
   per target, and nothing else of this change's. Record the plan's summary line.
+  Result: the owner ran the local plan from this worktree on branch `review-permission-mode` (2026-12-07, 21:24
+  AEST), after two local 1Password timeouts here. "Plan: 0 to add, 3 to change, 0 to destroy." All three changes are
+  `github_repository_file.guard[...]`, updated in place: `claude-plugins:`, `troupe:` and
+  `website:.github/workflows/claude-review.yml`. Each one's content changes, and its commit message moves from
+  "deliver .github/workflows/claude-review.yml 761e69db959e" to "… 1f24dce0152e from troupe-run/infrastructure".
+  Nothing else changes.
 
 ## Workflow follow-up
 
