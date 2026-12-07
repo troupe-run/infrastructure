@@ -1,0 +1,62 @@
+# claude-plugins Specification
+
+## Purpose
+
+Which of the org's Claude Code plugins each governed repository enables, declared in one policy, and how each
+repository's Claude Code settings are generated from that policy and the guard's hooks.
+
+## Requirements
+
+### Requirement: One policy declares the marketplace and each repository's plugins
+The org's plugin marketplace and the plugins each governed repository enables SHALL be declared in one place. The
+marketplace SHALL be named `troupe-run` and sourced from the GitHub repository `troupe-run/claude-plugins`. Every
+governed repository SHALL have an entry, and each enabled plugin SHALL be named `<plugin>@troupe-run`.
+
+#### Scenario: Each repository's plugins
+- **WHEN** the policy is read
+- **THEN** `troupe-coordination` is enabled for troupe, infrastructure, website and claude-plugins, and
+  `troupe-decisions` for troupe only
+
+#### Scenario: A plugin from another marketplace
+- **WHEN** the policy enables a plugin named for a marketplace other than `troupe-run`
+- **THEN** `scripts/check.py` fails, naming the repository and the plugin
+
+#### Scenario: A guard target with no entry
+- **WHEN** a repository is a guard target and the policy has no entry for it
+- **THEN** `scripts/check.py` fails, naming the repository
+
+#### Scenario: An entry for a repository that isn't governed
+- **WHEN** the policy has an entry for a repository that is neither this one nor a guard target
+- **THEN** `scripts/check.py` fails, naming the repository
+
+### Requirement: Each repository's Claude settings are generated from the policy
+Each governed repository's `.claude/settings.json` SHALL hold the guard's hooks from this repository's own
+`.claude/settings.json`, and exactly the policy's marketplace (`extraKnownMarketplaces`) and that repository's
+plugins (`enabledPlugins`). The check SHALL fail while any generated settings differ from what the policy and the
+hooks produce, naming the file and the command that regenerates it.
+
+#### Scenario: troupe's settings
+- **WHEN** the settings generated for troupe are read
+- **THEN** they hold the guard's hooks, the `troupe-run` marketplace from `troupe-run/claude-plugins`, and
+  `troupe-coordination@troupe-run` and `troupe-decisions@troupe-run` enabled, and nothing else enabled
+
+#### Scenario: This repository's own settings
+- **WHEN** this repository's `.claude/settings.json` is read
+- **THEN** it holds the guard's hooks, the `troupe-run` marketplace and `troupe-coordination@troupe-run` enabled
+
+#### Scenario: A hook changed without regenerating
+- **WHEN** a hook in this repository's `.claude/settings.json` changes and a target's generated settings don't
+- **THEN** `scripts/check.py` fails, naming that target's file and the command that regenerates it
+
+#### Scenario: A plugin enabled by hand
+- **WHEN** a generated settings file enables a plugin that the policy doesn't give its repository
+- **THEN** `scripts/check.py` fails, naming the file
+
+### Requirement: Enabling a plugin installs nothing
+The settings SHALL only declare the marketplace and enable plugins. They SHALL NOT install a plugin, run a command to
+fetch one, or change the guard's hooks. This repository's docs SHALL say how to install an enabled plugin once
+per clone.
+
+#### Scenario: A contributor who hasn't installed the plugin
+- **WHEN** a contributor opens a session in troupe without having installed `troupe-coordination`
+- **THEN** the guard's hooks run as before, and the docs name the command that installs the plugin
