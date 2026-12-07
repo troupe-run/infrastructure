@@ -28,8 +28,9 @@
 
 ## 3. Docs
 
-- [x] 3.1 Say in a new `docs/claude-plugins.md`, pointed to from `docs/development-workflow.md` ("Where the guard
-      comes from"; the section moved out when that file hit its size ceiling) and the README's delivery section, that
+- [x] 3.1 Say in a new `docs/claude-plugins.md`, linked from the `.claude/settings.json` bullet in
+      `docs/development-workflow.md` ("Where the guard comes from"; that file is at its size ceiling, so the link
+      replaced a section and the paragraph after it was tightened) and the README's delivery section, that
       `.claude/settings.json` is generated per repository from `tofu/claude-plugins.json`, and how to regenerate it;
       and, for contributors, that each enabled plugin is installed once per clone with
       `claude plugin install <plugin>@troupe-run --scope project`. Verify the size and prose gates pass in the check

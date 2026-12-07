@@ -519,17 +519,16 @@ uv run scripts/guard.py override commit-on-main --reason "hotfix while CI is dow
 The guard is maintained in `troupe-run/infrastructure` (spec: `guard-delivery`). Each other governed repository holds
 copies that the infrastructure App delivers straight to its `main`, after the owner approves the plan:
 
-- `scripts/guard.py`, `scripts/guard_pytest.py`, `.githooks/`, `.claude/settings.json` and
-  `.github/workflows/guard.yml`;
+- `scripts/guard.py`, `scripts/guard_pytest.py`, `.githooks/`, `.github/workflows/guard.yml` and
+  `.claude/settings.json` (per repository: [claude-plugins.md](claude-plugins.md));
 - `scripts/quality_gates.py` and `scripts/quality_audit.py`, the merge gates' measures (see [The merge
   gates](pull-requests.md#the-merge-gates));
 - `.github/guard-delivery.json`, which lists the delivered files. Its presence is what marks a repository as one that
   receives the guard.
 
-A hand edit to a delivered file shows as drift in the next plan, and an apply restores it. `main` is planned every
-day, so that is within a day of the edit landing. The `delivered-file` rule refuses such an edit before it gets that
-far: change the file in `troupe-run/infrastructure` instead. The scripts'
-own checks (`scripts/check.py`), and any other files, stay each repository's own.
+A hand edit to a delivered file shows as drift in the next plan, which runs daily; an apply restores it. The
+`delivered-file` rule refuses such an edit before it gets that far: change the file in `troupe-run/infrastructure`
+instead. The scripts' own checks (`scripts/check.py`), and any other files, stay each repository's own.
 
 Before a delivery is applied, the delivery preview runs each target's own checks with it in place (see "The delivery
 preview", below).
@@ -542,11 +541,6 @@ delivered, see README, "Writing tests and workflows here".
 A delivered file also keeps its source's mode, so the hooks are executable wherever they're delivered. The plan lists
 any file whose mode differs, as a change for the owner to approve, and after the apply the App sets the mode in one
 commit per repository (README, "Delivering the guard").
-
-### The Claude Code plugins
-
-Each governed repository's `.claude/settings.json` also turns on the org's Claude Code plugins, generated per
-repository from `tofu/claude-plugins.json`. [claude-plugins.md](claude-plugins.md) says how, and how to install them.
 
 ### Moving the OpenSpec version
 
