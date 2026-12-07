@@ -6,6 +6,22 @@
 - FROM: `### Requirement: The release App never bypasses protect main`
 - TO: `### Requirement: The release App never bypasses a main ruleset`
 
+## ADDED Requirements
+
+### Requirement: claude-plugins' release branches pass the guard's branch rule
+Because claude-plugins' ruleset reserves `release-please--*` branches to the release App, the guard's GitHub check
+SHALL exempt them from the branch-change rule there, as it does in troupe (spec: development-workflow, "A release
+branch passes the branch rule where GitHub reserves its name"). A fork's branch of that name SHALL NOT be exempt.
+
+#### Scenario: A release pull request in claude-plugins
+- **WHEN** a push or pull request in `troupe-run/claude-plugins` is checked for `release-please--branches--main`, whose
+  only commit is `chore: release main`
+- **THEN** the GitHub check passes
+
+#### Scenario: A release branch from a fork into claude-plugins
+- **WHEN** a pull request into `troupe-run/claude-plugins` comes from a fork's `release-please--branches--main`
+- **THEN** the GitHub check fails on the branch-change rule
+
 ## MODIFIED Requirements
 
 ### Requirement: The release App is narrow and installed where releases run

@@ -36,9 +36,8 @@ None.
 ### Modified Capabilities
 
 - `release-credentials`: the release App, its `release` environment, its client-ID variable and the release-branch
-  ruleset cover claude-plugins as well as troupe.
+  ruleset cover claude-plugins as well as troupe, and claude-plugins' release branches pass the guard's branch rule.
 - `labels`: release-please's labels go to each repository that releases with it: troupe and claude-plugins.
-- `development-workflow`: a release branch in claude-plugins passes the branch rule, as one in troupe does.
 - `teams-and-access`: what uses `troupe-run-release` includes claude-plugins' release workflow.
 - `auto-merge`: release-please's config files are protected in each repository that releases with it.
 
