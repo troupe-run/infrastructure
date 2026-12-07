@@ -1114,6 +1114,205 @@
    "title": ""
   }
  ],
+ "GET repos/troupe-run/troupe/commits/039cc487f810c75475c0d896ca2e1ffaf10835d7/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "failure",
+    "id": 146940031439,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 146923097159,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 146923095992,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 146923047148,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 146922986046,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 146922985143,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 146922983917,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 146922983116,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 146922983016,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 146922982204,
+    "name": "claude review (part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 146922980840,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 146922979122,
+    "name": "check (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 146922979095,
+    "name": "check (windows-latest, Python 3.14, shard 2/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 146922979070,
+    "name": "check (windows-latest, Python 3.15, shard 2/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 146922978905,
+    "name": "check (windows-latest, Python 3.15, shard 1/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 146922978882,
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 146922978825,
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "cancelled",
+    "id": 146922978792,
+    "name": "check (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 146922978338,
+    "name": "check (windows-latest, Python 3.14, shard 1/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 146922975893,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "dco"
+    },
+    "conclusion": "success",
+    "id": 146916466294,
+    "name": "DCO",
+    "status": "completed"
+   }
+  ],
+  "total_count": 21
+ },
+ "GET repos/troupe-run/troupe/commits/039cc487f810c75475c0d896ca2e1ffaf10835d7/status": {
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0
+ },
  "GET repos/troupe-run/troupe/compare/44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b...039cc487f810c75475c0d896ca2e1ffaf10835d7": {
   "ahead_by": 2,
   "base_commit": {
