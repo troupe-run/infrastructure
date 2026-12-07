@@ -64,6 +64,6 @@ troupe-run/infrastructure SHALL have an environment named `auto-merge` whose dep
 - **WHEN** the `auto-merge` environment is declared without its main-only branch policy
 - **THEN** the main-only environments test fails
 
-#### Scenario: troupe and website hold no key
-- **WHEN** troupe's and website's environments and secrets are listed
-- **THEN** neither holds the merge App's key
+#### Scenario: troupe, website and claude-plugins hold no key
+- **WHEN** troupe's, website's and claude-plugins's environments and secrets are listed
+- **THEN** none of them holds the merge App's key
