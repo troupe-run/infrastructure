@@ -60,7 +60,7 @@ from auto_merge_queue import (
     comment_body,
     queue,
 )
-from auto_merge_requeue import requeue
+from auto_merge_requeue import requeue, requeued
 from quality_gates import LANGUAGES, excluded
 
 CONFIG_NAME = "auto-merge.toml"
@@ -523,6 +523,14 @@ def ready(pr: PullRequest) -> Check:
 
 
 def not_queued_before(pr: PullRequest) -> Check:
+    if pr.head in pr.markers("requeue"):
+        # Its own path, with its own cap (auto-requeue-capacity design D5): never this one too.
+        return Check(
+            "queued once per head",
+            False,
+            f"the App has a runner-capacity re-queue record for {pr.head[:7]}: queueing it again "
+            "is the owner's",
+        )
     if pr.head in pr.markers("queued"):
         return Check(
             "queued once per head",
@@ -1040,7 +1048,7 @@ def judge(pr: PullRequest) -> Verdict:
 def act(pr: PullRequest, mode: str) -> str:
     """Judge one pull request and do what its repository's switch says. Returns its summary line."""
     if pr.queued:
-        if HOLD in pr.labels and pr.head in pr.markers("queued") | pr.markers("requeue"):
+        if HOLD in pr.labels and (pr.head in pr.markers("queued") or requeued(pr)):
             pr.gh.graphql(DEQUEUE, {"id": _text(pr.data.get("id"), "id")})
             return "held: taken out of the queue the App put it in"
         return "already in the queue"

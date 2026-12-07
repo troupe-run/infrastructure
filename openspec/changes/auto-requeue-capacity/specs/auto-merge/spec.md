@@ -19,8 +19,8 @@ capacity only is the exception, re-queued as "A merge-queue drop for runner capa
 
 ### Requirement: A merge-queue drop for runner capacity only is re-queued
 When the merge queue last removed an open pull request for failed checks, and every run of that merge group has
-finished and each that didn't pass did so only for jobs that never got a runner (spec: runner-capacity), the evaluator
-SHALL re-queue it, whoever queued it. It SHALL judge the group's runs itself, from GitHub's API, and SHALL NOT act on
+finished and each that didn't pass did so only for jobs that never got a runner (spec: runner-capacity), and no
+other check or status on the group failed, the evaluator SHALL re-queue it, whoever queued it. It SHALL judge the group's runs itself, from GitHub's API, and SHALL NOT act on
 a comment.
 
 #### Scenario: troupe#708's drop
@@ -30,6 +30,10 @@ a comment.
 
 #### Scenario: A real failure in the group
 - **WHEN** one run of the dropped group has a job that ran and failed, beside a leg that never started
+- **THEN** it isn't re-queued
+
+#### Scenario: A check that isn't a workflow's job failed
+- **WHEN** the group lost a leg to capacity, and its DCO check failed
 - **THEN** it isn't re-queued
 
 #### Scenario: A group still running
@@ -74,7 +78,7 @@ conflicts with main, or doesn't match SHALL NOT be re-queued; when it doesn't ma
 ### Requirement: A head is re-queued for capacity at most twice
 The evaluator SHALL re-queue a given head for runner capacity at most 2 times, and SHALL act on each dropped merge
 group at most once. When a head dropped for capacity has been re-queued twice, it SHALL NOT be re-queued again, and
-re-queueing it is the owner's.
+re-queueing it is the owner's. The safe-PR rule SHALL NOT queue a head that has a re-queue record either.
 
 #### Scenario: A third drop
 - **WHEN** a head the App re-queued twice for capacity is dropped for capacity a third time
@@ -84,6 +88,14 @@ re-queueing it is the owner's.
 #### Scenario: Two runs after one drop
 - **WHEN** the evaluator runs twice after one capacity drop, before the queue has picked the pull request up
 - **THEN** it's re-queued once
+
+#### Scenario: Past the cap, by the safe-PR rule
+- **WHEN** a head past the cap qualifies under the safe-PR rule
+- **THEN** it isn't queued, and re-queueing it is the owner's
+
+#### Scenario: A real failure after a re-queue
+- **WHEN** a head the App re-queued for capacity is dropped again because a test failed
+- **THEN** it isn't queued again on that head
 
 #### Scenario: A new push
 - **WHEN** a pull request re-queued twice for capacity gets a new head

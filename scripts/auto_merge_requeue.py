@@ -51,6 +51,8 @@ HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+\d+(?:,\d+)? @@", re.MULTILINE)
 COUNTED = frozenset({"requeued", "refused", "dry-run"})
 # GitHub's compare answers at most 300 files; one that size may be cut short.
 COMPARE_FILES = 300
+# The App whose check runs are Actions jobs, which the group's runs already judge.
+ACTIONS_APP = "github-actions"
 
 
 @dataclass(frozen=True)
@@ -162,6 +164,31 @@ def judge_group(pr: PullRequest, group: str) -> Groups:
             )
     if not runs:
         found.other.append("no runs of the group were found")
+    found.other += _other_checks(pr, group)
+    return found
+
+
+def _other_checks(pr: PullRequest, group: str) -> list[str]:
+    """The group commit's checks that aren't Actions jobs (DCO, another App's, a commit status),
+    which the runs don't show: any that didn't pass is another failure (#537's review)."""
+    found = []
+    listed = get_all(pr.gh, f"repos/{pr.full}/commits/{group}/check-runs", "check_runs")
+    for item in listed:
+        check = _dict(item, "check run")
+        app = check.get("app")
+        if isinstance(app, dict) and app.get("slug") == ACTIONS_APP:
+            continue
+        if check.get("status") != "completed" or check.get("conclusion") not in (
+            runner_capacity.PASSED
+        ):
+            found.append(
+                f"check `{check.get('name')}` is {check.get('conclusion') or 'unfinished'}"
+            )
+    status = _dict(pr.gh.get(f"repos/{pr.full}/commits/{group}/status"), "status")
+    for item in _list(status.get("statuses"), "statuses"):
+        entry = _dict(item, "status")
+        if entry.get("state") != "success":
+            found.append(f"status `{entry.get('context')}` is {entry.get('state')}")
     return found
 
 
@@ -248,6 +275,11 @@ def read_record(pr: PullRequest) -> Record:
     return Record(ident, [line for line in body.splitlines() if ROW.search(line)])
 
 
+def requeued(pr: PullRequest) -> bool:
+    """Whether the App re-queued this head for runner capacity, by its own record."""
+    return any(kind == "requeued" for _, kind in read_record(pr).kinds())
+
+
 def row(number: int, group: str, kind: str, runs: Sequence[tuple[str, str]], did: str) -> str:
     links = ", ".join(f"[{name}]({url})" for name, url in runs) or "none found"
     return f"| {number} | <!-- requeue-group {group} {kind} --> `{group[:7]}`: {links} | {did} |"
@@ -297,7 +329,11 @@ class Outcome:
 def requeue(pr: PullRequest, mode: str) -> Outcome:
     """Re-queue a pull request the merge queue dropped for runner capacity only, as the
     repository's switch says. Raises AutoMergeError when GitHub refuses, after recording it."""
-    drop = find_drop(pr)
+    try:
+        drop = find_drop(pr)
+    except AutoMergeError as error:
+        # Judged by the safe-PR rule as before, which never queues a head with a re-queue record.
+        return Outcome(False, f"its merge-queue timeline couldn't be read: {error}")
     if drop is None:
         return Outcome(False, "")
     record = read_record(pr)
@@ -354,13 +390,19 @@ def _refused(
 ) -> Outcome:
     """After GitHub refused the re-queue: fine if it's in the queue all the same; otherwise the
     record says so and the run is red. The drop isn't tried again (design D5)."""
-    answer = pr.gh.graphql(
-        QUEUE_ENTRY, {"owner": OWNER, "name": pr.repository, "number": pr.number}
-    )
-    pull = _dict(_dict(answer.get("repository"), "repository").get("pullRequest"), "pullRequest")
-    if pull.get("mergeQueueEntry") is not None:
-        return Outcome(True, f"re-queued (GitHub answered {error}, but it's in the queue)")
     said = " ".join(error.split())
+    try:
+        answer = pr.gh.graphql(
+            QUEUE_ENTRY, {"owner": OWNER, "name": pr.repository, "number": pr.number}
+        )
+        pull = _dict(
+            _dict(answer.get("repository"), "repository").get("pullRequest"), "pullRequest"
+        )
+    except AutoMergeError as reread:
+        said += f" (and whether it's in the queue couldn't be read: {reread})"
+    else:
+        if pull.get("mergeQueueEntry") is not None:
+            return Outcome(True, f"re-queued (GitHub answered {error}, but it's in the queue)")
     record.rows[-1] = row(number, group, "refused", runs, f"GitHub refused the re-queue: {said}")
     if record.comment is None:
         raise AutoMergeError(f"GitHub refused the re-queue: {said}; its record couldn't be written")

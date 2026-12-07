@@ -74,6 +74,6 @@
   "source": "https://github.com/troupe-run/troupe/pull/708",
   "recorded": "2026-12-08",
   "what": "the merge queue's capacity-only drop of 2026-12-07 (merge group 039cc487, CI run 47903718808's macOS leg never got a runner); the owner had queued it",
-  "how": "a Tape (auto_merge_github.Tape) around GhCli, as the owner's read-only login, reading what auto_merge_requeue's find_drop, judge_group and mismatch read, plus the pull request and its comments; then trimmed: API URL fields other than html_url, node ids, reactions, verification, stats, tree, parents, committer, referenced workflows, head commit and head repository removed from the REST answers. GraphQL answers are as GitHub sent them."
+  "how": "a Tape (auto_merge_github.Tape) around GhCli, as the owner's read-only login, reading what auto_merge_requeue's find_drop, judge_group and mismatch read, plus the pull request and its comments; then trimmed: API URL fields other than html_url, node ids, reactions, verification, stats, tree, parents, committer, referenced workflows, head commit and head repository removed from the REST answers. GraphQL answers are as GitHub sent them. The group commit's check runs (commits/<sha>/check-runs, cut to id, name, status, conclusion and app slug) and combined status (commits/<sha>/status, cut to state and each status's context and state) were added the same day with gh api --jq."
  }
 }

@@ -172,7 +172,8 @@ is the break-glass.
 **A drop for runner capacity is re-queued.** When the merge queue drops a pull request because jobs never got a
 GitHub-hosted runner, and nothing failed, the App queues the same head again on its next run, at most twice per head
 (#537). It judges every run of the dropped merge group itself, with `runner_capacity.py`'s rule, and re-queues only
-when no job failed for another reason. It does so whoever queued it, the owner or the App, but only the exact head that
+when no job, check or status failed for another reason. Past the limit, the safe-PR rule doesn't queue that head
+either. It does so whoever queued it, the owner or the App, but only the exact head that
 was queued: nothing force-pushed since, and the pull request's commits and changes the same as the group's. Never one
 with `hold`, a draft, or a conflict. One comment from `troupe-run-merge[bot]` per head says what it did: re-queued (1
 of 2, 2 of 2), the limit reached, or GitHub refused. Then it gives `gh pr merge <n> -R <repo> --auto --rebase`, and
