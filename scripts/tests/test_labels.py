@@ -143,6 +143,36 @@ def test_the_release_set_is_exactly_release_pleases_two_labels_within_the_limit(
     assert [entry["name"] for entry in labels if len(entry["description"]) > GITHUB_LIMIT] == []
 
 
+RELEASING_REPOSITORIES = {"troupe", "claude-plugins"}
+"""The repositories that release with release-please (spec: labels; release-claude-plugins)."""
+
+
+def repositories_with_release_labels(tf: str) -> set[str]:
+    """The name of each module "repo_*" block in repositories.tf whose labels take release.json."""
+    blocks = re.findall(r'module "repo_\w+" \{\n(.*?)\n\}', tf, re.DOTALL)
+    return {
+        name.group(1)
+        for block in blocks
+        if 'labels/release.json"' in block
+        and (name := re.search(r'^  name\s+= "([^"]+)"', block, re.MULTILINE))
+    }
+
+
+@pytest.mark.tofu
+def test_release_pleases_labels_go_to_each_repository_that_releases_and_no_other() -> None:
+    tf = (REPO / "tofu" / "repositories.tf").read_text(encoding="utf-8")
+    assert repositories_with_release_labels(tf) == RELEASING_REPOSITORIES
+
+
+@pytest.mark.tofu
+def test_a_repository_dropping_the_release_labels_is_seen() -> None:
+    tf = (REPO / "tofu" / "repositories.tf").read_text(encoding="utf-8")
+    start = tf.index('module "repo_claude_plugins"')
+    line = '    jsondecode(file("${path.module}/labels/release.json")),\n'
+    dropped = tf[:start] + tf[start:].replace(line, "", 1)
+    assert repositories_with_release_labels(dropped) == {"troupe"}
+
+
 # Kinds of work GitHub's default labels don't cover, such as speed, which every managed
 # repository gets (spec: labels; label-troupe-specs design D4). GitHub refuses a description over
 # the limit only at apply time.

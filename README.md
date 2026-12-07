@@ -19,12 +19,12 @@ that closes the issue. Specs live in `openspec/specs/`.
 |---|---|
 | `tofu/` | The OpenTofu root module and its encrypted, committed state |
 | `tofu/modules/repository/` | One managed repository: settings, labels, security features (Dependabot alerts and security updates, secret scanning and push protection), and protection against deletion |
-| `tofu/labels/` | Label sets as data. `troupe.json` is troupe's `cap:*` capability labels: a new capability gets its label by a pull request here. `release.json` is release-please's two labels on troupe. `dependabot.json` is the labels Dependabot applies, and which ecosystems each repository has, so Dependabot uses them rather than creating its own |
+| `tofu/labels/` | Label sets as data. `troupe.json` is troupe's `cap:*` capability labels: a new capability gets its label by a pull request here. `release.json` is release-please's two labels on troupe and claude-plugins. `dependabot.json` is the labels Dependabot applies, and which ecosystems each repository has, so Dependabot uses them rather than creating its own |
 | `tofu/dependabot.json`, `tofu/dependabot/`, `tofu/dependabot.tf` | Each repository's Dependabot configuration. `dependabot.json` is the policy every repository shares: the weekly schedule, the cooldown before an update, the `chore(deps)` commit prefix, each ecosystem's directory, and the dependencies a repository's ecosystem ignores (troupe's `uv` ignores its own workspace members). Which ecosystems a repository has, and their labels, come from `tofu/labels/dependabot.json`. `scripts/dependabot_config.py` generates `tofu/dependabot/<repository>.yml` from them (run it after changing either; a test fails while a file is stale), and `dependabot.tf` delivers each to its repository's `.github/dependabot.yml`, this one's included |
 | `tofu/probe/` | Points the same module at a throwaway repo, to show drift behaviour without touching a live one |
 | `tofu/guard_delivery.tf` | The guard's files in each repository that receives it, and the generated list of them |
 | `tofu/environments.tf` | CI's four environments on infrastructure (`plan-pr`, `plan-pr-member`, `plan-main`, `apply`), and the website's `github-pages`, which only `main` may deploy through |
-| `tofu/release.tf` | What troupe's release workflow needs: the `release` environment, limited to `main`, the release App's client ID, and the ruleset that lets only the App create or update `release-please--*` branches. The App and its key are set up by hand ([oob/README.md](oob/README.md#troupes-release-app-set-up-by-hand)) |
+| `tofu/release.tf` | What the release workflows of troupe and claude-plugins need: in each, the `release` environment, limited to `main`, the release App's client ID, and the ruleset that lets only the App create or update `release-please--*` branches. The App and its key are set up by hand ([oob/README.md](oob/README.md#the-release-app-set-up-by-hand)) |
 | `tofu/board.tf` | What the org's automated runs need to write to the troupe roadmap board, to put an issue they opened on it (website's weekly link check, and the schedule watch and `dependabot-issues` here) or to set its `Capability` options' descriptions after an approved apply: a `board` environment on website and on infrastructure, each limited to `main`, and the board App's client ID in each. The App and its key are set up by hand ([oob/README.md](oob/README.md#the-board-app-set-up-by-hand)) |
 | `tofu/docs.tf` | What troupe's release workflow and infrastructure's milestones notice need to start the website's build: a `docs` environment on troupe and on infrastructure, each limited to `main`, and the docs App's client ID in both. The App and its key are set up by hand ([oob/README.md](oob/README.md#the-docs-app-set-up-by-hand)) |
 | `tofu/dependabot_issues.tf`, `tofu/dependabot_dispatch.tf` | What the Dependabot issues workflow needs. `dependabot_issues.tf` holds the `dependabot-issues` environment on infrastructure, limited to `main`, and the `troupe-run-dependabot` App's client ID. `dependabot_dispatch.tf` holds a `dependabot-dispatch` environment on troupe, website and claude-plugins, each limited to `main`, and the `troupe-run-dispatch` App's client ID in both. Their dispatcher uses it to start the workflow when Dependabot acts there. The Apps and their keys are set up by hand ([oob/README.md](oob/README.md#the-dispatch-app-set-up-by-hand)) |
@@ -380,13 +380,13 @@ Every other managed repository has a ruleset named "protect main" on its default
 - **Break-glass:** an org owner can always edit or disable a ruleset on GitHub. The next plan shows the edit as
   drift, and an apply restores the declared ruleset. Follow it with a PR.
 
-troupe also has a ruleset named "release branches" (`tofu/release.tf`): only the `troupe-run-release` App can create
-or update a `release-please--*` branch, and the owner has no bypass. So on troupe a release branch's name says who
-wrote it, and the guard exempts it from its branch rule by that name alone (`RELEASE_REPOSITORIES` in
-`scripts/guard.py`). Nowhere else reserves the name, so the exemption never holds in another repository or for a
-fork's branch. Deletion isn't restricted, so GitHub's delete-on-merge removes the release branch once its pull request
-merges, and release-please creates it again for the next release. The break-glass is the same: edit or disable the
-ruleset on GitHub, and the next plan restores it.
+troupe and claude-plugins also each have a ruleset named "release branches" (`tofu/release.tf`): only the
+`troupe-run-release` App can create or update a `release-please--*` branch, and the owner has no bypass. So in those
+two a release branch's name says who wrote it, and the guard exempts it from its branch rule by that name alone
+(`RELEASE_REPOSITORIES` in `scripts/guard.py`). Nowhere else reserves the name, so the exemption never holds in
+another repository or for a fork's branch. Deletion isn't restricted, so GitHub's delete-on-merge removes the release
+branch once its pull request merges, and release-please creates it again for the next release. The break-glass is the
+same: edit or disable the ruleset on GitHub, and the next plan restores it.
 
 After a CI apply, the App commits the encrypted state straight to this repository's `main`. Its ruleset lets the App
 through for that, and only the App.

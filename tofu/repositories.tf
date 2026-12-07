@@ -178,12 +178,15 @@ module "repo_claude_plugins" {
   name        = "claude-plugins"
   description = "The troupe-run org's Claude Code plugin marketplace: the agent skills used to work on troupe-run"
   topics      = ["claude-code", "claude-code-plugins"]
-  # Dependabot's labels for its github-actions ecosystem (govern-claude-plugins design D4).
+  # Dependabot's labels for its github-actions ecosystem (govern-claude-plugins design D4), and
+  # release-please's two, as troupe's, since its plugins are released the same way (#521;
+  # release-claude-plugins design D5).
   labels = concat(
     local.github_default_labels,
     local.workflow_labels,
     local.kind_labels,
     local.dependabot_labels["claude-plugins"],
+    jsondecode(file("${path.module}/labels/release.json")),
   )
   # The org's roadmap (project 1) is linked here too, and turning projects off would hide it from the
   # repository (design D5).
