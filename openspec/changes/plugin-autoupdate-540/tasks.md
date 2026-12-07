@@ -20,8 +20,9 @@
 ## 3. Verify
 
 - [x] 3.1 Run `openspec validate plugin-autoupdate-540 --strict` and verify it passes (valid)
-- [ ] 3.2 Run the delivery preview for each changed target (`uv run scripts/delivery_preview.py run --target <name>`
-      for troupe, website and claude-plugins). Verify each passes
+- [x] 3.2 Run the delivery preview for each changed target (`uv run scripts/delivery_preview.py run --target <name>`
+      for troupe, website and claude-plugins). Verify each passes (`changed` named exactly those three, each with only
+      `.claude/settings.json`; each target's `uv run scripts/check.py --delivery passed`)
 - [x] 3.3 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes (all
       gates passed; tests 4831 passed, 25 skipped in 170.1s)
 - [ ] 3.4 The plan, run by the owner in this worktree (`uv run scripts/tofu.py plan`, which needs their Touch ID), once
