@@ -51,7 +51,8 @@ for an App as for any account, so it isn't refused.
 - **THEN** GitHub refuses it with 403
 
 #### Scenario: Acting in another repository
-- **WHEN** the same token is used to start a workflow, or comment on a pull request, in troupe or website
+- **WHEN** the same token is used to start a workflow, or comment on a pull request, in troupe, website or
+  claude-plugins
 - **THEN** GitHub refuses it with 403
 
 ### Requirement: The dispatch key is readable from main only
