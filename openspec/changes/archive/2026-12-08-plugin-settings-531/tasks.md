@@ -45,9 +45,14 @@
       run: `docs/development-workflow.md` over its size ceiling, so the section moved to `docs/claude-plugins.md`;
       second: `test_delivery_targets` and `test_plan_route` needed the per-target copy, updated; then every gate
       passed in 1d06e8cc's commit hook, tests in 142.3s)
-- [ ] 4.4 The plan, run by the owner in this worktree (`uv run scripts/tofu.py plan`, which needs their Touch ID).
+- [x] 4.4 The plan, run by the owner in this worktree (`uv run scripts/tofu.py plan`, which needs their Touch ID).
       Verify it shows `.claude/settings.json` changing in troupe, website and claude-plugins, one change per target,
-      and nothing else
+      and nothing else (owner, 2026-12-08, on 2c3c7db9 over main e4fd0861:
+      "Plan: 0 to add, 3 to change, 0 to destroy", the three `github_repository_file.guard` updates of
+      `.claude/settings.json`: troupe's to a62aad37db63, website's and claude-plugins's to e9fed19ee000, each the
+      sha256 of its generated copy, from 60ccf965fe7e, the shared file. An earlier run on a branch behind main showed
+      0/6/0, reverting #530's claude-review.yml, and wasn't used: the branch was rebased onto main, then onto #529's
+      applied state)
 
 ## Workflow follow-up
 
