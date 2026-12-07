@@ -307,7 +307,7 @@ credential, and the prompt SHALL name that path. The review SHALL read the guide
 to fetch a URL. In infrastructure, which holds the guide's source, the prompt SHALL also name that source.
 
 #### Scenario: The review checks the guide
-- **WHEN** a pull request is reviewed in troupe, infrastructure or website
+- **WHEN** a pull request is reviewed in troupe, infrastructure, website or claude-plugins
 - **THEN** Claude reads the guide from the checkout, and no call to fetch it is refused
 
 #### Scenario: A pull request changes the guide's source
