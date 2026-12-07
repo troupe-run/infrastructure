@@ -33,9 +33,9 @@
 
 ## 3. Integration
 
-- [ ] 3.1 Write the list of what the claude-plugins `worker` and `orchestrator` skills can drop, each with the section
+- [x] 3.1 Write the list of what the claude-plugins `worker` and `orchestrator` skills can drop, each with the section
   it points to, into the pull request's description, and open an issue in troupe-run/claude-plugins for it, on the
-  board. Verify the issue is on the board.
+  board. Verify the issue is on the board. Done: troupe-run/claude-plugins#4, on the board (Todo).
 - [ ] 3.2 Run `uv run scripts/check.py` and `openspec validate process-rules-517 --strict`; verify both pass.
 
 ## Workflow follow-up
