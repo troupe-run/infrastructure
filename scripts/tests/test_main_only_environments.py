@@ -41,6 +41,7 @@ MAIN_ONLY = {
     ("repo_infrastructure", "plan-pr-member"): False,
     ("repo_infrastructure", "apply"): True,
     ("repo_troupe", "release"): False,
+    ("repo_claude_plugins", "release"): False,
     ("repo_website", "github-pages"): False,
     ("repo_website", "board"): False,
     ("repo_infrastructure", "board"): False,
@@ -383,6 +384,23 @@ PAGES_POLICY = (
 )
 RELEASE = 'resource "github_repository_environment" "release" {'
 RELEASE_POLICY = 'resource "github_repository_environment_deployment_policy" "release_main_only" {'
+RELEASE_CLAUDE_PLUGINS = 'resource "github_repository_environment" "release_claude_plugins" {'
+RELEASE_CLAUDE_PLUGINS_POLICY = (
+    'resource "github_repository_environment_deployment_policy" '
+    '"release_claude_plugins_main_only" {'
+)
+
+
+def edited_in_block(file: str, header: str, old: str, new: str) -> dict[str, str]:
+    """The real texts with old replaced by new inside the one block that header opens."""
+    texts = real_texts()
+    text = texts[file]
+    start = text.index(header)
+    end = text.index("\n}\n", start)
+    texts[file] = text[:start] + edit(text[start:end], old, new) + text[end:]
+    return texts
+
+
 BOARD = 'resource "github_repository_environment" "board" {'
 BOARD_POLICY = 'resource "github_repository_environment_deployment_policy" "board_main_only" {'
 BOARD_INFRASTRUCTURE = 'resource "github_repository_environment" "board_infrastructure" {'
@@ -421,7 +439,39 @@ def test_a_commented_out_declaration_is_not_declared() -> None:
 def test_a_deleted_release_declaration_is_named() -> None:
     texts = real_texts()
     texts["release.tf"] = delete_block(delete_block(texts["release.tf"], RELEASE), RELEASE_POLICY)
-    assert problems(texts) == ["release: not declared"]
+    assert problems(texts) == ["release on repo_troupe: not declared"]
+
+
+def test_a_deleted_claude_plugins_release_declaration_is_named() -> None:
+    """troupe's release, still declared, doesn't count for claude-plugins's (release-claude-plugins
+    design D1)."""
+    texts = real_texts()
+    texts["release.tf"] = delete_block(
+        delete_block(texts["release.tf"], RELEASE_CLAUDE_PLUGINS), RELEASE_CLAUDE_PLUGINS_POLICY
+    )
+    assert problems(texts) == ["release on repo_claude_plugins: not declared"]
+
+
+def test_claude_plugins_release_open_to_an_admin_bypass_is_named() -> None:
+    texts = edited_in_block(
+        "release.tf",
+        RELEASE_CLAUDE_PLUGINS,
+        "can_admins_bypass   = false",
+        "can_admins_bypass   = true",
+    )
+    assert problems(texts) == ["release on repo_claude_plugins: can_admins_bypass isn't false"]
+
+
+def test_claude_plugins_release_widened_beyond_main_is_named() -> None:
+    texts = edited_in_block(
+        "release.tf",
+        RELEASE_CLAUDE_PLUGINS_POLICY,
+        'branch_pattern = "main"',
+        'branch_pattern = "*"',
+    )
+    assert problems(texts) == [
+        "release on repo_claude_plugins: its branch policies are ['*'], not ['main']"
+    ]
 
 
 def test_a_deleted_board_declaration_is_named() -> None:
@@ -562,13 +612,15 @@ def test_an_admin_bypass_on_pages_is_named() -> None:
 
 
 def test_an_unset_admin_bypass_is_named_since_github_s_default_allows_it() -> None:
-    texts = edited("release.tf", "  can_admins_bypass   = false\n", "")
-    assert problems(texts) == ["release: can_admins_bypass isn't false"]
+    texts = edited_in_block("release.tf", RELEASE, "  can_admins_bypass   = false\n", "")
+    assert problems(texts) == ["release on repo_troupe: can_admins_bypass isn't false"]
 
 
 def test_release_following_protected_branches_is_named() -> None:
-    texts = edited("release.tf", "protected_branches     = false", "protected_branches     = true")
-    assert problems(texts) == ["release: protected_branches isn't false"]
+    texts = edited_in_block(
+        "release.tf", RELEASE, "protected_branches     = false", "protected_branches     = true"
+    )
+    assert problems(texts) == ["release on repo_troupe: protected_branches isn't false"]
 
 
 def test_pages_without_custom_branch_policies_is_named() -> None:
@@ -584,7 +636,7 @@ def test_pages_without_custom_branch_policies_is_named() -> None:
 def test_a_deleted_main_only_policy_is_named() -> None:
     texts = real_texts()
     texts["release.tf"] = delete_block(texts["release.tf"], RELEASE_POLICY)
-    assert problems(texts) == ["release: its branch policies are [], not ['main']"]
+    assert problems(texts) == ["release on repo_troupe: its branch policies are [], not ['main']"]
 
 
 def test_a_widened_branch_pattern_is_named() -> None:
@@ -606,7 +658,7 @@ def test_a_second_branch_policy_is_named() -> None:
         "}\n"
     )
     assert problems(texts) == [
-        "release: its branch policies are ['main', 'release/*'], not ['main']"
+        "release on repo_troupe: its branch policies are ['main', 'release/*'], not ['main']"
     ]
 
 

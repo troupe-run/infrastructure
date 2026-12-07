@@ -2,8 +2,9 @@
 
 ## Purpose
 
-Declares the credential troupe's release workflow uses to open release pull requests, and where it may be read: the
-release App's installation, the `release` environment that holds its key, and the variable that names the App.
+Declares the credential the release workflows of troupe and claude-plugins use to open release pull requests, and
+where it may be read: the release App's installation, the `release` environment in each that holds its key, and the
+variable that names the App.
 
 ## Requirements
 

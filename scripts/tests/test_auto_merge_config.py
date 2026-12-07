@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 import auto_merge as am
+import guard
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -102,6 +103,16 @@ def test_claude_plugins_protects_its_check_catalogue_hooks_and_mcp_servers_not_i
         "README.md",
     ):
         assert not rules.is_protected(path), path
+
+
+@pytest.mark.auto_merge
+@pytest.mark.parametrize("repository", sorted(guard.RELEASE_REPOSITORIES))
+def test_release_pleases_config_is_protected_where_it_releases(repository: str) -> None:
+    """What's released, and at which version, is the owner's to merge in each repository whose
+    release branches the guard exempts (spec: auto-merge; release-claude-plugins design D4)."""
+    rules = am.read_config(REPO).repositories[repository.split("/")[1]]
+    for path in ("release-please-config.json", ".release-please-manifest.json"):
+        assert rules.is_protected(path), path
 
 
 @pytest.mark.auto_merge

@@ -105,7 +105,7 @@ lists below are checked by hand in each App's settings, by any change that adds,
 |---|---|---|
 | `troupe-run-infrastructure` | `troupe`, `.github`, `infrastructure`, `website`, `claude-plugins` | 2026-10-11, owner; `claude-plugins` 2026-12-06, owner (#488, #494) |
 | `dco` | `troupe`, `.github`, `infrastructure`, `claude-plugins` | 2026-10-11, owner; `claude-plugins` 2026-12-06, owner (#488, #494) |
-| `troupe-run-release` | `troupe` | 2026-10-13, owner |
+| `troupe-run-release` | `troupe`, `claude-plugins` | 2026-10-13, owner; `claude-plugins` 2026-12-07, owner (#521, #528) |
 | `troupe-run-board` | none | 2026-10-18, by the App's own token (`GET /installation/repositories` returned `[]`) |
 | `troupe-run-docs` | `website` | 2026-10-19, by the App's own token (`GET /installation/repositories` returned `website` only) |
 | `troupe-run-dependabot` | `troupe`, `infrastructure`, `website`, `claude-plugins` | 2026-10-27, by the App's own token (`GET /installation/repositories`, after the probe repository was deleted); `claude-plugins` 2026-12-06, owner (#494) |
@@ -141,24 +141,45 @@ If the apply lands before step 1 is done, every claude-plugins pull request wait
 the review fails naming its missing credential. Until step 3 is done, a Dependabot run there starts a dispatcher run that fails, and
 the daily `dependabot-issues` backstop gives its pull requests their issues instead.
 
-## troupe's release App (set up by hand)
+## Releasing claude-plugins (the owner's steps, #521)
 
-troupe's release workflow (troupe-run/troupe#23) opens release pull requests with the `troupe-run-release` App's
-token, because a pull request opened with `GITHUB_TOKEN` starts no workflows (spec: release-credentials). GitHub has no
-API for creating an App, and OpenTofu never holds a secret, so these steps are the owner's. The App's ID, client ID and
-bot user ID are recorded on #34. `tofu/release.tf` declares the `release` environment and the client-ID variable.
+claude-plugins' plugins are released by release-please, as troupe's packages are (owner, 2026-12-06), with the same
+App and key (release-claude-plugins design D2). `tofu/release.tf` gives claude-plugins its `release` environment, the
+client-ID variable and the "release branches" ruleset, whose only bypass is the App. In this order:
+
+1. **Before approving the plan of `main`.** In the org's settings, under GitHub Apps, add `claude-plugins` to
+   `troupe-run-release`'s installation ("Only select repositories", keeping `troupe`). Its permissions don't change,
+   so `app-installations.json` doesn't either. Done 2026-12-07; the date is recorded in the table above.
+2. **Approve the plan of `main`** once the pull request merges. It creates claude-plugins' `release` environment, its
+   `main` policy, `RELEASE_APP_CLIENT_ID`, the "release branches" ruleset and release-please's two labels, and delivers
+   `scripts/guard.py` to troupe, website and claude-plugins with claude-plugins' release branches exempt.
+3. **After the apply,** set `RELEASE_APP_PRIVATE_KEY` in claude-plugins' `release` environment with the second
+   command in "Its key" below, and check it by name.
+
+claude-plugins' own release-please config and workflow come after step 3, in that repository. Until then nothing
+there mints the App's token, so nothing fails in between.
+
+## The release App (set up by hand)
+
+The release workflows of troupe (troupe-run/troupe#23) and claude-plugins (#521) open release pull requests with the
+`troupe-run-release` App's token, because a pull request opened with `GITHUB_TOKEN` starts no workflows (spec:
+release-credentials). GitHub has no API for creating an App, and OpenTofu never holds a secret, so these steps are the
+owner's. The App's ID, client ID and bot user ID are recorded on #34. `tofu/release.tf` declares the `release`
+environment and the client-ID variable in both repositories.
 
 **Creating it** (done 2026-10-13). In the org's settings, under GitHub Apps, create a new App:
 - name `troupe-run-release`, installable only on this account, webhook off;
 - repository permissions: contents, issues and pull requests read and write, metadata read. No organisation or
   account permissions;
-- install it on `troupe` only, and add its row to the table above.
+- install it on `troupe` only, and add its row to the table above. claude-plugins was added on its own
+  ("Releasing claude-plugins" above).
 
 Its installation is checked by `oob.py` against `app-installations.json`. Its client ID goes in `tofu/release.tf`.
 
 **Its key.** Generate a private key in the App's settings. Store it in 1Password as an SSH Key item named
-`troupe-run-release` in vault `troupe.run`, by importing the downloaded `.pem`, then delete the file. Once the
-`release` environment exists (after the apply that creates it), set the secret. Nothing is printed:
+`troupe-run-release` in vault `troupe.run`, by importing the downloaded `.pem`, then delete the file. Once a
+repository's `release` environment exists (after the apply that creates it), set the secret there. Nothing is
+printed:
 
 ```sh
 export OP_ACCOUNT=l-a-u.1password.com
@@ -168,15 +189,26 @@ key=$(op read -n "op://troupe.run/troupe-run-release/private key") &&
 unset key
 ```
 
+The same for claude-plugins:
+
+```sh
+export OP_ACCOUNT=l-a-u.1password.com
+# gh runs only once op has read the key, so a failed read can't set an empty secret.
+key=$(op read -n "op://troupe.run/troupe-run-release/private key") &&
+  printf '%s' "$key" | gh secret set RELEASE_APP_PRIVATE_KEY --env release -R troupe-run/claude-plugins
+unset key
+```
+
 Check it by name, never by value:
 
 ```sh
 gh api repos/troupe-run/troupe/environments/release/secrets --jq '.secrets[].name'
+gh api repos/troupe-run/claude-plugins/environments/release/secrets --jq '.secrets[].name'
 ```
 
-**Rotating the key.** Generate a new key in the App's settings, replace the 1Password item's key with it, and run the
-command above again. Then delete the old key in the App's settings. A release run between the two steps still works,
-because both keys are valid until the old one is deleted.
+**Rotating the key.** Generate a new key in the App's settings, replace the 1Password item's key with it, and run both
+commands above again, for troupe and for claude-plugins. Then delete the old key in the App's settings. A release run
+between the two steps still works, because both keys are valid until the old one is deleted.
 
 **The infrastructure App's "Variables: write"** was granted for this (2026-10-13), so OpenTofu can write
 `RELEASE_APP_CLIENT_ID`. It's declared in `app-installations.json`.

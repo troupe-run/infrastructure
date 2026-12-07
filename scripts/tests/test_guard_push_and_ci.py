@@ -276,6 +276,33 @@ def test_a_release_branch_in_troupe_passes_whoever_authored_its_commits(
     assert guard.run_ci(repo.path, base, repo.head(), RELEASE_BRANCH, repository=TROUPE) == []
 
 
+CLAUDE_PLUGINS = "troupe-run/claude-plugins"
+
+
+def test_a_release_branch_in_claude_plugins_passes(
+    make_repo: Callable[[], Repo], tmp_path: Path
+) -> None:
+    """Its plugins are released as troupe's packages are (#521; release-claude-plugins)."""
+    repo, base = release_repo(make_repo, tmp_path)
+    repo.switch(RELEASE_BRANCH)
+    commit_as(repo, RELEASE_BOT, "chore: release main", "CHANGELOG.md")
+    assert (
+        guard.run_ci(repo.path, base, repo.head(), RELEASE_BRANCH, repository=CLAUDE_PLUGINS) == []
+    )
+
+
+def test_a_release_branch_in_a_fork_of_claude_plugins_fails_the_branch_rule(
+    make_repo: Callable[[], Repo], tmp_path: Path
+) -> None:
+    repo, base = release_repo(make_repo, tmp_path)
+    repo.switch(RELEASE_BRANCH)
+    commit_as(repo, RELEASE_BOT, "chore: release main", "CHANGELOG.md")
+    [refusal] = guard.run_ci(
+        repo.path, base, repo.head(), RELEASE_BRANCH, repository="someone/claude-plugins"
+    )
+    assert refusal.rule == "commit-branch-change"
+
+
 def test_a_release_branch_in_a_repository_without_the_release_ruleset_fails_the_branch_rule(
     make_repo: Callable[[], Repo], tmp_path: Path
 ) -> None:
@@ -405,27 +432,37 @@ def release_ruleset_repositories(release_tf: str, repositories_tf: str) -> set[s
     return covered
 
 
+def release_rulesets() -> list[str]:
+    """Each ruleset block in tofu/release.tf that names release-please's branches."""
+    release_tf = (TOFU / "release.tf").read_text(encoding="utf-8")
+    return [
+        block
+        for block in _blocks(release_tf, r'^resource "github_repository_ruleset" "\w+" \{')
+        if "release-please--" in block
+    ]
+
+
 @pytest.mark.tofu
 def test_every_repository_the_guard_exempts_has_the_release_ruleset_declared() -> None:
     covered = release_ruleset_repositories(
         (TOFU / "release.tf").read_text(encoding="utf-8"),
         (TOFU / "repositories.tf").read_text(encoding="utf-8"),
     )
+    assert {TROUPE, CLAUDE_PLUGINS} == guard.RELEASE_REPOSITORIES
     assert guard.RELEASE_REPOSITORIES.issubset(covered)
 
 
 @pytest.mark.tofu
-def test_removing_the_release_ruleset_leaves_its_repository_uncovered() -> None:
+def test_removing_any_release_ruleset_leaves_its_repository_uncovered() -> None:
     release_tf = (TOFU / "release.tf").read_text(encoding="utf-8")
-    [ruleset] = [
-        block
-        for block in _blocks(release_tf, r'^resource "github_repository_ruleset" "\w+" \{')
-        if "release-please--" in block
-    ]
-    covered = release_ruleset_repositories(
-        release_tf.replace(ruleset, ""), (TOFU / "repositories.tf").read_text(encoding="utf-8")
-    )
-    assert not guard.RELEASE_REPOSITORIES.issubset(covered)
+    rulesets = release_rulesets()
+    assert len(rulesets) == len(guard.RELEASE_REPOSITORIES)
+    for ruleset in rulesets:
+        covered = release_ruleset_repositories(
+            release_tf.replace(ruleset, ""),
+            (TOFU / "repositories.tf").read_text(encoding="utf-8"),
+        )
+        assert not guard.RELEASE_REPOSITORIES.issubset(covered), ruleset.splitlines()[0]
 
 
 @pytest.mark.tofu
@@ -434,13 +471,46 @@ def test_a_release_ruleset_that_stops_reserving_the_name_leaves_its_repository_u
     rule: str,
 ) -> None:
     release_tf = (TOFU / "release.tf").read_text(encoding="utf-8")
-    pattern = rf"^(\s*{rule}\s*=\s*)true\s*$"
-    weakened, count = re.subn(pattern, r"\1false", release_tf, flags=re.MULTILINE)
-    assert count == 1
-    covered = release_ruleset_repositories(
-        weakened, (TOFU / "repositories.tf").read_text(encoding="utf-8")
+    for ruleset in release_rulesets():
+        pattern = rf"^(\s*{rule}\s*=\s*)true\s*$"
+        weakened_block, count = re.subn(pattern, r"\1false", ruleset, flags=re.MULTILINE)
+        assert count == 1
+        covered = release_ruleset_repositories(
+            release_tf.replace(ruleset, weakened_block),
+            (TOFU / "repositories.tf").read_text(encoding="utf-8"),
+        )
+        assert not guard.RELEASE_REPOSITORIES.issubset(covered), ruleset.splitlines()[0]
+
+
+def delivery_dependencies(guard_delivery_tf: str) -> set[str]:
+    """The release rulesets the guard's deliveries wait for: each
+    github_repository_ruleset.<name> in github_repository_file.guard's depends_on."""
+    [block] = _blocks(guard_delivery_tf, r'^resource "github_repository_file" "guard" \{')
+    depends = re.search(r"depends_on\s*=\s*\[(.*?)\]", block, re.DOTALL)
+    assert depends, "github_repository_file.guard has no depends_on"
+    return set(re.findall(r"github_repository_ruleset\.(\w+)", depends.group(1)))
+
+
+@pytest.mark.tofu
+def test_the_guards_deliveries_wait_for_every_release_ruleset() -> None:
+    """The exemption never reaches a repository before the reservation it trusts
+    (release-claude-plugins design D3)."""
+    names = set(
+        re.findall(
+            r'^resource "github_repository_ruleset" "(\w+)"', "\n".join(release_rulesets()), re.M
+        )
     )
-    assert not guard.RELEASE_REPOSITORIES.issubset(covered)
+    assert names == {"release_branches", "release_branches_claude_plugins"}
+    text = (TOFU / "guard_delivery.tf").read_text(encoding="utf-8")
+    assert names <= delivery_dependencies(text)
+
+
+@pytest.mark.tofu
+def test_a_delivery_that_stops_waiting_for_a_release_ruleset_is_seen() -> None:
+    text = (TOFU / "guard_delivery.tf").read_text(encoding="utf-8")
+    line = "    github_repository_ruleset.release_branches_claude_plugins,\n"
+    assert text.count(line) == 1
+    assert "release_branches_claude_plugins" not in delivery_dependencies(text.replace(line, ""))
 
 
 # release-please-prs: pull request titles are Conventional Commits (design D3)
