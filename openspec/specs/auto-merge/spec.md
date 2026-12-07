@@ -704,6 +704,11 @@ re-queueing it is the owner's. The safe-PR rule SHALL NOT queue a head that has 
 - **WHEN** the evaluator runs twice after one capacity drop, before the queue has picked the pull request up
 - **THEN** it's re-queued once
 
+#### Scenario: A dry-run drop, then the switch turns on
+- **WHEN** a drop was recorded under `AUTO_MERGE=dry-run`, and the repository's switch is then `on`
+- **THEN** that drop isn't re-queued, the safe-PR rule doesn't queue that head either, and the dry-run row counts as
+  one of the 2
+
 #### Scenario: Past the cap, by the safe-PR rule
 - **WHEN** a head past the cap qualifies under the safe-PR rule
 - **THEN** it isn't queued, and re-queueing it is the owner's
