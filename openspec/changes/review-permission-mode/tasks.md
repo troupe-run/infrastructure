@@ -44,7 +44,9 @@
 
 ## 4. Checks and delivery
 
-- [ ] 4.1 Run `uv run scripts/check.py` on the finished branch and record the result.
+- [x] 4.1 Run `uv run scripts/check.py` on the finished branch and record the result.
+  Result: the guard's pre-commit check of fab9073f passed every gate: 4,790 tests passed, 25 skipped; ruff, `mypy
+  --strict`, size (after trimming the docs and the test file under their `size.allow` ceilings), `tofu validate`.
 - [ ] 4.2 Delivered file (design, Migration Plan): verify `test_delivery_targets.py` passes, and that a local plan
   shows `.github/workflows/claude-review.yml` changing in **troupe**, **website** and **claude-plugins**, one change
   per target, and nothing else of this change's. Record the plan's summary line.
