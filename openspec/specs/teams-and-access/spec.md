@@ -50,8 +50,8 @@ uses SHALL be deleted, and its declaration and its keys removed with it.
 
 #### Scenario: The release App is used
 - **WHEN** someone asks what uses `troupe-run-release`
-- **THEN** this repository names troupe's release workflow (troupe-run/troupe#23) and the `release` environment and
-  variable it declares for it (spec: release-credentials)
+- **THEN** this repository names the release workflows of troupe (troupe-run/troupe#23) and claude-plugins (#521), and
+  the `release` environment and variable it declares for each (spec: release-credentials)
 
 #### Scenario: The board App is used
 - **WHEN** someone asks what uses `troupe-run-board`

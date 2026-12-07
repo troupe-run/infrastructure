@@ -36,9 +36,10 @@
 
 - [x] 4.1 `uv run scripts/check.py` passes.
 - [x] 4.2 `tofu fmt -check` and `tofu validate` pass.
-- [ ] 4.3 The pull request's `delivery preview (troupe)`, `delivery preview (website)` and
+- [x] 4.3 The pull request's `delivery preview (troupe)`, `delivery preview (website)` and
   `delivery preview (claude-plugins)` jobs pass.
-- [ ] 4.4 The pull request's plan shows what the design's Migration Plan step 2 lists, and nothing else.
+- [x] 4.4 The pull request's plan shows what the design's Migration Plan step 2 lists, and nothing else. Plan of
+  f92cbea: 4 to add, 4 to change, 0 to destroy, each one in step 2's list.
 - [x] 4.5 Owner (before the plan's approval): `troupe-run-release` installed on claude-plugins, and its date recorded
   in `oob/README.md`'s App table (Migration Plan step 1). Done (owner): added claude-plugins to the installation on
   2026-12-07, relayed by the orchestrator; no token can read the list, so it's recorded as the owner's confirmation.
