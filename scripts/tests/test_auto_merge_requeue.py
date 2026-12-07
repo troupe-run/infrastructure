@@ -400,6 +400,21 @@ def test_dry_run_records_and_queues_nothing(tape: dict[str, Any]) -> None:
     assert "would have re-queued (1 of 2); dry-run, so nothing was" in body(comment)
 
 
+def test_a_dry_run_drop_is_left_alone_once_the_switch_is_on(tape: dict[str, Any]) -> None:
+    """Design D5: a dry-run row marks its drop handled, so neither path queues that head."""
+    tape[COMMENTS].append(app_comment(HEAD, [(GROUP, "dry-run")]))
+    pr, replay = make(tape)
+    assert am.act(pr, "on") == (
+        f"queued once per head: {OWN_RECORD} (capacity drop of {GROUP[:7]} already handled)"
+    )
+    assert replay.writes == []
+
+
+def test_a_dry_run_row_counts_toward_the_cap(tape: dict[str, Any]) -> None:
+    tape[COMMENTS].append(app_comment(HEAD, [("a" * 40, "dry-run")]))
+    assert rq.requeue(make(tape)[0], "on").line == "re-queued after a runner-capacity drop (2 of 2)"
+
+
 def test_a_refusal_is_recorded_and_the_run_is_red(tape: dict[str, Any]) -> None:
     tape["MUTATION enqueuePullRequest"] = {"__error__": "Pull request is not mergeable"}
     tape[QUEUE_ENTRY] = {"repository": {"pullRequest": {"mergeQueueEntry": None}}}
