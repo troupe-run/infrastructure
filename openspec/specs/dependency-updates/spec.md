@@ -117,11 +117,12 @@ entry SHALL cover them. The list left out SHALL be taken from the guard's delive
 
 #### Scenario: A newly delivered workflow is left out too
 - **WHEN** a workflow is added to the guard's delivered files
-- **THEN** troupe's and website's generated `github-actions` entries leave it out, with no other edit
+- **THEN** troupe's, website's and claude-plugins's generated `github-actions` entries leave it out, with no other
+  edit
 
 #### Scenario: Dependabot proposes no change to a delivered workflow
 - **WHEN** an action pinned in a delivered workflow has a newer release, older than the cooldown
-- **THEN** no Dependabot pull request in troupe or website changes that delivered workflow
+- **THEN** no Dependabot pull request in troupe, website or claude-plugins changes that delivered workflow
 
 ### Requirement: OpenTofu provider updates are covered or recorded as manual
 infrastructure SHALL have an `opentofu` entry for its provider lockfile when Dependabot is shown to update a lockfile

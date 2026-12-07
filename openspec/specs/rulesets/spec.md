@@ -255,7 +255,7 @@ groups on its `main`, since its CI workflows live in that repository and this on
 - **THEN** it has the merge queue rule, merging by rebase, and the plan shows no difference
 
 #### Scenario: A product repository's next pull request lands through its queue
-- **WHEN** the owner merges a pull request in troupe or website after its queue is turned on
+- **WHEN** the owner merges a pull request in troupe, website or claude-plugins after its queue is turned on
 - **THEN** the pull request joins the queue, every check that repository requires reports on the merge group, and
   `main`'s new head is the commit the queue tested
 
