@@ -169,6 +169,11 @@ decision, an unlabelled finding and a person's conversation are refused, and so 
 takes more than 20 seconds. `unresolveReviewThread` is refused: reopening a conversation is the owner's. This is
 enforced only here, locally: GitHub can't tell an agent's resolve from the owner's, since they share one login (#47).
 
+**What the review runs.** Only its listed tools: the `gh` reads, Read, Grep and Glob in the checkout, and the inline
+comment. The workflow sets `--permission-mode dontAsk`, since the action otherwise starts in `auto`, which runs more
+(#527). It never runs the pull request's tests or code; CI's `check` does. `.claude-pr/` holds the pull request's
+copies of the paths the action restores from the base (#274), and isn't part of the tree (spec: pr-review).
+
 **A change to the review tests itself.** `claude-review.yml` runs on `pull_request`, so a pull request that changes it
 is reviewed, and resolved, by its own copy. To check a change to the prompt or the resolve job, fix a finding the
 review raises on that pull request, and read the next run (#248). `gh run rerun` reuses the old file, so it needs a
