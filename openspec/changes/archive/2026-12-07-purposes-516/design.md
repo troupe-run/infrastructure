@@ -10,7 +10,8 @@ Evidence read on 2026-12-07:
 | | |
 |---|---|
 | troupe's `main` | 501a011 |
-| troupe#687 (`questions`, #515) | open, not merged |
+| troupe#687 (`questions`, #515) | merged later on 2026-12-07; troupe's `main` then at a7668a5 |
+| `questions`' Capability line | `` `cap:cues`, `cap:escalation`, `cap:cli` `` |
 | `actors`' Capability line | `` `cap:actors`, `cap:config` `` |
 | `auditions`' Capability line | `` `cap:actors`, `cap:config` `` |
 | `config`'s Capability line | `` `cap:config` `` |
@@ -41,6 +42,10 @@ The Purposes, through `purpose()`:
 > what a rehearsal shows of it, the only environment variables and credential a runner is given, and the credential
 > masked in everything troupe keeps from the run.
 
+> **questions** (from a7668a5): Defines questions: the question's shape and its published schema, `ask` as a flow's
+> tool step, who a question goes to, how `troupe question` shows it and `troupe answer` answers it and carries the
+> performance on, and how status, logs and lineage record and show a question and its answer.
+
 > **step-references**: Defines how a flow's steps get their values: a flow's typed inputs and how a performance is given
 > them, step ids, and references in a tool step's `with` to a performance's input or an earlier step's output, how
 > they're checked when a flow is set or swept, and how they're resolved when their step starts.
@@ -49,11 +54,10 @@ The Purposes, through `purpose()`:
 
 **Goals:**
 - `oob.py` reports nothing about troupe's specs once this merges.
-- Each label the six specs name has a description checked against their Purposes.
+- Each label the seven specs name has a description checked against their Purposes.
 
 **Non-Goals:**
-- The `questions` Purpose (#515), until troupe#687 merges.
-- Any other Purpose entry, or any label the six specs don't name.
+- Any other Purpose entry, or any label the seven specs don't name.
 
 ## Decisions
 
@@ -69,12 +73,14 @@ file's keys sorted, and `config`'s value is replaced in place.
 |---|---|---|---|
 | `cap:actors` | actors, auditions | `Who holds a role: an agent or a person, and how each is defined in config` | `actors` is how an actor is defined in config; `auditions` defines example actors |
 | `cap:config` | actors, auditions, config, config-commands, step-references | `A theatre's config, every kind, as events with lineage, merged across branches, projected to files` | each is a kind, a change to config, or how config is set; "every kind" covers checking changes against the kinds |
-| `cap:cli` | config-commands, step-references | `The troupe command line: a thin client over the core, with its flags, output and exit codes` | how `troupe config` reads its arguments, and how a performance is given inputs on the command line |
+| `cap:cli` | config-commands, questions, step-references | `The troupe command line: a thin client over the core, with its flags, output and exit codes` | how `troupe config` reads its arguments, `troupe question` and `troupe answer`, and how a performance is given inputs on the command line |
+| `cap:cues` | questions | `What a performance waits on: a time, or a request to a role, raised by gates, tools and escalations` | a question is a request to a role, raised by `ask`, a tool step, that the performance waits on |
+| `cap:escalation` | questions | `How an agent gets a decision: research first, then a brief to the role that owns it` | who a question goes to, and the answer that carries the performance on |
 | `cap:flows` | step-references | `How actors and tools are arranged: in sequence, in parallel with fork and join, in loops, as swarms` | a flow's inputs and the references between its steps are part of how its steps are arranged |
 | `cap:runs` | run-runtime | `Recording each run of an actor with lineage, and reading runs back: status, logs, follow` | what a run's start records of its runtime, and the credential masked in what's kept |
 | `cap:actor-runners` | run-runtime | `Running an actor through a runner: launch, limits, cancel, its tool calls, and one trusted outcome` | the environment and credential a runner is launched with |
 
-Read against the merged text, nothing in the six Purposes falls outside these, so no label changes and there is
+Read against the merged text, nothing in the seven Purposes falls outside these, so no label changes and there is
 nothing to put to the owner.
 
 ## Risks / Trade-offs
