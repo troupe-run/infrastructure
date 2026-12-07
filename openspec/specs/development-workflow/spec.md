@@ -1580,7 +1580,7 @@ tier: it fixes or answers each must-fix and nit, resolves only nits, and raises 
 disputes, with the owner.
 
 #### Scenario: A change's tasks
-- **WHEN** a change is proposed in troupe, infrastructure or website
+- **WHEN** a change is proposed in troupe, infrastructure, website or claude-plugins
 - **THEN** its tasks include acting on the review's findings before the archive
 
 #### Scenario: A nit the author won't fix

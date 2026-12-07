@@ -120,7 +120,7 @@ updated or closed.
 
 ### Requirement: New issues go on the roadmap board
 Every issue the run opens SHALL be added to the troupe roadmap board, by the board's own credential, in a
-job that only adds issues whose URL is an issue in troupe, infrastructure or website.
+job that only adds issues whose URL is an issue in troupe, infrastructure, website or claude-plugins.
 
 #### Scenario: A new issue
 - **WHEN** the run opens an issue
