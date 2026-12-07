@@ -53,8 +53,8 @@ hooks produce, naming the file and the command that regenerates it.
 
 ### Requirement: Enabling a plugin installs nothing
 The settings SHALL only declare the marketplace and enable plugins. They SHALL NOT install a plugin, run a command to
-fetch one, or change the guard's hooks. Each contributor's docs SHALL say how to install an enabled plugin once per
-clone.
+fetch one, or change the guard's hooks. This repository's docs SHALL say how to install an enabled plugin once
+per clone.
 
 #### Scenario: A contributor who hasn't installed the plugin
 - **WHEN** a contributor opens a session in troupe without having installed `troupe-coordination`

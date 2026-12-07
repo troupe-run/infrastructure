@@ -88,13 +88,31 @@ locals {
     source => file("${path.module}/../${source}")
   }
 
+  # Each target's own .claude/settings.json: the guard's hooks with the plugins tofu/claude-plugins.json
+  # gives it, which scripts/claude_settings.py generates (spec: claude-plugins; plugin-settings-531
+  # design D4). Every other delivered file has one source for every target. A target with no
+  # generated copy fails here, naming the file.
+  claude_settings_path = ".claude/settings.json"
+  claude_settings = {
+    for repository in local.guard_targets :
+    repository => file("${path.module}/claude-settings/${repository}.json")
+  }
+
   guard_deliveries = merge(
     {
       for pair in flatten([
         for repository, files in local.guard_target_files : [
-          for source in files : { repository = repository, file = source }
+          for source in files : {
+            repository = repository
+            file       = source
+            content = (
+              source == local.claude_settings_path
+              ? local.claude_settings[repository]
+              : local.guard_sources[source]
+            )
+          }
         ]
-      ]) : "${pair.repository}:${pair.file}" => merge(pair, { content = local.guard_sources[pair.file] })
+      ]) : "${pair.repository}:${pair.file}" => pair
     },
     {
       for repository, list in local.guard_lists : "${repository}:${local.guard_list_path}" => {

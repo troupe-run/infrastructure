@@ -33,6 +33,8 @@ DEPENDS_ON = (
     "scripts/guard_pytest.py",
     ".githooks/",
     ".claude/settings.json",
+    # Each target's own .claude/settings.json, what its delivery holds (spec: claude-plugins).
+    "tofu/claude-settings/",
     ".github/workflows/guard.yml",
     # Delivered with the guard, so a change to it runs every leg before it's delivered (spec:
     # pr-review), though the guard's tests don't read it.

@@ -543,6 +543,11 @@ A delivered file also keeps its source's mode, so the hooks are executable where
 any file whose mode differs, as a change for the owner to approve, and after the apply the App sets the mode in one
 commit per repository (README, "Delivering the guard").
 
+### The Claude Code plugins
+
+Each governed repository's `.claude/settings.json` also turns on the org's Claude Code plugins, generated per
+repository from `tofu/claude-plugins.json`. [claude-plugins.md](claude-plugins.md) says how, and how to install them.
+
 ### Moving the OpenSpec version
 
 `openspec-strict` runs the OpenSpec CLI at the version `.github/workflows/guard.yml` pins (`OPENSPEC_VERSION`). The

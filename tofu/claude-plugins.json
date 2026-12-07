@@ -1,0 +1,12 @@
+{
+  "marketplace": {
+    "name": "troupe-run",
+    "repo": "troupe-run/claude-plugins"
+  },
+  "repositories": {
+    "claude-plugins": ["troupe-coordination"],
+    "infrastructure": ["troupe-coordination"],
+    "troupe": ["troupe-coordination", "troupe-decisions"],
+    "website": ["troupe-coordination"]
+  }
+}

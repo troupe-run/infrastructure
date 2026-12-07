@@ -15,9 +15,16 @@ from conftest import REPO
 import delivery_preview
 from delivery_preview import Changes, File, RunOptions
 
-# OpenTofu reads tofu/dependabot/ and scripts/mutation.json in its own process, which guard_pytest
-# can't see, so the tags are by hand.
-pytestmark = [pytest.mark.tofu, pytest.mark.mutation, pytest.mark.dependabot]
+# OpenTofu reads tofu/dependabot/, tofu/claude-settings/ and scripts/mutation.json in its own
+# process, which guard_pytest can't see, so the tags are by hand.
+pytestmark = [
+    pytest.mark.tofu,
+    pytest.mark.mutation,
+    pytest.mark.dependabot,
+    pytest.mark.claude_plugins,
+]
+
+SETTINGS = ".claude/settings.json"
 
 LIST = ".github/guard-delivery.json"
 PATH = {"PATH": os.environ.get("PATH", "")}
@@ -65,10 +72,39 @@ def test_the_hooks_are_executable_and_the_rest_is_not(delivery: delivery_preview
 
 def test_a_delivered_file_has_its_sources_content(delivery: delivery_preview.Delivery) -> None:
     for path, file in delivery["troupe"].items():
-        if path not in (LIST, ".github/dependabot.yml"):
+        if path not in (LIST, ".github/dependabot.yml", SETTINGS):
             assert file.content == (REPO / path).read_text(encoding="utf-8"), path
     dependabot = (REPO / "tofu" / "dependabot" / "troupe.yml").read_text(encoding="utf-8")
     assert delivery["troupe"][".github/dependabot.yml"].content == dependabot
+
+
+def test_each_target_gets_its_own_generated_claude_settings(
+    delivery: delivery_preview.Delivery,
+) -> None:
+    for name, files in delivery.items():
+        generated = (REPO / "tofu" / "claude-settings" / f"{name}.json").read_text(encoding="utf-8")
+        assert files[SETTINGS].content == generated, name
+        assert not files[SETTINGS].executable, name
+    plugins = {
+        name: json.loads(f[SETTINGS].content)["enabledPlugins"] for name, f in delivery.items()
+    }
+    assert "troupe-decisions@troupe-run" in plugins["troupe"]
+    assert "troupe-decisions@troupe-run" not in plugins["website"]
+
+
+def test_a_target_with_no_generated_claude_settings_fails_naming_the_file(tmp_path: Path) -> None:
+    for entry in delivery_preview.SOURCE_DIRS:
+        (tmp_path / entry).symlink_to(REPO / entry, target_is_directory=True)
+    tofu = tmp_path / "tofu"
+    tofu.mkdir()
+    for name in ("guard_delivery.tf", "repositories.tf", "dependabot.tf"):
+        shutil.copy(REPO / "tofu" / name, tofu / name)
+    (tofu / "dependabot").symlink_to(REPO / "tofu" / "dependabot", target_is_directory=True)
+    (tofu / "claude-settings").mkdir()
+    for name in ("troupe", "claude-plugins"):
+        shutil.copy(REPO / "tofu" / "claude-settings" / f"{name}.json", tofu / "claude-settings")
+    with pytest.raises(delivery_preview.PreviewError, match=r"claude-settings/website\.json"):
+        delivery_preview.evaluate(tmp_path)
 
 
 def test_another_revision_is_evaluated_from_its_own_tree(

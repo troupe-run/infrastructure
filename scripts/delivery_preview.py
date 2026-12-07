@@ -55,6 +55,10 @@ SPEC = "spec: guard-delivery"
 # its file() calls read them (as test_delivery_targets.py did before this script).
 SOURCE_DIRS = ("scripts", ".githooks", ".claude", ".github")
 
+# The generated files under tofu/ that the locals read: the Dependabot configurations
+# (tofu/dependabot.tf) and each target's Claude settings (spec: claude-plugins).
+GENERATED_DIRS = ("dependabot", "claude-settings")
+
 # Variables from this script's own uv environment, which would point the target's `uv run` at it.
 FOREIGN_ENV = ("VIRTUAL_ENV", "UV_PROJECT_ENVIRONMENT", "PYTHONPATH")
 
@@ -122,9 +126,10 @@ def evaluate(source: Path) -> dict[str, object]:
         (root / "tofu").mkdir()
         for entry in SOURCE_DIRS:
             (root / entry).symlink_to(source / entry, target_is_directory=True)
-        (root / "tofu" / "dependabot").symlink_to(
-            source / "tofu" / "dependabot", target_is_directory=True
-        )
+        for generated in GENERATED_DIRS:
+            (root / "tofu" / generated).symlink_to(
+                source / "tofu" / generated, target_is_directory=True
+            )
         (root / "tofu" / "main.tf").write_text(scratch_module(source), encoding="utf-8")
         done = subprocess.run(
             [tofu, "console"],
@@ -134,9 +139,15 @@ def evaluate(source: Path) -> dict[str, object]:
             text=True,
             check=False,
         )
+    failed = PreviewError(f"tofu console couldn't evaluate the delivery:\n{done.stderr}")
     if done.returncode != 0:
-        raise PreviewError(f"tofu console couldn't evaluate the delivery:\n{done.stderr}")
-    evaluated: dict[str, object] = json.loads(json.loads(done.stdout.strip()))
+        raise failed
+    # tofu console exits 0 when a local can't be evaluated, such as a file() of a missing file,
+    # and prints "(known after apply)" with the error on stderr (plugin-settings-531 task 2.2).
+    try:
+        evaluated: dict[str, object] = json.loads(json.loads(done.stdout.strip()))
+    except json.JSONDecodeError:
+        raise failed from None
     return evaluated
 
 
