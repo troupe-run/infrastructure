@@ -1,7 +1,8 @@
 {
   "marketplace": {
     "name": "troupe-run",
-    "repo": "troupe-run/claude-plugins"
+    "repo": "troupe-run/claude-plugins",
+    "autoUpdate": true
   },
   "repositories": {
     "claude-plugins": ["troupe-coordination"],

@@ -15,5 +15,9 @@ claude plugin install troupe-coordination@troupe-run --scope project
 ```
 
 To turn one off on your machine, set it to `false` in `.claude/settings.local.json`; `false` in your user settings
-doesn't override the project. A plugin's skills are namespaced, as in `/troupe-coordination:worker`. You get a new copy
-of a plugin only when its version changes (`claude plugin update`).
+doesn't override the project. A plugin's skills are namespaced, as in `/troupe-coordination:worker`.
+
+The marketplace updates itself (`autoUpdate` in the policy). After a session starts, Claude Code refreshes it and
+updates each plugin you've installed whose version a release has changed; a commit to `main` alone reaches no one. The
+new version loads when you run `/reload-plugins`, or at your next launch. On a machine where updates are turned off
+(`DISABLE_AUTOUPDATER`), run `claude plugin update` yourself.

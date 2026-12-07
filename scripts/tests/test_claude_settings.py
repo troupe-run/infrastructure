@@ -16,7 +16,7 @@ BASE: dict[str, Any] = {
 }
 
 POLICY: dict[str, Any] = {
-    "marketplace": {"name": "troupe-run", "repo": "troupe-run/claude-plugins"},
+    "marketplace": {"name": "troupe-run", "repo": "troupe-run/claude-plugins", "autoUpdate": True},
     "repositories": {
         "claude-plugins": ["troupe-coordination"],
         "infrastructure": ["troupe-coordination"],
@@ -60,7 +60,10 @@ def test_this_repositorys_settings_round_trip_through_the_renderer_byte_for_byte
 def test_troupe_enables_coordination_and_decisions_from_the_marketplace_and_nothing_else() -> None:
     troupe = generate()["troupe"]
     assert troupe["extraKnownMarketplaces"] == {
-        "troupe-run": {"source": {"source": "github", "repo": "troupe-run/claude-plugins"}}
+        "troupe-run": {
+            "source": {"source": "github", "repo": "troupe-run/claude-plugins"},
+            "autoUpdate": True,
+        }
     }
     assert troupe["enabledPlugins"] == {
         "troupe-coordination@troupe-run": True,
@@ -85,11 +88,17 @@ def test_plugin_keys_already_in_the_source_are_replaced_not_merged() -> None:
     assert generated["enabledPlugins"] == {"troupe-coordination@troupe-run": True}
 
 
-def test_auto_update_is_written_only_when_the_policy_sets_it() -> None:
-    assert "autoUpdate" not in generate()["troupe"]["extraKnownMarketplaces"]["troupe-run"]
-    marketplace = {**POLICY["marketplace"], "autoUpdate": True}
+def test_auto_update_is_left_out_when_the_policy_leaves_it_out() -> None:
+    marketplace = {k: v for k, v in POLICY["marketplace"].items() if k != "autoUpdate"}
     entry = generate(policy(marketplace=marketplace))["troupe"]["extraKnownMarketplaces"]
-    assert entry["troupe-run"]["autoUpdate"] is True
+    assert entry == {
+        "troupe-run": {"source": {"source": "github", "repo": "troupe-run/claude-plugins"}}
+    }
+
+
+def test_every_repository_turns_auto_update_on_for_the_marketplace() -> None:
+    for name, settings in generate().items():
+        assert settings["extraKnownMarketplaces"]["troupe-run"]["autoUpdate"] is True, name
 
 
 def test_the_repositories_generated_are_this_one_and_each_target() -> None:
@@ -159,7 +168,7 @@ def test_every_problem_is_named_at_once() -> None:
 
 @pytest.mark.claude_plugins
 @pytest.mark.tofu
-def test_the_real_policy_enables_coordination_everywhere_and_decisions_in_troupe() -> None:
+def test_the_real_policy_is_the_expected_one_with_auto_update_on() -> None:
     real = json.loads(claude_settings.POLICY.read_text(encoding="utf-8"))
     assert real == POLICY
     assert sorted(real["repositories"]) == sorted(["infrastructure", *claude_settings.targets()])
