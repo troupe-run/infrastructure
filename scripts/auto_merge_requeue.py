@@ -169,8 +169,10 @@ def judge_group(pr: PullRequest, group: str) -> Groups:
 
 
 def _other_checks(pr: PullRequest, group: str) -> list[str]:
-    """The group commit's checks that aren't Actions jobs (DCO, another App's, a commit status),
-    which the runs don't show: any that didn't pass is another failure (#537's review)."""
+    """The group commit's check runs that aren't Actions jobs (DCO, another App's), which the runs
+    don't show: any that didn't pass is another failure (#537's review). Commit statuses aren't
+    read: every required check is a check run bound to its App (tofu/required-checks.json), so a
+    status can't drop a group, and the App's token has no statuses permission to read them."""
     found = []
     listed = get_all(pr.gh, f"repos/{pr.full}/commits/{group}/check-runs", "check_runs")
     for item in listed:
@@ -184,11 +186,6 @@ def _other_checks(pr: PullRequest, group: str) -> list[str]:
             found.append(
                 f"check `{check.get('name')}` is {check.get('conclusion') or 'unfinished'}"
             )
-    status = _dict(pr.gh.get(f"repos/{pr.full}/commits/{group}/status"), "status")
-    for item in _list(status.get("statuses"), "statuses"):
-        entry = _dict(item, "status")
-        if entry.get("state") != "success":
-            found.append(f"status `{entry.get('context')}` is {entry.get('state')}")
     return found
 
 
@@ -276,8 +273,10 @@ def read_record(pr: PullRequest) -> Record:
 
 
 def requeued(pr: PullRequest) -> bool:
-    """Whether the App re-queued this head for runner capacity, by its own record."""
-    return any(kind == "requeued" for _, kind in read_record(pr).kinds())
+    """Whether the App's latest act on this head was a re-queue, by its own record: an entry the
+    owner put back past the cap isn't the App's."""
+    kinds = read_record(pr).kinds()
+    return bool(kinds) and kinds[-1][1] == "requeued"
 
 
 def row(number: int, group: str, kind: str, runs: Sequence[tuple[str, str]], did: str) -> str:

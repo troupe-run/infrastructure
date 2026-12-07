@@ -40,7 +40,6 @@ GROUP_COMPARE = f"GET repos/{REPO}/compare/{BASE}...{GROUP}"
 PR_COMPARE = f"GET repos/{REPO}/compare/main...{HEAD}"
 POST = f"WRITE POST repos/{REPO}/issues/{NUMBER}/comments"
 CHECK_RUNS = f"GET repos/{REPO}/commits/{GROUP}/check-runs?per_page=100&page=1"
-STATUS = f"GET repos/{REPO}/commits/{GROUP}/status"
 OWN_RECORD = (
     f"the App has a runner-capacity re-queue record for {HEAD[:7]}: queueing it again is the "
     "owner's"
@@ -218,19 +217,6 @@ def test_a_failed_check_that_isnt_an_actions_job_isnt_capacity(tape: dict[str, A
     found = rq.judge_group(make(tape)[0], GROUP)
     assert not found.capacity_only
     assert "check `DCO` is failure" in found.other
-
-
-def test_a_failed_commit_status_isnt_capacity(tape: dict[str, Any]) -> None:
-    tape[STATUS]["statuses"] = [{"context": "ci/other", "state": "failure"}]
-    found = rq.judge_group(make(tape)[0], GROUP)
-    assert not found.capacity_only
-    assert "status `ci/other` is failure" in found.other
-
-
-def test_a_pending_combined_status_with_no_statuses_is_fine(tape: dict[str, Any]) -> None:
-    """GitHub answers "pending" for a commit with no statuses at all, as for #708's group."""
-    assert tape[STATUS] == {"state": "pending", "statuses": [], "total_count": 0}
-    assert rq.judge_group(make(tape)[0], GROUP).capacity_only
 
 
 def test_a_timeline_that_cant_be_read_leaves_it_to_the_safe_pr_rule(tape: dict[str, Any]) -> None:
@@ -515,6 +501,15 @@ def test_hold_leaves_an_entry_the_app_didnt_requeue(tape: dict[str, Any]) -> Non
     """A record past the cap: the owner re-queued it by hand, so `hold` is the owner's to act on."""
     pull(tape).update(mergeQueueEntry={"id": "e"}, labels={"nodes": [{"name": "hold"}]})
     tape[COMMENTS].append(app_comment(HEAD, [(GROUP, "cap")]))
+    pr, replay = make(tape)
+    assert am.act(pr, "on") == "already in the queue"
+    assert replay.writes == []
+
+
+def test_hold_leaves_an_entry_the_owner_put_back_past_the_cap(tape: dict[str, Any]) -> None:
+    pull(tape).update(mergeQueueEntry={"id": "e"}, labels={"nodes": [{"name": "hold"}]})
+    rows = [("a" * 40, "requeued"), ("b" * 40, "requeued"), (GROUP, "cap")]
+    tape[COMMENTS].append(app_comment(HEAD, rows))
     pr, replay = make(tape)
     assert am.act(pr, "on") == "already in the queue"
     assert replay.writes == []

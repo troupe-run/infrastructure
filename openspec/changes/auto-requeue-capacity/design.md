@@ -52,8 +52,10 @@ The evaluator finds drops from the timeline (the last `RemovedFromMergeQueueEven
 `failed_checks`, with no `AddedToMergeQueueEvent` after it) and reads every run whose `head_sha` is its
 `beforeCommit`. Each run that didn't pass is classified with `runner_capacity.classify` on its latest attempt, reading
 jobs and annotations as `rerun-capacity` does (one definition of a never-started job). The group commit's check runs that
-aren't Actions jobs (DCO, another App's) and its commit statuses must all have passed too, since the runs don't show
-them (found in review). It re-queues when at least one
+aren't Actions jobs (DCO, another App's) must all have passed too, since the runs don't show them (found in
+review). Commit statuses aren't read: every required check is a check run bound to its App
+(`tofu/required-checks.json`), so a status can't drop a group, and reading one would need a `statuses` permission
+the App doesn't have and this change doesn't add. It re-queues when at least one
 job never started, no job failed for another reason, and every run has finished. `rerun-capacity`'s comment is
 written by `github-actions[bot]`, which any workflow with `pull-requests: write` can post as; it's never read.
 
@@ -93,7 +95,7 @@ the two leaves the group counted, never re-queued twice.
 The safe-PR rule's "queued once per head" also refuses a head with a re-queue record, so a drop the capacity path
 won't act on (already handled, past the cap, or a later real failure) is never queued by the other path instead. A
 `dry-run` row counts toward the cap and marks its drop handled: switching a repository to `on` doesn't act on drops it
-dry-ran. `hold` takes a pull request out of the queue only when the record has a `requeued` row; one the owner
+dry-ran, and the safe-PR rule leaves that head to the owner too (the safe side). `hold` takes a pull request out of the queue only when the record's latest row is `requeued`; one the owner
 re-queued by hand past the cap is the owner's.
 
 The cap is 2 per head, and a new push resets it (owner, 2026-12-08), a constant beside

@@ -20,7 +20,7 @@ capacity only is the exception, re-queued as "A merge-queue drop for runner capa
 ### Requirement: A merge-queue drop for runner capacity only is re-queued
 When the merge queue last removed an open pull request for failed checks, and every run of that merge group has
 finished and each that didn't pass did so only for jobs that never got a runner (spec: runner-capacity), and no
-other check or status on the group failed, the evaluator SHALL re-queue it, whoever queued it. It SHALL judge the group's runs itself, from GitHub's API, and SHALL NOT act on
+other check on the group failed, the evaluator SHALL re-queue it, whoever queued it. It SHALL judge the group's runs itself, from GitHub's API, and SHALL NOT act on
 a comment.
 
 #### Scenario: troupe#708's drop
