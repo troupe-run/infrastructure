@@ -59,16 +59,19 @@
   Result (2026-12-08, before the archive): `uv run scripts/check.py` passed every gate: ruff, mypy --strict and its
   win32 run of the delivered files, complexity, size ("no added or grown file above 49,152 bytes";
   `docs/development-workflow.md` at 99,264 of its 99,328 cap), 4831 tests passed and 25 skipped, tofu fmt, init and
-  validate. tflint isn't installed here, so CI runs it. `test_auto_merge_requeue.py`'s tests (41 then; 48 collected after review) also failed, as they
-  should, against each of seven hand mutations of the module (cap 3, no force-push check, no actor check, raw hunk
+  validate. tflint isn't installed here, so CI runs it. `test_auto_merge_requeue.py`'s tests (41 then; 48 collected after
+  review) also failed, as they should, against each of seven hand mutations of the module (cap 3, no force-push check, no actor check, raw hunk
   headers, a group judged without its other jobs, a group acted on twice, `hold` ignored). Recorded against GitHub on
   the night's three drops, the module finds each one capacity-only and its head the one that was queued: troupe#708,
   troupe#711 and infrastructure#529.
-- [ ] 6.3 The plan delivers `scripts/runner_capacity.py` to troupe, website and claude-plugins, every target in
-  `guard_targets`. Verify with a local plan (the owner runs `uv run scripts/tofu.py plan` in this worktree): one change
-  to that file in each of the three, and nothing else. Record its summary line here.
 
 ## Workflow follow-up
 
+- The plan delivers `scripts/runner_capacity.py` to troupe, website and claude-plugins, every target in
+  `guard_targets`. Once #533 has merged and applied and this branch is rebased onto that `main`, the owner runs
+  `uv run scripts/tofu.py plan` in this worktree. Verify it shows one change to that file in each of the three and
+  nothing else, and quote its summary line in a comment on the pull request. This was tracked task 6.3, moved here
+  because the plan runs only after the archive, as the last step before the pull request is marked ready
+  (coordinator, 2026-12-08).
 - Archive on the branch before the plan reaches the owner; push nothing after the owner approves it.
 - After the merge: comment on #537 with the PR and the archived change; check it's closed and its card is Done.
