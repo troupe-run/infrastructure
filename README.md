@@ -210,6 +210,14 @@ archive, and a rebase onto `main` once any apply in progress has committed its s
 of `main`, and `plan (main)` plans `main`'s current state either way; the rebase keeps the posted plan honest as
 evidence.
 
+**Push nothing once the plan is approved** (owner, 2026-12-07, after #521 and #527 each needed two approvals). Before
+the plan reaches the owner, the worker has archived the change, run the full check (the size gate included) and put
+every task's evidence in the branch. A task whose evidence is a plan, when the worker can't plan locally (it needs
+the owner's Touch ID), is met by asking the owner to run `uv run scripts/tofu.py plan` in the worktree, not by pushing
+and using CI's plan. A review nit that comes after the approval gets a reply on its thread naming a follow-up issue,
+opened on the board, and no push. A must-fix that comes after it is still fixed: the worker tells the owner first,
+since the push asks for a second approval.
+
 **Watching the run.** On `main`, `tofu` starts after CI passes, so the CI run itself has no plan or apply jobs. Find
 the run with `gh run list -R troupe-run/infrastructure -L 6 --json databaseId,name,event,headSha` and follow the one
 named `tofu` for the merge's SHA. Tell the owner the run's link when it waits for them. Its `drift (out of band)` log
