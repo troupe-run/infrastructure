@@ -5,8 +5,8 @@ name: schedules
 #
 # GitHub turns off a public repository's scheduled workflows after 60 days without activity in it.
 # Then nothing runs, so nothing fails and no issue opens. A watcher in that repository would stop
-# with it, so it lives here. For each workflow in scripts/watched-schedules.json (today, website's
-# weekly external link check), the watch job reads its state and its latest scheduled run, and
+# with it, so it lives here. For each workflow in scripts/watched-schedules.json (website's and
+# this repository's scheduled checks), the watch job reads its state and its latest scheduled run, and
 # keeps one "Scheduled workflows stopped running" issue: opened, commented on when what's stopped
 # changes, and closed by a clean run. A run that finds a problem fails.
 #
