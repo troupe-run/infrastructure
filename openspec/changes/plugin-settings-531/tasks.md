@@ -40,7 +40,10 @@
 - [x] 4.2 Run the delivery preview for each changed target (`delivery_preview.py run --target <name>` for troupe,
       website and claude-plugins). Verify each passes, and keep the output for the pull request (each target's
       `uv run scripts/check.py --delivery passed`; troupe's tests 99.2s)
-- [ ] 4.3 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes
+- [x] 4.3 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes (first
+      run: `docs/development-workflow.md` over its size ceiling, so the section moved to `docs/claude-plugins.md`;
+      second: `test_delivery_targets` and `test_plan_route` needed the per-target copy, updated; then every gate
+      passed in 1d06e8cc's commit hook, tests in 142.3s)
 - [ ] 4.4 The plan, run by the owner in this worktree (`uv run scripts/tofu.py plan`, which needs their Touch ID).
       Verify it shows `.claude/settings.json` changing in troupe, website and claude-plugins, one change per target,
       and nothing else
