@@ -105,9 +105,10 @@ the whole safe-PR rule, which an owner-queued pull request needn't pass (D4).
 ### D7. Wording in `runner_capacity.py`
 
 The comment becomes "Dropped from the merge queue for runner capacity, not a test failure: … Auto-merge re-queues it
-automatically, at most twice per head, and says so here. If it says it didn't, re-queue with `gh pr merge …`." The
-aggregates' merge-group next step says the same in one line. Nothing else in the delivered file changes, and
-`classify` keeps its signature for the import.
+automatically, the same head up to its limit, and says so here. If it says it didn't, re-queue with
+`gh pr merge …`." The aggregates' merge-group next step says the same in one line. The limit's number isn't repeated
+in the delivered file: it lives in one place, `auto_merge_requeue.CAP`, and the App's comment gives it. Nothing else
+in the delivered file changes, and `classify` keeps its signature for the import.
 
 ### D8. No wait, and the switch
 

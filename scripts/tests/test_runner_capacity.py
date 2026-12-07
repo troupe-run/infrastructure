@@ -292,8 +292,8 @@ def queue_run() -> FakeGh:
         "check",
         [
             "check (macos-latest, Python 3.14): no runner (GitHub capacity), not a test failure; "
-            "the merge queue drops this entry: re-queue with gh pr merge 608 -R troupe-run/troupe "
-            "--auto --rebase",
+            "the merge queue drops this entry, and auto-merge re-queues #608; if it says it "
+            "didn't, re-queue with gh pr merge 608 -R troupe-run/troupe --auto --rebase",
             "Process completed with exit code 1.",
         ],
     )
@@ -308,7 +308,11 @@ def test_a_queue_run_that_lost_a_leg_isnt_re_run_and_its_pull_request_is_told() 
     assert command[:5] == ["pr", "comment", "608", "-R", "troupe-run/troupe"]
     body = command[-1]
     assert "dropped from the merge queue for runner capacity, not a test failure" in body.lower()
-    assert "Re-queue with `gh pr merge 608 -R troupe-run/troupe --auto --rebase`" in body
+    assert "Auto-merge re-queues it automatically, the same head up to its limit" in body
+    assert (
+        "If it says it didn't, re-queue with `gh pr merge 608 -R troupe-run/troupe --auto --rebase`"
+        in body
+    )
     assert f"https://github.com/troupe-run/troupe/actions/runs/{TROUPE_QUEUE_RUN}" in body
 
 
@@ -375,7 +379,10 @@ def test_legs_in_the_merge_queue_says_to_re_queue(capsys: pytest.CaptureFixture[
     fake = FakeGh(TROUPE_QUEUE_RUN)
     out = legs_output(fake, capsys, event="merge_group", head_branch=fake.run["head_branch"])
     assert out.startswith("::error::check (macos-latest, Python 3.14): no runner (GitHub capacity)")
-    assert "re-queue with gh pr merge 608 -R troupe-run/troupe --auto --rebase" in out
+    assert (
+        "the merge queue drops this entry, and auto-merge re-queues #608; if it says it didn't, "
+        "re-queue with gh pr merge 608 -R troupe-run/troupe --auto --rebase"
+    ) in out
 
 
 def test_legs_says_nothing_when_no_job_lost_its_runner(capsys: pytest.CaptureFixture[str]) -> None:

@@ -1,0 +1,1524 @@
+{
+ "GET repos/troupe-run/troupe/actions/runs/47903718808/attempts/1/jobs?per_page=100": {
+  "jobs": [
+   {
+    "completed_at": "2026-12-07T20:01:48Z",
+    "conclusion": "success",
+    "created_at": "2026-12-07T19:48:46Z",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718808/job/146922978338",
+    "id": 146922978338,
+    "labels": [
+     "windows-latest"
+    ],
+    "name": "check (windows-latest, Python 3.14, shard 1/2)",
+    "run_attempt": 1,
+    "run_id": 47903718808,
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "runner_id": 1000054576,
+    "runner_name": "GitHub Actions 1000054576",
+    "started_at": "2026-12-07T19:48:49Z",
+    "status": "completed",
+    "steps": [
+     {
+      "completed_at": "2026-12-07T19:48:51Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-07T19:48:50Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:48:58Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2,
+      "started_at": "2026-12-07T19:48:51Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:06Z",
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3,
+      "started_at": "2026-12-07T19:48:58Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:07Z",
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4,
+      "started_at": "2026-12-07T19:49:06Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:08Z",
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5,
+      "started_at": "2026-12-07T19:49:07Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:01:10Z",
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6,
+      "started_at": "2026-12-07T19:49:08Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:01:10Z",
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7,
+      "started_at": "2026-12-07T20:01:10Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:01:43Z",
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8,
+      "started_at": "2026-12-07T20:01:10Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:01:43Z",
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15,
+      "started_at": "2026-12-07T20:01:43Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:01:45Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16,
+      "started_at": "2026-12-07T20:01:43Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:01:45Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17,
+      "started_at": "2026-12-07T20:01:45Z",
+      "status": "completed"
+     }
+    ],
+    "workflow_name": "CI"
+   },
+   {
+    "completed_at": "2026-12-07T20:12:45Z",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-07T19:48:46Z",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718808/job/146922978792",
+    "id": 146922978792,
+    "labels": [
+     "macos-latest"
+    ],
+    "name": "check (macos-latest, Python 3.14)",
+    "run_attempt": 1,
+    "run_id": 47903718808,
+    "runner_group_id": 0,
+    "runner_group_name": "",
+    "runner_id": 0,
+    "runner_name": "",
+    "started_at": "2026-12-07T19:48:46Z",
+    "status": "completed",
+    "steps": [],
+    "workflow_name": "CI"
+   },
+   {
+    "completed_at": "2026-12-07T19:59:05Z",
+    "conclusion": "success",
+    "created_at": "2026-12-07T19:48:46Z",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718808/job/146922978825",
+    "id": 146922978825,
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "run_attempt": 1,
+    "run_id": 47903718808,
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "runner_id": 1000054577,
+    "runner_name": "GitHub Actions 1000054577",
+    "started_at": "2026-12-07T19:48:52Z",
+    "status": "completed",
+    "steps": [
+     {
+      "completed_at": "2026-12-07T19:48:54Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-07T19:48:53Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:48:57Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2,
+      "started_at": "2026-12-07T19:48:54Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:02Z",
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3,
+      "started_at": "2026-12-07T19:48:57Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:02Z",
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4,
+      "started_at": "2026-12-07T19:49:02Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:58:52Z",
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5,
+      "started_at": "2026-12-07T19:49:02Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:58:52Z",
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6,
+      "started_at": "2026-12-07T19:58:52Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:58:54Z",
+      "conclusion": "success",
+      "name": "Keep the coverage report",
+      "number": 7,
+      "started_at": "2026-12-07T19:58:52Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:59:00Z",
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8,
+      "started_at": "2026-12-07T19:58:54Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:59:00Z",
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15,
+      "started_at": "2026-12-07T19:59:00Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:59:00Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16,
+      "started_at": "2026-12-07T19:59:00Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:59:00Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17,
+      "started_at": "2026-12-07T19:59:00Z",
+      "status": "completed"
+     }
+    ],
+    "workflow_name": "CI"
+   },
+   {
+    "completed_at": "2026-12-07T19:56:48Z",
+    "conclusion": "success",
+    "created_at": "2026-12-07T19:48:46Z",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718808/job/146922978882",
+    "id": 146922978882,
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "run_attempt": 1,
+    "run_id": 47903718808,
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "runner_id": 1000054578,
+    "runner_name": "GitHub Actions 1000054578",
+    "started_at": "2026-12-07T19:48:57Z",
+    "status": "completed",
+    "steps": [
+     {
+      "completed_at": "2026-12-07T19:49:00Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-07T19:48:58Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:05Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2,
+      "started_at": "2026-12-07T19:49:00Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:08Z",
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3,
+      "started_at": "2026-12-07T19:49:05Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:09Z",
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4,
+      "started_at": "2026-12-07T19:49:08Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:56:40Z",
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5,
+      "started_at": "2026-12-07T19:49:09Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:56:40Z",
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6,
+      "started_at": "2026-12-07T19:56:40Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:56:40Z",
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7,
+      "started_at": "2026-12-07T19:56:40Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:56:45Z",
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8,
+      "started_at": "2026-12-07T19:56:40Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:56:46Z",
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15,
+      "started_at": "2026-12-07T19:56:45Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:56:46Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16,
+      "started_at": "2026-12-07T19:56:46Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:56:46Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17,
+      "started_at": "2026-12-07T19:56:46Z",
+      "status": "completed"
+     }
+    ],
+    "workflow_name": "CI"
+   },
+   {
+    "completed_at": "2026-12-07T20:09:05Z",
+    "conclusion": "success",
+    "created_at": "2026-12-07T19:48:46Z",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718808/job/146922978905",
+    "id": 146922978905,
+    "labels": [
+     "windows-latest"
+    ],
+    "name": "check (windows-latest, Python 3.15, shard 1/2)",
+    "run_attempt": 1,
+    "run_id": 47903718808,
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "runner_id": 1000054581,
+    "runner_name": "GitHub Actions 1000054581",
+    "started_at": "2026-12-07T19:49:48Z",
+    "status": "completed",
+    "steps": [
+     {
+      "completed_at": "2026-12-07T19:49:50Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-07T19:49:49Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:58Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2,
+      "started_at": "2026-12-07T19:49:50Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:50:07Z",
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3,
+      "started_at": "2026-12-07T19:49:58Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:50:09Z",
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4,
+      "started_at": "2026-12-07T19:50:07Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:50:09Z",
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5,
+      "started_at": "2026-12-07T19:50:09Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:08:16Z",
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6,
+      "started_at": "2026-12-07T19:50:09Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:08:16Z",
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7,
+      "started_at": "2026-12-07T20:08:16Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:08:59Z",
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8,
+      "started_at": "2026-12-07T20:08:16Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:09:00Z",
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15,
+      "started_at": "2026-12-07T20:08:59Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:09:02Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16,
+      "started_at": "2026-12-07T20:09:00Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:09:02Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17,
+      "started_at": "2026-12-07T20:09:02Z",
+      "status": "completed"
+     }
+    ],
+    "workflow_name": "CI"
+   },
+   {
+    "completed_at": "2026-12-07T20:05:07Z",
+    "conclusion": "success",
+    "created_at": "2026-12-07T19:48:46Z",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718808/job/146922979070",
+    "id": 146922979070,
+    "labels": [
+     "windows-latest"
+    ],
+    "name": "check (windows-latest, Python 3.15, shard 2/2)",
+    "run_attempt": 1,
+    "run_id": 47903718808,
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "runner_id": 1000054583,
+    "runner_name": "GitHub Actions 1000054583",
+    "started_at": "2026-12-07T19:50:33Z",
+    "status": "completed",
+    "steps": [
+     {
+      "completed_at": "2026-12-07T19:50:36Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-07T19:50:34Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:50:43Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2,
+      "started_at": "2026-12-07T19:50:36Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:50:57Z",
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3,
+      "started_at": "2026-12-07T19:50:43Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:50:59Z",
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4,
+      "started_at": "2026-12-07T19:50:57Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:50:59Z",
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5,
+      "started_at": "2026-12-07T19:50:59Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:05:02Z",
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6,
+      "started_at": "2026-12-07T19:50:59Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:05:02Z",
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7,
+      "started_at": "2026-12-07T20:05:02Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:05:02Z",
+      "conclusion": "skipped",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8,
+      "started_at": "2026-12-07T20:05:02Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:05:02Z",
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15,
+      "started_at": "2026-12-07T20:05:02Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:05:04Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16,
+      "started_at": "2026-12-07T20:05:02Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:05:04Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17,
+      "started_at": "2026-12-07T20:05:04Z",
+      "status": "completed"
+     }
+    ],
+    "workflow_name": "CI"
+   },
+   {
+    "completed_at": "2026-12-07T20:02:04Z",
+    "conclusion": "success",
+    "created_at": "2026-12-07T19:48:46Z",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718808/job/146922979095",
+    "id": 146922979095,
+    "labels": [
+     "windows-latest"
+    ],
+    "name": "check (windows-latest, Python 3.14, shard 2/2)",
+    "run_attempt": 1,
+    "run_id": 47903718808,
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "runner_id": 1000054579,
+    "runner_name": "GitHub Actions 1000054579",
+    "started_at": "2026-12-07T19:49:05Z",
+    "status": "completed",
+    "steps": [
+     {
+      "completed_at": "2026-12-07T19:49:08Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-07T19:49:06Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:14Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2,
+      "started_at": "2026-12-07T19:49:08Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:21Z",
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3,
+      "started_at": "2026-12-07T19:49:14Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:22Z",
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4,
+      "started_at": "2026-12-07T19:49:21Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:22Z",
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5,
+      "started_at": "2026-12-07T19:49:22Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:01:59Z",
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6,
+      "started_at": "2026-12-07T19:49:22Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:01:59Z",
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7,
+      "started_at": "2026-12-07T20:01:59Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:01:59Z",
+      "conclusion": "skipped",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8,
+      "started_at": "2026-12-07T20:01:59Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:01:59Z",
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15,
+      "started_at": "2026-12-07T20:01:59Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:02:01Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16,
+      "started_at": "2026-12-07T20:01:59Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:02:01Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17,
+      "started_at": "2026-12-07T20:02:01Z",
+      "status": "completed"
+     }
+    ],
+    "workflow_name": "CI"
+   },
+   {
+    "completed_at": "2026-12-07T20:10:29Z",
+    "conclusion": "success",
+    "created_at": "2026-12-07T19:48:46Z",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718808/job/146922979122",
+    "id": 146922979122,
+    "labels": [
+     "macos-latest"
+    ],
+    "name": "check (macos-latest, Python 3.15)",
+    "run_attempt": 1,
+    "run_id": 47903718808,
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "runner_id": 1000054580,
+    "runner_name": "GitHub Actions 1000054580",
+    "started_at": "2026-12-07T19:49:10Z",
+    "status": "completed",
+    "steps": [
+     {
+      "completed_at": "2026-12-07T19:49:13Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-07T19:49:10Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:18Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2,
+      "started_at": "2026-12-07T19:49:13Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:27Z",
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3,
+      "started_at": "2026-12-07T19:49:18Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T19:49:28Z",
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4,
+      "started_at": "2026-12-07T19:49:27Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:09:59Z",
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5,
+      "started_at": "2026-12-07T19:49:28Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:09:59Z",
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6,
+      "started_at": "2026-12-07T20:09:59Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:09:59Z",
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7,
+      "started_at": "2026-12-07T20:09:59Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:10:19Z",
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8,
+      "started_at": "2026-12-07T20:09:59Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:10:20Z",
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15,
+      "started_at": "2026-12-07T20:10:19Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:10:21Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16,
+      "started_at": "2026-12-07T20:10:20Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:10:26Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17,
+      "started_at": "2026-12-07T20:10:21Z",
+      "status": "completed"
+     }
+    ],
+    "workflow_name": "CI"
+   },
+   {
+    "completed_at": "2026-12-07T19:48:46Z",
+    "conclusion": "skipped",
+    "created_at": "2026-12-07T19:48:56Z",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718808/job/146923097159",
+    "id": 146923097159,
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "name": "what does it need?",
+    "run_attempt": 1,
+    "run_id": 47903718808,
+    "runner_group_id": null,
+    "runner_group_name": null,
+    "runner_id": null,
+    "runner_name": null,
+    "started_at": "2026-12-07T19:48:56Z",
+    "status": "completed",
+    "steps": [],
+    "workflow_name": "CI"
+   },
+   {
+    "completed_at": "2026-12-07T20:12:57Z",
+    "conclusion": "failure",
+    "created_at": "2026-12-07T20:12:45Z",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718808/job/146940031439",
+    "id": 146940031439,
+    "labels": [
+     "ubuntu-latest"
+    ],
+    "name": "check",
+    "run_attempt": 1,
+    "run_id": 47903718808,
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "runner_id": 1000054704,
+    "runner_name": "GitHub Actions 1000054704",
+    "started_at": "2026-12-07T20:12:48Z",
+    "status": "completed",
+    "steps": [
+     {
+      "completed_at": "2026-12-07T20:12:49Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-07T20:12:49Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:12:51Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2,
+      "started_at": "2026-12-07T20:12:49Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:12:53Z",
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3,
+      "started_at": "2026-12-07T20:12:51Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:12:54Z",
+      "conclusion": "success",
+      "name": "Which legs never got a runner",
+      "number": 4,
+      "started_at": "2026-12-07T20:12:53Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:12:54Z",
+      "conclusion": "failure",
+      "name": "The legs' result",
+      "number": 5,
+      "started_at": "2026-12-07T20:12:54Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:12:54Z",
+      "conclusion": "skipped",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 9,
+      "started_at": "2026-12-07T20:12:54Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:12:54Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10,
+      "started_at": "2026-12-07T20:12:54Z",
+      "status": "completed"
+     },
+     {
+      "completed_at": "2026-12-07T20:12:55Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11,
+      "started_at": "2026-12-07T20:12:54Z",
+      "status": "completed"
+     }
+    ],
+    "workflow_name": "CI"
+   }
+  ],
+  "total_count": 10
+ },
+ "GET repos/troupe-run/troupe/actions/runs?head_sha=039cc487f810c75475c0d896ca2e1ffaf10835d7&per_page=100&page=1": {
+  "total_count": 3,
+  "workflow_runs": [
+   {
+    "actor": {
+     "html_url": "https://github.com/martin-at-hpsgd",
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "site_admin": false,
+     "type": "User",
+     "user_view_type": "public"
+    },
+    "check_suite_id": 129513021304,
+    "check_suite_node_id": "CS_kwDOVEZa3s8AAAAeJ5PfeA",
+    "conclusion": "success",
+    "created_at": "2026-12-07T19:48:45Z",
+    "display_title": "guard",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718655",
+    "id": 47903718655,
+    "name": "guard",
+    "path": ".github/workflows/guard.yml",
+    "repository": {
+     "description": "Your agents need a director. troupe runs your development process with a team of agents, asking only when it needs you.",
+     "fork": false,
+     "full_name": "troupe-run/troupe",
+     "html_url": "https://github.com/troupe-run/troupe",
+     "id": 1413896926,
+     "name": "troupe",
+     "owner": {
+      "html_url": "https://github.com/troupe-run",
+      "id": 334442748,
+      "login": "troupe-run",
+      "site_admin": false,
+      "type": "Organization",
+      "user_view_type": "public"
+     },
+     "private": false
+    },
+    "run_attempt": 1,
+    "run_number": 3731,
+    "run_started_at": "2026-12-07T19:48:45Z",
+    "status": "completed",
+    "updated_at": "2026-12-07T19:49:07Z",
+    "workflow_id": 381111409
+   },
+   {
+    "actor": {
+     "html_url": "https://github.com/martin-at-hpsgd",
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "site_admin": false,
+     "type": "User",
+     "user_view_type": "public"
+    },
+    "check_suite_id": 129513021143,
+    "check_suite_node_id": "CS_kwDOVEZa3s8AAAAeJ5Pe1w",
+    "conclusion": "skipped",
+    "created_at": "2026-12-07T19:48:45Z",
+    "display_title": "claude review",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718588",
+    "id": 47903718588,
+    "name": "claude review",
+    "path": ".github/workflows/claude-review.yml",
+    "repository": {
+     "description": "Your agents need a director. troupe runs your development process with a team of agents, asking only when it needs you.",
+     "fork": false,
+     "full_name": "troupe-run/troupe",
+     "html_url": "https://github.com/troupe-run/troupe",
+     "id": 1413896926,
+     "name": "troupe",
+     "owner": {
+      "html_url": "https://github.com/troupe-run",
+      "id": 334442748,
+      "login": "troupe-run",
+      "site_admin": false,
+      "type": "Organization",
+      "user_view_type": "public"
+     },
+     "private": false
+    },
+    "run_attempt": 1,
+    "run_number": 1920,
+    "run_started_at": "2026-12-07T19:48:45Z",
+    "status": "completed",
+    "updated_at": "2026-12-07T19:48:47Z",
+    "workflow_id": 396877051
+   },
+   {
+    "actor": {
+     "html_url": "https://github.com/martin-at-hpsgd",
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "site_admin": false,
+     "type": "User",
+     "user_view_type": "public"
+    },
+    "check_suite_id": 129513021706,
+    "check_suite_node_id": "CS_kwDOVEZa3s8AAAAeJ5PhCg",
+    "conclusion": "failure",
+    "created_at": "2026-12-07T19:48:45Z",
+    "display_title": "CI",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-708-44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+    "head_sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/47903718808",
+    "id": 47903718808,
+    "name": "CI",
+    "path": ".github/workflows/ci.yml",
+    "repository": {
+     "description": "Your agents need a director. troupe runs your development process with a team of agents, asking only when it needs you.",
+     "fork": false,
+     "full_name": "troupe-run/troupe",
+     "html_url": "https://github.com/troupe-run/troupe",
+     "id": 1413896926,
+     "name": "troupe",
+     "owner": {
+      "html_url": "https://github.com/troupe-run",
+      "id": 334442748,
+      "login": "troupe-run",
+      "site_admin": false,
+      "type": "Organization",
+      "user_view_type": "public"
+     },
+     "private": false
+    },
+    "run_attempt": 1,
+    "run_number": 2119,
+    "run_started_at": "2026-12-07T19:48:45Z",
+    "status": "completed",
+    "updated_at": "2026-12-07T20:12:57Z",
+    "workflow_id": 381038087
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/check-runs/146922978792/annotations": [
+  {
+   "annotation_level": "failure",
+   "blob_href": "https://github.com/troupe-run/troupe/blob/039cc487f810c75475c0d896ca2e1ffaf10835d7/.github",
+   "end_column": null,
+   "end_line": 1,
+   "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+   "path": ".github",
+   "raw_details": "",
+   "start_column": null,
+   "start_line": 1,
+   "title": ""
+  },
+  {
+   "annotation_level": "notice",
+   "blob_href": "https://github.com/troupe-run/troupe/blob/039cc487f810c75475c0d896ca2e1ffaf10835d7/.github",
+   "end_column": null,
+   "end_line": 1,
+   "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+   "path": ".github",
+   "raw_details": "",
+   "start_column": null,
+   "start_line": 1,
+   "title": ""
+  }
+ ],
+ "GET repos/troupe-run/troupe/check-runs/146940031439/annotations": [
+  {
+   "annotation_level": "failure",
+   "blob_href": "https://github.com/troupe-run/troupe/blob/039cc487f810c75475c0d896ca2e1ffaf10835d7/.github",
+   "end_column": null,
+   "end_line": 12,
+   "message": "Process completed with exit code 1.",
+   "path": ".github",
+   "raw_details": "",
+   "start_column": null,
+   "start_line": 12,
+   "title": ""
+  },
+  {
+   "annotation_level": "failure",
+   "blob_href": "https://github.com/troupe-run/troupe/blob/039cc487f810c75475c0d896ca2e1ffaf10835d7/.github",
+   "end_column": null,
+   "end_line": 11,
+   "message": "check (macos-latest, Python 3.14): no runner (GitHub capacity), not a test failure; the merge queue drops this entry: re-queue with gh pr merge 708 -R troupe-run/troupe --auto --rebase",
+   "path": ".github",
+   "raw_details": "",
+   "start_column": null,
+   "start_line": 11,
+   "title": ""
+  }
+ ],
+ "GET repos/troupe-run/troupe/compare/44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b...039cc487f810c75475c0d896ca2e1ffaf10835d7": {
+  "ahead_by": 2,
+  "base_commit": {
+   "author": {
+    "html_url": "https://github.com/martin-at-hpsgd",
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-07T14:36:50Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "comment_count": 0,
+    "message": "docs(openspec): archive config-handler-tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>"
+   },
+   "html_url": "https://github.com/troupe-run/troupe/commit/44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+   "sha": "44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b"
+  },
+  "behind_by": 0,
+  "commits": [
+   {
+    "author": {
+     "html_url": "https://github.com/martin-at-hpsgd",
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "site_admin": false,
+     "type": "User",
+     "user_view_type": "public"
+    },
+    "commit": {
+     "author": {
+      "date": "2026-12-07T13:01:40Z",
+      "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+      "name": "Martin Lau"
+     },
+     "comment_count": 0,
+     "message": "docs: use the coordination contract's worker events in CLAUDE.md\n\n\"Several worktrees at once\" still showed the worker messages from\nbefore the coordination contract in troupe-run/claude-plugins fixed\nthem, so every troupe worker met a difference between this repo's\ndocs and the contract. The section now points at the contract and\nuses its events: blocked (was needs), ready to queue (was \"ready to\nmerge\"), and the slot exchange with slot: go and slot: withdrawn.\nThe slot's process rules stay here, where the contract leaves them.\n\nDocs only, so the OpenSpec change skips specs.\n\nCloses #688.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>"
+    },
+    "html_url": "https://github.com/troupe-run/troupe/commit/c8d2d5f7c5581764f03632a5f28304e741c1ad5d",
+    "sha": "c8d2d5f7c5581764f03632a5f28304e741c1ad5d"
+   },
+   {
+    "author": {
+     "html_url": "https://github.com/martin-at-hpsgd",
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "site_admin": false,
+     "type": "User",
+     "user_view_type": "public"
+    },
+    "commit": {
+     "author": {
+      "date": "2026-12-07T13:54:50Z",
+      "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+      "name": "Martin Lau"
+     },
+     "comment_count": 0,
+     "message": "docs(openspec): archive claude-md-worker-events\n\nRefs #688.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>"
+    },
+    "html_url": "https://github.com/troupe-run/troupe/commit/039cc487f810c75475c0d896ca2e1ffaf10835d7",
+    "sha": "039cc487f810c75475c0d896ca2e1ffaf10835d7"
+   }
+  ],
+  "files": [
+   {
+    "additions": 12,
+    "changes": 17,
+    "deletions": 5,
+    "filename": "CLAUDE.md",
+    "patch": "@@ -52,11 +52,18 @@ can take several minutes, so an agent runs it with `run_in_background`.\n \n ## Several worktrees at once\n \n-When an orchestrator session runs this worktree, it's how you reach the owner: questions, \"ready to merge\", blockers\n-and commands only the owner can run go to it, first line `#<n> needs: ...` (or `question:`, `status:`). It also hands\n-out the one slot for a full check, a guard commit included, across every worktree on the machine: send\n-`#<n> slot: request`, wait for its go, keep the slot until the commit lands, then send `#<n> slot: done`. Don't start\n-on a quiet-looking machine without the go.\n+When an orchestrator session runs this worktree, it's how you reach the owner. Messages between you follow the\n+coordination contract in troupe-run/claude-plugins,\n+[plugins/troupe-coordination/contract/](https://github.com/troupe-run/claude-plugins/tree/main/plugins/troupe-coordination/contract):\n+its `events.json` is the one place the events are spelled, and its README says what each line looks like. A decision\n+for the owner is `#<n> question: ...`; something only the owner can do (a command the guard refuses, a merge, a close\n+and reopen, a resolve) is `#<n> blocked: ...`, with the exact command and a link; a pull request ready to land is\n+`#<n> ready to queue: ...`.\n+\n+The orchestrator also hands out the one slot for a full check, a guard commit included, across every worktree on the\n+machine: send `#<n> slot: request`, wait for `#<n> slot: go`, keep the slot until the commit lands, then send\n+`#<n> slot: done`. Don't start on a quiet-looking machine without the go. If it sends `#<n> slot: withdrawn`, stop the\n+run (or don't start it) and reply `#<n> slot: done`; if you still need the slot, send a new `slot: request`.\n \n Traps that cost a retry, and recipes that worked, are in\n [contributing/working-on-a-pr.md](contributing/working-on-a-pr.md) (issues, commits, CI, review, the merge queue,",
+    "sha": "99013ecf2741aedad982e845bdd56a9059a09f07",
+    "status": "modified"
+   },
+   {
+    "additions": 3,
+    "changes": 3,
+    "deletions": 0,
+    "filename": "openspec/changes/archive/2026-12-07-claude-md-worker-events/.openspec.yaml",
+    "patch": "@@ -0,0 +1,3 @@\n+schema: spec-driven\n+created: 2026-12-07\n+skip_specs: true",
+    "sha": "1e5156c66c368d3536072f66f6b3c5277b524830",
+    "status": "added"
+   },
+   {
+    "additions": 35,
+    "changes": 35,
+    "deletions": 0,
+    "filename": "openspec/changes/archive/2026-12-07-claude-md-worker-events/design.md",
+    "patch": "@@ -0,0 +1,35 @@\n+# Design\n+\n+## Context\n+\n+Source of truth: troupe-run/claude-plugins `plugins/troupe-coordination/contract/` (`README.md` and `events.json`) at\n+main `d971742a962bb556d2713bc4086e1ac2e7d6475f`, read 2026-12-07. Every event name and shape below is taken from\n+there, not from #688's summary.\n+\n+- Event line: `#<n> <event>: <detail>` or `#<n> <event>`; `<repo>#<n>` when the issue is in another repository.\n+- Worker events (`events.json`, `from: worker`): `ack`, `status`, `slot: request`, `slot: done`, `question`,\n+  `blocked`, `ready to queue`, `finding`, `ready to remove`.\n+- Orchestrator replies (`events.json`, `replies`): `slot: go`, `slot: withdrawn`. A worker acts on `slot: go` only for\n+  its own issue while its request is open; on `slot: withdrawn` it stops or doesn't start, and replies `slot: done`;\n+  if it still needs the slot it sends a new `slot: request`.\n+- The contract says process rules, the full-check slot's conditions among them, are not part of it and live in each\n+  repository's `CLAUDE.md`.\n+\n+## Decisions\n+\n+- **Point, don't restate.** The section links the contract directory and names `events.json` as where events are\n+  spelled. It doesn't list every event: a list here would drift again the next time the contract changes. It names\n+  only the events troupe's own process steps lean on (`question`, `blocked`, `ready to queue`, and the slot exchange),\n+  each spelled exactly as in the contract.\n+- **Link `main`, not a pinned SHA.** The issue asks for the contract \"on its main\"; a pinned link would go stale\n+  silently. The SHA read for this change is recorded here.\n+- **Slot rules stay.** \"One full check across every worktree, a guard commit included\", \"keep it until the commit\n+  lands\" and \"don't start on a quiet-looking machine without the go\" are process rules, which the contract leaves to\n+  `CLAUDE.md`. Only the message names around them change.\n+- **\"Wait for its go\" becomes `#<n> slot: go`**, and the withdrawn exchange is added, since a worker that doesn't know\n+  `slot: withdrawn` would keep running after the orchestrator takes the slot back.\n+\n+## Risks\n+\n+- The contract may change again; the link to `main` keeps the pointer right, and the few named events are the only\n+  part that can drift.",
+    "sha": "3d0e1f40bb31d5421117b221814af0514bbb72c0",
+    "status": "added"
+   },
+   {
+    "additions": 37,
+    "changes": 37,
+    "deletions": 0,
+    "filename": "openspec/changes/archive/2026-12-07-claude-md-worker-events/proposal.md",
+    "patch": "@@ -0,0 +1,37 @@\n+# Proposal\n+\n+## Why\n+\n+The coordination contract in troupe-run/claude-plugins (`plugins/troupe-coordination/contract/`, from\n+[claude-plugins#1](https://github.com/troupe-run/claude-plugins/pull/1)) now fixes the events a worker sends to the\n+orchestrator, and the orchestrator's replies. `CLAUDE.md`'s \"Several worktrees at once\" section still shows the old\n+ones (`#<n> needs: ...`, \"ready to merge\", \"wait for its go\"), so every worker in troupe meets a difference between\n+this repository's docs and the contract it's told to follow (troupe-run/troupe#688, which arose from\n+troupe-run/infrastructure#489).\n+\n+## What Changes\n+\n+- `CLAUDE.md`, \"Several worktrees at once\": point at the contract as the one place the events are defined, instead of\n+  restating them, and name the events this repository's process relies on with the contract's spelling:\n+  - `#<n> blocked: ...` (with the exact command and a link) replaces `#<n> needs: ...` for what only the owner can do.\n+  - `#<n> ready to queue: ...` replaces \"ready to merge\".\n+  - The full-check slot: `#<n> slot: request`, wait for `#<n> slot: go`, `#<n> slot: done` when the commit lands; on\n+    `#<n> slot: withdrawn`, stop or don't start, and reply `slot: done`.\n+- The slot's process rules (one full check across every worktree, a guard commit included, kept until the commit\n+  lands, never started on a quiet-looking machine without the go) stay in `CLAUDE.md`: the contract leaves process\n+  rules to each repository's `CLAUDE.md`.\n+\n+## Capabilities\n+\n+### New Capabilities\n+\n+None.\n+\n+### Modified Capabilities\n+\n+None. This is a contributor-docs change; no spec-level behaviour of troupe changes, so the change sets `skip_specs`.\n+\n+## Impact\n+\n+`CLAUDE.md` only. No code, tests or specs. `contributing/quality-gates.md` refers to the section by name, which is\n+unchanged.",
+    "sha": "4319edce11cdb5d01307ea67e8ecd31a9517b1c5",
+    "status": "added"
+   },
+   {
+    "additions": 19,
+    "changes": 19,
+    "deletions": 0,
+    "filename": "openspec/changes/archive/2026-12-07-claude-md-worker-events/tasks.md",
+    "patch": "@@ -0,0 +1,19 @@\n+# Tasks\n+\n+## 1. CLAUDE.md\n+\n+- [x] 1.1 Rewrite \"Several worktrees at once\" to link the contract (`plugins/troupe-coordination/contract/` on\n+  claude-plugins' main) and use its events: `question`, `blocked` (not `needs`), `ready to queue` (not \"ready to\n+  merge\"), `slot: request` / `slot: go` / `slot: done`, and `slot: withdrawn` answered by `slot: done`. Keep the slot's\n+  process rules. Verify: every event name in the section appears, spelled the same, in the contract's `events.json`\n+  at the time of the check, and `grep -n 'needs:\\|ready to merge' CLAUDE.md` finds nothing.\n+  Done 2026-12-07 against claude-plugins main d971742a: the section names `question`, `blocked`, `ready to queue`,\n+  `slot: request`, `slot: go`, `slot: done` and `slot: withdrawn`, all in `events.json`; the grep found nothing.\n+- [x] 1.2 Check nothing else in the repository (outside `openspec/changes/archive/`) shows the old events. Verify:\n+  `grep -rn '#<n> needs\\|ready to merge' --include=*.md .` finds nothing outside the archive and this change's own\n+  artifacts (which quote the old events). Done 2026-12-07: nothing else.\n+\n+## 2. Check\n+\n+- [x] 2.1 Full `uv run scripts/check.py`, in the slot from the orchestrator. Verify: it passes, output kept in a\n+  scratch file. Done 2026-12-07 in the orchestrator's slot: \"check: all gates passed\" (10881 passed, 20 skipped).",
+    "sha": "27a503bb1c7b946382b87fcba5abd425d38bc52c",
+    "status": "added"
+   }
+  ],
+  "html_url": "https://github.com/troupe-run/troupe/compare/44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b...039cc487f810c75475c0d896ca2e1ffaf10835d7",
+  "merge_base_commit": {
+   "author": {
+    "html_url": "https://github.com/martin-at-hpsgd",
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-07T14:36:50Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "comment_count": 0,
+    "message": "docs(openspec): archive config-handler-tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>"
+   },
+   "html_url": "https://github.com/troupe-run/troupe/commit/44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+   "sha": "44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b"
+  },
+  "status": "ahead",
+  "total_commits": 2
+ },
+ "GET repos/troupe-run/troupe/compare/main...bba8f5e686213d3e567d8d24148e502731a901ef": {
+  "ahead_by": 2,
+  "base_commit": {
+   "author": {
+    "html_url": "https://github.com/martin-at-hpsgd",
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "site_admin": false,
+    "type": "User",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-07T14:36:50Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "comment_count": 0,
+    "message": "docs(openspec): archive config-handler-tests\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>"
+   },
+   "html_url": "https://github.com/troupe-run/troupe/commit/44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b",
+   "sha": "44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b"
+  },
+  "behind_by": 5,
+  "commits": [
+   {
+    "author": {
+     "html_url": "https://github.com/martin-at-hpsgd",
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "site_admin": false,
+     "type": "User",
+     "user_view_type": "public"
+    },
+    "commit": {
+     "author": {
+      "date": "2026-12-07T13:01:40Z",
+      "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+      "name": "Martin Lau"
+     },
+     "comment_count": 0,
+     "message": "docs: use the coordination contract's worker events in CLAUDE.md\n\n\"Several worktrees at once\" still showed the worker messages from\nbefore the coordination contract in troupe-run/claude-plugins fixed\nthem, so every troupe worker met a difference between this repo's\ndocs and the contract. The section now points at the contract and\nuses its events: blocked (was needs), ready to queue (was \"ready to\nmerge\"), and the slot exchange with slot: go and slot: withdrawn.\nThe slot's process rules stay here, where the contract leaves them.\n\nDocs only, so the OpenSpec change skips specs.\n\nCloses #688.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>"
+    },
+    "html_url": "https://github.com/troupe-run/troupe/commit/d1854d02cf2237fa9e976b2687f28739dd6b9ddd",
+    "sha": "d1854d02cf2237fa9e976b2687f28739dd6b9ddd"
+   },
+   {
+    "author": {
+     "html_url": "https://github.com/martin-at-hpsgd",
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "site_admin": false,
+     "type": "User",
+     "user_view_type": "public"
+    },
+    "commit": {
+     "author": {
+      "date": "2026-12-07T13:54:50Z",
+      "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+      "name": "Martin Lau"
+     },
+     "comment_count": 0,
+     "message": "docs(openspec): archive claude-md-worker-events\n\nRefs #688.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>"
+    },
+    "html_url": "https://github.com/troupe-run/troupe/commit/bba8f5e686213d3e567d8d24148e502731a901ef",
+    "sha": "bba8f5e686213d3e567d8d24148e502731a901ef"
+   }
+  ],
+  "files": [
+   {
+    "additions": 12,
+    "changes": 17,
+    "deletions": 5,
+    "filename": "CLAUDE.md",
+    "patch": "@@ -52,11 +52,18 @@ can take several minutes, so an agent runs it with `run_in_background`.\n \n ## Several worktrees at once\n \n-When an orchestrator session runs this worktree, it's how you reach the owner: questions, \"ready to merge\", blockers\n-and commands only the owner can run go to it, first line `#<n> needs: ...` (or `question:`, `status:`). It also hands\n-out the one slot for a full check, a guard commit included, across every worktree on the machine: send\n-`#<n> slot: request`, wait for its go, keep the slot until the commit lands, then send `#<n> slot: done`. Don't start\n-on a quiet-looking machine without the go.\n+When an orchestrator session runs this worktree, it's how you reach the owner. Messages between you follow the\n+coordination contract in troupe-run/claude-plugins,\n+[plugins/troupe-coordination/contract/](https://github.com/troupe-run/claude-plugins/tree/main/plugins/troupe-coordination/contract):\n+its `events.json` is the one place the events are spelled, and its README says what each line looks like. A decision\n+for the owner is `#<n> question: ...`; something only the owner can do (a command the guard refuses, a merge, a close\n+and reopen, a resolve) is `#<n> blocked: ...`, with the exact command and a link; a pull request ready to land is\n+`#<n> ready to queue: ...`.\n+\n+The orchestrator also hands out the one slot for a full check, a guard commit included, across every worktree on the\n+machine: send `#<n> slot: request`, wait for `#<n> slot: go`, keep the slot until the commit lands, then send\n+`#<n> slot: done`. Don't start on a quiet-looking machine without the go. If it sends `#<n> slot: withdrawn`, stop the\n+run (or don't start it) and reply `#<n> slot: done`; if you still need the slot, send a new `slot: request`.\n \n Traps that cost a retry, and recipes that worked, are in\n [contributing/working-on-a-pr.md](contributing/working-on-a-pr.md) (issues, commits, CI, review, the merge queue,",
+    "sha": "99013ecf2741aedad982e845bdd56a9059a09f07",
+    "status": "modified"
+   },
+   {
+    "additions": 3,
+    "changes": 3,
+    "deletions": 0,
+    "filename": "openspec/changes/archive/2026-12-07-claude-md-worker-events/.openspec.yaml",
+    "patch": "@@ -0,0 +1,3 @@\n+schema: spec-driven\n+created: 2026-12-07\n+skip_specs: true",
+    "sha": "1e5156c66c368d3536072f66f6b3c5277b524830",
+    "status": "added"
+   },
+   {
+    "additions": 35,
+    "changes": 35,
+    "deletions": 0,
+    "filename": "openspec/changes/archive/2026-12-07-claude-md-worker-events/design.md",
+    "patch": "@@ -0,0 +1,35 @@\n+# Design\n+\n+## Context\n+\n+Source of truth: troupe-run/claude-plugins `plugins/troupe-coordination/contract/` (`README.md` and `events.json`) at\n+main `d971742a962bb556d2713bc4086e1ac2e7d6475f`, read 2026-12-07. Every event name and shape below is taken from\n+there, not from #688's summary.\n+\n+- Event line: `#<n> <event>: <detail>` or `#<n> <event>`; `<repo>#<n>` when the issue is in another repository.\n+- Worker events (`events.json`, `from: worker`): `ack`, `status`, `slot: request`, `slot: done`, `question`,\n+  `blocked`, `ready to queue`, `finding`, `ready to remove`.\n+- Orchestrator replies (`events.json`, `replies`): `slot: go`, `slot: withdrawn`. A worker acts on `slot: go` only for\n+  its own issue while its request is open; on `slot: withdrawn` it stops or doesn't start, and replies `slot: done`;\n+  if it still needs the slot it sends a new `slot: request`.\n+- The contract says process rules, the full-check slot's conditions among them, are not part of it and live in each\n+  repository's `CLAUDE.md`.\n+\n+## Decisions\n+\n+- **Point, don't restate.** The section links the contract directory and names `events.json` as where events are\n+  spelled. It doesn't list every event: a list here would drift again the next time the contract changes. It names\n+  only the events troupe's own process steps lean on (`question`, `blocked`, `ready to queue`, and the slot exchange),\n+  each spelled exactly as in the contract.\n+- **Link `main`, not a pinned SHA.** The issue asks for the contract \"on its main\"; a pinned link would go stale\n+  silently. The SHA read for this change is recorded here.\n+- **Slot rules stay.** \"One full check across every worktree, a guard commit included\", \"keep it until the commit\n+  lands\" and \"don't start on a quiet-looking machine without the go\" are process rules, which the contract leaves to\n+  `CLAUDE.md`. Only the message names around them change.\n+- **\"Wait for its go\" becomes `#<n> slot: go`**, and the withdrawn exchange is added, since a worker that doesn't know\n+  `slot: withdrawn` would keep running after the orchestrator takes the slot back.\n+\n+## Risks\n+\n+- The contract may change again; the link to `main` keeps the pointer right, and the few named events are the only\n+  part that can drift.",
+    "sha": "3d0e1f40bb31d5421117b221814af0514bbb72c0",
+    "status": "added"
+   },
+   {
+    "additions": 37,
+    "changes": 37,
+    "deletions": 0,
+    "filename": "openspec/changes/archive/2026-12-07-claude-md-worker-events/proposal.md",
+    "patch": "@@ -0,0 +1,37 @@\n+# Proposal\n+\n+## Why\n+\n+The coordination contract in troupe-run/claude-plugins (`plugins/troupe-coordination/contract/`, from\n+[claude-plugins#1](https://github.com/troupe-run/claude-plugins/pull/1)) now fixes the events a worker sends to the\n+orchestrator, and the orchestrator's replies. `CLAUDE.md`'s \"Several worktrees at once\" section still shows the old\n+ones (`#<n> needs: ...`, \"ready to merge\", \"wait for its go\"), so every worker in troupe meets a difference between\n+this repository's docs and the contract it's told to follow (troupe-run/troupe#688, which arose from\n+troupe-run/infrastructure#489).\n+\n+## What Changes\n+\n+- `CLAUDE.md`, \"Several worktrees at once\": point at the contract as the one place the events are defined, instead of\n+  restating them, and name the events this repository's process relies on with the contract's spelling:\n+  - `#<n> blocked: ...` (with the exact command and a link) replaces `#<n> needs: ...` for what only the owner can do.\n+  - `#<n> ready to queue: ...` replaces \"ready to merge\".\n+  - The full-check slot: `#<n> slot: request`, wait for `#<n> slot: go`, `#<n> slot: done` when the commit lands; on\n+    `#<n> slot: withdrawn`, stop or don't start, and reply `slot: done`.\n+- The slot's process rules (one full check across every worktree, a guard commit included, kept until the commit\n+  lands, never started on a quiet-looking machine without the go) stay in `CLAUDE.md`: the contract leaves process\n+  rules to each repository's `CLAUDE.md`.\n+\n+## Capabilities\n+\n+### New Capabilities\n+\n+None.\n+\n+### Modified Capabilities\n+\n+None. This is a contributor-docs change; no spec-level behaviour of troupe changes, so the change sets `skip_specs`.\n+\n+## Impact\n+\n+`CLAUDE.md` only. No code, tests or specs. `contributing/quality-gates.md` refers to the section by name, which is\n+unchanged.",
+    "sha": "4319edce11cdb5d01307ea67e8ecd31a9517b1c5",
+    "status": "added"
+   },
+   {
+    "additions": 19,
+    "changes": 19,
+    "deletions": 0,
+    "filename": "openspec/changes/archive/2026-12-07-claude-md-worker-events/tasks.md",
+    "patch": "@@ -0,0 +1,19 @@\n+# Tasks\n+\n+## 1. CLAUDE.md\n+\n+- [x] 1.1 Rewrite \"Several worktrees at once\" to link the contract (`plugins/troupe-coordination/contract/` on\n+  claude-plugins' main) and use its events: `question`, `blocked` (not `needs`), `ready to queue` (not \"ready to\n+  merge\"), `slot: request` / `slot: go` / `slot: done`, and `slot: withdrawn` answered by `slot: done`. Keep the slot's\n+  process rules. Verify: every event name in the section appears, spelled the same, in the contract's `events.json`\n+  at the time of the check, and `grep -n 'needs:\\|ready to merge' CLAUDE.md` finds nothing.\n+  Done 2026-12-07 against claude-plugins main d971742a: the section names `question`, `blocked`, `ready to queue`,\n+  `slot: request`, `slot: go`, `slot: done` and `slot: withdrawn`, all in `events.json`; the grep found nothing.\n+- [x] 1.2 Check nothing else in the repository (outside `openspec/changes/archive/`) shows the old events. Verify:\n+  `grep -rn '#<n> needs\\|ready to merge' --include=*.md .` finds nothing outside the archive and this change's own\n+  artifacts (which quote the old events). Done 2026-12-07: nothing else.\n+\n+## 2. Check\n+\n+- [x] 2.1 Full `uv run scripts/check.py`, in the slot from the orchestrator. Verify: it passes, output kept in a\n+  scratch file. Done 2026-12-07 in the orchestrator's slot: \"check: all gates passed\" (10881 passed, 20 skipped).",
+    "sha": "27a503bb1c7b946382b87fcba5abd425d38bc52c",
+    "status": "added"
+   }
+  ],
+  "html_url": "https://github.com/troupe-run/troupe/compare/main...bba8f5e686213d3e567d8d24148e502731a901ef",
+  "merge_base_commit": {
+   "author": {
+    "html_url": "https://github.com/apps/troupe-run-infrastructure",
+    "id": 340938853,
+    "login": "troupe-run-infrastructure[bot]",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-07T04:34:51Z",
+     "email": "340938853+troupe-run-infrastructure[bot]@users.noreply.github.com",
+     "name": "troupe-run-infrastructure[bot]"
+    },
+    "comment_count": 0,
+    "message": "chore(guard): deliver .github/workflows/rerun-capacity.yml 7a714785edb7 from troupe-run/infrastructure"
+   },
+   "html_url": "https://github.com/troupe-run/troupe/commit/234abf98e4d89febfccc90047aab9b33d6f10bcf",
+   "sha": "234abf98e4d89febfccc90047aab9b33d6f10bcf"
+  },
+  "status": "diverged",
+  "total_commits": 2
+ },
+ "GET repos/troupe-run/troupe/issues/708/comments?per_page=100&page=1": [
+  {
+   "author_association": "NONE",
+   "body": "## Claude's review of d1854d02cf22\n\nI found nothing to fix in this pull request.\n\n- **Correctness and the issue's asks:** The new \"Several worktrees at once\" section in `.claude-pr/CLAUDE.md` does what #688 asks. It links the contract directory, uses `blocked` where the old text had `needs`, and uses `ready to queue` where it had \"ready to merge\". It adds `slot: go` and the `slot: withdrawn` exchange, answered with `slot: done`. It keeps the slot's process rules and points at the contract instead of restating it.\n- **OpenSpec change `claude-md-worker-events`:** Its tasks are 1.1, 1.2 and 2.1, all ticked. The edit to `CLAUDE.md` is in the diff, which backs 1.1 and 1.2. Task 2.1 cites a check run in the orchestrator's slot. I couldn't see that run, and I didn't run any checks myself. `skip_specs: true` is consistent with a docs-only diff, and the change adds no delta specs.\n- **Commit:** There is one commit. It is a Conventional Commit (`docs: ...`) with a subject under 72 characters and a `Signed-off-by:` line.\n- **Repository guide:** The edit follows `CLAUDE.md` and the contributing guide. The pull request description has `Closes #688.`.\n- **Not checked:** I didn't check the event names against the contract's `events.json` in claude-plugins, which this checkout doesn't contain. The design cites main `d971742a`.\n- **Earlier conversations:** `.review-threads.json` was empty, so there was nothing to resolve or re-tier.\n\n**What I read:** all 5 files on my list in full. They are `CLAUDE.md` (the pull request's copy in `.claude-pr/CLAUDE.md`, plus its diff), `.openspec.yaml`, `design.md`, `proposal.md` and `tasks.md`.\n\n**Uses of changed names:** I grepped the checkout for `#<n> needs` and `ready to merge`. The only hits outside the archive and this change's own artifacts are in the base checkout's `CLAUDE.md`, which this pull request replaces. Nothing else refers to the old events.\n\n### What the review read\n\nSource and test files read in full: 0 of 0 (measured from the sessions' Read calls).\n",
+   "created_at": "2026-12-07T13:12:58Z",
+   "html_url": "https://github.com/troupe-run/troupe/pull/708#issuecomment-7483127685",
+   "id": 7483127685,
+   "minimized": null,
+   "updated_at": "2026-12-07T13:12:58Z",
+   "user": {
+    "html_url": "https://github.com/apps/troupe-run-review",
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   }
+  },
+  {
+   "author_association": "NONE",
+   "body": "## Claude's review of bba8f5e68621\n\nI found nothing to fix in this pull request.\n\n- **Issue #688:** The \"Several worktrees at once\" section of `CLAUDE.md` now links the coordination contract, so the issue's \"Done when\" is met. It uses `blocked` and `ready to queue`, the slot exchange with `slot: go`, and `slot: withdrawn` answered by `slot: done`. The slot's process rules stay in place.\n- **OpenSpec change `claude-md-worker-events`:** It's archived under the branch name. It sets `skip_specs`, which fits a docs-only change. All three ticked tasks have their verification recorded in `tasks.md`:\n  - 1.1 cites the `events.json` check against claude-plugins main.\n  - 1.2 cites a grep for the old event names.\n  - 2.1 cites the full check.\n  I couldn't re-run those checks, and I didn't read the contract's `events.json`. The recorded grep result holds in this checkout: the old text only remains in the base-restored `CLAUDE.md`, and the PR's copy under `.claude-pr/` has none of it.\n- **Commits:** Both are Conventional Commits (`docs:` and `docs(openspec):`) with a `Signed-off-by:` line.\n- **Guide and `CLAUDE.md`:** The change keeps to both. I judged that from the text and didn't re-read the org guide in full.\n- **Earlier findings:** `.review-threads.json` is empty, so there were none to judge.\n\n**Read:** all 5 files on my list in full: `CLAUDE.md` (the PR copy in `.claude-pr/` plus its diff) and the four archived change files (`.openspec.yaml`, `design.md`, `proposal.md`, `tasks.md`). I also read the base `CLAUDE.md` and issue #688. For old names, I grepped `#<n> needs` and \"ready to merge\" across the Markdown files outside the archive. The only hits are in the base-restored `CLAUDE.md`, which the PR rewrites.\n\n### What the review read\n\nSource and test files read in full: 0 of 0 (measured from the sessions' Read calls).\n",
+   "created_at": "2026-12-07T13:57:06Z",
+   "html_url": "https://github.com/troupe-run/troupe/pull/708#issuecomment-7484279480",
+   "id": 7484279480,
+   "minimized": null,
+   "updated_at": "2026-12-07T13:57:06Z",
+   "user": {
+    "html_url": "https://github.com/apps/troupe-run-review",
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   }
+  },
+  {
+   "author_association": "NONE",
+   "body": "Dropped from the merge queue for runner capacity, not a test failure: `check (macos-latest, Python 3.14)` never got a GitHub-hosted runner in [this merge-queue run](https://github.com/troupe-run/troupe/actions/runs/47903718808). Re-queue with `gh pr merge 708 -R troupe-run/troupe --auto --rebase`.\n\n(Posted by `rerun-capacity`; spec: runner-capacity.)",
+   "created_at": "2026-12-07T20:13:14Z",
+   "html_url": "https://github.com/troupe-run/troupe/pull/708#issuecomment-7494741167",
+   "id": 7494741167,
+   "minimized": null,
+   "updated_at": "2026-12-07T20:13:14Z",
+   "user": {
+    "html_url": "https://github.com/apps/github-actions",
+    "id": 41898282,
+    "login": "github-actions[bot]",
+    "site_admin": false,
+    "type": "Bot",
+    "user_view_type": "public"
+   }
+  }
+ ],
+ "GRAPHQL {\"after\": null, \"name\": \"troupe\", \"number\": 708, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "User",
+     "login": "martin-at-hpsgd"
+    },
+    "baseRefName": "main",
+    "body": "## What\n\n`CLAUDE.md`, \"Several worktrees at once\", now points at the coordination contract in troupe-run/claude-plugins\n([`plugins/troupe-coordination/contract/`](https://github.com/troupe-run/claude-plugins/tree/main/plugins/troupe-coordination/contract))\nas the one place the worker events are defined, and uses its spelling:\n\n- `#<n> blocked: ...` (with the exact command and a link) replaces `#<n> needs: ...`.\n- `#<n> ready to queue: ...` replaces \"ready to merge\".\n- The slot: `slot: request`, wait for `#<n> slot: go`, `slot: done` when the commit lands; on `#<n> slot: withdrawn`,\n  stop or don't start and reply `slot: done`.\n\nEvery event name was checked against the contract's `events.json` on claude-plugins main (`d971742a`), not against the\nissue's summary. The slot's process rules stay in `CLAUDE.md`, since the contract leaves process rules to each\nrepository.\n\nOpenSpec change `claude-md-worker-events` (docs only, `skip_specs`). Full `scripts/check.py` passed in the\norchestrator's slot.\n\nCloses #688.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "changedFiles": 5,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 688,
+       "repository": {
+        "nameWithOwner": "troupe-run/troupe"
+       }
+      }
+     ]
+    },
+    "headRefName": "claude-md-worker-events",
+    "headRefOid": "bba8f5e686213d3e567d8d24148e502731a901ef",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/troupe"
+    },
+    "id": "PR_kwDOVEZa3s8AAAABU0ZhgQ",
+    "isDraft": false,
+    "labels": {
+     "nodes": []
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "MERGEABLE",
+    "number": 708,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "OPEN",
+    "title": "docs: use the coordination contract's worker events in CLAUDE.md"
+   }
+  }
+ },
+ "GRAPHQL {\"last\": 100, \"name\": \"troupe\", \"number\": 708, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "timelineItems": {
+     "nodes": [
+      {
+       "__typename": "AddedToMergeQueueEvent",
+       "actor": {
+        "login": "martin-at-hpsgd"
+       },
+       "createdAt": "2026-12-07T19:38:50Z"
+      },
+      {
+       "__typename": "RemovedFromMergeQueueEvent",
+       "actor": {
+        "login": "github-merge-queue"
+       },
+       "beforeCommit": {
+        "oid": "039cc487f810c75475c0d896ca2e1ffaf10835d7"
+       },
+       "createdAt": "2026-12-07T20:13:18Z",
+       "reason": "failed_checks"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

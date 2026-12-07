@@ -31,6 +31,9 @@ HEAD = "d61dfd0e515b169b9a1e180f5f525dcd249a695a"
 EARLIER = "9197f01c759670249284d547e72059b7d906da9a"
 AUTHOR = "martin-at-hpsgd"
 GRAPHQL = 'GRAPHQL {"after": null, "name": "troupe", "number": 467, "owner": "troupe-run"}'
+# The merge-queue timeline the capacity re-queue reads first (auto-requeue-capacity design D2).
+TIMELINE = 'GRAPHQL {"last": 100, "name": "troupe", "number": 467, "owner": "troupe-run"}'
+NEVER_QUEUED: dict[str, Any] = {"repository": {"pullRequest": {"timelineItems": {"nodes": []}}}}
 COMMITS = f"GET repos/{REPO}/pulls/{NUMBER}/commits?per_page=100&page=1"
 FILES = f"GET repos/{REPO}/pulls/{NUMBER}/files?per_page=100&page=1"
 COMMENTS = f"GET repos/{REPO}/issues/{NUMBER}/comments?per_page=100&page=1"
@@ -641,8 +644,10 @@ def test_a_review_result_for_another_head_doesnt_count(tape: dict[str, Any]) -> 
 
 
 def everything(tape: dict[str, Any], switches: Mapping[str, object]) -> dict[str, Any]:
-    """The tape, plus each repository's switch and open pull requests: #467 in troupe only."""
+    """The tape, plus each repository's switch and open pull requests: #467 in troupe only, never
+    dropped from the merge queue unless the tape already says so."""
     tape = copy.deepcopy(tape)
+    tape.setdefault(TIMELINE, NEVER_QUEUED)
     for repository in am.REPOSITORIES:
         value = switches.get(repository)
         tape[VARIABLE[repository]] = {"__status__": 404} if value is None else {"value": value}

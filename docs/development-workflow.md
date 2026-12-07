@@ -451,9 +451,8 @@ rule, and is delivered with the guard.
   that doesn't call `legs` yet, blocks the re-run, so the run stays red as before.
 - **The merge queue isn't re-run.** By the time a merge-queue run fails, GitHub has already removed the pull request
   from the queue, and re-running the run doesn't put it back. When a queue run's only failures are jobs that never
-  started, the pull request gets a comment saying it was dropped for runner capacity, not a test failure, and giving
-  `gh pr merge <n> -R <repo> --auto --rebase`. Re-queuing it stays the owner's act: nothing enqueues a pull request
-  automatically.
+  started, the pull request gets a comment saying so, and auto-merge re-queues it
+  ([pull-requests.md](pull-requests.md#auto-merge)). When it says it didn't, re-queueing is the owner's.
 
 ## Pull requests and merging
 
