@@ -167,7 +167,16 @@ is the break-glass.
 - **The merge group's checks:** `guard`'s `blocked-by` among them.
 - **Once per head:** the App never queues the same head twice. If the owner, or a failed group, takes it out of the
   queue, re-queueing that head is the owner's. A queueing GitHub refuses doesn't count: the comment says why, and the
-  next run retries (#491).
+  next run retries (#491). A drop for runner capacity only is the exception (below).
+
+**A drop for runner capacity is re-queued.** When the merge queue drops a pull request because jobs never got a
+GitHub-hosted runner, and nothing failed, the App queues the same head again on its next run, at most twice per head
+(#537). It judges every run of the dropped merge group itself, with `runner_capacity.py`'s rule, and re-queues only
+when no job failed for another reason. It does so whoever queued it, the owner or the App, but only the exact head that
+was queued: nothing force-pushed since, and the pull request's commits and changes the same as the group's. Never one
+with `hold`, a draft, or a conflict. One comment from `troupe-run-merge[bot]` per head says what it did: re-queued (1
+of 2, 2 of 2), the limit reached, or GitHub refused. Then it gives `gh pr merge <n> -R <repo> --auto --rebase`, and
+re-queueing is the owner's. It follows `AUTO_MERGE`: in dry-run it says it would have.
 
 **Queueing by hand arms rebase, never squash.** `main` allows only rebase merges. Auto-merge armed as a squash
 (GitHub's UI default; `gh pr merge` or the merge button on a pull request blocked by an open conversation; sometimes

@@ -60,6 +60,7 @@ from auto_merge_queue import (
     comment_body,
     queue,
 )
+from auto_merge_requeue import requeue
 from quality_gates import LANGUAGES, excluded
 
 CONFIG_NAME = "auto-merge.toml"
@@ -254,7 +255,9 @@ SWITCH_VALUES = ("off", "dry-run", "on")
 REVIEW_WORKFLOW = "claude-review.yml"
 REVIEW_ARTIFACT = "review-result"
 DELIVERY_LIST = ".github/guard-delivery.json"
-MARKER = re.compile(r"<!-- auto-merge:(?P<kind>queued|failed|dry-run) (?P<head>[0-9a-f]{40}) -->")
+MARKER = re.compile(
+    r"<!-- auto-merge:(?P<kind>queued|failed|dry-run|requeue) (?P<head>[0-9a-f]{40}) -->"
+)
 DCO_CHECK = "DCO"
 """The required check that makes a repository ask every commit for a sign-off (design D1)."""
 SIGNED_OFF = re.compile(r"^Signed-off-by: \S.* <[^>]+>\s*$", re.MULTILINE)
@@ -1037,13 +1040,18 @@ def judge(pr: PullRequest) -> Verdict:
 def act(pr: PullRequest, mode: str) -> str:
     """Judge one pull request and do what its repository's switch says. Returns its summary line."""
     if pr.queued:
-        if HOLD in pr.labels and pr.head in pr.markers("queued"):
+        if HOLD in pr.labels and pr.head in pr.markers("queued") | pr.markers("requeue"):
             pr.gh.graphql(DEQUEUE, {"id": _text(pr.data.get("id"), "id")})
             return "held: taken out of the queue the App put it in"
         return "already in the queue"
+    # A drop for runner capacity only is re-queued first, whoever queued it (auto-requeue-capacity
+    # design D6); anything else is judged by the safe-PR rule.
+    capacity = requeue(pr, mode)
+    if capacity.handled:
+        return capacity.line
     verdict = judge(pr)
     if not verdict.qualified:
-        return verdict.line()
+        return f"{verdict.line()} ({capacity.line})" if capacity.line else verdict.line()
     if mode == "dry-run":
         if pr.head in pr.markers("dry-run"):
             return "qualifies (dry-run; already commented on this head)"

@@ -69,5 +69,11 @@
   "recorded": "2026-12-06",
   "what": "a person's docs change, still open after the App's queueing failed (#491): the App's false `queued` record for 37db2d0, CI's draft run (47523768203, `check` skipped) and the run marking it ready started (47524342927, `check` passed at 13:47:46Z); fails only once per head as recorded",
   "how": "uv run scripts/auto_merge.py judge troupe 675 --every --tape <file>, from the automerge-failed-enqueue branch, as the owner's read-only login, then trimmed: patch bodies, URL fields of comments, commits and the issue, check runs to app id, check_suite id, conclusion, html_url, id, name and status, and workflow runs to id, name, event, head_sha, workflow_id, check_suite_id and the actors' logins."
+ },
+ "troupe-708-requeue.json": {
+  "source": "https://github.com/troupe-run/troupe/pull/708",
+  "recorded": "2026-12-08",
+  "what": "the merge queue's capacity-only drop of 2026-12-07 (merge group 039cc487, CI run 47903718808's macOS leg never got a runner); the owner had queued it",
+  "how": "a Tape (auto_merge_github.Tape) around GhCli, as the owner's read-only login, reading what auto_merge_requeue's find_drop, judge_group and mismatch read, plus the pull request and its comments; then trimmed: API URL fields other than html_url, node ids, reactions, verification, stats, tree, parents, committer, referenced workflows, head commit and head repository removed from the REST answers. GraphQL answers are as GitHub sent them."
  }
 }
