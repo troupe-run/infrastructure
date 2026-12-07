@@ -1308,11 +1308,6 @@
   ],
   "total_count": 21
  },
- "GET repos/troupe-run/troupe/commits/039cc487f810c75475c0d896ca2e1ffaf10835d7/status": {
-  "state": "pending",
-  "statuses": [],
-  "total_count": 0
- },
  "GET repos/troupe-run/troupe/compare/44c0e3f9c2fd5fa1b421284b502a6f6e6e38c35b...039cc487f810c75475c0d896ca2e1ffaf10835d7": {
   "ahead_by": 2,
   "base_commit": {
