@@ -43,11 +43,12 @@ two repositories' sessions run different versions of the same contract, which is
 
 ### D2. Pin it in the tests
 
-`test_the_real_policy_enables_coordination_everywhere_and_decisions_in_troupe` compares the real policy with the
-tests' `POLICY`, so `POLICY` gains `"autoUpdate": true` and the test fails if the real policy drops it or sets it to
-`false`. A new test checks every generated repository's marketplace entry carries `"autoUpdate": true`, and
-`test_auto_update_is_written_only_when_the_policy_sets_it` keeps checking the omitted case with a policy that leaves it
-out. The generator is unchanged.
+The real-policy test compares the real policy with the tests' `POLICY`, so `POLICY` gains `"autoUpdate": true` and
+the test fails if the real policy drops it or sets it to `false`; it is renamed
+`test_the_real_policy_is_the_expected_one_with_auto_update_on` for what it now checks. A new test checks every
+generated repository's marketplace entry carries `"autoUpdate": true`, and
+`test_auto_update_is_left_out_when_the_policy_leaves_it_out` keeps the omitted case, on a policy without the key. The
+generator is unchanged.
 
 ### D3. The docs say when an update arrives and when it loads
 
