@@ -2,10 +2,13 @@
 
 ## 1. Fixtures from the real drop
 
-- [x] 1.1 Copy GitHub's responses for troupe#708's drop into `scripts/tests/fixtures/auto_merge/requeue-708/`: the
-  pull request's merge-queue timeline, the runs for group head `039cc487…`, the CI run's attempt-1 jobs and the
-  annotations of its unpassed jobs, and the two compares (group base...group head, merge base...pull request head).
-  Verify each is a GitHub response: the fixtures' README records the `gh api` command that reproduces it.
+- [x] 1.1 Copy GitHub's responses for troupe#708's drop into one tape,
+  `scripts/tests/fixtures/auto_merge/troupe-708-requeue.json`, as the other auto-merge fixtures are: the pull request's
+  merge-queue timeline, the runs for group head `039cc487…`, the CI run's attempt-1 jobs and the annotations of its
+  unpassed jobs, the group commit's check runs, and the two compares (group base...group head, merge base...pull
+  request head). Verify each is a GitHub response: its entry in that directory's `provenance.json` records how it was
+  read (a `Tape` around `gh api`, as the owner's read-only login) and what was trimmed. (Reworded from a
+  `requeue-708/` directory with a README, which this repository's fixtures don't use, in review.)
 
 ## 2. Finding and judging a drop (design D2, D6)
 
@@ -56,7 +59,7 @@
   Result (2026-12-08, before the archive): `uv run scripts/check.py` passed every gate: ruff, mypy --strict and its
   win32 run of the delivered files, complexity, size ("no added or grown file above 49,152 bytes";
   `docs/development-workflow.md` at 99,264 of its 99,328 cap), 4831 tests passed and 25 skipped, tofu fmt, init and
-  validate. tflint isn't installed here, so CI runs it. `test_auto_merge_requeue.py`'s 41 tests also failed, as they
+  validate. tflint isn't installed here, so CI runs it. `test_auto_merge_requeue.py`'s tests (41 then; 48 collected after review) also failed, as they
   should, against each of seven hand mutations of the module (cap 3, no force-push check, no actor check, raw hunk
   headers, a group judged without its other jobs, a group acted on twice, `hold` ignored). Recorded against GitHub on
   the night's three drops, the module finds each one capacity-only and its head the one that was queued: troupe#708,
