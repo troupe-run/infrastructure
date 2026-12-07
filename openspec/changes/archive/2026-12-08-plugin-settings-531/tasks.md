@@ -26,6 +26,12 @@
       and `tofu/claude-settings/**` to `scripts/check-paths.toml` (design D5), with their tests updated. Verify the
       tests of both pass
 
+- [x] 2.4 Send `tofu/claude-settings/**` and `tofu/claude-plugins.json` to the owner's plan route (design D7; owner,
+      2026-12-08, on the review's decision thread), with a `claude-plugins` requirement (`ci-apply`'s spec is at its
+      size limit) and tests. Verify the new tests fail on `main`'s `plan_route.py` and pass on this one, and that
+      other `tofu/` data still takes the member route (on `main`'s: 4 failed, 2 passed; on this one: 6 passed, and
+      `test_plan_route.py` 83 passed)
+
 ## 3. Docs
 
 - [x] 3.1 Say in a new `docs/claude-plugins.md`, linked from the `.claude/settings.json` bullet in

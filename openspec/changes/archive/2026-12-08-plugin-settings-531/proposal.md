@@ -34,7 +34,8 @@ skills, and the orchestrator's launch prompt. Versioned releases of the plugins 
 ### New Capabilities
 
 - `claude-plugins`: which of the org's Claude Code plugins each governed repository enables, declared in one policy,
-  and how its settings are generated from it.
+  and how its settings are generated from it. A change to the policy or the generated settings plans only on the
+  owner's route (owner, 2026-12-08, after Claude's review).
 
 ### Modified Capabilities
 
@@ -47,7 +48,7 @@ skills, and the orchestrator's launch prompt. Versioned releases of the plugins 
 - **This repository:** its own `.claude/settings.json` gains the marketplace and `troupe-coordination`.
 - **Code:** `scripts/claude_settings.py` (new), `tofu/claude-plugins.json` (new), `tofu/claude-settings/` (new),
   `tofu/guard_delivery.tf`, `scripts/delivery_preview.py`, `scripts/guard_tests_needed.py`,
-  `scripts/check-paths.toml`, and their tests.
+  `scripts/check-paths.toml`, `scripts/plan_route.py`, and their tests.
 - **Sessions:** enabling a plugin in project settings installs nothing; Claude Code honours the entries only in a
   folder the person has trusted, and each person installs the plugin once per clone. Claude's review in CI reads user
   settings only, so it doesn't load them.

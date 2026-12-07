@@ -50,6 +50,11 @@ DATA_DIRECTORY = "tofu/"
 DATA_SUFFIXES = (".json", ".yml")
 OPENTOFU_JSON_SUFFIXES = (".tf.json", ".tofu.json", ".tfvars.json")
 SYMLINK_MODE = "120000"
+# Data under tofu/ that is the source of a file delivered to another repository, whose content runs
+# there: each target's Claude settings, hooks included, and the plugin policy they're generated
+# from (spec: claude-plugins). It takes the owner's route like the guard's other sources
+# (plugin-settings-531 design D7). Directories end in /.
+DELIVERED_SOURCES = ("tofu/claude-settings/", "tofu/claude-plugins.json")
 
 
 @dataclass(frozen=True)
@@ -85,6 +90,14 @@ def member_data(path: str) -> bool:
     )
 
 
+def delivered_source(path: str) -> bool:
+    """A data file under tofu/ that another repository runs once it's delivered."""
+    return any(
+        path.startswith(entry) if entry.endswith("/") else path == entry
+        for entry in DELIVERED_SOURCES
+    )
+
+
 def route(event: Event, paths: Sequence[str], symlinks: Collection[str] = ()) -> Route:
     """Route by the changed paths and the paths the change leaves as symlinks."""
     changed = [path for path in paths if path.strip()]
@@ -100,6 +113,11 @@ def route(event: Event, paths: Sequence[str], symlinks: Collection[str] = ()) ->
         f"changes `{shown(path)}`, which isn't a data file under `tofu/`"
         for path in changed
         if not plan_needed.never_read(path) and not member_data(path)
+    ]
+    reasons += [
+        f"changes `{shown(path)}`, the source of a file delivered to another repository"
+        for path in changed
+        if member_data(path) and delivered_source(path)
     ]
     reasons += [f"makes `{shown(path)}` a symlink" for path in symlinks]
     environment = OWNER_ENVIRONMENT if reasons else MEMBER_ENVIRONMENT
