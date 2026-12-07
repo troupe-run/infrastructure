@@ -1,0 +1,54 @@
+# Tasks
+
+## 1. The policy and the generator
+
+- [ ] 1.1 Write a failing test first that this repository's current `.claude/settings.json` round-trips through the
+      renderer (`json.loads` then `json.dumps(indent=2)` plus a newline) byte for byte (design D2). Verify it passes on
+      the unchanged file, so the generator moves no hook line
+- [ ] 1.2 Add `tofu/claude-plugins.json` (design D1) and `scripts/claude_settings.py` with `generated()`, `stale()`,
+      `write()` and the policy checks: a plugin name holding `@`, a guard target with no entry, an entry that is
+      neither a target nor `infrastructure`, and an `autoUpdate` that isn't a Boolean (design D1, D3). Tests for each
+      refusal, named for what they check, and for troupe's, website's and this repository's generated settings
+      (spec: claude-plugins scenarios). Verify `uv run pytest scripts/tests/test_claude_settings.py` passes
+- [ ] 1.3 Run `uv run scripts/claude_settings.py`. Verify `git diff .claude/settings.json` adds only
+      `extraKnownMarketplaces` and `enabledPlugins` after `$schema`, `tofu/claude-settings/` holds exactly
+      `troupe.json`, `website.json` and `claude-plugins.json`, and the up-to-date test passes
+
+## 2. The delivery
+
+- [ ] 2.1 In `tofu/guard_delivery.tf`, deliver `tofu/claude-settings/<repository>.json` as each target's
+      `.claude/settings.json` (design D4). Verify `tofu fmt -check` and `tofu validate` pass
+- [ ] 2.2 Link `tofu/claude-settings` into `delivery_preview.py`'s scratch module (design D4), with a test that the
+      evaluated delivery gives troupe its own copy (enabling `troupe-decisions`) and website its own (not enabling
+      it). Verify `uv run scripts/delivery_preview.py deliveries` shows each target's settings matching its generated
+      file, and `changed` names troupe, website and claude-plugins
+- [ ] 2.3 Add `tofu/claude-settings/` to `guard_tests_needed.DEPENDS_ON` and a scope for `tofu/claude-plugins.json`
+      and `tofu/claude-settings/**` to `scripts/check-paths.toml` (design D5), with their tests updated. Verify the
+      tests of both pass
+
+## 3. Docs
+
+- [ ] 3.1 Say in `docs/development-workflow.md` ("Where the guard comes from") and the README's delivery section that
+      `.claude/settings.json` is generated per repository from `tofu/claude-plugins.json`, and how to regenerate it;
+      and, for contributors, that each enabled plugin is installed once per clone with
+      `claude plugin install <plugin>@troupe-run --scope project`. Verify the size and prose gates pass in the check
+
+## 4. Verify
+
+- [ ] 4.1 Run `openspec validate plugin-settings-531 --strict` and verify it passes
+- [ ] 4.2 Run the delivery preview for each changed target (`delivery_preview.py run --target <name>` for troupe,
+      website and claude-plugins). Verify each passes, and keep the output for the pull request
+- [ ] 4.3 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes
+- [ ] 4.4 The plan, run by the owner in this worktree (`uv run scripts/tofu.py plan`, which needs their Touch ID).
+      Verify it shows `.claude/settings.json` changing in troupe, website and claude-plugins, one change per target,
+      and nothing else
+
+## Workflow follow-up
+
+- Open the draft pull request with `Closes #531`, and say that #518 stays open: it lists the workspace `CLAUDE.md`, the
+  private `coordination-tooling` skill, local overrides, retiring the personal skills and the launch prompt as still
+  to do, and says whether enabling now is safe before #521.
+- Archive, and put all evidence in the branch, before the owner approves the plan: push nothing after that.
+- The owner merges by rebase, through the merge queue, and approves the apply.
+- Check #531 is closed and its card says Done, and #518 is still open; comment on #531 with the pull request and the
+  archived change.
