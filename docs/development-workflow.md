@@ -201,7 +201,7 @@ failure could post a real token.
 | `openspec-strict` | GitHub | in a repository with an `openspec/` root, a main spec or active change in scope that fails `openspec validate --strict` (#123). For a pull request or a push to a branch other than `main`, the scope is the main specs and active changes its commits change, so a spec it doesn't touch never fails it; it's everything when the commits change `scripts/guard.py` or `.github/workflows/guard.yml` (`OPENSPEC_ALL_PATHS` in `scripts/guard.py`), and on every push to `main`, deliveries included, and every merge group. Archived changes aren't validated. It names each requirement at fault by its name, and fails, rather than passes, when the OpenSpec CLI is missing, runs over `OPENSPEC_TIMEOUT_SECONDS`, or prints a result the guard can't read. The CLI is the version `.github/workflows/guard.yml` pins (`OPENSPEC_VERSION`); see "Moving the OpenSpec version". Checked only on GitHub, so it isn't overridable | run the command the refusal gives, with the version it names, and fix what it reports; for a long requirement, move examples into scenarios, or split it |
 | `capability-label` | GitHub | in troupe only (`CAPABILITY_REPOSITORIES` in `scripts/guard.py`, judged by the repository the run is in, so a fork's pull request into troupe is judged too), a spec in scope whose Purpose doesn't start with a `Capability:` line, has a malformed one, or names a label that `tofu/labels/troupe.json` on this repository's `main` doesn't declare (#153). The specs judged are the main specs the commits change, which is how an existing spec's labels change, and each delta in an active change the commits change whose spec doesn't exist yet, whose Purpose becomes the new spec's. A delta for a spec that exists isn't read: OpenSpec ignores its Purpose. The scope is everything in the same cases as `openspec-strict`. The labels are read over the network, from GitHub's contents API at `main`, with the run's token (sent to that API only, never on to a redirect), so a label is found as soon as its pull request merges; the read is skipped when no spec is in scope, and a read that fails or returns something other than a list of labels fails the rule, rather than passing it. Checked only on GitHub, so it isn't overridable, and the local hooks, which work offline, don't run it | for an undeclared label, add it as [a standard change](standard-changes.md#a-capability-label): open the label's sub-issue under the needing issue's Epic, then re-run the check once its pull request merges; or name a declared label. For a missing or malformed line, start the Purpose with ``Capability: `cap:<name>`, `cap:<name>` ``: for a proposed spec, at the top of its delta's `## Purpose` |
 | `blocked-by` | GitHub | a pull request that closes an issue blocked by an issue that's still open, in any repository (#275). The closed issues are read from the description as `pr-closes-issue` reads them, a bare `#n` being in the repository the run is in. A release pull request is exempt, as from `pr-closes-issue`: its body is release-please's changelog. Every open blocker counts, whatever its type. In a merge group, the pull request is the one the group's branch names (`gh-readonly-queue/main/pr-<n>-<sha>`), and its description is read again, so a blocker reopened after the pull request's own check still stops the merge. Reading GitHub's `dependencies/blocked_by` with the run's token (`issues: read`, `pull-requests: read` in `guard.yml`; the repositories are public, so it reads any of them), and a read that fails, or a closed issue that doesn't exist, fails the rule rather than passing it. A blocker closing doesn't re-run the check: re-run it (`gh run rerun <id>`), and the merge group checks again anyway. Checked only on GitHub, so it isn't overridable | merge the blocker first, or remove the blocked-by link if it was set wrongly, then re-run the check |
-| `guard-tamper` | Claude | running the override command, naming a path in the override directory, or editing under `.git/`. **No override unlocks this rule.** Any word without spaces that contains `troupe-guard` counts, so a scratch file named `troupe-guard.py` is refused too (owner, 2026-10-13: the rule stays broad) | ask the owner; for a scratch file, name it otherwise |
+| `guard-tamper` | Claude | running the override command, naming a path in the override directory, or editing the git directory from any worktree. **No override unlocks this rule.** Any word without spaces that contains `troupe-guard` counts, so a scratch file named `troupe-guard.py` is refused too (owner, 2026-10-13: the rule stays broad) | ask the owner; for a scratch file, name it otherwise |
 
 ## Which commands the guard reads
 
@@ -285,12 +285,12 @@ Before a commit, the guard runs `scripts/check.py`, the same check CI runs. Here
 minutes on macOS, nearly all of it the tests, which run in 4 worker processes (`TEST_WORKERS` in `scripts/check.py`):
 136 seconds at a load of 10-15 (measured 2026-11-16), against 564 seconds in one process. A fresh clone adds a
 one-time dependency and provider download. Whatever runs is announced before it starts, its output streams as it runs,
-and it's stopped and the commit refused after 10 minutes (`CHECK_TIMEOUT_SECONDS` in `scripts/guard.py`).
+and it's stopped and the commit refused after 30 minutes (`CHECK_TIMEOUT_SECONDS` in `scripts/guard.py`), over
+twice the longest passing check seen (#536).
 
-For agents: Claude Code stops a foreground command after 600 seconds, the same as the guard's limit. A commit whose
-check can take minutes (troupe's full check takes about 7 minutes, and longer under load, troupe#587) is run with
-`run_in_background`. Otherwise a check that reaches the limit is killed by the tool at the same moment as the guard
-stops it, and the guard's message saying why the commit was refused is lost (#459).
+For agents: Claude Code stops a foreground command after 600 seconds. A commit whose check can take minutes (troupe's
+full check takes about 7 minutes, and longer under load, troupe#587) is run with `run_in_background`, or the tool
+kills it and the guard's message saying why the commit was refused is lost (#459).
 
 Here the check's gates are ruff, `ruff format --check`, `mypy --strict`, `mypy --platform win32` over the Python files
 `tofu/guard_delivery.tf` delivers (troupe's and website's checks run on Windows, and this repository's Windows legs run
@@ -506,11 +506,12 @@ Only a person can grant an override, from their own terminal, never through an a
 uv run scripts/guard.py override commit-on-main --reason "hotfix while CI is down"
 ```
 
-- **One action:** the override applies to the next refusal of that rule, and is then used up.
-- **Recorded:** it's stored under `.git/troupe-guard/`, which is local and never committed, with the reason, your
-  git `user.email` and the time.
-- **Logged:** each use appends a line to `.git/troupe-guard/overrides.jsonl`: the rule, the reason, who granted
-  it, when it was granted and used, and what it let through.
+- **One action, where granted:** the override applies to the next refusal of that rule in the worktree and on the
+  branch you grant it from (#535), and is then used up. A refusal says why one wasn't used.
+- **Recorded:** in that worktree's git directory, never committed, with the reason, your git `user.email`, the
+  time and where.
+- **Logged:** each use appends a line to the shared `.git/troupe-guard/overrides.jsonl`: the rule, the reason, who
+  granted it, when it was granted and used, what it let through, and where.
 - **Not for `guard-tamper`:** that rule can't be overridden.
 
 ## Where the guard comes from

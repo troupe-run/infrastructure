@@ -2,40 +2,80 @@
 
 ## 1. Tests first, against the unchanged guard (design D8)
 
-- [ ] 1.1 For each item in design.md's "What must stay the same", name the test that covers it (in this task's
+- [x] 1.1 For each item in design.md's "What must stay the same", name the test that covers it (in this task's
       evidence), and add one for item 6: a used override's log line holds `rule`, `reason`, `granted_by`,
       `granted_at`, `used_at` and `allowed` with their meanings. Verify they all pass on the unchanged
-      `scripts/guard.py`
-- [ ] 1.2 Add the new-behaviour tests: a commit in a second worktree is refused while the first has a pending
+      `scripts/guard.py` (they did: 19 passed in `test_guard_overrides.py` on 35586eea's guard, the new
+      `test_a_used_override_s_log_line_keeps_its_fields_and_their_meanings` among them). The items' tests: 1
+      `test_granting_an_override_records_the_rule_reason_and_who`,
+      `test_a_git_hook_override_allows_one_commit_then_the_rule_applies_again`; 2
+      `test_an_override_for_one_rule_doesn_t_unlock_another`,
+      `test_an_allow_list_override_doesn_t_unlock_an_owner_only_refusal`; 3 `test_an_unknown_rule_can_t_be_overridden`,
+      `test_tampering_can_never_be_overridden`, `test_the_ci_only_openspec_rule_can_t_be_overridden`,
+      `test_an_override_needs_a_reason`, `test_an_override_needs_an_identity`; 4
+      `test_agent_commands_that_grant_or_touch_overrides_are_refused`,
+      `test_editing_under_dot_git_is_refused_as_tampering`,
+      `test_a_tamper_refusal_isn_t_unlocked_by_a_pending_override`; 5
+      `test_a_local_override_doesn_t_excuse_anything_on_github`; 6 the new test; 7
+      `test_a_claude_rule_override_allows_one_edit_and_is_logged`,
+      `test_an_owner_only_override_lets_exactly_one_command_through`,
+      `test_a_refusal_excused_by_an_override_gets_no_grant`; 8 `test_the_check_is_announced_and_its_output_streamed`,
+      `test_a_check_that_runs_past_the_timeout_is_stopped_and_refused`,
+      `test_the_check_timeout_default_is_defined_once` and the scope tests in `test_guard_commit_rules.py`
+- [x] 1.2 Add the new-behaviour tests: a commit in a second worktree is refused while the first has a pending
       `commit-checks` override, which stays pending and is then used there; a branch switched since the grant is
       refused, named and not used up; an override with no worktree or branch is never used and says to grant again; an
       unreadable one is refused, not a crash; an override is used during a rebase of its branch; a grant on a detached
       HEAD is refused; the grant message names the rule, worktree and branch; the log line adds `worktree` and
       `branch`; an Edit from a linked worktree into the main checkout's `.git/` is refused under `guard-tamper`.
-      Verify each fails on the unchanged guard for the reason its name gives
+      Verify each fails on the unchanged guard for the reason its name gives (13 failed, each so: the second
+      worktree's commit with a failing check went through on the first's override, reproducing #535; the pending
+      override was in the shared directory; the grant message named no branch; the log had no `worktree`; the other
+      branch's, other path's and unscoped overrides were used; unreadable ones raised `JSONDecodeError` or
+      `AttributeError`; a detached grant didn't raise; the edits were allowed. The rebase test failed only on the
+      log's missing `branch`: using the override during a rebase already worked, and still does)
 
 ## 2. Overrides belong to their worktree and branch (design D1-D4)
 
-- [ ] 2.1 In `scripts/guard.py`, keep the pending override in the worktree's own git directory, record `worktree` and
+- [x] 2.1 In `scripts/guard.py`, keep the pending override in the worktree's own git directory, record `worktree` and
       `branch` at the grant (refusing a detached HEAD), and say both in the grant message. Verify 1.2's grant tests
-      pass, and 1.1's still do
-- [ ] 2.2 Use an override only when its rule, worktree and branch all match; otherwise refuse as usual with a line
+      pass, and 1.1's still do (they did)
+- [x] 2.2 Use an override only when its rule, worktree and branch all match; otherwise refuse as usual with a line
       saying where it was granted, or that it must be granted again (no scope, or unreadable), leaving it pending.
-      Append each use to the shared log with `worktree` and `branch`. Verify every 1.1 and 1.2 test passes
-- [ ] 2.3 Refuse an edit into the repository's git common directory from any worktree (design D7). Verify the 1.2
-      edit test and the existing `.git/` edit tests pass
-- [ ] 2.4 In `docs/development-workflow.md`, "Overrides": an override applies to one action in the worktree and on the
+      Append each use to the shared log with `worktree` and `branch`. Verify every 1.1 and 1.2 test passes (669 passed across
+      `test_guard_overrides.py`, `test_guard_claude.py`, `test_guard_gh.py` and `test_guard_push_and_ci.py`)
+- [x] 2.3 Refuse an edit into the repository's git common directory from any worktree (design D7). Verify the 1.2
+      edit test and the existing `.git/` edit tests pass (they did, in the same run); the docs' `guard-tamper` row
+      says it's from any worktree
+- [x] 2.4 In `docs/development-workflow.md`, "Overrides": an override applies to one action in the worktree and on the
       branch it's granted in, so grant it from there; the grant says where; a mismatch is refused and named; one
       granted before this change is granted again; the log is shared and records both. Verify the docs tests and the
-      size gate pass in the check
+      size gate pass in the check (in 4.2's run)
+
+- [x] 2.5 Act on the review of the change (design D7's case and bare-repository rules, D9, D10): an edit naming the
+      git directory in another case is refused; a bare repository's worktree inside its git directory is edited as a
+      working tree; an edit decision outside a git repository doesn't crash; a git hook judges the worktree it runs
+      in whatever `CLAUDE_PROJECT_DIR` names; a partly scoped override is never used; an override another hook used
+      first isn't used twice. Verify each new test fails on the unchanged guard except the regression guard (7 failed,
+      each for the reason its name gives, the bare repository's only on its git-file edit; the outside-a-repository
+      test passed there, as it should), and that the guard's suites pass (850 passed across the
+      override, Claude, gh, push-and-CI, commit-rules, git-hook and session tests)
+
+- [x] 2.6 Act on the second review (design D9's grant entry, D11): an edit whose path names the override directory, in
+      any case, is refused before the repository is looked up, so from inside a `.git` directory or into another
+      repository too; a grant is for the worktree the person is in, whatever `CLAUDE_PROJECT_DIR` names. Verify the
+      new tests fail on the unchanged guard except the ordinary-edit guard (4 failed for the reason their names
+      give; the ordinary edit passed there, as it should), and that the guard's suites pass (958 passed with the
+      force-push tests added) and `mypy --strict` is clean
 
 ## 3. The commit check's limit (design D5, D6)
 
-- [ ] 3.1 Set `CHECK_TIMEOUT_SECONDS` to 1800.0 and make the timeout refusal's fix say what to do when the check passes
-      but needs longer. Extend the timeout test to check the fix's text. Verify `test_guard_commit_rules.py` passes
-- [ ] 3.2 In `docs/development-workflow.md`, "What a commit runs": the commit is refused after 30 minutes, why, and
+- [x] 3.1 Set `CHECK_TIMEOUT_SECONDS` to 1800.0 and make the timeout refusal's fix say what to do when the check passes
+      but needs longer. Extend the timeout test to check the fix's text. Verify `test_guard_commit_rules.py` passes (it
+      did: 172 passed with the docs and override tests)
+- [x] 3.2 In `docs/development-workflow.md`, "What a commit runs": the commit is refused after 30 minutes, why, and
       that Claude Code's 600-second foreground limit is now shorter than the guard's, so a commit that runs a check
-      runs in the background. Verify `test_the_docs_state_the_check_timeout` passes
+      runs in the background. Verify `test_the_docs_state_the_check_timeout` passes (it did, in the same run)
 
 ## 4. Verify
 

@@ -331,6 +331,22 @@ def test_a_check_that_runs_past_the_timeout_is_stopped_and_refused(
     assert decision.rule == "commit-checks"
     assert "still running after 3s" in decision.problem
     assert "  | ==> tests" in progress.getvalue()
+    assert "Run `uv run scripts/check.py` on its own" in decision.fix
+    assert f"raise an issue in {guard.SOURCE_REPOSITORY}" in decision.fix
+    assert "CHECK_TIMEOUT_SECONDS" in decision.fix
+    assert "rather than asking for an override" in decision.fix
+
+
+LONGEST_PASSING_TESTS_SECONDS = 727
+"""The tests alone of a full check that passed on troupe #650's change, which 600 s refused twice
+(#536)."""
+
+
+def test_the_check_timeout_is_over_twice_the_longest_passing_check_seen() -> None:
+    """A passing check on a large change commits without an override (design D5). The whole check
+    took longer than its tests, so this is a floor, not the measure."""
+    assert guard.CHECK_TIMEOUT_SECONDS >= 2 * LONGEST_PASSING_TESTS_SECONDS
+    assert guard.CHECK_TIMEOUT_SECONDS == 1800.0
 
 
 def test_the_check_timeout_default_is_defined_once() -> None:
