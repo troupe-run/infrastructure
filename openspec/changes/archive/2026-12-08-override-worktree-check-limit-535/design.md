@@ -185,9 +185,19 @@ refuses the word anywhere. Two routes to the override files went round D7 (found
 working directory inside a `.git` directory, where git finds no work tree so the hook allowed everything, and an edit
 of another repository's override files, whose git directory isn't this one's.
 
-Accepted, as rare and failing safe: in a bare repository with its worktrees inside it, an edit from one worktree into a
-sibling is refused as an edit of the git directory; and a directory in a working tree named `.GIT` is refused on a
+In a bare repository with its worktrees inside it (`repo.git/<branch>`), an edit from one worktree into a sibling's
+working tree is outside this one, as before, and allowed; the git files around them are still refused (found in
+review). Accepted, as rare and failing safe: a directory in a working tree named `.GIT` is refused on a
 case-sensitive volume too.
+
+### D12: The override rules are their own capability, `guard-overrides`
+
+Owner decision, 2026-12-08: archiving the first version of this change into `development-workflow` grew that spec to
+107,126 bytes, past its size ceiling of 103,424 in `quality-gates.toml`. So "Overrides are granted by a person and
+recorded" moves to a new `guard-overrides` spec, with this change's three new override requirements beside it, and
+`development-workflow` drops under its ceiling with no change to it: a step toward the split in #353, as #503 moved the
+pull-request requirements. Raising the ceiling was the alternative, rejected because it moves the file further from
+the split.
 
 ### D8: Testing against the old behaviour
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 The rules every governed repository enforces on its own development, for every contributor, human or agent: which
-actions are refused, how a refusal reads, and how an owner-granted override is recorded. A governed repository is one
+actions are refused and how a refusal reads (how an owner lets one through is `guard-overrides`). A governed repository is one
 that receives the guard: this repository, `troupe`, `website` and `claude-plugins`. These rules govern how the org
 builds software; they are not features of any product.
 
@@ -132,8 +132,12 @@ it, and every staged path is declared, the commit needs only what those paths ne
 #### Scenario: The check is never silent and never endless
 - **WHEN** the check, or a scope of it, runs before a commit
 - **THEN** it is announced before it starts, and its output appears as it runs
-- **AND** if it is still running after a set timeout (default 10 minutes, defined in one place), it is stopped
+- **AND** if it is still running after a set timeout (default 30 minutes, defined in one place), it is stopped
   and the commit is refused with a message naming the timeout
+
+#### Scenario: A passing check on a large change commits without an override
+- **WHEN** a full check that passes takes longer than 10 minutes but less than the timeout
+- **THEN** the commit goes ahead, with no override
 
 #### Scenario: Only skipped paths are staged
 - **WHEN** the repository's `scripts/check-paths.toml` skips `openspec/**`, and a commit stages only files under
@@ -433,23 +437,6 @@ That covers `--no-verify`, `-n` on `git commit`, and changing or overriding `cor
 - **WHEN** an agent runs a git command that sets `core.hooksPath` to anything other than the repository's hooks
 - **THEN** the command is refused
 
-### Requirement: Overrides are granted by a person and recorded
-A refused action SHALL be allowed only through an override that a person grants outside the agent's own tool calls.
-The override names the rule and a reason, applies to one action, and is appended to a local override log. An agent
-SHALL NOT be able to grant itself an override.
-
-#### Scenario: An owner-granted override
-- **WHEN** a person grants an override for a rule with a reason, and the matching action is then attempted
-- **THEN** that one action is allowed, and the log records the time, rule, reason and who granted it
-
-#### Scenario: An override is used once
-- **WHEN** a second matching action follows an override that has already been used
-- **THEN** it is refused as usual
-
-#### Scenario: An agent tries to grant itself an override
-- **WHEN** an agent tries to create an override, through a command or by editing the override's files
-- **THEN** the attempt is refused
-
 ### Requirement: Sessions start with the guardrails active
 At the start of a Claude Code session in a governed repository, the repository's git hooks SHALL be made active if
 they are not, and the session SHALL be told the workflow it is working under.
@@ -738,7 +725,6 @@ way, the fix SHALL name that way and SHALL NOT suggest adding to the allow-list.
 - **WHEN** an agent sends a GraphQL mutation the list doesn't name, and `gh` has no command for it or only an
   owner-only one (`deleteIssue` and `gh issue delete`)
 - **THEN** the command is refused, the message names the mutation, and the fix doesn't point to a `gh` command
-
 
 #### Scenario: A blocked-by link sent to the REST dependencies endpoint
 - **WHEN** an agent sends `gh api -X POST repos/troupe-run/infrastructure/issues/501/dependencies/blocked_by -F
