@@ -41,12 +41,15 @@ Two faults in the guard's commit path, both seen on 2026-12-07 on troupe #650:
 
 ### New Capabilities
 
-None.
+- `guard-overrides`: how a person lets one refused action through: "Overrides are granted by a person and recorded",
+  moved from `development-workflow` and given the worktree and branch scope, plus the three new override
+  requirements. Owner decision, 2026-12-08: the override rules get their own spec so `development-workflow` stays
+  under its size ceiling, a step toward splitting it (#353).
 
 ### Modified Capabilities
 
-- `development-workflow`: "Overrides are granted by a person and recorded" gains the worktree and branch scope, the
-  refused mismatch and the grant message; "Checks pass before a commit" gets the new limit.
+- `development-workflow`: "Checks pass before a commit" gets the new limit; "Overrides are granted by a person and
+  recorded" moves to `guard-overrides`.
 
 ## Impact
 

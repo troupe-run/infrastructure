@@ -66,27 +66,52 @@
       repository too; a grant is for the worktree the person is in, whatever `CLAUDE_PROJECT_DIR` names. Verify the
       new tests fail on the unchanged guard except the ordinary-edit guard (4 failed for the reason their names
       give; the ordinary edit passed there, as it should), and that the guard's suites pass (958 passed with the
-      force-push tests added) and `mypy --strict` is clean
+      force-push tests added) and `mypy --strict` is clean. After review on GitHub, an edit into a sibling worktree
+      inside a bare repository is allowed as outside this one, its git files still refused; its test fails on the guard
+      before (228 passed in the override and Claude tests after)
 
 ## 3. The commit check's limit (design D5, D6)
 
 - [x] 3.1 Set `CHECK_TIMEOUT_SECONDS` to 1800.0 and make the timeout refusal's fix say what to do when the check passes
       but needs longer. Extend the timeout test to check the fix's text. Verify `test_guard_commit_rules.py` passes (it
-      did: 172 passed with the docs and override tests)
+      did: 172 passed with the docs and override tests). After review, a test that the limit is over
+      twice the longest passing check seen (727 s of tests on troupe #650's change); it fails on `main`'s 600 s
 - [x] 3.2 In `docs/development-workflow.md`, "What a commit runs": the commit is refused after 30 minutes, why, and
       that Claude Code's 600-second foreground limit is now shorter than the guard's, so a commit that runs a check
       runs in the background. Verify `test_the_docs_state_the_check_timeout` passes (it did, in the same run)
 
 ## 4. Verify
 
-- [ ] 4.1 Run `openspec validate override-worktree-check-limit-535 --strict` and verify it passes
-- [ ] 4.2 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes
-- [ ] 4.3 Rebase onto the latest `main` (with `--signoff`), and run the delivery preview for each target
+- [x] 4.1 Run `openspec validate override-worktree-check-limit-535 --strict` and verify it passes (valid)
+- [x] 4.2 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes (the
+      first run failed the size gate on `docs/development-workflow.md`, so the docs were cut to fit its ceiling, 99,327
+      bytes; then one Hypothesis deadline failure under load in an untouched test, raised as #545; then all gates
+      passed at the commits: 4910 passed, 25 skipped on 4584f504, and 4915 passed, 25 skipped on d01c31ee)
+- [x] 4.3 Rebase onto the latest `main` (with `--signoff`), and run the delivery preview for each target
       (`uv run scripts/delivery_preview.py run --target <name>` for troupe, website and claude-plugins). Verify each
-      passes, and that the delivered files that differ from `main` are exactly `scripts/guard.py`
-- [ ] 4.4 The plan, run by the owner in this worktree (`uv run scripts/tofu.py plan`, which needs their Touch ID), once
+      passes, and that the delivered files that differ from `main` are exactly `scripts/guard.py` (`main` hadn't moved
+      from 861ccd5c, so no rebase was needed; `delivery_preview.py changed` named `scripts/guard.py` only, in each of
+      claude-plugins, troupe and website, and nothing from `main` itself; each target's
+      `uv run scripts/check.py --delivery` passed, troupe's with 1149 passed, 2 skipped; again on 1f6a5ed7, after review
+      changed `scripts/guard.py`: the same one file per target, and all three passed, troupe's tests in 110 s)
+- [x] 4.4 The plan, run by the owner in this worktree (`uv run scripts/tofu.py plan`, which needs their Touch ID), once
       the orchestrator says it's this change's turn. Verify it shows `scripts/guard.py` changing in troupe, website and
-      claude-plugins, one in-place change per target, and nothing else
+      claude-plugins, one in-place change per target, and nothing else (owner, 2026-12-08 20:05 AEST, on d01c31ee over
+      main 861ccd5c: "Plan: 0 to add, 3 to change, 0 to destroy", the three in-place updates of
+      `github_repository_file.guard` for `scripts/guard.py` in claude-plugins, troupe and website, each b58d3a88b07c to
+      2541f4dfce19, which are the sha256 of `main`'s guard and this branch's, and nothing else. Review then changed
+      `scripts/guard.py`, so the owner planned again: 2026-12-08 21:04 AEST, on 1f6a5ed7 over main 861ccd5c, "Plan: 0
+      to add, 3 to change, 0 to destroy", the same three updates, each b58d3a88b07c to 91fc5fea591b, this branch's
+      guard, and nothing else)
+
+## 5. The override rules' own spec (design D12)
+
+- [x] 5.1 Move "Overrides are granted by a person and recorded" from the `development-workflow` delta to a new
+      `guard-overrides` spec, with the three new override requirements, after CI's size gate failed on the first
+      archive (`development-workflow` at 107,126 bytes against 103,424). Verify `openspec validate --strict` passes,
+      and that after the archive the full check, size gate included, passes on the synced specs (valid; after the archive,
+      `openspec validate --specs --strict` passed 32 of 32, `development-workflow` was 102,477 bytes and
+      `guard-overrides` 4,975, and `uv run scripts/check.py` passed every gate: 4915 passed, 25 skipped)
 
 ## Workflow follow-up
 
