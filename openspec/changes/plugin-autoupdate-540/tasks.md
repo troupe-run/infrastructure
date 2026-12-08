@@ -24,7 +24,8 @@
       for troupe, website and claude-plugins). Verify each passes (`changed` named exactly those three, each with only
       `.claude/settings.json`; each target's `uv run scripts/check.py --delivery passed`)
 - [x] 3.3 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes (all
-      gates passed; tests 4831 passed, 25 skipped in 170.1s)
+      gates passed; tests 4831 passed, 25 skipped in 170.1s; again after the rebase onto main fc5a300c: 4837 passed,
+      25 skipped in 134.4s; and onto main b8e96522: 4887 passed, 25 skipped in 142.8s)
 - [ ] 3.4 The plan, run by the owner in this worktree (`uv run scripts/tofu.py plan`, which needs their Touch ID), once
       the orchestrator says it's this change's turn. Verify it shows `.claude/settings.json` changing in troupe,
       website and claude-plugins, one change per target adding only `autoUpdate`, and nothing else
