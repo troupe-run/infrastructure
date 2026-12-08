@@ -18,12 +18,20 @@
 
 ## 3. Evidence
 
-- [ ] 3.1 Once website's first scheduled run of `vocabulary-daily.yml` exists (design D2), run the watch locally
+- [x] 3.1 Once website's first scheduled run of `vocabulary-daily.yml` exists (design D2), run the watch locally
   (`uv run scripts/watch_schedules.py`) and record that it prints `website/vocabulary-daily.yml` as fine and every
   other entry as before. Verify the scheduled run with
   `gh api 'repos/troupe-run/website/actions/workflows/vocabulary-daily.yml/runs?event=schedule&per_page=1'`.
-- [ ] 3.2 Run the full check (`uv run scripts/check.py`) and confirm the change touches no path OpenTofu reads
+  Done: the first scheduled run is 48099863649 (event `schedule`, began 2026-12-08T15:57:15Z, success,
+  https://github.com/troupe-run/website/actions/runs/48099863649). The watch, run locally at 21:50Z, printed all five
+  entries, `website/vocabulary-daily.yml` among them, as "running on its schedule", and "the tracking issue would be
+  left as it is".
+- [x] 3.2 Run the full check (`uv run scripts/check.py`) and confirm the change touches no path OpenTofu reads
   (`git diff --name-only origin/main` lists nothing under `tofu/`).
+  Done: after rebasing onto `main` (02e94521) and archiving, `uv run scripts/check.py` passed ("check: all gates
+  passed"), and the diff lists nothing under `tofu/`. It still needs a plan: `scripts/plan_needed.py` plans
+  `scripts/watched-schedules.json` and `.github/workflows/schedules.yml`, which aren't on its never-read list, and
+  `plan (pull request)` takes the owner's route (`plan-pr`) for them.
 
 ## Workflow follow-up
 

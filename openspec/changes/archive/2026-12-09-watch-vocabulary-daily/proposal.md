@@ -31,8 +31,9 @@ None.
 
 - `scripts/watched-schedules.json`, `scripts/tests/test_watch_schedules.py`, `README.md`,
   `.github/workflows/schedules.yml` (a comment only).
-- No path OpenTofu reads changes (`tofu/` only mentions `schedules.yml` in a comment), so the pull request needs no
-  plan.
+- Nothing under `tofu/` changes, so the plan should show no changes. The pull request is still planned, with the
+  owner's approval: `scripts/plan_needed.py` plans any path not on its never-read list, and `scripts/` and
+  `.github/workflows/` aren't on it.
 - The watch reads a workflow that has never run on its schedule as stopped. `vocabulary-daily.yml` merged on
   2026-12-07 at 20:27 UTC and its first scheduled run is due 2026-12-08 04:41 UTC, so this change merges only after
   that run exists (design D2).
