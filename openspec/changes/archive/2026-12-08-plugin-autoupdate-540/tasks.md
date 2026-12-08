@@ -26,11 +26,18 @@
 - [x] 3.3 Run `uv run scripts/check.py` with its output kept in a scratch file, and verify every gate passes (all
       gates passed; tests 4831 passed, 25 skipped in 170.1s; again after the rebase onto main fc5a300c: 4837 passed,
       25 skipped in 134.4s; and onto main b8e96522: 4887 passed, 25 skipped in 142.8s)
-- [ ] 3.4 The plan, run by the owner in this worktree (`uv run scripts/tofu.py plan`, which needs their Touch ID), once
+- [x] 3.4 The plan, run by the owner in this worktree (`uv run scripts/tofu.py plan`, which needs their Touch ID), once
       the orchestrator says it's this change's turn. Verify it shows `.claude/settings.json` changing in troupe,
-      website and claude-plugins, one change per target adding only `autoUpdate`, and nothing else
+      website and claude-plugins, one change per target adding only `autoUpdate`, and nothing else (owner,
+      2026-12-08 15:23 AEST, on 4627e31f over main b8e96522: "Plan: 0 to add, 3 to change, 0 to destroy", the three
+      in-place updates of `github_repository_file.guard` for `.claude/settings.json`: troupe's a62aad37db63 to
+      3ec55eb8ed40, website's and claude-plugins's e9fed19ee000 to a54aa2c7665b, each the sha256 of its generated
+      copy, and nothing else)
 
 ## Workflow follow-up
 
-- Open the draft pull request with `Closes #540`. After plugin-settings-531 merges and applies, rebase onto `main`
-  with `--signoff`.
+- Open the draft pull request with `Closes #540` (#541). After plugin-settings-531 merges and applies, rebase onto
+  `main` with `--signoff` (onto fc5a300c, then onto b8e96522 after #539 applied, the plan's turn coming after it).
+- Archive, and put all evidence in the branch, before the owner approves the plan: push nothing after that.
+- The owner merges by rebase, through the merge queue, and approves the apply.
+- Check #540 is closed and its card says Done; comment on #540 with the pull request and the archived change.
