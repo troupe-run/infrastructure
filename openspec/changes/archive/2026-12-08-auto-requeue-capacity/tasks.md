@@ -45,8 +45,9 @@
 
 ## 5. `runner_capacity.py` wording (design D7)
 
-- [x] 5.1 Change the merge-queue comment and the merge-group next step to say auto-merge re-queues it, at most twice
-  per head, with the command for when it says it didn't. Verify with `test_runner_capacity.py`'s updated expectations
+- [x] 5.1 Change the merge-queue comment and the merge-group next step to say auto-merge re-queues it, the same head
+  up to its limit (the number lives only in `auto_merge_requeue.CAP`, design D7), with the command for when it says it
+  didn't. Verify with `test_runner_capacity.py`'s updated expectations
   for the #608 scenario and the merge-group leg.
 
 ## 6. Docs, bar and delivery
@@ -59,8 +60,8 @@
   Result (2026-12-08, before the archive): `uv run scripts/check.py` passed every gate: ruff, mypy --strict and its
   win32 run of the delivered files, complexity, size ("no added or grown file above 49,152 bytes";
   `docs/development-workflow.md` at 99,264 of its 99,328 cap), 4831 tests passed and 25 skipped, tofu fmt, init and
-  validate. tflint isn't installed here, so CI runs it. `test_auto_merge_requeue.py`'s tests (41 then; 48 collected after
-  review) also failed, as they should, against each of seven hand mutations of the module (cap 3, no force-push check, no actor check, raw hunk
+  validate. tflint isn't installed here, so CI runs it. `test_auto_merge_requeue.py`'s tests (41 then; 50
+  collected at the final head, 47 functions with one parametrized four ways) also failed, as they should, against each of seven hand mutations of the module (cap 3, no force-push check, no actor check, raw hunk
   headers, a group judged without its other jobs, a group acted on twice, `hold` ignored). Recorded against GitHub on
   the night's three drops, the module finds each one capacity-only and its head the one that was queued: troupe#708,
   troupe#711 and infrastructure#529.
