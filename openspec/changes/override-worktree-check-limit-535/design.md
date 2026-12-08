@@ -145,9 +145,49 @@ exist.
 ### D7: An edit into the repository's git directory is refused from any worktree
 
 `edit_decision` refuses (`guard-tamper`) an edit whose resolved target is inside the resolved
-`git rev-parse --git-common-dir`, before its "outside the working tree is allowed" return. The common directory
-contains every linked worktree's git directory (`worktrees/<name>/`), so this covers the D1 location and the shared
-log. The existing refusal of `.git/` inside the working tree stays (item 4), with the same message.
+`git rev-parse --git-common-dir` and outside the working tree, before its "outside the working tree is allowed"
+return. The common directory contains every linked worktree's git directory (`worktrees/<name>/`), so this covers the
+D1 location and the shared log. The existing refusal of `.git/` inside the working tree stays (item 4), with the same
+message.
+
+Both "inside" tests compare the ancestors as files (`os.path.samefile`) when the text doesn't match, and the `.git`
+part is matched in any case: on macOS's default case-insensitive volume, `.GIT/config` is `.git/config`, and a text
+comparison would let it through (found in review). A working tree that lies inside the common directory (a bare
+repository's worktrees) is still edited as a working tree, so only its git files are refused. A root that isn't a git
+repository has no git directory to protect, so the rule is skipped there rather than raising.
+
+### D9: The git hooks judge the worktree git runs them in
+
+`main` took the repository root from `CLAUDE_PROJECT_DIR`, falling back to the working directory, for every entry. For
+`pre-commit`, `commit-msg` and `pre-push` it now takes the working directory only: git runs a hook at the top of the
+worktree being committed or pushed. Otherwise a hook whose environment names another worktree in `CLAUDE_PROJECT_DIR`
+(a commit made with `git -C <other worktree>`) judged, and used the override of, the wrong worktree: the one route by
+which an override could still let through an action in another worktree (found in review). Claude Code doesn't export
+the variable to the Bash tool's commands today, so this is defence, not a fix of something seen. The Claude hooks keep
+their sources (the payload's `cwd`, and `CLAUDE_PROJECT_DIR` for the session start). The `override` entry takes the
+working directory too: a grant is for the worktree the person is in, even in a terminal that has the variable set for
+another one.
+
+### D10: Smaller cases from review
+
+- Two hooks at once can both read one pending override; only the one whose delete succeeds uses it, and the other is
+  refused as if none were pending.
+- A record with a `worktree` or `branch` missing or empty gets D3's "doesn't say where it applies" note; one with a
+  value of the wrong type gets "couldn't be read".
+- A grant on a branch with no commits yet is refused with the detached-HEAD message, which now says so: the guard
+  can't read that branch the way it reads it for every other rule.
+
+### D11: An edit naming the override directory is refused anywhere
+
+The Claude hook refuses an Edit or Write (`guard-tamper`) whose path, as written or resolved, has the override
+directory as a part, in any case and any repository, before it looks the repository up. The shell rule already
+refuses the word anywhere. Two routes to the override files went round D7 (found in review): an edit made from a
+working directory inside a `.git` directory, where git finds no work tree so the hook allowed everything, and an edit
+of another repository's override files, whose git directory isn't this one's.
+
+Accepted, as rare and failing safe: in a bare repository with its worktrees inside it, an edit from one worktree into a
+sibling is refused as an edit of the git directory; and a directory in a working tree named `.GIT` is refused on a
+case-sensitive volume too.
 
 ### D8: Testing against the old behaviour
 

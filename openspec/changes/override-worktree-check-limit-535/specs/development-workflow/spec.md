@@ -106,6 +106,11 @@ branch it applies to, and the log SHALL record both.
 - **WHEN** a person grants an override
 - **THEN** the message names the rule, the worktree's path and the branch it applies to
 
+#### Scenario: A hook judges the worktree it runs in
+- **WHEN** a commit is made in a second worktree from a session whose project is the first, which has a pending
+  override
+- **THEN** the commit is judged in the second worktree, and the first's override is neither used nor used up
+
 #### Scenario: The log records where it was used
 - **WHEN** an override is used
 - **THEN** its log line records the worktree and the branch, as well as the time, rule, reason, who granted it and
@@ -138,4 +143,13 @@ checkout or from any linked worktree, wherever that directory lies.
 
 #### Scenario: Editing the shared git directory from a linked worktree
 - **WHEN** a session in a linked worktree edits a file under the main checkout's `.git/`
+- **THEN** the edit is refused under `guard-tamper`
+
+#### Scenario: Editing override files from anywhere
+- **WHEN** a session edits a file whose path has the override directory as a part, from inside a git directory or
+  in another repository
+- **THEN** the edit is refused under `guard-tamper`
+
+#### Scenario: Naming the git directory in another case
+- **WHEN** a session edits `.GIT/config` on a case-insensitive volume
 - **THEN** the edit is refused under `guard-tamper`
