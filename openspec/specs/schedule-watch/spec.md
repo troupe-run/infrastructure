@@ -16,6 +16,10 @@ naming the entry and the field, and SHALL NOT be skipped.
 - **WHEN** the declaration is read
 - **THEN** it lists `troupe-run/website`'s `.github/workflows/links-weekly.yml` with an age limit of 8 days
 
+#### Scenario: website's daily vocabulary drift check is watched
+- **WHEN** the declaration is read
+- **THEN** it lists `troupe-run/website`'s `.github/workflows/vocabulary-daily.yml` with an age limit of 2 days
+
 #### Scenario: The Dependabot issues backstop is watched
 - **WHEN** the declaration is read
 - **THEN** it lists `troupe-run/infrastructure`'s `.github/workflows/dependabot-issues.yml` with an age limit of 2
