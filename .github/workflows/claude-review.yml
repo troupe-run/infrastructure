@@ -446,7 +446,7 @@ jobs:
               tracked = set(git("ls-tree", "-r", "-z", "--name-only", "HEAD^1").decode(
                   "utf-8", "surrogateescape").split("\0"))
               return {path: value for path, value in values.items()
-                      if value not in ("set", "unset", "unspecified") and value in tracked}
+                      if value not in ("", "set", "unset", "unspecified") and value in tracked}
 
 
           def size(entry):

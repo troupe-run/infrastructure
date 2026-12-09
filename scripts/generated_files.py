@@ -115,7 +115,7 @@ def marked(repo: Path, paths: list[str], env: dict[str, str] | None = None) -> d
     return {
         words[i]: words[i + 2]
         for i in range(0, len(words) - 2, 3)
-        if words[i + 2] not in ("unspecified", "unset", "set")
+        if words[i + 2] not in ("", "unspecified", "unset", "set")
     }
 
 

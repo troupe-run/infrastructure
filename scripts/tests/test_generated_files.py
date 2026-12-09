@@ -100,8 +100,9 @@ def test_a_file_marked_for_another_generator_counts_as_missed(tmp_path: Path) ->
 
 
 def test_an_attribute_with_no_value_isn_t_a_mark(tmp_path: Path) -> None:
-    repo = repository(tmp_path, "a.json generated-by\nb.json -generated-by\n", ["a.json", "b.json"])
-    assert generated_files.marked(repo, ["a.json", "b.json"], clean_env()) == {}
+    attributes = "a.json generated-by\nb.json -generated-by\nc.json generated-by=\n"
+    repo = repository(tmp_path, attributes, ["a.json", "b.json", "c.json"])
+    assert generated_files.marked(repo, ["a.json", "b.json", "c.json"], clean_env()) == {}
 
 
 # stale(), render() and declared()
