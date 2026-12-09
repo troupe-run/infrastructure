@@ -12,10 +12,15 @@
   passes. Done: it passes, with the 131 other tests in the file.
 - [x] 1.3 Verify the guard's decision on the real declaration: `printf 'openspec/specs/quality-gates/spec.md\n' | uv run scripts/guard.py check-scope`
   answers the `openspec` scope, not `none`. Done: `scope=openspec`, `check-args=--scope openspec`.
-- [ ] 1.4 Verify spec scenario "An archive commit grows a main spec past its ceiling" end to end, in a scratch copy of
+- [x] 1.4 Verify spec scenario "An archive commit grows a main spec past its ceiling" end to end, in a scratch copy of
   the working tree, not the branch: grow a main spec past its `[size.allow]` ceiling, run
   `uv run scripts/check.py --scope openspec`, and record that the size gate fails naming the spec, and how long the
-  scoped check took.
+  scoped check took. Done in the working tree rather than a copy, restored afterwards each time (a copy would need its
+  own environment). Grown to 104,488 bytes, `check.py --scope openspec` failed: "size: FAIL
+  openspec/specs/development-workflow/spec.md: grew from 102,486 to 104,488 bytes, above its ceiling of 103,424", in
+  9.7 s at a load of 55. Once the declaration was committed (c14f76ab), staging the same spec and committing: "guard:
+  only openspec/** is staged; running scripts/check.py --scope openspec instead of the full check", then "guard:
+  commit-checks: the size gate failed", refused in 5 s.
 - [x] 1.5 In `docs/development-workflow.md`, change "This repository skips `openspec/**`" to say it scopes it, with no
   growth of the file (it's 1 byte under its ceiling). Verify with `wc -c` and the size gate. Done: 99,327 to 99,298
   bytes. The section's example also skipped `openspec/**` under "no test reads these": it now skips
@@ -44,4 +49,7 @@
 
 - [ ] 3.1 Run the full check (`uv run scripts/check.py`) after archiving, and confirm `git diff --name-only origin/main`
   lists no delivered file (`tofu/guard_delivery.tf`'s list) and nothing under `tofu/`.
-- [ ] 3.2 Record `scripts/plan_needed.py`'s answer for the branch's changed paths, and why.
+- [x] 3.2 Record `scripts/plan_needed.py`'s answer for the branch's changed paths, and why. Done: `plan=true`, from
+  `scripts/check-paths.toml` alone (it isn't on the never-read list; every other changed path is under `docs/`,
+  `openspec/` or `scripts/tests/`, which are). No changed path is under `tofu/` or among the delivered files, so the
+  plan should show no changes and no target in `guard_targets` sees one.
