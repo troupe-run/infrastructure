@@ -200,7 +200,7 @@ MODEL = {"id": "model", "shell": SHELL, "env": {"MODEL": "${{ vars.CLAUDE_REVIEW
 MODEL_SHA256 = "1566ed73c892e39e9531b83bb147ed5778ed215c939496f13718ae7e7b3424a2"
 PLAN_NAME = "Plan what each session reads"
 PLAN = {"id": "plan", "shell": SHELL}
-PLAN_SHA256 = "21a6a5d21940357fece81bacd035082a31701842820b9c077ed24b9802ee3c9c"
+PLAN_SHA256 = "6ce303a2ba5fec555b5a66256089c3348d6ebfd4989a54b8c4f2d898ea3b17f2"
 SESSION_NAME = "Choose this session's files"
 SESSION = {
     "id": "session",

@@ -13,8 +13,9 @@ files are generated comes from the generators themselves, not from a list someon
 
 ## What Changes
 
-- Each generator in this repository declares the paths it writes (`scripts/claude_settings.py`: `.claude/settings.json`
-  and `tofu/claude-settings/*.json`; `scripts/dependabot_config.py`: `tofu/dependabot/*.yml`). A test fails when a
+- Each generator in this repository declares the paths it writes whole (`scripts/claude_settings.py`:
+  `tofu/claude-settings/*.json`; `scripts/dependabot_config.py`: `tofu/dependabot/*.yml`). Not `.claude/settings.json`:
+  its hooks are edited by hand, and the generator writes back only two keys. A test fails when a
   generator writes a file its declaration doesn't cover, or the declaration covers a tracked file it doesn't write.
 - A new `scripts/generated_files.py` writes `.gitattributes` from those declarations: each pattern gets the attribute
   `generated-by=<the generator's path>`. A test fails when `.gitattributes` isn't what it writes, as the generators'
