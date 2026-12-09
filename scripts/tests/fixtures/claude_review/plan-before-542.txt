@@ -1,0 +1,245 @@
+import fnmatch
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+# What each changed file needs read, and the turns that takes (review-covers-the-diff design D2,
+# D5). By file name: a lockfile or OpenTofu's state needs nothing read, wherever it is.
+REVIEW_SKIP = {"uv.lock", "package-lock.json", ".terraform.lock.hcl", "terraform.tfstate"}
+# One Read with no limit stops at a token cap, about 22 to 41 KB in the probe; 20,000 bytes errs
+# towards more turns (Probe results).
+READ_CHUNK_BYTES = 20_000
+BASE_TURNS = 40
+TURNS_PER_READ = 2
+MAX_TURNS = 400
+OUT = ".review-diff"
+# The paths the action puts back from the base branch before Claude starts, keeping the
+# pull request's copies under .claude-pr/: SENSITIVE_PATHS in the pinned action's
+# src/github/operations/restore-config.ts. A changed file under one is read there (#274).
+RESTORED = {".claude", ".mcp.json", ".claude.json", ".gitmodules", ".ripgreprc", "CLAUDE.md",
+            "CLAUDE.local.md", ".husky"}
+RESTORED_TO = ".claude-pr"
+# Each changed file's kind (review-splits-large-prs design D2). Source and test must be read in
+# full, and the check needs it. Prose is asked for, and the check warns when it isn't read. Data
+# is listed and left to the code and tests that use it (decision #278), unless nothing names it
+# (D3). JSON that configures something has no test that uses it the way a fixture is used, so
+# it's source and test (owner, 2026-11-11). Every kind this list doesn't name is source and test, so
+# a gap here makes the check stricter, never looser.
+KINDS = {
+    "prose suffixes": (".md", ".mdx", ".txt", ".svg"),
+    "prose name prefixes": ("LICENSE",),
+    "prose top directories": ("openspec",),
+    "data suffixes": (".json", ".jsonl", ".ndjson", ".csv", ".tsv"),
+    "data directories, for files with no suffix": ("fixtures",),
+    "configuration names": ("package.json", "deno.json", "composer.json", "tsconfig*.json"),
+    "configuration top directories": (".github", "tofu"),
+}
+# The parts the source and test files are split into, one session each: at most PART_READS
+# Reads a part while MAX_PARTS parts hold them, larger parts past that (design D1).
+PART_READS = 100
+MAX_PARTS = 3
+
+
+def escape(text):
+    # As the runner's toolkit escapes a command's message, so no input can start a line.
+    return str(text).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def fail(reason):
+    print(f"::error title=Diff not made::{escape(reason)}, so the review can't be told what to "
+          "read. Re-run this run once it can be made.")
+    sys.exit(1)
+
+
+def git(*args):
+    done = subprocess.run(["git", "-c", "core.quotepath=off", *args], capture_output=True,
+                          check=False)
+    if done.returncode != 0:
+        fail(f"git {args[0]} exited with {done.returncode}")
+    return done.stdout
+
+
+def lines(data):
+    # As Read numbers them: split on newlines, without the empty line after a final newline.
+    return data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
+
+
+def target(path, data):
+    # With the Reads that cover it: consecutive lines of at most READ_CHUNK_BYTES each (a
+    # longer line on its own), so no Read stops at the token cap before its limit (#274).
+    reads, start, size = [], 1, 0
+    for number, line in enumerate(data.split(b"\n")[:lines(data)], 1):
+        if size and size + len(line) + 1 > READ_CHUNK_BYTES:
+            reads.append({"offset": start, "limit": number - start})
+            start, size = number, 0
+        size += len(line) + 1
+    if data:
+        reads.append({"offset": start, "limit": lines(data) - start + 1})
+    return {"path": path, "lines": lines(data), "bytes": len(data), "reads": reads}
+
+
+def binary(rev, path):
+    # On the blob as committed, never .gitattributes, which the pull request can change to
+    # mark its code binary: git's own test, a NUL byte in its first 8,000 bytes, and the
+    # whole blob not valid UTF-8. A NUL is valid UTF-8, so a text file with one planted in
+    # it is still read (owner, 2026-11-05, on #274's review).
+    done = subprocess.run(["git", "cat-file", "blob", f"{rev}:{path}"], capture_output=True,
+                          check=False)
+    if done.returncode != 0 or b"\0" not in done.stdout[:8000]:
+        return False
+    try:
+        done.stdout.decode("utf-8")
+    except UnicodeDecodeError:
+        return True
+    return False
+
+
+def listed_kind(path):
+    """A path's kind by the list alone: prose, data or source and test (D2)."""
+    *folders, name = path.split("/")
+    top = folders[0] if folders else ""
+    if name.endswith(KINDS["prose suffixes"]) or name.startswith(KINDS["prose name prefixes"]):
+        return "prose"
+    if top in KINDS["prose top directories"]:
+        return "prose"
+    suffixless = not os.path.splitext(name)[1]
+    data = name.endswith(KINDS["data suffixes"]) or (
+        suffixless and set(folders) & set(KINDS["data directories, for files with no suffix"]))
+    configuration = top in KINDS["configuration top directories"] or any(
+        fnmatch.fnmatchcase(name, pattern) for pattern in KINDS["configuration names"])
+    return "data" if data and not configuration else "source and test"
+
+
+def named(path):
+    """Whether a tracked file that isn't data, outside openspec/, names the data file's name or
+    its folder's (design D3)."""
+    *folders, name = path.split("/")
+    for word in [name, *folders[-1:]]:
+        done = subprocess.run(["git", "-c", "core.quotepath=off", "grep", "-F", "-l", "-z", "-e",
+                               word, "HEAD", "--"], capture_output=True, check=False)
+        if done.returncode not in (0, 1):
+            fail(f"git grep exited with {done.returncode}")
+        for found in done.stdout.decode("utf-8", "surrogateescape").split("\0"):
+            found = found.partition(":")[2]
+            if not found or found == path or found.split("/")[0] in KINDS["prose top directories"]:
+                continue
+            if listed_kind(found) != "data":
+                return True
+    return False
+
+
+def size(entry):
+    return sum(len(t["reads"]) for t in entry["targets"])
+
+
+def pack(entries):
+    """Entries in path order, into at most MAX_PARTS parts of at most PART_READS Reads, each
+    entry whole; past that, the smallest bound that keeps MAX_PARTS (design D1)."""
+    bound = PART_READS
+    while True:
+        parts, reads = [], 0
+        for entry in entries:
+            if parts and parts[-1] and reads + size(entry) > bound:
+                parts.append([])
+                reads = 0
+            if not parts:
+                parts.append([])
+            parts[-1].append(entry)
+            reads += size(entry)
+        if len(parts) <= MAX_PARTS:
+            return parts or [[]]
+        bound += 1
+
+
+if os.path.lexists(OUT):
+    if git("ls-files", "--", OUT).strip():
+        fail(f"The pull request has files under {OUT}/, which is the review's own")
+    shutil.rmtree(OUT) if os.path.isdir(OUT) and not os.path.islink(OUT) else os.remove(OUT)
+# The checkout is GitHub's merge commit; its first parent is the base's tip (D2).
+words = git("diff", "--no-color", "--no-ext-diff", "-M", "--name-status", "-z", "HEAD^1",
+            "HEAD").decode("utf-8", "surrogateescape").split("\0")
+changes = []
+i = 0
+while i < len(words) and words[i]:
+    status = words[i]
+    if status[:1] in "RC":
+        changes.append((status[:1], words[i + 1], words[i + 2]))
+        i += 3
+    else:
+        changes.append((status[:1], words[i + 1], words[i + 1]))
+        i += 2
+files = []
+for status, old, new in changes:
+    kind = {"A": "added", "D": "deleted", "R": "renamed", "C": "added"}.get(status, "modified")
+    path = old if kind == "deleted" else new
+    entry = {"path": path, "status": kind, "targets": []}
+    if kind == "renamed":
+        entry["from"] = old
+    # --text and --no-textconv, so no .gitattributes the pull request brings can hide its
+    # text behind "Binary files differ" or a driver's rendering of it.
+    diff = git("diff", "--no-color", "--no-ext-diff", "--no-textconv", "--text", "-M",
+               "HEAD^1", "HEAD", "--", *dict.fromkeys((old, new)))
+    if os.path.basename(path) in REVIEW_SKIP:
+        entry["skipped"] = "on the skip list"
+    elif binary("HEAD^1" if kind == "deleted" else "HEAD", path):
+        entry["skipped"] = "binary"
+    else:
+        name = os.path.join(OUT, path + ".diff")
+        os.makedirs(os.path.dirname(name), exist_ok=True)
+        with open(name, "wb") as file:
+            file.write(diff)
+        # An added file's diff is its text, so the file alone is read; a symlink or submodule
+        # has nothing in the checkout to read but its diff.
+        whole = kind != "deleted" and os.path.isfile(path) and not os.path.islink(path)
+        if whole and path.split("/")[0] in RESTORED:
+            # What Claude finds at the path is the base's copy; the pull request's is the
+            # committed blob, which the action copies to .claude-pr/.
+            entry["targets"].append(target(f"{RESTORED_TO}/{path}",
+                                           git("cat-file", "blob", f"HEAD:{path}")))
+        elif whole:
+            with open(path, "rb") as file:
+                entry["targets"].append(target(path, file.read()))
+        if kind != "added" or not whole:
+            entry["targets"].append(target(name, diff))
+    # A file with no line to read has no kind, so reading it counts for nothing (design D2).
+    if sum(t["lines"] for t in entry["targets"]):
+        entry["kind"] = listed_kind(path)
+        if entry["kind"] == "data" and not named(path):
+            # Data nothing uses isn't left to its tests: there are none (D3).
+            entry["kind"] = "source and test"
+            entry["why"] = "nothing names it"
+    files.append(entry)
+code = [e for e in files if e.get("kind") == "source and test"]
+prose = [e for e in files if e.get("kind") == "prose"]
+parts = pack(code)
+assign = {e["path"]: number for number, part in enumerate(parts, 1) for e in part}
+assign |= {e["path"]: 1 for e in prose}
+for entry in files:
+    if entry["path"] in assign:
+        entry["part"] = assign[entry["path"]]
+plan = {"round": 1, "assign": assign, "parts": []}
+for number, part in enumerate(parts, 1):
+    reads = sum(size(e) for e in part) + (sum(size(e) for e in prose) if number == 1 else 0)
+    plan["parts"].append({"part": number, "of": len(parts), "reads": reads,
+                          "max_turns": min(BASE_TURNS + TURNS_PER_READ * reads, MAX_TURNS)})
+os.makedirs(OUT, exist_ok=True)
+listing = json.dumps({"files": files}, indent=1).encode("utf-8")
+rounds = json.dumps(plan, indent=1).encode("utf-8")
+with open(os.path.join(OUT, "files.json"), "wb") as file:
+    file.write(listing)
+with open(os.path.join(OUT, "round-1.json"), "wb") as file:
+    file.write(rounds)
+digests = {"files_sha256": hashlib.sha256(listing).hexdigest(),
+           "round_sha256": hashlib.sha256(rounds).hexdigest()}
+matrix = [{"round": 1, **{k: p[k] for k in ("part", "of", "max_turns")}, **digests}
+          for p in plan["parts"]]
+with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as file:
+    file.write(f"parts={json.dumps(matrix, separators=(',', ':'))}\n")
+counts = {k: sum(1 for e in files if e.get("kind") == k) for k in ("source and test", "prose", "data")}
+print(f"{len(files)} changed file(s): {counts['source and test']} source and test, "
+      f"{counts['prose']} prose, {counts['data']} data. {len(parts)} part(s): "
+      + ", ".join(f"{p['reads']} Read(s), --max-turns {p['max_turns']}" for p in plan["parts"])
+      + ".")

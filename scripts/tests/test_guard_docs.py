@@ -102,6 +102,8 @@ def test_the_docs_say_what_a_passing_review_means() -> None:
     # The kinds, and the split (review-splits-large-prs D1 to D3, D10).
     assert "left to the code and tests that use it (decision #278)" in section
     assert "is read as source and test, since nothing uses it" in section
+    # A generated copy (review-skips-generated-copies D2, D3).
+    assert "What the base's `.gitattributes` marks `generated-by` is data" in section
     assert (
         "split into parts of at most 100 Reads, about what one session reliably reads, up to three "
         "parts" in section

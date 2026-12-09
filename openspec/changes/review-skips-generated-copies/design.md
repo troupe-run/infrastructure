@@ -21,7 +21,9 @@ claude-plugins, which run it on their own pull requests and have no generators o
 **Non-Goals:**
 - Accepting a full read of a file's diff in place of the file (the issue's alternative; D1).
 - Carrying coverage across runs (#280).
-- Making `tofu/claude-plugins.json` data. It's the policy the copies come from, written by hand.
+- Making `tofu/claude-plugins.json` data. It's the policy the copies come from, written by hand, so it still needs a
+  full read (owner decision, 2026-12-09: generated copies become data; hand-written files still need a full read;
+  no full-diff-read rule).
 
 ## Decisions
 
@@ -70,11 +72,13 @@ whether a check proves it. The file keeps its targets, so a session may still re
 
 ### D6: What must stay the same, tested against the old step
 
-Invariant: a path with no `generated-by` attribute in the base gets the same kind, `why`, targets and part as before.
-The pre-change plan step is kept as a test fixture (`scripts/tests/fixtures/claude_review/plan-before-542.py`,
-extracted from main at 51143748). A differential test builds one workspace whose pull request changes every path this
-repository tracks (plus synthetic edge cases: `tofu/*.tf`, `tofu/claude-plugins.json`, fixtures, prose, suffixless
-files), runs both steps on it, and compares `files.json` entry by entry: equal everywhere except the marked paths,
+Invariant: a path with no `generated-by` attribute in the base gets the same kind, `why` and targets as before. Its
+part can move, since the marked copies no longer take room in the parts.
+The pre-change plan step is kept as a test fixture (`scripts/tests/fixtures/claude_review/plan-before-542.txt`,
+extracted from main at 51143748). One differential test compares the declared list's function, old against new, on
+every path this repository tracks. Another builds one workspace whose pull request changes a path of every shape
+(every tracked path the list could make data, one for each top directory and suffix, the generators, and synthetic
+edge cases: `tofu/*.tf`, `tofu/claude-plugins.json`, fixtures, prose, suffixless files), runs both steps on it, and compares `files.json` entry by entry: equal everywhere except the marked paths,
 which differ only in becoming data with the generator's reason. The same test runs with no `.gitattributes`, as in a
 delivered repository, and then every entry must be equal.
 
@@ -85,6 +89,9 @@ delivered repository, and then every entry must be equal.
 - [A delivered repository marks files `generated-by` without such a check] → None does today. The documentation says
   the attribute is a claim that a check proves the file, and the review still lists the file, with its reason.
 - [`.git/info/attributes` on the runner also applies] → The checkout is fresh, so it's empty.
+- [A pull request into a branch its author made reads that branch's attributes as its base] → The same files are
+  reviewed again, in full, when that branch goes to `main`, whose attributes then decide. Only `main`'s review gates
+  a merge to `main`.
 
 ## Migration Plan
 

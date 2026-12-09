@@ -104,10 +104,10 @@ modified or renamed file whole and its diff, and a deleted file's diff. Lockfile
   `.github/` or `tofu/`).
 - **Prose** is asked for, and reported when it isn't read: Markdown and text, SVG, licence files and anything under
   `openspec/`.
-- **Data** is listed, and left to the code and tests that use it (decision #278): JSON and recorded streams and tables
-  (`.json`, `.jsonl`, `.ndjson`, `.csv`, `.tsv`), and files with no suffix in a `fixtures/` directory. A data file
-  that no file outside `openspec/`, other than data, names by its name or its folder's is read as source and test,
-  since nothing uses it.
+- **Data** is listed, and left to the code and tests that use it (decision #278): `.json`, `.jsonl`, `.ndjson`, `.csv`
+  and `.tsv` files, and suffixless files in `fixtures/`. Data no file outside `openspec/` but data names, by its name
+  or its folder's, is read as source and test, since nothing uses it. What the base's `.gitattributes` marks
+  `generated-by` is data.
 
 **A large pull request's reading is split across sessions** (review-splits-large-prs design D1 to D10). The source and
 test files are split into parts of at most 100 Reads, about what one session reliably reads, up to three parts, and each

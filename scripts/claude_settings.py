@@ -24,6 +24,10 @@ POLICY = REPO / "tofu" / "claude-plugins.json"
 OUT = REPO / "tofu" / "claude-settings"
 COMMAND = "uv run scripts/claude_settings.py"
 SOURCE = "infrastructure"
+GENERATES = ("tofu/claude-settings/*.json",)
+"""The paths this writes whole, as .gitattributes patterns, which scripts/generated_files.py marks
+generated-by this script (spec: pr-review; review-skips-generated-copies design D4). Not
+.claude/settings.json: its hooks are edited by hand."""
 
 # The keys this script writes; every other key is the hand-edited source's.
 OWNED = ("extraKnownMarketplaces", "enabledPlugins")
@@ -113,6 +117,11 @@ def generated() -> dict[str, str]:
     base = json.loads(SETTINGS.read_text(encoding="utf-8"))
     policy = json.loads(POLICY.read_text(encoding="utf-8"))
     return generate(base, policy, targets())
+
+
+def outputs(files: dict[str, str]) -> list[str]:
+    """The paths, from the repository's root, of the files this writes whole."""
+    return sorted(f"tofu/claude-settings/{name}.json" for name in files if name != SOURCE)
 
 
 def stale(settings: Path, out: Path, files: dict[str, str]) -> list[str]:

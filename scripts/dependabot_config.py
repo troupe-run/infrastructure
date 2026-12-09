@@ -27,6 +27,9 @@ LABELS = REPO / "tofu" / "labels" / "dependabot.json"
 MUTATION = REPO / "scripts" / "mutation.json"
 OUT = REPO / "tofu" / "dependabot"
 COMMAND = "uv run scripts/dependabot_config.py"
+GENERATES = ("tofu/dependabot/*.yml",)
+"""The paths this writes, as .gitattributes patterns, which scripts/generated_files.py marks
+generated-by this script (spec: pr-review; review-skips-generated-copies design D4)."""
 
 HEADER = (
     "# Generated in troupe-run/infrastructure from tofu/dependabot.json and\n"
@@ -203,6 +206,11 @@ def generated() -> dict[str, str]:
         f"{repo}.yml": render(config)
         for repo, config in configs(policy, labels, files, targets, report, listed).items()
     }
+
+
+def outputs(files: dict[str, str]) -> list[str]:
+    """The paths, from the repository's root, of the files this writes."""
+    return sorted(f"tofu/dependabot/{name}" for name in files)
 
 
 def stale(out: Path, files: dict[str, str]) -> list[str]:
