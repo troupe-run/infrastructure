@@ -90,6 +90,10 @@ Hypothesis may start processes.
   the cost of catching the size failure before CI, which is what #547 asks.
 - **A test whose examples start a process only sometimes** is caught only on runs that do. The message names the fix,
   so a later run that hits it is a one-line change.
+- **CI has no deadline at all.** Where `CI` is set, Hypothesis loads its `ci` profile, whose deadline is `None`, so
+  the check passes everything there and the timing failure can only happen locally, the commit guard's check
+  included. Found when CI's `check` leg failed the check's own test on #548; that test now loads the `default`
+  profile in its throwaway project.
 
 ## Migration Plan
 
