@@ -52,9 +52,10 @@
 - [x] 4.3 Run `uv run scripts/check.py` and verify every gate passes (first run: `docs/development-workflow.md` over
       its size ceiling; second: `test_guard_docs` pins a phrase the trim removed, restored and a new pin added for
       `generated-by`; third, after the independent review's fixes: all gates passed)
-- [ ] 4.4 The plan, run by the owner in this worktree (`uv run scripts/tofu.py plan`). Verify it shows
+- [x] 4.4 The plan, run by the owner in this worktree (`uv run scripts/tofu.py plan`). Verify it shows
       `.github/workflows/claude-review.yml` changing in troupe, website and claude-plugins, one change per target, and
-      nothing else
+      nothing else (owner decision, 2026-12-10: skip the local plan; CI's `plan (pull request)` on the pull request
+      stands in for it, and the owner approves that run)
 
 ## Workflow follow-up
 
