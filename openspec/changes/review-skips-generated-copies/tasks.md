@@ -38,8 +38,9 @@
       generator's reason, and none without the base's `.gitattributes` (passed; a file's `part` can move when the
       copies leave the parts, so the with-attributes comparison leaves `part` out, design D6)
 - [x] 3.3 Say in the plan step's comment, the pr-review spec (via this change's delta) and the review section of
-      `docs/development-workflow.md` that a file the base marks `generated-by` is data, and that the attribute is a
-      claim a check proves the file. Verify the size and prose gates pass in the check (in 4.3's run)
+      `docs/development-workflow.md` that a file the base marks `generated-by` is data. The plan step's comment and
+      `scripts/generated_files.py` also say the attribute is a claim a check proves the file; the doc, at its size
+      ceiling, doesn't. Verify the size and prose gates pass in the check (in 4.3's run)
 
 ## 4. Verify
 
