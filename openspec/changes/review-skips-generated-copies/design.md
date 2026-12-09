@@ -86,8 +86,9 @@ delivered repository, and then every entry must be equal.
 
 - [A marked file the generator's test doesn't cover is left unreviewed] → D4's tests tie every marked pattern to a
   generator's real output, and that generator's staleness test covers the same output.
-- [A delivered repository marks files `generated-by` without such a check] → None does today. The documentation says
-  the attribute is a claim that a check proves the file, and the review still lists the file, with its reason.
+- [A delivered repository marks files `generated-by` without such a check] → None does today. The plan step's comment
+  and `scripts/generated_files.py` say the attribute is a claim that a check proves the file, and the review still
+  lists the file, with its reason.
 - [`.git/info/attributes` on the runner also applies] → The checkout is fresh, so it's empty.
 - [A pull request into a branch its author made reads that branch's attributes as its base] → The same files are
   reviewed again, in full, when that branch goes to `main`, whose attributes then decide. Only `main`'s review gates
