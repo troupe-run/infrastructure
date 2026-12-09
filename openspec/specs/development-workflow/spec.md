@@ -140,8 +140,8 @@ it, and every staged path is declared, the commit needs only what those paths ne
 - **THEN** the commit goes ahead, with no override
 
 #### Scenario: Only skipped paths are staged
-- **WHEN** the repository's `scripts/check-paths.toml` skips `openspec/**`, and a commit stages only files under
-  `openspec/`, including a change moved into `openspec/changes/archive/`
+- **WHEN** the declaration skips `openspec/**`, and a commit stages only files under `openspec/`, including a
+  change moved into `openspec/changes/archive/`
 - **THEN** no check runs, and the commit goes ahead if the other commit rules are met
 - **AND** the guard says the check was skipped, naming the skipped paths and `scripts/check-paths.toml`
 

@@ -64,3 +64,9 @@
   deadline and passed. Reproduced locally with `CI=true` (1 failed, 3 passed). The throwaway project now loads the
   `default` profile, and `subprocess_deadline.py`'s docstring says the check bites only where the default profile
   applies. Done: `CI=true` and unset, the file's four tests pass.
+- [x] 4.2 Claude's review of 5de1613d (nit): two statements outside the diff still said this repository skips
+  `openspec/**`. `pyproject.toml`'s comment on ruff's `extend-exclude` now gives the reason that still holds
+  (run-checks-by-path D9: formatting code blocks in specs and designs is worth nothing), and development-workflow's
+  scenario "Only skipped paths are staged" names a hypothetical declaration, as its neighbours do, instead of this
+  repository's file. A wording change only, so no delta. Done: `openspec validate development-workflow --type spec
+  --strict` passes, and the spec shrinks from 102,486 to 102,458 bytes.
