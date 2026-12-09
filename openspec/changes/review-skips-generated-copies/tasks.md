@@ -45,8 +45,10 @@
 ## 4. Verify
 
 - [x] 4.1 Run `openspec validate review-skips-generated-copies --strict` and verify it passes (valid)
-- [ ] 4.2 Run the delivery preview for each target (`uv run scripts/delivery_preview.py run --target <name>` for
-      troupe, website and claude-plugins; tell the coordinator first, they're long). Verify each passes
+- [x] 4.2 Run the delivery preview for each target (`uv run scripts/delivery_preview.py run --target <name>` for
+      troupe, website and claude-plugins; tell the coordinator first, they're long). Verify each passes (each:
+      `uv run scripts/check.py --delivery passed`; website's 65 check.py tests, claude-plugins' likewise, troupe's
+      1,149 tests in 88.8s with the troupe slot; `changed` names only `.github/workflows/claude-review.yml` in each)
 - [x] 4.3 Run `uv run scripts/check.py` and verify every gate passes (first run: `docs/development-workflow.md` over
       its size ceiling; second: `test_guard_docs` pins a phrase the trim removed, restored and a new pin added for
       `generated-by`; third, after the independent review's fixes: all gates passed)
