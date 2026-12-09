@@ -315,6 +315,38 @@ def test_this_repository_s_declaration_reads() -> None:
     assert declared((SCRIPTS / "check-paths.toml").read_text(encoding="utf-8")).scopes
 
 
+def test_no_file_the_size_gate_measures_is_skipped() -> None:
+    """A skipped path runs no gate before a commit, so a file the size gate measures must be in a
+    scope or in no group (openspec-scope-and-test-deadlines, design D2; #547). Text files only, as
+    git sees them (`git grep -I`), since the size gate doesn't measure binary ones."""
+    import quality_gates
+
+    root = SCRIPTS.parent
+    skip = declared((SCRIPTS / "check-paths.toml").read_text(encoding="utf-8")).skip
+    size = quality_gates.read_config(root).size
+    assert size is not None
+    listed = subprocess.run(
+        ["git", "grep", "-I", "--name-only", "-z", "-e", ""],
+        cwd=root, capture_output=True, check=True, env=clean_env(),
+    ).stdout.decode()  # fmt: skip
+    delivered = quality_gates.delivered_paths(root)
+    measured = [
+        path
+        for path in listed.split("\0")
+        if path and path not in delivered and not quality_gates.excluded(path, size.exclude)
+    ]
+    assert measured, "the size gate measures some tracked file"
+    skipped = [
+        f"{path} (skipped by `{entry}`)"
+        for path in measured
+        for entry in skip
+        if guard.check_scope([path], guard.CheckPaths(skip=(entry,), scopes=())).label == "none"
+    ]
+    assert not skipped, "the size gate measures these, but the commit check skips them:\n" + (
+        "\n".join(skipped)
+    )
+
+
 # A scope's `tests` key (scope-test-directories 2.2, design D1-D3)
 
 WITH_TESTS = """\

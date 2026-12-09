@@ -11,6 +11,7 @@ import pytest
 from conftest import Repo, git
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
+from subprocess_deadline import SUBPROCESS_DEADLINE
 from test_guard_review_threads import on_path, stub_gh
 
 import guard
@@ -691,7 +692,12 @@ FORCING = [
 REFSPECS = [BRANCH, f"HEAD:{BRANCH}", f"+{BRANCH}", f"+HEAD:{BRANCH}", "main", "+main"]
 
 
-@settings(suppress_health_check=[HealthCheck.function_scoped_fixture], max_examples=150)
+# Each forcing example runs four git reads, so load can push one past the default deadline (#545).
+@settings(
+    suppress_health_check=[HealthCheck.function_scoped_fixture],
+    max_examples=150,
+    deadline=SUBPROCESS_DEADLINE,
+)
 @given(
     options=st.lists(st.sampled_from(ORDINARY + FORCING), max_size=4),
     refspecs=st.lists(st.sampled_from(REFSPECS), max_size=2),
