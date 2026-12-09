@@ -220,6 +220,7 @@ def test_a_pull_request_can_t_mark_its_own_files_generated(tmp_path: Path) -> No
     "attributes",
     [
         b"tofu/claude-settings/*.json generated-by\n",
+        b"tofu/claude-settings/*.json generated-by=\n",
         b"tofu/claude-settings/*.json generated-by=scripts/missing.py\n",
         b"tofu/claude-settings/*.json generated-by=scripts\n",
         b"tofu/claude-settings/*.json -generated-by\n",
