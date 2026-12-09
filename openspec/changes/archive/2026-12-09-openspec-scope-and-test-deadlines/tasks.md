@@ -47,8 +47,11 @@
 
 ## 3. Evidence
 
-- [ ] 3.1 Run the full check (`uv run scripts/check.py`) after archiving, and confirm `git diff --name-only origin/main`
-  lists no delivered file (`tofu/guard_delivery.tf`'s list) and nothing under `tofu/`.
+- [x] 3.1 Run the full check (`uv run scripts/check.py`) after archiving, and confirm `git diff --name-only origin/main`
+  lists no delivered file (`tofu/guard_delivery.tf`'s list) and nothing under `tofu/`. Done: after archiving and
+  syncing `quality-gates`, the full check printed "check: all gates passed" (tests in 270.8 s, at a 1-minute load of
+  122, force-push property test included). The diff lists `docs/`, `openspec/`, `scripts/check-paths.toml` and
+  `scripts/tests/` files only: nothing delivered and nothing under `tofu/`.
 - [x] 3.2 Record `scripts/plan_needed.py`'s answer for the branch's changed paths, and why. Done: `plan=true`, from
   `scripts/check-paths.toml` alone (it isn't on the never-read list; every other changed path is under `docs/`,
   `openspec/` or `scripts/tests/`, which are). No changed path is under `tofu/` or among the delivered files, so the
