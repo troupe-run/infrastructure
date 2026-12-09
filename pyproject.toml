@@ -29,8 +29,8 @@ dev = [
 line-length = 100
 target-version = "py314"
 src = ["scripts"]
-# ruff formats the Python in Markdown too. scripts/check-paths.toml skips openspec/ because no gate reads it, and CI
-# skips the check for a pull request that changes only openspec/, so ruff mustn't read it either (run-checks-by-path).
+# ruff formats the Python in Markdown too. It leaves openspec/ out: the code blocks in specs and designs are prose,
+# and formatting them is worth nothing to anyone (run-checks-by-path D9).
 extend-exclude = ["openspec"]
 
 [tool.ruff.lint]
