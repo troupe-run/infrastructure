@@ -4,6 +4,10 @@ conftest.py imports the hook below, so every test run fails a Hypothesis test th
 subprocess while on Hypothesis's default deadline, and names SUBPROCESS_DEADLINE as the fix
 (spec: quality-gates; openspec-scope-and-test-deadlines design D3, D4). A module of its own, so a
 test can load it into a throwaway pytest project without the rest of conftest.
+
+Where CI is set, Hypothesis loads its `ci` profile, which has no deadline at all, so nothing runs on
+the default one and this check passes everything. It bites on local runs, the commit guard's
+included, which is where a busy machine made the force-push test fail (#545).
 """
 
 import sys

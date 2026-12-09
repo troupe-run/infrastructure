@@ -8,9 +8,13 @@ from pathlib import Path
 
 TESTS = Path(__file__).resolve().parent
 
+# The default profile, wherever this runs: Hypothesis loads its `ci` profile, which has no deadline,
+# when CI is set, and the check is about the default one.
 CONFTEST = f"""\
 import sys
 sys.path.insert(0, {str(TESTS)!r})
+from hypothesis import settings
+settings.load_profile("default")
 from subprocess_deadline import pytest_runtest_call  # noqa: F401
 """
 

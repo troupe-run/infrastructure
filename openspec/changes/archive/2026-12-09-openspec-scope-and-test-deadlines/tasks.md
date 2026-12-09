@@ -56,3 +56,11 @@
   `scripts/check-paths.toml` alone (it isn't on the never-read list; every other changed path is under `docs/`,
   `openspec/` or `scripts/tests/`, which are). No changed path is under `tofu/` or among the delivered files, so the
   plan should show no changes and no target in `guard_targets` sees one.
+
+## Found in CI
+
+- [x] 4.1 CI's `check` leg failed `test_a_hypothesis_test_starting_git_on_the_default_deadline_fails` on 9c42fd11:
+  with `CI` set, Hypothesis loads its `ci` profile (deadline `None`), so the throwaway project's test ran with no
+  deadline and passed. Reproduced locally with `CI=true` (1 failed, 3 passed). The throwaway project now loads the
+  `default` profile, and `subprocess_deadline.py`'s docstring says the check bites only where the default profile
+  applies. Done: `CI=true` and unset, the file's four tests pass.
