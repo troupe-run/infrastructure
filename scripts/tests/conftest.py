@@ -12,7 +12,11 @@ SCRIPTS = Path(__file__).resolve().parents[1]
 REPO = SCRIPTS.parent
 sys.path.insert(0, str(SCRIPTS))
 
-import plan_target  # noqa: E402 (after the path it's found on)
+# subprocess_deadline's hook fails a Hypothesis test that starts processes on the default
+# deadline (#545). plan_target comes after the path it's found on.
+from subprocess_deadline import pytest_runtest_call  # noqa: E402, F401
+
+import plan_target  # noqa: E402
 
 PASSING_CHECK = 'print("check: all gates passed")\n'
 FAILING_CHECK = (

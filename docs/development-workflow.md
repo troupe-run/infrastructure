@@ -304,8 +304,8 @@ repository's own and isn't delivered, because what its tests read is its own kno
 ```toml
 version = 1
 
-[skip]          # no test reads these
-paths = ["openspec/**"]
+[skip]          # no gate reads these
+paths = ["openspec/changes/archive/**"]
 
 [scopes.docs]   # only the tests tagged `docs` read these
 paths = ["docs/**", "plugins/runner-scripted/README.md"]
@@ -329,14 +329,14 @@ both names. Then:
 
 | Staged paths | What runs |
 |---|---|
-| all skipped | nothing; the guard says `only openspec/** is staged; the check is skipped (scripts/check-paths.toml).` |
+| all skipped | nothing; the guard says so, naming the skip entries and `scripts/check-paths.toml` |
 | all skipped or in scopes | `scripts/check.py --scope <a> --scope <b>`, for every scope a path is in, sorted |
 | any path in no group, none at all, or `scripts/check-paths.toml` itself | the full check |
 
 With no `scripts/check-paths.toml`, every commit runs the full check. A commit that changes the declaration always
-runs the full check, so it can't widen itself and benefit in the same commit. This repository skips `openspec/**`,
-and scopes its declarations (`dns`, `milestones`, `labels`), its OpenTofu configuration (`tofu`), its docs (`docs`)
-and its out-of-band declarations (`oob`).
+runs the full check, so it can't widen itself and benefit in the same commit. This repository skips nothing (the size
+gate measures `openspec/`, so it's a scope no test is tagged with), and scopes its declarations, OpenTofu
+configuration and docs.
 
 **CI gets the same answer from the same code.** A workflow pipes the changed paths into `check-scope`:
 

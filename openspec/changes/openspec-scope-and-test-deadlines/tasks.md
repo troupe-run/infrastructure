@@ -2,31 +2,43 @@
 
 ## 1. The size gate runs on OpenSpec commits (#547)
 
-- [ ] 1.1 Add a test, named for what it checks, that no tracked file the size gate measures is in `[skip]` (spec
+- [x] 1.1 Add a test, named for what it checks, that no tracked file the size gate measures is in `[skip]` (spec
   scenario "A measured path is skipped"; design D2). Verify it fails on the current declaration, naming a main spec and
-  `openspec/**`.
-- [ ] 1.2 In `scripts/check-paths.toml`, replace `[skip] paths = ["openspec/**"]` with `[scopes.openspec]` covering
+  `openspec/**`. Done: `test_no_file_the_size_gate_measures_is_skipped` failed on the old declaration, listing 39
+  files, among them `openspec/specs/development-workflow/spec.md`, skipped by `openspec/**`.
+- [x] 1.2 In `scripts/check-paths.toml`, replace `[skip] paths = ["openspec/**"]` with `[scopes.openspec]` covering
   `openspec/**`, and rewrite the comment above it to say why (the size gate measures the specs and active changes; no
   test is tagged, so only the gates run). Verify 1.1's test passes and `uv run pytest scripts/tests/test_guard_check_paths.py`
-  passes.
-- [ ] 1.3 Verify the guard's decision on the real declaration: `printf 'openspec/specs/quality-gates/spec.md\n' | uv run scripts/guard.py check-scope`
-  answers the `openspec` scope, not `none`.
+  passes. Done: it passes, with the 131 other tests in the file.
+- [x] 1.3 Verify the guard's decision on the real declaration: `printf 'openspec/specs/quality-gates/spec.md\n' | uv run scripts/guard.py check-scope`
+  answers the `openspec` scope, not `none`. Done: `scope=openspec`, `check-args=--scope openspec`.
 - [ ] 1.4 Verify spec scenario "An archive commit grows a main spec past its ceiling" end to end, in a scratch copy of
   the working tree, not the branch: grow a main spec past its `[size.allow]` ceiling, run
   `uv run scripts/check.py --scope openspec`, and record that the size gate fails naming the spec, and how long the
   scoped check took.
-- [ ] 1.5 In `docs/development-workflow.md`, change "This repository skips `openspec/**`" to say it scopes it, with no
-  growth of the file (it's 1 byte under its ceiling). Verify with `wc -c` and the size gate.
+- [x] 1.5 In `docs/development-workflow.md`, change "This repository skips `openspec/**`" to say it scopes it, with no
+  growth of the file (it's 1 byte under its ceiling). Verify with `wc -c` and the size gate. Done: 99,327 to 99,298
+  bytes. The section's example also skipped `openspec/**` under "no test reads these": it now skips
+  `openspec/changes/archive/**` under "no gate reads these", and the table's skip row no longer quotes that entry.
+  The tests tagged `docs` pass (8).
 
 ## 2. A measured deadline for subprocess property tests (#545)
 
-- [ ] 2.1 Add the conftest check (design D4) and its `pytester` tests: a Hypothesis test that starts `git` on the
-  default deadline fails, naming `SUBPROCESS_DEADLINE`; one with that deadline passes; one that starts nothing passes.
-  Verify the first fails before the check exists and all three pass after.
-- [ ] 2.2 Verify the check catches the force-push test as it is now: run it and record the failure.
-- [ ] 2.3 Add `SUBPROCESS_DEADLINE` to `scripts/tests/conftest.py` with the comment design D3 describes, and use it in
-  `test_every_force_is_judged_and_no_ordinary_push_is`. Verify the test passes, and that every Hypothesis test in
-  `scripts/tests/` passes the check (`uv run pytest scripts/tests -k <the files with @given>`).
+- [x] 2.1 Add the conftest check (design D4) and its tests, each in a throwaway pytest project: a Hypothesis test
+  that starts `git` on the default deadline fails, naming `SUBPROCESS_DEADLINE`; one with that deadline passes; one
+  that starts nothing passes. Verify the first fails before the check exists and all three pass after. Done:
+  `scripts/tests/subprocess_deadline.py` and `test_subprocess_deadline.py` (a fourth test: a test without Hypothesis
+  may start processes). With the check switched off, the default-deadline test failed and the other three passed;
+  with it on, all four pass.
+- [x] 2.2 Verify the check catches the force-push test as it is now: run it and record the failure. Done: it failed
+  with "test_every_force_is_judged_and_no_ordinary_push_is started 442 subprocesses on Hypothesis's default deadline,
+  which load alone can exceed (#545). Fix: add `@settings(deadline=SUBPROCESS_DEADLINE)`, imported from
+  subprocess_deadline." The nested-commands test, on `deadline=None`, passed.
+- [x] 2.3 Add `SUBPROCESS_DEADLINE` to `scripts/tests/subprocess_deadline.py` with the docstring design D3
+  describes, and use it in `test_every_force_is_judged_and_no_ordinary_push_is`. Verify the test passes, and that every Hypothesis test in
+  `scripts/tests/` passes the check (`uv run pytest scripts/tests -k <the files with @given>`). Done: the eleven files
+  with `@given`, and the new test file, ran with the check loaded: 1543 passed, 14 skipped (no pwsh), at a 1-minute
+  load of 22-55.
 
 ## 3. Evidence
 

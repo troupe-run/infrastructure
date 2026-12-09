@@ -12,9 +12,11 @@
 # (run-checks-by-path design D3).
 version = 1
 
-# No gate reads these. ruff and mypy read Python, tofu reads tofu/, and the tests build their OpenSpec trees in
-# temporary directories. guard_pytest fails any test that reads a file here, so this stays true.
-[skip]
+# A scope, not [skip]: a skipped path runs no gate, and the size gate measures the main specs and the active changes
+# (quality-gates.toml excludes only archived ones), so an archive commit could push a spec past its ceiling unseen
+# (#547). No test is tagged `openspec`, since the tests build their OpenSpec trees in temporary directories, so this
+# scope runs the gates and no tests. guard_pytest fails a test that reads a file here untagged.
+[scopes.openspec]
 paths = ["openspec/**"]
 
 # The declarations OpenTofu reads, one scope each (spec: dns, milestones, labels, descriptions).

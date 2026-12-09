@@ -63,7 +63,7 @@ test needs no tag.
 
 ### D3. One measured deadline, `SUBPROCESS_DEADLINE`, of 2 seconds
 
-`scripts/tests/conftest.py` holds `SUBPROCESS_DEADLINE = timedelta(seconds=2)`, with a comment giving the measurements
+`scripts/tests/subprocess_deadline.py` holds `SUBPROCESS_DEADLINE = timedelta(seconds=2)`, with a docstring giving the measurements
 above and the reason: an example that starts processes is bounded by process start-up on a shared machine, not by its
 own work. Two seconds is over five times the slowest example yet seen (370 ms) and about forty times the median at a
 load of 68, yet still fails an example that hangs, retries or reaches the network. The force-push test imports and uses
@@ -74,13 +74,15 @@ Alternative: `deadline=None` on the force-push test. Rejected: the owner asked f
 
 ### D4. conftest fails a subprocess on the default deadline
 
-`scripts/tests/conftest.py` installs an audit hook on the `subprocess.Popen` event, which counts starts only while a
-test's call phase is running in this process. A `pytest_runtest_call` hook wrapper reads the test's Hypothesis
-settings (`is_hypothesis_test`, and the settings Hypothesis attached to the function); when the deadline is the default
-profile's and at least one subprocess started, it fails the test with a message naming `SUBPROCESS_DEADLINE`. It lives
-in this repository's own conftest, not in `guard_pytest`, so nothing is delivered. Its tests run small Hypothesis tests
-through `pytester`: one that starts `git` on the default deadline fails, one with the named deadline passes, and one
-that starts nothing passes.
+`scripts/tests/subprocess_deadline.py` installs an audit hook on the `subprocess.Popen` event, which counts starts
+only while a test's call phase is running in this process. A `pytest_runtest_call` hook wrapper reads the test's
+Hypothesis settings (`is_hypothesis_test`, and the settings Hypothesis attached to the function); when the deadline is
+the default profile's and at least one subprocess started, it fails the test with a message naming
+`SUBPROCESS_DEADLINE`. `scripts/tests/conftest.py` imports the hook, so every run has it. It's a module of its own so a
+throwaway pytest project can load it without the rest of conftest, and it's this repository's own, not in
+`guard_pytest`, so nothing is delivered. Its tests run small Hypothesis tests in such a project: one that starts `git`
+on the default deadline fails, one with the named deadline passes, one that starts nothing passes, and a test without
+Hypothesis may start processes.
 
 ## Risks / Trade-offs
 
