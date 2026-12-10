@@ -21,8 +21,9 @@
 
 ## 3. Before ready
 
-- [ ] 3.1 Rebase onto the latest `main` and run the full check (`uv run scripts/check.py`), size gates included.
-      Verify it passes, then validate the change strictly (`openspec validate merge-app-closes-issues --strict`).
+- [x] 3.1 Rebase onto the latest `main` and run the full check (`uv run scripts/check.py`), size gates included.
+      Verify it passes, then validate the change strictly (`openspec validate merge-app-closes-issues --strict`). (Done on
+      b90fb686: all gates passed, the change is valid. `oob/README.md` is 49,003 bytes against its 49,152 limit.)
 
 ## Workflow follow-up
 
