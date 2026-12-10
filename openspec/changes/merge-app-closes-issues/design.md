@@ -61,7 +61,8 @@ goes on #550. If no auto-merged pull request is due, the coordinator brings a sm
 
 - **The rule is inferred from data.** GitHub's docs state the "merger can close the issue" condition for cross-repository
   links. Within a repository it's inferred from the data: 11 App-queued merges closed nothing and every owner-queued
-  merge closed its issue. D3's check is what proves it. If it fails, #550 stays open, and the next step is option B.
+  merge closed its issue. D3's check is what proves it. If it fails, the next step is option B, in a new issue that names #550 (#550 closes
+  on this change's merge).
 - **A broader token.** Mitigated as in D1. The safe-PR rule and the evaluator are unchanged, and nothing in
   `auto_merge.py` writes issues.
 - **A drift window.** Between the App change and the merge, D2.

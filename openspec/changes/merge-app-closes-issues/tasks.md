@@ -30,7 +30,9 @@
 - The owner changes the App's Issues permission to "Read and write" and accepts it on the installation **before**
   queueing this pull request (design D2). Check with
   `gh api orgs/troupe-run/installations --jq '.installations[]|select(.app_slug=="troupe-run-merge").permissions.issues'`.
+  Done 2026-12-10: the owner changed and accepted it, and the check prints `write`.
 - Archive on the branch before the merge.
 - After the merge: the oob job on `main` reports no difference for the App. The next pull request auto-merge queues
-  with `Closes #n` shows its issue's `ClosedEvent.closer` as that pull request (design D3). The result goes on #550,
-  and #550 is closed with it.
+  with `Closes #n` shows its issue's `ClosedEvent.closer` as that pull request (design D3). #550 closes on this pull
+  request's merge (`pr-closes-issue` needs a closing reference), and the result is posted on it afterwards. If the
+  check fails, option B is a new issue that names #550, not a reopen.
