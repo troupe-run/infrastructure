@@ -454,7 +454,8 @@ command above again. Then delete the old key in the App's settings.
 `.github/workflows/auto-merge.yml` queues the pull requests that pass the safe-PR rule (spec: auto-merge,
 merge-credentials; #319, #320). It mints the `troupe-run-merge` App's token to read the governed
 repositories' pull requests, checks, issues, runs and variables, to comment on and label pull requests, and to add
-them to or take them out of the merge queue.
+them to or take them out of the merge queue. Issues write lets a pull request it queued close its issues: the queue
+merges as the App (#550).
 
 Queueing needs contents write, and contents write also lets the token push a branch. It can't change `main` except
 through the queue, change a variable, or merge directly (probed 2026-11-19, auto-merge design D10). Auto-merge never
@@ -468,7 +469,8 @@ declares the `auto-merge` environment on infrastructure and the client-ID variab
   - "Pull requests: read and write";
   - "Contents: read and write";
   - "Merge queues: read and write";
-  - "Issues", "Checks", "Actions" and "Variables": read;
+  - "Issues: read and write" (read until #550);
+  - "Checks", "Actions" and "Variables": read;
   - no organisation or account permissions. GitHub adds "Metadata: read";
 - install it with "Only select repositories" and select `troupe`, `infrastructure`, `website` and `claude-plugins`:
   the repositories in `REPOSITORIES` (`scripts/auto_merge.py`), which its token names. Until it's installed on each,

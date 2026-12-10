@@ -62,7 +62,9 @@ jobs:
       # (#238). Queueing needs contents write (design D10's probe). The runner warns "Unexpected
       # input(s) 'permission-actions-variables'", but the action reads every INPUT_PERMISSION-*
       # variable (lib/get-permissions-from-inputs.js), so it's applied: without it, reading
-      # AUTO_MERGE is a 403 (#429).
+      # AUTO_MERGE is a 403 (#429). Issues write isn't for the evaluator, which writes none: the
+      # merge queue merges as the App that queued the pull request, and GitHub closes the issues
+      # its closing keywords name only if the App can close them (#550; spec: merge-credentials).
       - name: Mint the troupe-run-merge App's token
         id: app-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -75,7 +77,7 @@ jobs:
           permission-actions-variables: read
           permission-checks: read
           permission-contents: write
-          permission-issues: read
+          permission-issues: write
           permission-merge-queues: write
           permission-pull-requests: write
       - name: Judge every open pull request, and act as each repository's switch says
