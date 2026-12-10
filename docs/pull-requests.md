@@ -156,6 +156,8 @@ is the break-glass.
 
 **What you see.**
 - **Queued:** the `auto-merged` label, and one comment from `troupe-run-merge[bot]` listing what each condition saw.
+  When the queue merges it, the issues its `Closes #n` names close, as for a pull request the owner queues: the queue
+  merges as the App, which can close issues for that reason (spec: merge-credentials; #550).
 - **Dry-run:** one "would have queued" comment per head, with no label.
 - **Re-queued for runner capacity:** one comment from `troupe-run-merge[bot]` per head, updated on each drop: re-queued
   (1 of 2, 2 of 2), the limit reached, or GitHub refused, with `gh pr merge <n> -R <repo> --auto --rebase` when it

@@ -69,7 +69,7 @@
       "actions_variables": "read",
       "checks": "read",
       "contents": "write",
-      "issues": "read",
+      "issues": "write",
       "merge_queues": "write",
       "metadata": "read",
       "pull_requests": "write"

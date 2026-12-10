@@ -119,10 +119,18 @@ def test_the_merge_app_is_declared_with_the_probed_permissions() -> None:
         "permission-actions-variables": "read",
         "permission-checks": "read",
         "permission-contents": "write",
-        "permission-issues": "read",
+        "permission-issues": "write",
         "permission-merge-queues": "write",
         "permission-pull-requests": "write",
     }
+
+
+def test_the_merge_app_can_close_the_issues_a_pull_request_it_queued_closes() -> None:
+    """The merge queue merges as the account that queued the pull request, and GitHub closes the
+    issues its closing keywords name only when that account can close them. With "Issues: read",
+    every pull request the App queued left its issue open (#550; merge-credentials)."""
+    assert declared_permissions()["permission-issues"] == "write"
+    assert token(workflow())["permission-issues"] == "write"
 
 
 def judge(w: dict[str, Any]) -> dict[str, Any]:
