@@ -48,14 +48,18 @@
 
 ## 5. Before ready
 
-- [ ] 5.1 Rebase onto the latest `main`, archive, and run the full check (`uv run scripts/check.py`), size gates
+- [x] 5.1 Rebase onto the latest `main`, archive, and run the full check (`uv run scripts/check.py`), size gates
       included; validate strictly (`openspec validate mutation-once-at-ready --strict` before the archive, and
       `openspec validate mutation-testing --type spec --strict` and `labels` after). Verify all pass.
-- [ ] 5.2 The plan, as evidence: `mutate` created in each managed repository, and `mutation-pr.yml` and
-      `mutation_pr.py` updated in troupe's delivery only (website and claude-plugins aren't listed, so unchanged).
-      The owner runs `uv run scripts/tofu.py plan` in this worktree, or CI's plan once the pull request is ready.
+      (Done on 313fbc94, main at ecb0eaac: the change validated strictly, both main specs are valid after the
+      archive, and the full check passed with every gate: 5,028 passed, 25 skipped; no added or grown file above
+      49,152 bytes, mutation-testing/spec.md 41,114.)
 
 ## Workflow follow-up
 
+- The plan, as evidence, once the pull request is marked ready (CI posts it, and it waits for the owner's approval):
+  `mutate` created in each managed repository, and `mutation-pr.yml` and `mutation_pr.py` updated in troupe's
+  delivery only (website and claude-plugins aren't listed, so unchanged). Nothing is pushed after the owner approves
+  it.
 - After the delivery: the next troupe pull request marked ready gets one run; a push after it shows the notice; adding
   `mutate` mutates the current head and the label comes off. Post the result on #553.
