@@ -40,9 +40,9 @@ exclude = ["**/fixtures/**", "openspec/changes/archive/**", "uv.lock", "tofu/ter
 # Lowered when xrepo-blocked-by (#503) moved the pull-request requirements to openspec/specs/pull-requests: its
 # new size rounded up to the next KiB (owner, 2026-12-07). The rest of the split stays on #353.
 "openspec/specs/development-workflow/spec.md" = 103424
-# Lowered when xrepo-blocked-by (#503) moved the pull-request sections to docs/pull-requests.md: its new size
-# rounded up to the next KiB (owner, 2026-12-06). The rest of the split stays on #354.
-"docs/development-workflow.md" = 99328
+# Lowered when mutation-once-at-ready (#553) moved the mutation testing section to docs/mutation-testing.md: its new
+# size rounded up to the next KiB (owner, 2026-12-12). The rest of the split stays on #354.
+"docs/development-workflow.md" = 84992
 "scripts/tests/test_guard_dependabot.py" = 77824
 "scripts/tests/test_dependabot_issues.py" = 74752
 "openspec/specs/pr-review/spec.md" = 67584
