@@ -100,7 +100,7 @@ and is read strictly: a misspelt key or a missing file fails the check rather th
   `quality-gates.toml` or its coverage settings. A list that can't be read fails the gate rather than counting as
   empty.
 - **Coverage applies only to the repositories that get mutation testing too**: those `scripts/mutation.json`'s
-  `repositories` names (owner, 2026-11-18, #332; see [Mutation testing](development-workflow.md#mutation-testing)). Only
+  `repositories` names (owner, 2026-11-18, #332; see [Mutation testing](mutation-testing.md)). Only
   they declare `[coverage]`; the rest leave it out, and their coverage leg says coverage isn't measured there. Today
   that's troupe alone, so this repository has no `[coverage]`, and a test fails if its table and the list disagree.
 - **Coverage is never measured locally**, not even on request (owner, 2026-11-18). CI's coverage leg sets

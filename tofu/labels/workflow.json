@@ -18,5 +18,10 @@
     "name": "auto-merged",
     "color": "0E8A16",
     "description": "Queued by auto-merge under the safe-PR rule"
+  },
+  {
+    "name": "mutate",
+    "color": "5319E7",
+    "description": "Mutate this pull request's current head again; the run takes the label off"
   }
 ]
