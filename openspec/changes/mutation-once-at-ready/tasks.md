@@ -36,10 +36,15 @@
 
 ## 4. Docs
 
-- [ ] 4.1 `docs/development-workflow.md` ("Mutation testing", "On each ready pull request"): once at ready, the
-      head it names, the notice after later pushes, the `mutate` label (and that a re-run repeats the same head).
-      `README.md`'s row for the report. Verify with `grep -n "mutate" docs/development-workflow.md README.md` and the
-      docs size gates in the full check.
+- [x] 4.1 Move the "Mutation testing" section of `docs/development-workflow.md` into a new `docs/mutation-testing.md`
+      (owner decision, 2026-12-12: option C, since the updated paragraph took the file 233 bytes past its
+      `[size.allow]` ceiling; part of #354). Leave a short "Mutation testing" section that links there, so links from
+      other repositories still land. Update the links (`README.md`, `docs/pull-requests.md`), add the new doc to
+      README's layout table, and lower the ceiling to the new size rounded up to the next KiB (84,992). In the new
+      file, "On each ready pull request": once at ready, the head it names, the notice after later pushes, the
+      `mutate` label, and that a re-run repeats the same head; README's row for the report likewise. Verify with
+      `grep -rn "development-workflow.md#mutation" .` (no hit outside archived changes) and the full check's size
+      gates. (Done: development-workflow.md 84,449 bytes, mutation-testing.md 15,634.)
 
 ## 5. Before ready
 

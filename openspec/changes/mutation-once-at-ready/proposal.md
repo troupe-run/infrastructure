@@ -49,9 +49,12 @@ None.
   (troupe, website, claude-plugins; only troupe is listed, so only troupe's copy changes).
 - `scripts/mutation_pr.py` (delivered the same way): the report's `head` (version 2), the comment's head line and
   stale notice, a `mark` command, and `--current` on `comment`.
-- `scripts/tests/test_mutation_workflows.py`, `scripts/tests/test_mutation_pr.py`.
+- `scripts/tests/test_mutation_pr.py`, `scripts/tests/test_mutation_workflows.py`, and a new `scripts/tests/test_mutation_pr_workflow.py`.
 - `tofu/labels/workflow.json`: `mutate`, created in every managed repository (troupe, infrastructure, website,
   claude-plugins, .github) by the plan.
-- `docs/development-workflow.md` ("Mutation testing", "On each ready pull request"), `README.md`'s row for the report.
+- `docs/development-workflow.md`'s "Mutation testing" section moves to a new `docs/mutation-testing.md` (owner,
+  2026-12-12: the updated paragraph took the file past its size ceiling; part of #354), and its `[size.allow]`
+  ceiling in `quality-gates.toml` comes down. Links in `README.md` and `docs/pull-requests.md` follow, and
+  `README.md`'s row for the report says what changed.
 - The plan: one label created per managed repository, and the delivered `mutation-pr.yml` and `mutation_pr.py`
   updated in troupe.

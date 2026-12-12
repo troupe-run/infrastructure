@@ -93,6 +93,10 @@ SHALL say the push wasn't mutated in its summary. The notice SHALL go once the h
 - **WHEN** a pull request whose comment already says it's not current is pushed to again
 - **THEN** the same notice names the new head, and no second notice or comment appears
 
+#### Scenario: A new report while a push marks the old one
+- **WHEN** a run writes a new report while a push's run is marking the old one
+- **THEN** the new report stays on the pull request, marked only if the head has moved on from it
+
 #### Scenario: The head goes back
 - **WHEN** the pull request's head is force-pushed back to the commit the comment measured
 - **THEN** the notice is taken out
@@ -125,6 +129,10 @@ SHALL take the label off, so it can be added again. Any other label SHALL start 
 
 #### Scenario: A draft
 - **WHEN** someone adds `mutate` to a draft pull request
+- **THEN** the label is taken off, nothing is mutated, and a run still mutating carries on
+
+#### Scenario: A closed pull request
+- **WHEN** someone adds `mutate` to a merged or closed pull request
 - **THEN** the label is taken off and nothing is mutated
 
 #### Scenario: Another label
