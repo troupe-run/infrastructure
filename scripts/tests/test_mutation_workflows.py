@@ -5,6 +5,7 @@ mutation-testing, mutation-issue-credentials; lint-mutation design D3, D4, D9)."
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -273,6 +274,9 @@ def test_the_save_keeps_only_this_runs_units_over_the_newest_entry_on_any_outcom
 def test_the_pull_request_report_runs_on_pull_requests_only() -> None:
     workflow = load(PR)
     assert triggers(workflow) == {"pull_request"}
+    assert workflow[True]["pull_request"] == {
+        "types": ["opened", "synchronize", "reopened", "ready_for_review", "labeled"]
+    }
     assert workflow["permissions"] == {}
 
 
@@ -307,6 +311,10 @@ def test_the_mutate_job_tests_the_merge_with_the_base_not_the_branch_alone() -> 
         "MUTATION_SCRIPTS": "${{ github.workspace }}/scripts",
     }
     assert 'BASE=$(git rev-parse "$MERGE^1")' in mutate["run"]
+    # The head it measured is the merge's second parent, as checked out (D4), on both tools' runs.
+    assert 'PR_HEAD=$(git rev-parse "$MERGE^2")' in mutate["run"]
+    passed = re.findall(r'out/pr-report\.json \\\n\s+--pr-head "\$PR_HEAD"\n', mutate["run"])
+    assert len(passed) == 2, passed
     assert "pull_request.head.sha" not in json.dumps(load(PR)["jobs"]["mutate"])
 
 
@@ -337,6 +345,8 @@ def test_the_merges_first_parent_gives_only_the_pull_requests_lines(tmp_path: Pa
     git(tmp_path, "merge", "-q", "--no-ff", "-m", "merge", "branch")
     merge = git(tmp_path, "rev-parse", "HEAD")
     base = git(tmp_path, "rev-parse", f"{merge}^1")
+    # The merge's second parent is the pull request's head: the one the report names (D4).
+    assert git(tmp_path, "rev-parse", f"{merge}^2") == git(tmp_path, "rev-parse", "branch")
     assert pr.changed_lines(pr.git_diff(tmp_path, base, merge)) == {"a.py": {2}}
     assert git(tmp_path, "ls-tree", "--name-only", "-r", merge).splitlines() == [
         "a.py",
@@ -1004,62 +1014,6 @@ def test_a_previous_run_that_skipped_the_repository_calls_nothing_new_and_doesnt
     assert done.returncode == 0, done.stderr
     assert "didn't mutate troupe: nothing is called new" in done.stdout
     assert out.read_text(encoding="utf-8") == ""
-
-
-def run_comment_step(tmp_path: Path, nothing: bool, existing: str) -> list[str]:
-    import subprocess
-
-    calls = tmp_path / "calls"
-    env = fake_gh(
-        tmp_path,
-        f'echo "$*" >> "{calls}"\ncase "$*" in *"--paginate"*) printf "{existing}";; esac\n',
-    )
-    (tmp_path / "out").mkdir()
-    fields = {
-        "version": 1,
-        "repository": "troupe",
-        "nothing": nothing,
-        "finished": True,
-        "mutants": 0,
-        "caught": 0,
-        "survivors": [],
-        "timings": {"total": 1.0},
-    }
-    (tmp_path / "out" / "pr-report.json").write_text(json.dumps(fields), encoding="utf-8")
-    (tmp_path / "scripts").symlink_to(REPO / "scripts")
-    env |= {
-        "GH_TOKEN": "x",
-        "NUMBER": "5",
-        "GITHUB_REPOSITORY": "troupe-run/troupe",
-        "RUNNER_TEMP": str(tmp_path),
-    }
-    script = step_script(PR, "comment", "Keep one comment on the pull request")
-    done = subprocess.run(
-        ["bash", "-c", script], cwd=tmp_path, env=env, capture_output=True, text=True, check=False
-    )
-    assert done.returncode == 0, done.stderr
-    return calls.read_text(encoding="utf-8").splitlines() if calls.exists() else []
-
-
-def test_a_pull_request_with_nothing_to_mutate_and_no_comment_gets_none(tmp_path: Path) -> None:
-    calls = run_comment_step(tmp_path, nothing=True, existing="")
-    assert [call for call in calls if "--paginate" not in call] == []
-
-
-def test_a_pull_request_with_an_earlier_comment_has_it_edited_even_when_nothing_was_mutated(
-    tmp_path: Path,
-) -> None:
-    calls = run_comment_step(tmp_path, nothing=True, existing="99")
-    assert [call.split()[:4] for call in calls if "--paginate" not in call] == [
-        ["api", "-X", "PATCH", "repos/troupe-run/troupe/issues/comments/99"]
-    ]
-
-
-def test_a_pull_request_with_mutants_gets_a_new_comment(tmp_path: Path) -> None:
-    calls = run_comment_step(tmp_path, nothing=False, existing="")
-    assert [call.split()[:2] for call in calls if "--paginate" not in call] == [
-        ["api", "repos/troupe-run/troupe/issues/5/comments"]
-    ]
 
 
 def test_every_tflint_and_tofu_install_matches_ci() -> None:

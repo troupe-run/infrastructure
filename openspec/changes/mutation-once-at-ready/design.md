@@ -30,7 +30,7 @@ containment); the guidance on whether workers wait for this report before callin
 | Event | What runs |
 |---|---|
 | `opened` (not a draft), `ready_for_review` | `listed` → `mutate` → `comment`, as today |
-| `labeled` with `mutate` | `unlabel` (takes the label off), then `listed` → `mutate` → `comment` |
+| `labeled` with `mutate` | `unlabel` (takes the label off), alongside `listed` → `mutate` → `comment` |
 | `synchronize`, `reopened` | `mark`: edits the existing comment; no mutation |
 | `labeled` with any other label, `opened` as a draft | nothing (every job's `if` is false) |
 
@@ -72,7 +72,7 @@ Three ways were weighed:
 The label is declared in `tofu/labels/workflow.json`, so every managed repository has it, like `hold` and
 `auto-merged` (spec: labels). A repository added to the list later already has it. The plan creates it in each.
 
-The `unlabel` job takes the label off at the start, so adding it again asks again: pull requests write, no checkout,
+The `unlabel` job takes the label off as the run starts, alongside the mutation, so adding it again asks again: pull requests write, no checkout,
 `gh api -X DELETE repos/<repo>/issues/<n>/labels/mutate`, where a 404 (already gone) is fine. It runs on a draft too,
 so a label added to a draft doesn't linger and fire nothing later. On a fork's pull request the token can't write, so
 it's skipped there, as `comment` is.
