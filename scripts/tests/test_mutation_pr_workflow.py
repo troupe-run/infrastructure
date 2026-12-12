@@ -24,13 +24,14 @@ HEAD_REPO = "troupe-run/troupe"
 
 
 def event(
-    action: str, *, draft: bool = False, label: str = "", fork: bool = False
+    action: str, *, draft: bool = False, label: str = "", fork: bool = False, closed: bool = False
 ) -> dict[str, str]:
     """A pull_request run's context, as the jobs' conditions read it ('' is false, as on GitHub)."""
     return {
         "github.event_name": "pull_request",
         "github.event.action": action,
         "github.event.pull_request.draft": "true" if draft else "",
+        "github.event.pull_request.state": "closed" if closed else "open",
         "github.event.label.name": label,
         "github.repository": "troupe-run/troupe",
         "github.event.pull_request.head.repo.full_name": "someone/troupe" if fork else HEAD_REPO,
@@ -75,6 +76,8 @@ MUTATION = {"listed", "mutate", "comment"}
         (event("ready_for_review", fork=True), {"listed", "mutate"}),
         (event("synchronize", fork=True), set()),
         (event("labeled", label="mutate", fork=True), {"listed", "mutate"}),
+        # A merged or closed pull request isn't mutated: its merge may be gone.
+        (event("labeled", label="mutate", closed=True), {"unlabel"}),
     ],
     ids=lambda value: value["github.event.action"] if isinstance(value, dict) else None,
 )
@@ -101,6 +104,8 @@ def concurrency_group(context: dict[str, str]) -> str:
         (event("synchronize"), "mutation-pr-7-mark"),
         (event("reopened"), "mutation-pr-7-mark"),
         (event("labeled", label="auto-merged"), "mutation-pr-7-4242"),
+        # On a draft `mutate` mutates nothing, so it mustn't cancel a run still mutating.
+        (event("labeled", label="mutate", draft=True), "mutation-pr-7-4242"),
     ],
     ids=lambda value: value["github.event.action"] if isinstance(value, dict) else None,
 )
@@ -162,7 +167,7 @@ LATER = "def5678" + "0" * 33
 def scripted_gh(tmp_path: Path, cases: str) -> dict[str, str]:
     """gh faked: each call is logged to `calls`, and the body it sends (-F body=@file) to `bodies`,
     and it answers by the shell `case` arms given; `heads` answers successive reads of the pull
-    request's head, one line each."""
+    request's head, one line each, the last repeated."""
     calls, bodies, count = tmp_path / "calls", tmp_path / "bodies", tmp_path / "count"
     return fake_gh(
         tmp_path,
@@ -171,7 +176,8 @@ def scripted_gh(tmp_path: Path, cases: str) -> dict[str, str]:
         f'cat "${{a#body=@}}" >> "{bodies}"; echo "---" >> "{bodies}";; esac; done\n'
         'case "$*" in\n'
         f'  *"/pulls/5 "*) n=$(( $(cat "{count}" 2>/dev/null || echo 0) + 1 )); '
-        f'echo $n > "{count}"; sed -n "${{n}}p" "{tmp_path}/heads";;\n'
+        f'echo $n > "{count}"; h=$(sed -n "${{n}}p" "{tmp_path}/heads"); '
+        f'[ -n "$h" ] || h=$(tail -n1 "{tmp_path}/heads"); echo "$h";;\n'
         f"{cases}"
         "esac\n",
     )
@@ -288,13 +294,22 @@ def test_a_push_while_the_comment_is_written_is_seen_by_reading_the_head_again(
 # The mark job's steps (D5)
 
 
-def run_mark(tmp_path: Path, existing: str, body: str, head: str) -> tuple[list[list[str]], str]:
+def run_mark(
+    tmp_path: Path, existing: str, body: str | list[str], head: str
+) -> tuple[list[list[str]], str]:
+    """The mark job's steps, with gh faked: `body` is the comment's body, or its successive bodies
+    as each read finds them (the last repeated)."""
     (tmp_path / "heads").write_text(f"{head}\n", encoding="utf-8")
-    (tmp_path / "comment.md").write_text(body, encoding="utf-8")
+    bodies = [body] if isinstance(body, str) else body
+    for n, text in enumerate(bodies, 1):
+        (tmp_path / f"comment.{n}.md").write_text(text, encoding="utf-8")
+    reads = tmp_path / "reads"
     env = scripted_gh(
         tmp_path,
         f'  *"--paginate"*) printf "{existing}";;\n'
-        f'  *"issues/comments/{existing} --jq .body"*) cat "{tmp_path}/comment.md";;\n',
+        f'  *"issues/comments/{existing} --jq .body"*) '
+        f'n=$(( $(cat "{reads}" 2>/dev/null || echo 0) + 1 )); echo $n > "{reads}"; '
+        f'[ $n -le {len(bodies)} ] || n={len(bodies)}; cat "{tmp_path}/comment.$n.md";;\n',
     )
     env["MARKER"] = pr.MARKER  # as the step's env sets it, which the test below pins
     found = run_step(tmp_path, dict(env), "mark", "Find the report's comment")
@@ -337,9 +352,32 @@ def test_a_report_already_marked_for_this_head_isnt_edited_again(tmp_path: Path)
 
 
 def test_a_head_pushed_back_to_the_measured_one_takes_the_notice_out(tmp_path: Path) -> None:
-    calls, _ = run_mark(tmp_path, "99", report_body(LATER), HEAD)
+    calls, summary = run_mark(tmp_path, "99", report_body(LATER), HEAD)
     assert calls == [["api", "-X", "PATCH", "repos/troupe-run/troupe/issues/comments/99"]]
     assert logged(tmp_path, "bodies") == [report_body()]
+    assert summary == (
+        "This push (`abc1234`) wasn't mutated, but the report on the pull request measured this "
+        "head, so it's current.\n"
+    )
+
+
+def test_a_report_rewritten_while_it_was_marked_isnt_overwritten_with_the_old_one(
+    tmp_path: Path,
+) -> None:
+    """The comment job wrote a fresh report between the mark job's read and its write: the mark job
+    marks the fresh one instead of writing the old one back (D6)."""
+    fresh = report_body().replace(HEAD, LATER)  # a report that measured the head now
+    old = report_body()
+    calls, summary = run_mark(tmp_path, "99", [old, fresh, fresh], LATER)
+    assert calls == []  # the fresh report is current: nothing to write
+    assert "measured this head, so it's current" in summary
+
+
+def test_a_report_marked_while_unchanged_is_written_once(tmp_path: Path) -> None:
+    newer = "fedcba9" + "0" * 33
+    calls, _ = run_mark(tmp_path, "99", [report_body(LATER), report_body(LATER)], newer)
+    assert calls == [["api", "-X", "PATCH", "repos/troupe-run/troupe/issues/comments/99"]]
+    assert logged(tmp_path, "bodies") == [report_body(newer)]
 
 
 def test_a_push_with_no_report_edits_nothing_and_says_why(tmp_path: Path) -> None:

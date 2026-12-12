@@ -33,9 +33,10 @@ containment); the guidance on whether workers wait for this report before callin
 | `labeled` with `mutate` | `unlabel` (takes the label off), alongside `listed` → `mutate` → `comment` |
 | `synchronize`, `reopened` | `mark`: edits the existing comment; no mutation |
 | `labeled` with any other label, `opened` as a draft | nothing (every job's `if` is false) |
+| `labeled` with `mutate` on a draft or a closed pull request | `unlabel` only |
 
-`mutate`'s condition becomes: not a draft, the repository is listed, and the event is `opened`, `ready_for_review`
-or `labeled` with `mutate`. `reopened` stops mutating: the owner closes and reopens a pull request after `main` moves
+The gate (`listed`, which the rest need) runs when the pull request is open and not a draft, and the event is
+`opened`, `ready_for_review` or `labeled` with `mutate`: a merged pull request's merge may be gone. `reopened` stops mutating: the owner closes and reopens a pull request after `main` moves
 so CI tests the new merge, and that's exactly the repeated run the decision removes. Its head may have changed while
 it was closed, so it's marked like a push.
 
@@ -51,7 +52,8 @@ group: mutation-pr-${{ number }}-${{ (action == 'synchronize' || action == 'reop
 
 - `mutate` runs share a group and cancel each other: a newer ready or `mutate` label replaces an older run.
 - `mark` runs share their own group and cancel each other, so an older push's edit can't land after a newer one's.
-- A run for any other label gets a group of its own (its run id), so `auto-merged` or `hold` cancels nothing.
+- A run for any other label gets a group of its own (its run id), so `auto-merged` or `hold` cancels nothing. So
+  does `mutate` added to a draft, which mutates nothing and mustn't cancel a run that's still mutating.
 
 ### D3. A fresh run on purpose: the `mutate` label
 
@@ -120,6 +122,13 @@ The comment job reads the current head from the API, renders with `--current`, a
 and the write would be missed, and a `mark` run that started before the comment existed found nothing to mark. So
 after writing, the comment job reads the head again; if it changed, it renders again and edits. Any push before the
 write is then seen by the second read, and any push after it by its own `mark` run, which finds the comment.
+
+The other way round, a `mark` run that read the old report could write it back, marked, over the new one the comment
+job wrote meanwhile (the two jobs are in different groups, so they can run at once; found in review). So `mark` reads
+the comment again just before its write, and writes only if it's still the body it marked; if it changed, it marks
+the new body, up to three times, then fails naming why. What's left is the moment between that read and the write,
+with no script run in between. A shared job-level group wouldn't do: a newer pending job cancels an older pending one,
+so a `mark` could cancel a waiting `comment`.
 
 ## Risks / Trade-offs
 
