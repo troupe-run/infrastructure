@@ -121,12 +121,22 @@ def test_only_survivors_on_changed_lines_are_reported() -> None:
     assert [(s.path, s.line) for s in kept] == [("a.py", 7)]
 
 
+HEAD = "abc1234" + "0" * 33
+"""The pull request's head a run measured."""
+LATER = "def5678" + "0" * 33
+"""The pull request's head after a later push."""
+
+
 def report_fields(**overrides: object) -> dict[str, object]:
     module = mr.Module(5, 1, 0, 0, 0, 0, True, (survivor("a.py", 7),))
     report = mr.Report("infrastructure", "a" * 40, None, {"m": module})
     target = pr.Target("scripts", ("m.x_f__mutmut_*",), {"a.py": [7]})
     fields = pr.pr_report(
-        "infrastructure", [target], report, {"plan": 0.1, "mutation": 61.0, "total": 62.0}
+        "infrastructure",
+        [target],
+        report,
+        {"plan": 0.1, "mutation": 61.0, "total": 62.0},
+        head=HEAD,
     )
     fields.update(overrides)
     return fields
@@ -142,7 +152,7 @@ def test_the_comment_lists_the_survivors_says_it_doesnt_block_and_gives_the_runt
 
 
 def test_a_pull_request_with_nothing_to_mutate_says_so() -> None:
-    fields = pr.pr_report("infrastructure", [], None, {"plan": 0.1, "total": 0.1})
+    fields = pr.pr_report("infrastructure", [], None, {"plan": 0.1, "total": 0.1}, head=HEAD)
     text = pr.comment(pr.load_pr_report(json.dumps(fields)))
     assert "nothing was mutated" in text
 
@@ -156,7 +166,10 @@ def test_a_run_stopped_by_its_budget_says_so() -> None:
     ("overrides", "named"),
     [
         ({"surprise": 1}, "surprise"),
-        ({"version": 2}, "version"),
+        ({"version": 1}, "version"),
+        ({"head": "abc1234"}, "head"),
+        ({"head": "A" * 40}, "head"),
+        ({"head": None}, "head"),
         ({"nothing": "no"}, "nothing"),
         ({"mutants": -1}, "mutants"),
         ({"timings": {"plan": "fast"}}, "timings"),
@@ -184,7 +197,8 @@ def test_a_repository_the_settings_dont_list_fails_naming_it(
 ) -> None:
     assert (
         pr.main(
-            ["run", "a", "b", str(tmp_path / "r.json")], {"GITHUB_REPOSITORY": "troupe-run/.github"}
+            ["run", "a", "b", str(tmp_path / "r.json"), "--pr-head", HEAD],
+            {"GITHUB_REPOSITORY": "troupe-run/.github"},
         )
         == 2
     )
@@ -281,7 +295,7 @@ def test_a_run_mutates_the_changed_functions_and_writes_the_report_and_summary(
     out = tmp_path / "out" / "pr-report.json"
     summary = tmp_path / "summary.md"
     env = {"GITHUB_REPOSITORY": "troupe-run/infrastructure", "GITHUB_STEP_SUMMARY": str(summary)}
-    assert pr.main(["run", base, head, str(out)], env, repo, mutate) == 0
+    assert pr.main(["run", base, head, str(out), "--pr-head", HEAD], env, repo, mutate) == 0
     [command] = commands
     assert command[1:4] == [str(repo / "scripts" / "mutation_run.py"), "infrastructure", str(repo)]
     assert command[4] == str(out.with_suffix(".mutants.json"))
@@ -295,6 +309,8 @@ def test_a_run_mutates_the_changed_functions_and_writes_the_report_and_summary(
         "caught": 3,
     }
     assert [s["line"] for s in fields["survivors"]] == [2]
+    assert fields["head"] == HEAD
+    assert "Measured at `abc1234`" in summary.read_text(encoding="utf-8")
     assert set(fields["timings"]) == {"plan", "mutation", "total"}
     assert summary.read_text(encoding="utf-8") == pr.comment(
         pr.load_pr_report(out.read_text(encoding="utf-8"))
@@ -312,7 +328,7 @@ def test_a_run_that_changed_no_target_mutates_nothing(tmp_path: Path) -> None:
 
     out = tmp_path / "pr-report.json"
     env = {"GITHUB_REPOSITORY": "troupe-run/infrastructure"}
-    assert pr.main(["run", base, head, str(out)], env, repo, mutate) == 0
+    assert pr.main(["run", base, head, str(out), "--pr-head", HEAD], env, repo, mutate) == 0
     fields = json.loads(out.read_text(encoding="utf-8"))
     assert (fields["nothing"], fields["mutants"], set(fields["timings"])) == (
         True,
@@ -329,7 +345,7 @@ def test_a_failed_mutation_run_fails_the_report_naming_its_exit(
     head = commit_change(repo, "scripts/calc.py", "def add(a, b):\n    return b + a\n")
     out = tmp_path / "pr-report.json"
     env = {"GITHUB_REPOSITORY": "troupe-run/infrastructure"}
-    assert pr.main(["run", base, head, str(out)], env, repo, lambda c: 3) == 2
+    assert pr.main(["run", base, head, str(out), "--pr-head", HEAD], env, repo, lambda c: 3) == 2
     assert capsys.readouterr().err == "mutation_pr: mutation_run.py failed (exit 3)\n"
     assert not out.exists()
 
@@ -339,7 +355,15 @@ def test_an_unknown_base_fails_naming_the_range(
 ) -> None:
     repo, _, head = scratch_repo(tmp_path)
     env = {"GITHUB_REPOSITORY": "troupe-run/infrastructure"}
-    assert pr.main(["run", "f" * 40, head, str(tmp_path / "r.json")], env, repo, lambda c: 0) == 2
+    assert (
+        pr.main(
+            ["run", "f" * 40, head, str(tmp_path / "r.json"), "--pr-head", HEAD],
+            env,
+            repo,
+            lambda c: 0,
+        )
+        == 2
+    )
     assert f"mutation_pr: git diff {'f' * 40}...{head} failed" in capsys.readouterr().err
 
 
@@ -353,7 +377,10 @@ def test_the_comment_in_full() -> None:
         == "\n".join(
             [
                 pr.MARKER,
+                f"<!-- mutation-pr-head: {HEAD} -->",
                 "### Mutation testing of this pull request's changes",
+                "",
+                "Measured at `abc1234`, the pull request's head this run mutated.",
                 "",
                 "6 mutants on changed code: 5 caught, **1 surviving on changed lines**.",
                 "",
@@ -375,7 +402,7 @@ def test_the_comment_in_full() -> None:
 
 
 def test_a_comment_with_nothing_mutated_says_only_that() -> None:
-    fields = pr.pr_report("infrastructure", [], None, {"total": 1.0})
+    fields = pr.pr_report("infrastructure", [], None, {"total": 1.0}, head=HEAD)
     text = pr.comment(pr.load_pr_report(json.dumps(fields)))
     assert "No file this repository mutation tests changed, so nothing was mutated.\n" in text
     assert "No test fails" not in text
@@ -520,7 +547,12 @@ def test_a_unit_whose_changed_functions_have_no_mutants_leaves_the_others_report
     monkeypatch.setattr(run, "shown", lambda *_: {})
     out = tmp_path / "out" / "pr-report.json"
     env = {"GITHUB_REPOSITORY": "troupe-run/troupe"}
-    code = pr.main(["run", base, head, str(out)], env, repo, lambda c: run.main(c[2:], mutmut))
+    code = pr.main(
+        ["run", base, head, str(out), "--pr-head", HEAD],
+        env,
+        repo,
+        lambda c: run.main(c[2:], mutmut),
+    )
     assert code == 0
     assert asked == [
         ["troupe.core.x_add__mutmut_*"],
@@ -533,3 +565,150 @@ def test_a_unit_whose_changed_functions_have_no_mutants_leaves_the_others_report
         "mutants": 2,
         "caught": 2,
     }
+
+
+# The head a report measured, and the notice once the pull request moves on (design D4, D5)
+
+
+def report_comment(current: str | None = None) -> str:
+    return pr.comment(pr.load_pr_report(json.dumps(report_fields())), current)
+
+
+NOTICE = (
+    "> **Not current.** This report measured `abc1234`, and the pull request's head is now "
+    "`def5678`. Later pushes weren't mutated: to mutate the current head, add the `mutate` label."
+)
+
+
+def test_the_comment_names_the_head_it_measured_after_the_marker() -> None:
+    lines = report_comment().splitlines()
+    assert lines[:2] == [pr.MARKER, f"<!-- mutation-pr-head: {HEAD} -->"]
+    assert "Measured at `abc1234`, the pull request's head this run mutated." in lines
+    assert "Not current" not in report_comment()
+
+
+def test_a_comment_for_the_current_head_has_no_notice() -> None:
+    assert report_comment(HEAD) == report_comment()
+
+
+def test_a_comment_written_after_a_push_says_it_isnt_current() -> None:
+    text = report_comment(LATER)
+    assert NOTICE in text
+    lines = text.splitlines()
+    # Right under the heading, before what the report says.
+    heading = lines.index("### Mutation testing of this pull request's changes")
+    assert lines[heading + 1] == pr.STALE_BEGIN
+    assert lines.index(NOTICE) < lines.index(
+        "Measured at `abc1234`, the pull request's head this run mutated."
+    )
+
+
+def test_marking_a_comment_after_a_push_adds_the_notice_once() -> None:
+    marked = pr.mark(report_comment(), LATER)
+    assert marked == report_comment(LATER)
+    assert pr.mark(marked, LATER) == marked
+    assert marked.count(pr.STALE_BEGIN) == 1
+
+
+def test_marking_after_another_push_names_the_new_head_in_the_one_notice() -> None:
+    newer = "fedcba9" + "0" * 33
+    marked = pr.mark(pr.mark(report_comment(), LATER), newer)
+    assert marked.count(pr.STALE_BEGIN) == 1
+    assert "the pull request's head is now `fedcba9`" in marked
+    assert "`def5678`" not in marked
+
+
+def test_a_head_back_at_the_measured_one_loses_the_notice() -> None:
+    assert pr.mark(report_comment(LATER), HEAD) == report_comment()
+
+
+def test_a_comment_edited_on_github_with_crlf_is_still_marked() -> None:
+    body = report_comment().replace("\n", "\r\n")
+    assert pr.mark(body, LATER) == report_comment(LATER)
+
+
+@pytest.mark.parametrize("ending", ["", "\n\n"])
+def test_a_body_given_back_without_its_last_newline_or_with_more_marks_the_same(
+    ending: str,
+) -> None:
+    body = report_comment().rstrip("\n") + ending
+    assert pr.mark(body, LATER) == report_comment(LATER)
+    assert pr.mark(body, HEAD) == report_comment()
+
+
+def test_a_comment_from_before_reports_named_their_head_says_it_cant_tell() -> None:
+    old = "\n".join(
+        [pr.MARKER, "### Mutation testing of this pull request's changes", "", "Time: total 1s", ""]
+    )
+    marked = pr.mark(old, LATER)
+    assert (
+        "> **Not current.** This report doesn't name the head it measured, and pushes since it was "
+        "written weren't mutated (the pull request's head is now `def5678`). To mutate the current "
+        "head, add the `mutate` label."
+    ) in marked
+    assert pr.mark(marked, LATER) == marked
+
+
+@pytest.mark.parametrize(
+    ("body", "message"),
+    [
+        ("hello\n", "isn't the mutation report's comment: its first line isn't the marker"),
+        (
+            f"{pr.MARKER}\n<!-- mutation-pr-head: abc -->\n### x\n",
+            "the comment's head line '<!-- mutation-pr-head: abc -->' doesn't name a full "
+            "commit hash",
+        ),
+        (f"{pr.MARKER}\nno heading\n", "the comment has no '### ' heading to put the notice under"),
+    ],
+)
+def test_a_comment_that_cant_be_marked_is_refused_naming_why(body: str, message: str) -> None:
+    with pytest.raises(ms.SettingsError, match=message):
+        pr.mark(body, LATER)
+
+
+@pytest.mark.parametrize("bad", ["abc1234", "A" * 40, "g" * 40, "", "a" * 41])
+def test_a_head_that_isnt_a_full_commit_hash_is_refused_naming_it(bad: str) -> None:
+    with pytest.raises(ms.SettingsError, match=f"{bad!r} isn't a full commit hash"):
+        pr.commit_hash(bad, "--current")
+
+
+def test_the_mark_command_prints_the_marked_body(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    body = tmp_path / "body.md"
+    body.write_text(report_comment(), encoding="utf-8")
+    assert pr.main(["mark", str(body), "--current", LATER]) == 0
+    assert capsys.readouterr().out == report_comment(LATER)
+
+
+def test_the_comment_command_applies_the_current_head(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "report.json"
+    path.write_text(json.dumps(report_fields()), encoding="utf-8")
+    assert pr.main(["comment", str(path), "--current", LATER]) == 0
+    assert capsys.readouterr().out == report_comment(LATER)
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["mark", "BODY", "--current", "abc"],
+        ["comment", "REPORT", "--current", "abc"],
+        ["run", "a", "b", "OUT", "--pr-head", "abc"],
+    ],
+)
+def test_a_malformed_head_argument_fails_naming_it(
+    argv: list[str], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "BODY").write_text(report_comment(), encoding="utf-8")
+    (tmp_path / "REPORT").write_text(json.dumps(report_fields()), encoding="utf-8")
+    argv = [str(tmp_path / a) if a in {"BODY", "REPORT", "OUT"} else a for a in argv]
+    assert pr.main(argv, {"GITHUB_REPOSITORY": "troupe-run/infrastructure"}) == 2
+    assert "'abc' isn't a full commit hash" in capsys.readouterr().err
+
+
+def test_a_run_without_the_head_it_measures_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(SystemExit) as raised:
+        pr.main(["run", "a", "b", str(tmp_path / "r.json")])
+    assert raised.value.code == 2
