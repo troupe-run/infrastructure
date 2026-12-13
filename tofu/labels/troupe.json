@@ -32,7 +32,7 @@
   {
     "name": "cap:cues",
     "color": "1D76DB",
-    "description": "What a performance waits on: a time, or a request to a role, raised by gates, tools and escalations"
+    "description": "What a performance waits on: a time, an outside event or a request to a role, from gates and tools"
   },
   {
     "name": "cap:development",
