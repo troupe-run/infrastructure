@@ -55,8 +55,12 @@
     `{"INPUT_PERMISSION-ISSUE-TYPES":"read","INPUT_PERMISSION-ACTIONS-VARIABLES":"read","INPUT_PERMISSION-ISSUES":"read"}`.
   `gh repo delete troupe-run/infra-probe-app-token-inputs --yes`; then `gh repo view` answered "Could not resolve
   to a Repository".
-- [ ] 4.2 `uv run scripts/check.py` passes in full (slot through the coordinator), and the pull request's plan shows
+- [x] 4.2 `uv run scripts/check.py` passes in full (slot through the coordinator), and the pull request's plan shows
   no changes.
+  Done (2026-12-14). The full check passed on the build commit 86ba5320, with the slot, in 180s. The pull request's
+  CI plan waits for the owner's approval, since the change touches workflows. So the owner ran the plan locally in
+  this worktree on branch `app-token-inputs` (2026-12-14 20:41 AEST). `uv run scripts/tofu.py plan` refreshed every
+  resource and ended "No changes. Your infrastructure matches the configuration." The change is workflow-only.
 
 ## Workflow follow-up
 
