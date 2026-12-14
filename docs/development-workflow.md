@@ -144,7 +144,8 @@ the plan: both wait for the pull request to be marked ready, so they don't run o
 `claude review completed` check passed) and leaves no must-fix or decision open, mark it ready with `gh pr ready <n>`. That runs the legs and the plan, which may wait for the owner (README). It starts no
 review: that head was reviewed when it was pushed. It's a documented step, not a guard rule. Marking ready early only
 costs runs, because a draft can't merge or join the queue, and the ruleset refuses a merge while any conversation is
-open.
+open. A probe pull request, which is never merged, is the one pull request marked ready at once (see
+[A probe pull request](pull-requests.md#a-probe-pull-request)).
 
 **Before the change is archived**, the session that owns it waits for the review of its last push and acts on each
 finding by its tier (spec: development-workflow, "Review findings are acted on before a change is archived"). The `main`

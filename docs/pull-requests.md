@@ -1,8 +1,9 @@
 # From pull request to merge
 
 This is the part of the development workflow from an open pull request to its merge: working on the pull request,
-linking the issues it waits on, the gates a merge passes, and auto-merge. The guard's rules, Claude's review and the
-rest of the workflow are in [development-workflow.md](development-workflow.md).
+linking the issues it waits on, the gates a merge passes, auto-merge, and the probe pull request that is never
+merged. The guard's rules, Claude's review and the rest of the workflow are in
+[development-workflow.md](development-workflow.md).
 
 ## Working on a pull request
 
@@ -191,3 +192,42 @@ limit, or when GitHub refuses, re-queueing is the owner's, and the safe-PR rule 
 `enablePullRequestAutoMerge(input:{pullRequestId:"<node id>", mergeMethod:REBASE})`, or "Merge when ready" in the
 UI. With every check green that queues it straight away, and a reply of `autoMergeRequest: null` is fine. Check
 `isInMergeQueue` after every queueing by hand. Both commands are the owner's (`owner-only`).
+
+## A probe pull request
+
+A probe pull request runs diagnostics in a governed repository's own CI, to reproduce a failure CI can show but a
+local machine can't, such as a test that fails only on Windows. It's never merged. CI runs no legs on a draft
+(spec: ci-apply), so a probe is marked ready at once, and that is its one exception to "marked ready once its review
+is clean" (see [Claude's review](development-workflow.md#claudes-review)): nothing in it is meant to land (owner,
+2026-12-13, #559; spec: pull-requests, "A probe pull request is marked ready at once and never merged").
+
+- **Its branch and change.** A branch `probe-<topic>` with an OpenSpec change of the same name, so
+  `commit-branch-change` accepts its commits like any other change's. The change's proposal says it's a probe, never
+  to merge, and which change and issues it serves. It may be built on the commits of the change it serves, so one run
+  shows the old behaviour and the fix. The change is never archived: it goes with the branch.
+- **The owner opens it.** Its description says it's a probe, never to merge, and closes no issue, so `pr-closes-issue`
+  refuses an agent's `gh pr create`. The owner opens it, as a draft. Its `guard` check then fails on
+  `pr-closes-issue` too, which is expected: that red required check is one reason it can't merge.
+- **What the agent then does:** pushes to the branch, marks it ready (`gh pr ready <n>`) so the legs run, and reads
+  the run. It records what the run showed in the served change's artifacts (its design or tasks) and in a comment on
+  the pull request.
+- **How it ends.** Once its results are read, the agent closes it unmerged (`gh pr close <n>`) and deletes its branch
+  (`git push origin --delete probe-<topic>`). That's a narrow exception, only for a probe the owner opened: every
+  other pull request's close and branch's delete stays the owner's (owner, 2026-12-14, #559).
+- **It never merges or joins the queue.** The owner doesn't queue it, and auto-merge can't qualify it: its `guard`
+  check is red, and its change isn't archived.
+
+Why not another route:
+
+- **A [throwaway repository](development-workflow.md#throwaway-repositories)** tests GitHub's behaviour, not a
+  product's tests on its own CI.
+- **`gh workflow run`** is allowed (a permission prompt still asks), but has nothing to run: troupe's CI has no
+  `workflow_dispatch` trigger, and adding one changes `.github/`, a protected path (see [Auto-merge](#auto-merge)). A
+  probe runs the same legs as a real pull request, which is what reproduces a failure only CI shows.
+
+Worked example: [troupe#782](https://github.com/troupe-run/troupe/pull/782), `probe-queue-flakes`, for the
+`fix-queue-flakes` change (troupe #775, #777, #779, #780, #781). It had its own OpenSpec change, `probe-queue-flakes`,
+and was built on fix-queue-flakes' commits, so one run repeated the old and the fixed tests with diagnostics on
+Windows. The owner opened it, it was marked ready at once, its `guard` check failed on `pr-closes-issue` as expected,
+and the counts went into fix-queue-flakes' design (D1, D2, D4) and a comment on the pull request. It was closed
+unmerged on 2026-12-13 and its branch deleted.
