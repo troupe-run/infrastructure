@@ -59,22 +59,23 @@ jobs:
           python-version: "3.14"
       # Once any permission is listed the token gets only those, so it asks for every one the App
       # is declared with in oob/app-installations.json, and the workflow test holds the two together
-      # (#238). Queueing needs contents write (design D10's probe). The runner warns "Unexpected
-      # input(s) 'permission-actions-variables'", but the action reads every INPUT_PERMISSION-*
-      # variable (lib/get-permissions-from-inputs.js), so it's applied: without it, reading
-      # AUTO_MERGE is a 403 (#429). Issues write isn't for the evaluator, which writes none: the
+      # (#238). Queueing needs contents write (design D10's probe). The action declares no Variables
+      # input, but builds the token from every INPUT_PERMISSION-* variable
+      # (lib/get-permissions-from-inputs.js), so it's the step's env, where the runner doesn't warn
+      # (#556; app-token-inputs design D2): without it, reading AUTO_MERGE is a 403 (#429). Issues write isn't for the evaluator, which writes none: the
       # merge queue merges as the App that queued the pull request, and GitHub closes the issues
       # its closing keywords name only if the App can close them (#550; spec: merge-credentials).
       - name: Mint the troupe-run-merge App's token
         id: app-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        env:
+          INPUT_PERMISSION-ACTIONS-VARIABLES: read
         with:
           client-id: ${{ vars.MERGE_APP_CLIENT_ID }}
           private-key: ${{ secrets.MERGE_APP_PRIVATE_KEY }}
           owner: troupe-run
           repositories: troupe,infrastructure,website,claude-plugins
           permission-actions: read
-          permission-actions-variables: read
           permission-checks: read
           permission-contents: write
           permission-issues: write

@@ -90,8 +90,9 @@ there goes unseen (repository-features design D9).
 
 `actions/create-github-app-token` grants only the `permission-*` inputs a step lists, once it lists any. So a
 permission added to an App here also goes into every step that mints its token with a list, or the run gets a 403
-(#238). The action applies every `permission-*` input, declared or not: the runner's "Unexpected input" warning is
-cosmetic, and removing such an input takes the permission away (#428, #429). A token change in a main-only environment
+(#238). The action reads every `INPUT_PERMISSION-*` variable, so a permission its `action.yml` doesn't declare goes
+in the step's `env:` (`INPUT_PERMISSION-ISSUE-TYPES: read`), where the runner doesn't warn; removing it takes the
+permission away (#428, #429, #556; `test_app_token_inputs.py`). A token change in a main-only environment
 is proven only by a run on `main`; a local check with the owner's `gh` login proves nothing about it.
 
 ## Which repositories each App is installed on (confirmed by hand)

@@ -15,11 +15,11 @@ from typing import Any
 import pytest
 import yaml
 from conftest import REPO
+from test_app_token_inputs import INFRASTRUCTURE_APP_CLIENT_ID
 
 MILESTONES = REPO / "tofu" / "milestones.json"
 STEP = "Issues with no milestone"
 MINT = "Token to read the issues"
-INFRASTRUCTURE_APP = "5272634"
 # What the list reads: issues, and pull requests, which open_issues_count counts too (design D1).
 TOKEN_PERMISSIONS = {"permission-issues": "read", "permission-pull-requests": "read"}
 CHECKED = "The plan holds no key"
@@ -89,12 +89,13 @@ def test_the_token_is_the_infrastructure_app_s_reading_issues_and_pull_requests_
         minted = step(job_name, MINT)
         assert str(minted["uses"]).startswith("actions/create-github-app-token@"), job_name
         given = minted["with"]
-        assert str(given["app-id"]) == INFRASTRUCTURE_APP, job_name
+        assert given["client-id"] == INFRASTRUCTURE_APP_CLIENT_ID, job_name
         assert given["private-key"] == "${{ secrets.TF_VAR_github_app_pem }}", job_name
         assert given["owner"] == "troupe-run", job_name
         permissions = {k: v for k, v in given.items() if str(k).startswith("permission-")}
         assert permissions == TOKEN_PERMISSIONS, job_name
-        assert set(given) == {"app-id", "private-key", "owner", "repositories", *TOKEN_PERMISSIONS}
+        inputs = {"client-id", "private-key", "owner", "repositories", *TOKEN_PERMISSIONS}
+        assert set(given) == inputs, job_name
 
 
 @pytest.mark.milestones

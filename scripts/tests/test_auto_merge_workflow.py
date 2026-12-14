@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 import yaml
 from conftest import REPO
+from test_app_token_inputs import granted
 
 from auto_merge import REPOSITORIES
 
@@ -38,10 +39,10 @@ def workflow() -> dict[str, Any]:
 
 
 # Every token has metadata, and the action takes no input for it. Every other declared permission
-# gets an input, actions_variables included: create-github-app-token's runner warns "Unexpected
-# input(s) 'permission-actions-variables'", but the action builds the token from every
-# INPUT_PERMISSION-* variable (lib/get-permissions-from-inputs.js), so the input is read.
-# Dropping it (#363, #428) made every run's read of AUTO_MERGE a 403 (#429).
+# is asked for, actions_variables included: the action declares no input for it, but builds the
+# token from every INPUT_PERMISSION-* variable (lib/get-permissions-from-inputs.js), so it's the
+# step's env, where the runner doesn't warn (#556; app-token-inputs design D2). Dropping it (#363,
+# #428) made every run's read of AUTO_MERGE a 403 (#429).
 UNREQUESTED = {"metadata"}
 
 
@@ -86,9 +87,9 @@ def problems(w: dict[str, Any]) -> list[str]:
     if len(tokens) != 1:
         return [*found, "judge doesn't mint exactly one App token"]
     inputs = tokens[0].get("with") or {}
-    granted = {key: value for key, value in inputs.items() if key.startswith("permission-")}
-    if granted != declared_permissions():
-        found.append(f"the token asks for {granted}, not the App's declared permissions")
+    asked = granted(tokens[0])
+    if asked != declared_permissions():
+        found.append(f"the token asks for {asked}, not the App's declared permissions")
     if inputs.get("repositories") != MERGE_APP_SCOPE:
         named = inputs.get("repositories")
         found.append(f"the token is for {named!r}, not the repositories auto-merge judges")
@@ -137,9 +138,12 @@ def judge(w: dict[str, Any]) -> dict[str, Any]:
     return w["jobs"]["judge"]  # type: ignore[no-any-return]
 
 
+def token_step(w: dict[str, Any]) -> dict[str, Any]:
+    return next(s for s in judge(w)["steps"] if "create-github-app-token" in str(s.get("uses")))
+
+
 def token(w: dict[str, Any]) -> dict[str, Any]:
-    step = next(s for s in judge(w)["steps"] if "create-github-app-token" in str(s.get("uses")))
-    return step["with"]  # type: ignore[no-any-return]
+    return token_step(w)["with"]  # type: ignore[no-any-return]
 
 
 def command(w: dict[str, Any]) -> dict[str, Any]:
@@ -168,6 +172,10 @@ def command(w: dict[str, Any]) -> dict[str, Any]:
         ),
         (lambda w: token(w).update({"permission-administration": "write"}), "declared permissions"),
         (lambda w: token(w).pop("permission-contents"), "declared permissions"),
+        (
+            lambda w: token_step(w)["env"].pop("INPUT_PERMISSION-ACTIONS-VARIABLES"),
+            "declared permissions",
+        ),
         (
             lambda w: token(w).update({"repositories": "troupe"}),
             "the repositories auto-merge judges",

@@ -46,7 +46,7 @@ share.
 *Alternative:* a `vars.INFRASTRUCTURE_APP_CLIENT_ID` set by OpenTofu. Rejected: it adds an OpenTofu resource and a plan
 to hold a public constant that never changes.
 
-### D2: Pass an undeclared permission as the step's `INPUT_PERMISSION-*` environment variable (owner's choice pending: recommended)
+### D2: Pass an undeclared permission as the step's `INPUT_PERMISSION-*` environment variable (owner, 2026-12-14)
 
 `permission-issue-types: read` (drift job) and `permission-actions-variables: read` (auto-merge's evaluator) move
 from `with:` to the step's `env:` as `INPUT_PERMISSION-ISSUE-TYPES: read` and `INPUT_PERMISSION-ACTIONS-VARIABLES:
