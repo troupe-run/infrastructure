@@ -226,7 +226,7 @@ jobs:
         continue-on-error: true
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: 5272634
+          client-id: Iv23li53vCSupVT4fpP6
           private-key: ${{ secrets.TF_VAR_github_app_pem }}
           owner: troupe-run
           permission-organization-projects: read
@@ -257,7 +257,7 @@ jobs:
         if: steps.target.outputs.plan == 'true' && steps.ci.outputs.superseded != 'true'
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: 5272634
+          client-id: Iv23li53vCSupVT4fpP6
           private-key: ${{ secrets.TF_VAR_github_app_pem }}
           owner: troupe-run
           repositories: troupe,.github,infrastructure,website,claude-plugins
@@ -350,13 +350,17 @@ jobs:
         with:
           python-version: "3.14"
       # Only reads, whatever the App may do: GitHub grants the token exactly these (design D2). The
-      # action passes every permission-* input to GitHub, so permission-issue-types works though it
-      # isn't one of the action's declared inputs, and the runner warns "Unexpected input".
+      # action doesn't declare an issue-types input, but builds the token from every
+      # INPUT_PERMISSION-* variable (lib/get-permissions-from-inputs.js), so that one is the step's
+      # env: as a `with:` input the runner warned "Unexpected input" on every run (#556;
+      # app-token-inputs design D2).
       - name: A read-only token
         id: token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        env:
+          INPUT_PERMISSION-ISSUE-TYPES: read
         with:
-          app-id: 5272634
+          client-id: Iv23li53vCSupVT4fpP6
           private-key: ${{ secrets.TF_VAR_github_app_pem }}
           owner: troupe-run
           repositories: troupe,.github,infrastructure,website,claude-plugins
@@ -365,7 +369,6 @@ jobs:
           permission-administration: read
           permission-organization-administration: read
           permission-organization-projects: read
-          permission-issue-types: read
       # GitHub lets only Administration write read a repository's Actions policies, so they alone are
       # read with this token: infrastructure only, that one permission (drift-policy-token design
       # D1). oob.py sends it only the policy reads, each a GET, and no other step gets it (D2, D4).
@@ -373,7 +376,7 @@ jobs:
         id: policy-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: 5272634
+          client-id: Iv23li53vCSupVT4fpP6
           private-key: ${{ secrets.TF_VAR_github_app_pem }}
           owner: troupe-run
           repositories: infrastructure
@@ -426,7 +429,7 @@ jobs:
         if: steps.apply.outcome == 'success' && needs.plan.outputs.mode_repositories != ''
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: 5272634
+          client-id: Iv23li53vCSupVT4fpP6
           private-key: ${{ secrets.TF_VAR_github_app_pem }}
           owner: troupe-run
           repositories: ${{ needs.plan.outputs.mode_repositories }}
@@ -450,7 +453,7 @@ jobs:
         if: always() && steps.apply.outcome != 'skipped'
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: 5272634
+          client-id: Iv23li53vCSupVT4fpP6
           private-key: ${{ secrets.TF_VAR_github_app_pem }}
           repositories: infrastructure
       - name: Commit the state to main as the App

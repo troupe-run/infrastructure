@@ -15,6 +15,7 @@ from typing import Any
 import pytest
 import yaml
 from conftest import REPO
+from test_app_token_inputs import granted
 
 TOFU = REPO / ".github" / "workflows" / "tofu.yml"
 
@@ -74,9 +75,9 @@ def policy_token_problems(workflow: dict[str, Any], job: dict[str, Any]) -> list
     inputs = step.get("with", {})
     if inputs.get("repositories") != "infrastructure":
         found.append(f"the policy token reaches {inputs.get('repositories')!r}, not infrastructure")
-    granted = {k: v for k, v in inputs.items() if k.startswith("permission-")}
-    if granted != POLICY_TOKEN:
-        found.append(f"the policy token asks for {granted}, not {POLICY_TOKEN}")
+    asked = granted(step)
+    if asked != POLICY_TOKEN:
+        found.append(f"the policy token asks for {asked}, not {POLICY_TOKEN}")
     # Any reference to the step names its id, however it's written (`steps.policy-token`,
     # `steps['policy-token']`), so the id appears twice: the step's own, and the one use.
     uses = yaml.safe_dump(workflow).count("policy-token") - 1
@@ -129,13 +130,12 @@ def problems(workflow: dict[str, Any]) -> list[str]:
     if step is None:
         found.append("oob doesn't mint exactly one read-only App token")
         return found
-    inputs = step.get("with", {})
-    granted = {k for k in inputs if k.startswith("permission-")}
-    if granted != PERMISSIONS:
-        found.append(f"oob's token asks for {sorted(granted)}, not {sorted(PERMISSIONS)}")
-    for key in sorted(granted):
-        if inputs[key] != "read":
-            found.append(f"oob's token asks for {key}: {inputs[key]!r}, not read")
+    asked = granted(step)
+    if set(asked) != PERMISSIONS:
+        found.append(f"oob's token asks for {sorted(asked)}, not {sorted(PERMISSIONS)}")
+    for key in sorted(asked):
+        if asked[key] != "read":
+            found.append(f"oob's token asks for {key}: {asked[key]!r}, not read")
     script = "\n".join(str(s.get("run", "")) for s in job["steps"])
     if OOB_RUN not in script:
         found.append("oob doesn't run scripts/oob.py --ci")
@@ -177,8 +177,14 @@ def test_the_oob_job_is_as_designed() -> None:
             "oob's token asks for",
         ),
         (
-            lambda jobs: token_step(jobs["oob"])["with"].pop("permission-issue-types"),  # type: ignore[index]
+            lambda jobs: token_step(jobs["oob"])["env"].pop("INPUT_PERMISSION-ISSUE-TYPES"),  # type: ignore[index]
             "oob's token asks for",
+        ),
+        (
+            lambda jobs: token_step(jobs["oob"])["env"].update(  # type: ignore[index]
+                {"INPUT_PERMISSION-ISSUE-TYPES": "write"}
+            ),
+            "permission-issue-types: 'write', not read",
         ),
         (
             lambda jobs: jobs["oob"]["steps"][-1].update({"run": "uv run scripts/oob.py"}),
