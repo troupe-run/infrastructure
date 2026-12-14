@@ -1,5 +1,6 @@
-"""Every create-github-app-token step gives the action only the inputs it declares (spec: ci-apply,
-"An App token step gives the action only the inputs it declares"; app-token-inputs design D2, D3).
+"""Every create-github-app-token step gives the action only the inputs it declares (spec:
+app-tokens, "An App token step gives the action only the inputs it declares"; app-token-inputs
+design D2, D3).
 
 The runner warns on every run about a `with:` key the action's action.yml doesn't declare, and about
 the deprecated `app-id` (#556). The action builds its token from every INPUT_PERMISSION-* variable
