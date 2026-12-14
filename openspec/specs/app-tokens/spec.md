@@ -1,6 +1,11 @@
-# Spec Delta
+# app-tokens Specification
 
-## ADDED Requirements
+## Purpose
+
+How the workflows of this repository mint GitHub App tokens with `actions/create-github-app-token`: each step names
+its App by client ID and gives the action only the inputs its pinned version declares, so a run carries no warning.
+
+## Requirements
 
 ### Requirement: An App token step gives the action only the inputs it declares
 Every `actions/create-github-app-token` step in this repository's workflows SHALL name its App by `client-id`, never

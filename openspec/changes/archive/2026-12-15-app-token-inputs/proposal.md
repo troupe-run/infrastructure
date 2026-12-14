@@ -28,12 +28,13 @@ and Variables reads work today. No supported input exists for either permission.
 
 ### New Capabilities
 
-None.
+- `app-tokens`: every App token step in this repository's workflows uses only the pinned action's declared inputs,
+  and passes a permission the action doesn't declare as its environment variable. Its own capability rather than an
+  addition to `ci-apply`, which would pass the size gate's limit, and whose apply job is only one of the workflows it
+  covers (coordinator, 2026-12-15, following the owner's direction to split files rather than raise ceilings).
 
 ### Modified Capabilities
 
-- `ci-apply`: an ADDED requirement that every App token step in this repository's workflows uses only the pinned
-  action's declared inputs, and passes a permission the action doesn't declare as its environment variable.
 - `auto-merge`: the requirement that the evaluator's token asks for every declared permission now says the
   undeclared Variables permission is passed as the step's environment variable, not a `with:` input.
 
