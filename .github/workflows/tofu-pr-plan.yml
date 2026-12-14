@@ -62,7 +62,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       # uv runs the script on the supported Python, never the runner's own (spec: python-pin).
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
       # The merge commit GitHub made for the pull request on top of main, as git objects only:
@@ -149,7 +149,7 @@ jobs:
             echo "::error::The checked-out merge commit is on ${second:-nothing}, not this push's head $HEAD_SHA: GitHub hasn't remade it yet. Re-run the job."
             exit 1
           fi
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.14"
           enable-cache: false
