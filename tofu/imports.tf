@@ -84,8 +84,10 @@ import {
 # The OpenSpec files troupe, website and claude-plugins already held when they joined the guard's
 # delivered files: what `openspec update` wrote there at 2.0.0. They're imported, then updated in
 # place to this repository's copy; the router (.agents/skills/openspec/) is new, so it's created.
-# Only these three hold them: a repository that joins the guard later has none, and importing a file
-# it lacks fails the plan with a 404 (spec: guard-delivery; openspec-2-4-1 design D7).
+# Only these three are named: importing a file a repository lacks fails the plan with a 404. A
+# repository set up with `openspec init` holds them too, but one that joins later holds none of the
+# delivered paths first (README, "To add a repository"), so its are created (spec: guard-delivery;
+# openspec-2-4-1 design D7).
 locals {
   openspec_adopted_files = toset([
     ".agents/skills/.openspec-target",

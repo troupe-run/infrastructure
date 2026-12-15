@@ -67,7 +67,7 @@
 - [x] 4.6 Import, in `tofu/imports.tf`, the seven OpenSpec files troupe, website and claude-plugins already hold (the
   six `openspec-*` skills and `.openspec-target`), since `overwrite_on_create = false` fails a create over them; the
   router's four new files are created (review of 36197c28). Verify `test_delivery_targets.py` fails when one is left
-  out and passes as written, and that the pull request's plan shows 21 imports and 12 creates under `.agents/skills/`.
+  out and passes as written. The plan's half is in the follow-up below.
 
 ## 5. Docs
 
@@ -106,6 +106,9 @@
   troupe, website and claude-plugins.
 - Done: the docstring issues troupe#809 and claude-plugins#12 (owner's choice, 2026-12-15).
 - Act on Claude's review; archive on the branch and run the full check again before the plan reaches the owner.
+- Once the pull request is ready and its plan is posted, check that it shows exactly 21 imports and 12 creates under
+  `.agents/skills/` and nothing destroyed or replaced, and cite it in the pull request before ready-to-queue (task
+  4.6; it stands in for a probe repository, coordinator, 2026-12-15).
 - Before asking for the delivery plan's approval, run 2.4.1's `openspec validate --all --strict` over each governed
   repository's `main` again, and name the result in the pull request.
 - After the merge and the apply, check that the delivered `guard.yml` in troupe, website and claude-plugins pins 2.4.1,

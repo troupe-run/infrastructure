@@ -9,6 +9,7 @@ service's.
 
 import copy
 import json
+import re
 import urllib.error
 from pathlib import Path
 from typing import Any
@@ -94,7 +95,10 @@ def test_a_pin_that_isnt_one_exact_version_is_refused_naming_the_file(
 
 def test_the_real_pin_is_read_from_this_repositorys_guard_yml() -> None:
     text = (REPO / op.PIN_PATH).read_text(encoding="utf-8")
-    assert op.read_pin(text) == "2.4.1"
+    written = re.search(r"^\s*OPENSPEC_VERSION:\s*(\S+)\s*$", text, re.M)
+    assert written is not None
+    assert op.read_pin(text) == written.group(1)
+    assert op.EXACT_VERSION.fullmatch(written.group(1))
 
 
 # npm's latest release (design D5)
