@@ -81,6 +81,34 @@ import {
   id       = "${each.value.repository}:${each.value.file}:"
 }
 
+# The OpenSpec files troupe, website and claude-plugins already held when they joined the guard's
+# delivered files: what `openspec update` wrote there at 2.0.0. They're imported, then updated in
+# place to this repository's copy; the router (.agents/skills/openspec/) is new, so it's created.
+# Only these three hold them: a repository that joins the guard later has none, and importing a file
+# it lacks fails the plan with a 404 (spec: guard-delivery; openspec-2-4-1 design D7).
+locals {
+  openspec_adopted_files = toset([
+    ".agents/skills/.openspec-target",
+    ".agents/skills/openspec-apply-change/SKILL.md",
+    ".agents/skills/openspec-archive-change/SKILL.md",
+    ".agents/skills/openspec-explore/SKILL.md",
+    ".agents/skills/openspec-propose/SKILL.md",
+    ".agents/skills/openspec-sync-specs/SKILL.md",
+    ".agents/skills/openspec-update-change/SKILL.md",
+  ])
+  openspec_adopting_repositories = toset([
+    module.repo_troupe.name,
+    module.repo_website.name,
+    module.repo_claude_plugins.name,
+  ])
+}
+
+import {
+  for_each = { for key, delivery in local.guard_deliveries : key => delivery if contains(local.openspec_adopting_repositories, delivery.repository) && contains(local.openspec_adopted_files, delivery.file) }
+  to       = github_repository_file.guard[each.key]
+  id       = "${each.value.repository}:${each.value.file}:"
+}
+
 # The website's github-pages environment and its one deployment branch policy, main, which GitHub
 # created with Pages (website-environment design D2).
 import {

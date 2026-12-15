@@ -7,6 +7,7 @@ guard-delivery; delivery-preview design D1), so this test and the preview can't 
 """
 
 import json
+import re
 from typing import Any
 
 import pytest
@@ -102,3 +103,28 @@ def test_each_delivery_is_keyed_by_repository_and_file_and_carries_its_source(
         elif delivery["file"] != LIST:
             source = (REPO / delivery["file"]).read_text(encoding="utf-8")
             assert delivery["content"] == source, key
+
+
+def openspec_imports() -> tuple[set[str], set[str]]:
+    """imports.tf's OpenSpec files and the repositories they're imported from."""
+    text = (REPO / "tofu" / "imports.tf").read_text("utf-8")
+    adopted = set(tofu_text._file_list(text, "openspec_adopted_files"))
+    found = re.search(r"openspec_adopting_repositories = toset\(\[(.*?)\]\)", text, re.S)
+    assert found is not None, "openspec_adopting_repositories isn't toset([...]) in tofu/imports.tf"
+    keys = re.findall(r"module\.repo_\w+\.name", found.group(1))
+    return adopted, {TARGETS[key] for key in keys}
+
+
+def test_the_openspec_files_the_targets_held_are_imported_and_the_router_is_created(
+    deliveries: dict[str, Any],
+) -> None:
+    """Each target already held the six openspec-* skills and .openspec-target, which a create with
+    overwrite_on_create = false would fail on, and none held the router, whose import would 404
+    (spec: guard-delivery; openspec-2-4-1 design D7)."""
+    adopted, repositories = openspec_imports()
+    assert repositories == set(TARGETS.values())
+    for repository in repositories:
+        skills = {f for f in files(deliveries, repository) if f.startswith(".agents/skills/")}
+        router = {f for f in skills if f.startswith(".agents/skills/openspec/")}
+        assert router, repository
+        assert adopted == skills - router, repository

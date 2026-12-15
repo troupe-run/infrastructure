@@ -156,6 +156,12 @@ issue. `docs/tool-versions.md` and the weekly issue's body both say so.
 
 ## Migration Plan
 
+Each target already holds the six `openspec-*` skills and `.openspec-target`, which a create with
+`overwrite_on_create = false` would fail on, so `tofu/imports.tf` imports those seven files in troupe, website and
+claude-plugins, as troupe's first guard files were; the plan then updates them in place. None holds the router, whose
+import would 404, so its four files are created. The pull request's own plan is the evidence: 21 imports and 12
+creates under `.agents/skills/`.
+
 Merge, then the owner approves the delivery plan. After the apply, check that `guard.yml` in troupe, website and
 claude-plugins pins 2.4.1, that their `.agents/skills/` match this repository's, and that their `guard` check on `main`
 passes, with `skill-links` reporting the router's link as pending. Then the three follow-ups, then the one that ends

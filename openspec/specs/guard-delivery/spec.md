@@ -338,6 +338,11 @@ delivered: the config is its own, and the links are symlinks, which a delivery c
 - **WHEN** website's `.claude/skills/openspec-propose` link or its `openspec/config.yaml` differs from this repository's
 - **THEN** no plan shows a change to it
 
+#### Scenario: Skill files a target already holds are adopted
+- **WHEN** the skills first join the delivered files, and troupe already holds
+  `.agents/skills/openspec-propose/SKILL.md` but not the router's `.agents/skills/openspec/SKILL.md`
+- **THEN** the plan imports the first and updates it in place, and creates the second
+
 ### Requirement: Every skill has its link from .claude/skills
 The guard's GitHub check SHALL fail, under `skill-links`, when a skill folder in `.agents/skills/` at the head commit
 has no `.claude/skills/<name>` in the same tree that is a symlink to exactly `../../.agents/skills/<name>`. It SHALL
