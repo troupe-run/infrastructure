@@ -64,6 +64,10 @@
   delivered.
 - [x] 4.5 Add `.agents/skills/` and `.claude/skills/` to `DEPENDS_ON` in `scripts/guard_tests_needed.py`, so a
   change to a delivered skill or a link runs the guard's tests on every OS. Verify `test_needs_guard_tests.py` passes.
+- [x] 4.6 Import, in `tofu/imports.tf`, the seven OpenSpec files troupe, website and claude-plugins already hold (the
+  six `openspec-*` skills and `.openspec-target`), since `overwrite_on_create = false` fails a create over them; the
+  router's four new files are created (review of 36197c28). Verify `test_delivery_targets.py` fails when one is left
+  out and passes as written, and that the pull request's plan shows 21 imports and 12 creates under `.agents/skills/`.
 
 ## 5. Docs
 
