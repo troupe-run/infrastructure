@@ -15,7 +15,7 @@ drift apart:
 | Git hooks: `pre-commit`, `commit-msg` | on every commit, for everyone | the git rules below | yes, `--no-verify` (it's your machine) |
 | Git hook: `pre-push` | on every push, any branch | every commit being pushed is a Conventional Commit with no markup in its release-notes text, and changes no protocol schema under a type that releases nothing | yes, `--no-verify` |
 | Claude Code hooks (`.claude/settings.json`) | before an agent's tool call | the Claude rules below, including refusing `--no-verify` | no, for an agent following `CLAUDE.md` |
-| The `guard` GitHub check (`.github/workflows/guard.yml`) | on every push to every branch but a merge queue's (`gh-readonly-queue/...`), every pull request, re-run when its title or description is edited, and every merge group, which it judges as a push to `main` (merge-queue design D3) | commit messages, schema changes' commit types, a pull request's title, that a pull request's description closes an issue (`pr-closes-issue`, release-please's exempt), the branch-change match, archived tasks, OpenSpec's strict validation (`openspec-strict`), and, in troupe, the capability labels its specs name (`capability-label`), and that no issue a pull request closes is blocked by an open issue (`blocked-by`, re-checked in each merge group) | no: it's a required check, so a pull request can't merge while it's red (`tofu/required-checks.json`) |
+| The `guard` GitHub check (`.github/workflows/guard.yml`) | on every push to every branch but a merge queue's (`gh-readonly-queue/...`), every pull request, re-run when its title or description is edited, and every merge group, which it judges as a push to `main` (merge-queue design D3) | commit messages, schema changes' commit types, a pull request's title, that a pull request's description closes an issue (`pr-closes-issue`, release-please's exempt), the branch-change match, archived tasks, OpenSpec's strict validation (`openspec-strict`), each skill's `.claude/skills` link (`skill-links`), and, in troupe, the capability labels its specs name (`capability-label`), and that no issue a pull request closes is blocked by an open issue (`blocked-by`, re-checked in each merge group) | no: it's a required check, so a pull request can't merge while it's red (`tofu/required-checks.json`) |
 
 **Claude's review isn't one of them.** `.github/workflows/claude-review.yml` posts Claude's findings on each member's
 pull request. The review job isn't a required check, it can't approve or request changes, and its run can only read
@@ -525,6 +525,8 @@ copies that the infrastructure App delivers straight to its `main`, after the ow
   `.claude/settings.json` (per repository: [claude-plugins.md](claude-plugins.md));
 - `scripts/quality_gates.py` and `scripts/quality_audit.py`, the merge gates' measures (see [The merge
   gates](pull-requests.md#the-merge-gates));
+- OpenSpec's skills under `.agents/skills/`, as `openspec update` writes them (see [Moving the OpenSpec
+  version](tool-versions.md#moving-the-openspec-version));
 - `.github/guard-delivery.json`, which lists the delivered files. Its presence is what marks a repository as one that
   receives the guard.
 
