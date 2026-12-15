@@ -77,9 +77,11 @@
   delivered files. Name `skill-links` and the pending router link. Verify lines within 120 columns.
 - [x] 5.3 Move "Moving the OpenSpec version", "The guard check's Node version" and "The guard's Python version" to
   `docs/tool-versions.md`, leaving a one-line pointer under each heading, since 5.2 took `docs/development-workflow.md`
-  past its size ceiling (coordinator, 2026-12-15, on the owner's direction to split rather than raise). Point every link
-  at the new page, and lower the ceiling to the file's new size rounded up to the next KiB, as #553 did. Verify with
-  the size gate and `git grep -n moving-the-openspec-version`.
+  past its size ceiling (coordinator, 2026-12-15, on the owner's direction of 2026-12-13 to split rather than raise).
+  Point every link at the new page, and lower the ceiling to the file's new size rounded up to the next KiB, as #553
+  did. Verify with the size gate and `git grep -n moving-the-openspec-version`.
+- [x] 5.4 Put the `skill-links` requirement in the `guard-delivery` delta rather than `development-workflow`, whose
+  main spec the archive's sync took past its size ceiling. Verify the size gate passes after the archive.
 
 ## 6. Verify and commit
 

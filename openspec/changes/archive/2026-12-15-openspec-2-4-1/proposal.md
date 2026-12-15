@@ -46,8 +46,9 @@ None.
 
 - `dependency-updates`: the OpenSpec pin, which Dependabot can't read, is checked against npm weekly, and a pin
   behind keeps one tracking issue on the board.
-- `guard-delivery`: OpenSpec's generated skills are delivered with the guard's files, and carry no source note.
-- `development-workflow`: the guard check fails when a skill folder has no link from `.claude/skills/`.
+- `guard-delivery`: OpenSpec's generated skills are delivered with the guard's files, and carry no source note. The
+  guard check fails when a skill folder has no link from `.claude/skills/` (here rather than in `development-workflow`,
+  whose main spec is at its size ceiling).
 
 ## Impact
 
