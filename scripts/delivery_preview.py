@@ -53,7 +53,7 @@ SPEC = "spec: guard-delivery"
 
 # The directories the delivered sources are read from, linked into the scratch module's root so
 # its file() calls read them (as test_delivery_targets.py did before this script).
-SOURCE_DIRS = ("scripts", ".githooks", ".claude", ".github")
+SOURCE_DIRS = ("scripts", ".githooks", ".claude", ".github", ".agents")
 
 # The generated files under tofu/ that the locals read: the Dependabot configurations
 # (tofu/dependabot.tf) and each target's Claude settings (spec: claude-plugins).

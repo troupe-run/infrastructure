@@ -40,6 +40,22 @@ locals {
     # runner-capacity; rerun-never-started-jobs design D7).
     ".github/workflows/rerun-capacity.yml",
     "scripts/runner_capacity.py",
+    # OpenSpec's skills, as `openspec update` writes them at the version guard.yml pins, so every
+    # repository has the same skills and a move regenerates once, here (spec: guard-delivery;
+    # openspec-2-4-1 design D7, D8). Not their .claude/skills/ links, which are symlinks a
+    # delivery can't write: each repository keeps its own, and skill-links checks them (D9).
+    # Nor openspec/config.yaml, which is each repository's own.
+    ".agents/skills/.openspec-target",
+    ".agents/skills/openspec/SKILL.md",
+    ".agents/skills/openspec/references/answers.md",
+    ".agents/skills/openspec/references/project-config.md",
+    ".agents/skills/openspec/references/where-things-stand.md",
+    ".agents/skills/openspec-apply-change/SKILL.md",
+    ".agents/skills/openspec-archive-change/SKILL.md",
+    ".agents/skills/openspec-explore/SKILL.md",
+    ".agents/skills/openspec-propose/SKILL.md",
+    ".agents/skills/openspec-sync-specs/SKILL.md",
+    ".agents/skills/openspec-update-change/SKILL.md",
   ])
 
   # Mutation testing of each ready pull request's changes, as a report that never blocks (spec:

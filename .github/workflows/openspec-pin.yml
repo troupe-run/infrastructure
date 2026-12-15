@@ -1,0 +1,71 @@
+name: openspec pin
+
+# Notices when the OpenSpec pin falls behind npm's latest release (spec: dependency-updates; #577;
+# openspec-2-4-1 design D1).
+#
+# OPENSPEC_VERSION in guard.yml is a workflow env value, which Dependabot doesn't read, so nothing
+# proposes moving it. Every Monday the check job compares it with the latest version npm's registry
+# gives for @fission-ai/openspec, and keeps one "OpenSpec pin is behind" issue: opened while the pin
+# is behind, its body replaced when either version changes, and closed when the pin catches up. It
+# never moves the pin: that follows "Moving the OpenSpec version" in docs/tool-versions.md.
+#
+#   check   GITHUB_TOKEN, issues: write    reads the pin and npm; opens, updates or closes the issue
+#   board   env board (main only)          adds a newly opened issue to the troupe roadmap board
+#                                          with the board App's token
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    name: compare the pin with npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      issue-url: ${{ steps.check.outputs.issue-url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.14"
+      - name: Compare, and keep the issue up to date
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --no-config --no-project --python 3.14 scripts/openspec_pin.py --repository "$GITHUB_REPOSITORY" --github-output "$GITHUB_OUTPUT"
+
+  board:
+    name: add the issue to the board
+    needs: check
+    if: ${{ !cancelled() && needs.check.outputs.issue-url != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: board
+      deployment: false
+    permissions: {}
+    steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: token
+        with:
+          client-id: ${{ vars.BOARD_APP_CLIENT_ID }}
+          private-key: ${{ secrets.BOARD_APP_PRIVATE_KEY }}
+          owner: troupe-run
+          permission-organization-projects: write
+      - name: Add the issue to the troupe roadmap board
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUE_URL: ${{ needs.check.outputs.issue-url }}
+        run: |
+          # What check hands over is checked before it's used.
+          if [[ ! "$ISSUE_URL" =~ ^https://github\.com/troupe-run/infrastructure/issues/[0-9]+$ ]]; then
+            printf '::error::issue-url from the check job is not an issue in troupe-run/infrastructure: %q\n' "$ISSUE_URL"
+            exit 1
+          fi
+          gh project item-add 1 --owner troupe-run --url "$ISSUE_URL"
