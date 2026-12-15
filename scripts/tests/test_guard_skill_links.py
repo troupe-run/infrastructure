@@ -1,5 +1,5 @@
 """Rule: skill-links, every skill in .agents/skills/ has its link from .claude/skills/ (spec:
-development-workflow; openspec-2-4-1 design D9, D10).
+guard-delivery; openspec-2-4-1 design D9, D10).
 
 The links are git symlinks, so the tests write them into the index with git's plumbing (mode 120000
 and a blob holding the target) rather than with the file system, which on Windows may not make
