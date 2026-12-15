@@ -72,6 +72,7 @@ context: |
   - A claim about how a plan treats a provider's resource is checked against that provider's real plan (the pull
     request's own plan, or `tofu/probe/`), never a `terraform_data` stand-in (#100: a `sensitive()` switch planned
     25 in-place updates that the stand-in showed as no change).
+skillsScope: project
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.

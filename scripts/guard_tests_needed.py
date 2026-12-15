@@ -61,6 +61,10 @@ DEPENDS_ON = (
     "scripts/mutation_settings.py",
     "scripts/mutation_show.py",
     "scripts/mutation_state.py",
+    # OpenSpec's skills, delivered too, and the links skill-links checks for them (spec:
+    # guard-delivery, development-workflow; openspec-2-4-1 design D7, D9).
+    ".agents/skills/",
+    ".claude/skills/",
     # Its tests, what they share, and what they run with.
     "scripts/tests/test_guard_",
     "scripts/tests/conftest.py",

@@ -1,0 +1,56 @@
+[
+  {
+    "body": "Bumps [hypothesis](https://github.com/HypothesisWorks/hypothesis) from 6.170.28 to 6.170.41.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/HypothesisWorks/",
+    "html_url": "https://github.com/troupe-run/infrastructure/pull/570",
+    "labels": [
+      {
+        "name": "dependencies"
+      },
+      {
+        "name": "python:uv"
+      },
+      {
+        "name": "auto-merged"
+      }
+    ],
+    "number": 570,
+    "pull_request": {
+      "url": "https://api.github.com/repos/troupe-run/infrastructure/pulls/570"
+    },
+    "state": "closed",
+    "title": "chore(deps-dev): Bump hypothesis from 6.170.28 to 6.170.41",
+    "user": {
+      "login": "dependabot[bot]"
+    }
+  },
+  {
+    "body": "Dependabot's pull request #570 updates a dependency (uv, `/`). Its description has the release notes.\n\nUpdate type: **patch**.\n\nOpened by `dependabot-issues` in troupe-run/infrastructure (#172). It's ",
+    "html_url": "https://github.com/troupe-run/infrastructure/issues/571",
+    "labels": [
+      {
+        "name": "dependencies"
+      }
+    ],
+    "number": 571,
+    "state": "closed",
+    "title": "Update hypothesis from 6.170.28 to 6.170.41",
+    "user": {
+      "login": "troupe-run-dependabot[bot]"
+    }
+  },
+  {
+    "body": "1 watched scheduled workflow(s) stopped running.\n\n- **troupe-run/infrastructure** `mutation.yml`: it has never run on its schedule. Check its `schedule:` trigger is on its default branch.\n\nRun: https:",
+    "html_url": "https://github.com/troupe-run/infrastructure/issues/338",
+    "labels": [
+      {
+        "name": "bug"
+      }
+    ],
+    "number": 338,
+    "state": "closed",
+    "title": "Scheduled workflows stopped running",
+    "user": {
+      "login": "github-actions[bot]"
+    }
+  }
+]
