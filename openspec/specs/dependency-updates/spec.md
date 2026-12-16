@@ -674,8 +674,8 @@ ecosystem that isn't declared for Dependabot, or gives one an empty list or the 
 
 ### Requirement: The dispatcher starts auto-merge when a pull request changes state
 In each repository that receives the guard, the dispatcher SHALL start infrastructure's `auto-merge.yml` on `main`,
-with no inputs, when a run of CI, `guard` or the review completes for a pull request, and when a pull request's labels
-change. In infrastructure it SHALL do nothing for these events, since `auto-merge.yml` runs on them directly.
+with no inputs, for the CI, `guard` and review runs and the label changes that start the evaluator (spec:
+auto-merge). In infrastructure it SHALL do nothing for these events, since `auto-merge.yml` runs on them directly.
 
 #### Scenario: CI completes in website
 - **WHEN** website's CI completes on a pull request
@@ -692,6 +692,19 @@ change. In infrastructure it SHALL do nothing for these events, since `auto-merg
 #### Scenario: CI completes in claude-plugins
 - **WHEN** claude-plugins's CI, the workflow named `CI` whose job is `check`, completes on a pull request
 - **THEN** the dispatcher starts `auto-merge.yml` on infrastructure's `main`, with no inputs
+
+### Requirement: The dispatcher starts no job for an event auto-merge ignores
+The dispatcher's auto-merge job SHALL be skipped, before it starts, for a run or label change that doesn't start the
+evaluator: a cancelled or skipped run on a pull request or push, a merge-queue run that passed or skipped, and a
+label other than `hold`.
+
+#### Scenario: A cancelled guard run in troupe
+- **WHEN** troupe's `guard` run on a pull request concludes `cancelled`
+- **THEN** the dispatcher's auto-merge job is skipped, and `auto-merge.yml` isn't started
+
+#### Scenario: Dependabot labels its pull request in website
+- **WHEN** Dependabot adds `dependencies` to a website pull request
+- **THEN** both of the dispatcher's jobs are skipped
 
 ### Requirement: A Dependabot pull request reused for a newer update gets a new issue
 When an open Dependabot pull request's issue was closed as completed and the pull request now proposes a different
