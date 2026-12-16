@@ -354,21 +354,33 @@ def test_the_guard_legs_are_macos_and_windows_on_the_supported_python_alone() ->
     assert legs == {("macos-latest", supported), ("windows-latest", supported)}
 
 
-def test_the_matrix_keeps_linux_so_adding_the_next_version_gives_linux_on_the_older_a_leg() -> None:
-    """The matrix keeps the exclude of Linux on the newest, so adding the next version is the
-    whole edit (python-3-15-only design D2)."""
+def test_the_matrix_excludes_only_linux_on_its_newest_version() -> None:
+    """The check job covers Linux on the newest, so that one leg, and nothing else, is left out
+    (spec: ci-apply)."""
     matrix = ci()["jobs"]["guard-tests"]["strategy"]["matrix"]
-    newest = "3.16"
+    assert matrix["os"] == ["ubuntu-latest", "macos-latest", "windows-latest"]
+    assert matrix["exclude"] == [{"os": "ubuntu-latest", "python": matrix["python"][-1]}]
+
+
+def test_adding_the_next_version_and_moving_the_exclude_gives_linux_on_the_older_a_leg() -> None:
+    """A transition is two value edits to the real matrix: append the next version and point
+    the exclude at it (python-3-15-only design D2)."""
+    matrix = ci()["jobs"]["guard-tests"]["strategy"]["matrix"]
+    older = matrix["python"][-1]
+    newest = f"3.{int(older.split('.')[1]) + 1}"
+    [exclude] = matrix["exclude"]
     transition = {
         **matrix,
         "python": [*matrix["python"], newest],
-        "exclude": [{"os": "ubuntu-latest", "python": newest}],
+        "exclude": [{**exclude, "python": newest}],
     }
     assert guard_legs(transition) == {
-        (os, python)
-        for os in ("ubuntu-latest", "macos-latest", "windows-latest")
-        for python in ("3.15", "3.16")
-    } - {("ubuntu-latest", "3.16")}
+        ("ubuntu-latest", older),
+        ("macos-latest", older),
+        ("windows-latest", older),
+        ("macos-latest", newest),
+        ("windows-latest", newest),
+    }
 
 
 # tflint (lint-mutation design D1, D2)
