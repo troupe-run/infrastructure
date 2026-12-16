@@ -63,8 +63,10 @@
   Done: a "When it runs" paragraph before "What you see", and the README's auto-merge row. rerun-capacity's skips stay
   in its workflow's header and its spec: `docs/development-workflow.md` is at its size ceiling. infrastructure#594 edits "What you see" and the re-queue paragraphs below it, so
   the two don't overlap textually (told the coordinator).
-- [ ] 5.2 `openspec validate quiet-automation --strict` passes; `uv run scripts/check.py` passes (full check, through
+- [x] 5.2 `openspec validate quiet-automation --strict` passes; `uv run scripts/check.py` passes (full check, through
   the coordinator's slot).
+  Strict validation passes. The full check, run by 1561f0c6's commit hook: all gates passed, 5210 passed, 25
+  skipped.
 
 ## Workflow follow-up
 
