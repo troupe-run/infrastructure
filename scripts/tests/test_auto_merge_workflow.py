@@ -1,6 +1,8 @@
 """auto-merge.yml runs the evaluator on infrastructure's main, as the troupe-run-merge App, and
 carries nothing from what started it (spec: auto-merge, merge-credentials; auto-merge design D1,
-D10). GitHub evaluates the workflow, so these tests pin what it's given."""
+D10). Its job's `if:`, the one expression that reads the event, starts it only for a run or label
+change that can change a verdict, and only that job waits in the queue of runs (quiet-automation
+design D2-D4). GitHub evaluates the workflow, so these tests pin what it's given."""
 
 import copy
 import json
@@ -9,8 +11,20 @@ from typing import Any
 
 import pytest
 import yaml
+from automation_events import (
+    CAN_CHANGE_A_VERDICT,
+    IS_HOLD,
+    LABELS,
+    STARTS_THE_EVALUATOR,
+    key,
+    label_context,
+    run_context,
+    spaced,
+    verdict_runs,
+)
 from conftest import REPO
 from test_app_token_inputs import granted
+from test_tofu_merge_group import evaluate
 
 from auto_merge import REPOSITORIES
 
@@ -25,6 +39,14 @@ TRIGGERS = {
     "workflow_dispatch": None,
 }
 COMMAND = "uv run --locked scripts/auto_merge.py run"
+# The schedule and workflow_dispatch always judge; a run or a label change only when it can change a
+# verdict (design D2, D3).
+IF = (
+    "(github.event_name != 'workflow_run' && github.event_name != 'pull_request_target') || "
+    f"(github.event_name == 'pull_request_target' && {IS_HOLD}) || "
+    f"(github.event_name == 'workflow_run' && {CAN_CHANGE_A_VERDICT})"
+)
+QUEUE = {"group": "auto-merge", "cancel-in-progress": False}
 MINTED = "${{ steps.app-token.outputs.token }}"
 # The merge token's reach, written out so widening it is an edit here too, not only in the code
 # it guards.
@@ -63,14 +85,22 @@ def problems(w: dict[str, Any]) -> list[str]:
         found.append(f"it runs on {w.get('on')!r}, not {TRIGGERS!r}")
     if w.get("permissions") != {}:
         found.append(f"the default permissions are {w.get('permissions')!r}, not {{}}")
-    if w.get("concurrency") != {"group": "auto-merge", "cancel-in-progress": False}:
-        found.append(f"its concurrency is {w.get('concurrency')!r}, not one queue of runs")
-    if re.search(r"github\.event\b", yaml.safe_dump(w)):
-        found.append("an expression reads github.event: a run carries nothing from its trigger")
+    if "concurrency" in w:
+        found.append(
+            f"the workflow's concurrency is {w['concurrency']!r}: a run whose job is skipped "
+            "would replace a waiting run that judges"
+        )
     jobs = w.get("jobs") or {}
     if set(jobs) != {"judge"}:
         return [*found, f"its jobs are {sorted(jobs)}, not judge only"]
     job = jobs["judge"]
+    if job.get("concurrency") != QUEUE:
+        found.append(f"judge's concurrency is {job.get('concurrency')!r}, not one queue of runs")
+    if spaced(job.get("if")) != IF:
+        found.append(f"judge runs when {job.get('if')!r}, not {IF!r}")
+    rest = {**w, "jobs": {"judge": {k: v for k, v in job.items() if k != "if"}}}
+    if re.search(r"github\.event\b", yaml.safe_dump(rest)):
+        found.append("an expression reads github.event: a run carries nothing from its trigger")
     environment = job.get("environment") or {}
     if environment != {"name": "auto-merge", "deployment": False}:
         found.append(f"judge's environment is {environment!r}, not auto-merge")
@@ -156,7 +186,11 @@ def command(w: dict[str, Any]) -> dict[str, Any]:
         (lambda w: w["on"].update({"pull_request": None}), "it runs on"),
         (lambda w: w["on"].pop("schedule"), "it runs on"),
         (lambda w: w.update({"permissions": {"contents": "write"}}), "default permissions"),
-        (lambda w: w.update({"concurrency": {"group": "x"}}), "one queue of runs"),
+        (lambda w: w.update({"concurrency": QUEUE}), "a run whose job is skipped"),
+        (lambda w: judge(w).pop("concurrency"), "one queue of runs"),
+        (lambda w: judge(w).update({"concurrency": {"group": "x"}}), "one queue of runs"),
+        (lambda w: judge(w).pop("if"), "judge runs when"),
+        (lambda w: judge(w).update({"if": IF.replace(IS_HOLD, "true")}), "judge runs when"),
         (lambda w: judge(w).pop("environment"), "not auto-merge"),
         (lambda w: judge(w).update({"environment": "apply"}), "not auto-merge"),
         (lambda w: judge(w).update({"permissions": {"contents": "write"}}), "GITHUB_TOKEN"),
@@ -195,3 +229,32 @@ def test_each_way_the_workflow_can_go_wrong_is_named(change: Any, named: str) ->
     w = copy.deepcopy(workflow())
     change(w)
     assert any(named in problem for problem in problems(w)), problems(w)
+
+
+def starts(context: dict[str, str]) -> bool:
+    return bool(evaluate(judge(workflow())["if"], context))
+
+
+def test_every_recorded_run_of_ci_guard_and_the_review_has_an_expectation() -> None:
+    assert {key(run) for run in verdict_runs()} == set(STARTS_THE_EVALUATOR)
+
+
+@pytest.mark.parametrize("run", verdict_runs(), ids=lambda run: " ".join(key(run)))
+def test_a_completed_run_starts_the_evaluator_only_when_it_can_change_a_verdict(
+    run: dict[str, Any],
+) -> None:
+    """Spec: auto-merge, "A completed run starts the evaluator only when it can change a verdict",
+    against real runs from #590's window."""
+    assert starts(run_context(run)) is STARTS_THE_EVALUATOR[key(run)]
+
+
+@pytest.mark.parametrize("label", LABELS, ids=lambda label: f"{label['action']} {label['label']}")
+def test_only_a_hold_label_change_starts_the_evaluator(label: dict[str, Any]) -> None:
+    assert starts(label_context(label)) is (label["label"] == "hold")
+
+
+@pytest.mark.parametrize("event", ["schedule", "workflow_dispatch"])
+def test_the_schedule_and_a_dispatch_always_start_the_evaluator(event: str) -> None:
+    """The backstop, and the dispatchers in the other repositories, which choose before they
+    dispatch."""
+    assert starts({"github.event_name": event})

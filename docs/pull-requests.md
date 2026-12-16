@@ -167,6 +167,15 @@ value is an error that does nothing. It's `on` in each, since the dry-run week e
 claude-plugins from #494). OpenTofu sets it, so a change is a plan the owner approves. Setting it to `off` on GitHub
 is the break-glass.
 
+**When it runs.** Each run judges every open pull request in the four repositories. It runs when an event could
+change a verdict: CI, `guard` or the review passing or failing on a pull request or a push, a merge-queue run that
+doesn't pass or skip (that's how a drop reaches it), and `hold` being added or removed. A cancelled or skipped run, a
+merge-queue run that passed and any other label start no job (#590). It also runs on a 15-minute schedule, which
+is best-effort: GitHub starts this org's schedules hours late, about twice a day. Resolving a conversation, or DCO's
+check finishing after CI, starts nothing. That pull request waits for the next event in any of the four repositories,
+usually minutes but hours when all four are quiet. To judge at once:
+`gh workflow run auto-merge.yml -R troupe-run/infrastructure --ref main`.
+
 **What you see.**
 - **Queued:** the `auto-merged` label, and one comment from `troupe-run-merge[bot]` listing what each condition saw.
   When the queue merges it, the issues its `Closes #n` names close, as for a pull request the owner queues: the queue

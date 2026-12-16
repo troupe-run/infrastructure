@@ -12,9 +12,20 @@ name: auto-merge
 #
 # Started here by this repository's CI, guard and review runs and label changes, from troupe,
 # website and claude-plugins by their delivered dependabot-dispatch.yml, and every 15 minutes as a
-# backstop: resolving a conversation, DCO's check and the merge queue's outcome start no workflow
-# (design D1). Every trigger runs main's copy of this file, no expression reads the event, and each
-# run judges every open pull request, so a run carries nothing from what started it.
+# best-effort backstop (design D1). Every trigger runs main's copy of this file, and each run judges
+# every open pull request, so a run carries nothing from what started it. The one expression that
+# reads the event is the job's `if:`, which starts it only when the event can change a verdict
+# (quiet-automation design D2, D3): a CI, guard or review run that passed or failed outside the
+# merge queue, or didn't pass or skip in it, which is how a drop reaches the re-queue path; and a
+# `hold` label change, the one pull-request label the evaluator reads. A cancelled or skipped run,
+# or a merge-queue run that passed, changes nothing, and in 12 days was 30% of what started it.
+#
+# The backstop is for what starts no workflow: a person resolving the last conversation, and DCO's
+# check finishing after CI. GitHub starts this org's schedules hours late, and gave the 15-minute
+# cron about 2 runs a day (#590), so those wait for the next event in any of the four repositories,
+# or a scheduled run. The review's own resolutions are followed by its run, and a drop by its
+# merge-queue run, both of which start this (design D6). To judge at once:
+# `gh workflow run auto-merge.yml -R troupe-run/infrastructure --ref main`.
 on:
   workflow_run:
     workflows: ["CI", "guard", "claude review"]
@@ -29,16 +40,26 @@ on:
 
 permissions: {}
 
-# Two runs at once could each queue or comment on the same pull request. One stays in progress,
-# and a newer pending run replaces an older, so a burst ends with a run that starts after its last
-# event (as dependabot-issues does).
-concurrency:
-  group: auto-merge
-  cancel-in-progress: false
-
 jobs:
   judge:
     name: judge and queue
+    if: >-
+      (github.event_name != 'workflow_run' && github.event_name != 'pull_request_target') ||
+      (github.event_name == 'pull_request_target' && github.event.label.name == 'hold') ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion != 'skipped' &&
+      (github.event.workflow_run.conclusion != 'cancelled' ||
+      github.event.workflow_run.event == 'merge_group') &&
+      (github.event.workflow_run.conclusion != 'success' ||
+      github.event.workflow_run.event != 'merge_group'))
+    # Two runs at once could each queue or comment on the same pull request. One stays in progress,
+    # and a newer pending run replaces an older, so a burst ends with a run that starts after its
+    # last event (as dependabot-issues does). On the job, not the workflow: a skipped job never
+    # enters the group, so it can't replace a waiting run that would judge (design D4; the probe
+    # in quiet-automation task 1.1).
+    concurrency:
+      group: auto-merge
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # Limited to main, and holds only the troupe-run-merge App's key (tofu/auto_merge.tf; spec:

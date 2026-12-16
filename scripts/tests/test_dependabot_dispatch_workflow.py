@@ -13,6 +13,16 @@ from typing import Any
 
 import pytest
 import yaml
+from automation_events import (
+    CAN_CHANGE_A_VERDICT,
+    IS_HOLD,
+    LABELS,
+    STARTS_THE_EVALUATOR,
+    key,
+    label_context,
+    run_context,
+    verdict_runs,
+)
 from conftest import REPO
 from test_tofu_merge_group import evaluate
 
@@ -35,10 +45,13 @@ JOBS = {
         # main, no inputs: every run reads everything it needs itself.
         "command": "gh workflow run dependabot-issues.yml -R troupe-run/infrastructure --ref main",
     },
+    # The events auto-merge.yml's own job starts for, and no others (quiet-automation design D2,
+    # D3): its conditions, written once in automation_events.
     "auto-merge": {
-        "if": "github.repository != 'troupe-run/infrastructure' && (github.event_name == "
-        "'pull_request_target' || github.event.workflow_run.path != "
-        "'dynamic/dependabot/dependabot-updates')",
+        "if": "github.repository != 'troupe-run/infrastructure' && ((github.event_name == "
+        f"'pull_request_target' && {IS_HOLD}) || (github.event_name == 'workflow_run' && "
+        "github.event.workflow_run.path != 'dynamic/dependabot/dependabot-updates' && "
+        f"{CAN_CHANGE_A_VERDICT}))",
         "command": "gh workflow run auto-merge.yml -R troupe-run/infrastructure --ref main",
     },
 }
@@ -299,12 +312,18 @@ DEPENDABOT_RUN = next(run for run in RUNS if run["event"] == "dynamic")
 OTHER_RUNS = [run for run in RUNS if run is not DEPENDABOT_RUN]
 
 
-def started(repository: str, event: str, run: dict[str, Any] | None = None) -> set[str]:
+def started(
+    repository: str,
+    event: str,
+    run: dict[str, Any] | None = None,
+    labels: dict[str, Any] | None = None,
+) -> set[str]:
     """The jobs that run for ``event`` in ``repository``, with the triggering run's fields from
-    ``run``."""
-    context = {"github.repository": repository, "github.event_name": event}
-    for field, value in (run or {}).items():
-        context[f"github.event.workflow_run.{field}"] = str(value)
+    ``run``, or the label change's from ``labels``."""
+    context = run_context(run, event) if run else {"github.event_name": event}
+    if labels:
+        context = label_context(labels)
+    context["github.repository"] = repository
     return {name for name, job in dispatcher()["jobs"].items() if evaluate(job["if"], context)}
 
 
@@ -326,11 +345,31 @@ def test_ci_guard_and_the_review_start_auto_merge_only(run: dict[str, Any]) -> N
     assert started("troupe-run/troupe", "workflow_run", run) == {"auto-merge"}
 
 
-def test_a_label_change_starts_auto_merge_only() -> None:
-    assert started("troupe-run/website", "pull_request_target") == {"auto-merge"}
+def test_a_hold_label_change_starts_auto_merge_only() -> None:
+    hold = next(label for label in LABELS if label["label"] == "hold")
+    assert started("troupe-run/website", "pull_request_target", labels=hold) == {"auto-merge"}
+
+
+@pytest.mark.parametrize("label", LABELS, ids=lambda label: f"{label['action']} {label['label']}")
+def test_a_label_change_starts_a_job_only_for_hold(label: dict[str, Any]) -> None:
+    """Dependabot's own labels and the App's `auto-merged` were every label change in #590's
+    window; none needs auto-merge, and each was a run that failed at startup (#595)."""
+    wanted = {"auto-merge"} if label["label"] == "hold" else set()
+    assert started("troupe-run/troupe", "pull_request_target", labels=label) == wanted
+
+
+@pytest.mark.parametrize("run", verdict_runs(), ids=lambda run: " ".join(key(run)))
+def test_a_run_starts_auto_merge_exactly_when_auto_merge_would_judge_it(
+    run: dict[str, Any],
+) -> None:
+    """One table for both files (automation_events.STARTS_THE_EVALUATOR), so a dispatch never
+    starts a run auto-merge.yml would have skipped here, and never misses one it would judge."""
+    wanted = {"auto-merge"} if STARTS_THE_EVALUATOR[key(run)] else set()
+    assert started("troupe-run/website", "workflow_run", run) == wanted
 
 
 @pytest.mark.parametrize("run", RUNS, ids=lambda run: str(run["name"]))
 def test_in_infrastructure_no_job_runs(run: dict[str, Any]) -> None:
     assert started("troupe-run/infrastructure", "workflow_run", run) == set()
-    assert started("troupe-run/infrastructure", "pull_request_target") == set()
+    for label in LABELS:
+        assert started("troupe-run/infrastructure", "pull_request_target", labels=label) == set()

@@ -1,6 +1,8 @@
 """rerun-capacity.yml judges every other workflow's run that didn't pass with
 scripts/runner_capacity.py, from the default branch's copy, with only the permissions that needs
-(spec: runner-capacity; rerun-never-started-jobs design D3).
+(spec: runner-capacity; rerun-never-started-jobs design D3). It skips, before its job starts, an
+auto-merge run and a run that failed at startup, neither of which can have a job that never got a
+runner (quiet-automation design D1).
 
 GitHub evaluates the workflow, so these tests pin what it's given: when it runs, what it skips,
 what its token may do, what it checks out, and that nothing from the event reaches a command except
@@ -12,7 +14,9 @@ from typing import Any
 
 import pytest
 import yaml
+from automation_events import RUNS, STARTS_THE_JUDGE, key, run_context
 from conftest import REPO
+from test_tofu_merge_group import evaluate
 
 WORKFLOW = REPO / ".github" / "workflows" / "rerun-capacity.yml"
 TRIGGERS = {"workflow_run": {"workflows": ["*"], "types": ["completed"]}}
@@ -21,7 +25,9 @@ IF = (
     "github.event.workflow_run.actor.login != 'dependabot[bot]' && "
     "github.event.workflow_run.triggering_actor.login != 'dependabot[bot]' && "
     "github.event.workflow_run.conclusion != 'success' && "
-    "github.event.workflow_run.conclusion != 'skipped'"
+    "github.event.workflow_run.conclusion != 'skipped' && "
+    "github.event.workflow_run.path != '.github/workflows/auto-merge.yml' && "
+    "github.event.workflow_run.conclusion != 'startup_failure'"
 )
 PERMISSIONS = {
     "actions": "write",
@@ -131,6 +137,27 @@ def checkout(found: dict[str, Any]) -> dict[str, Any]:
             "judge runs when",
         ),
         (
+            lambda w: judge(w).update(
+                {
+                    "if": judge(w)["if"].replace(
+                        " && github.event.workflow_run.conclusion != 'startup_failure'", ""
+                    )
+                }
+            ),
+            "judge runs when",
+        ),
+        (
+            lambda w: judge(w).update(
+                {
+                    "if": judge(w)["if"].replace(
+                        "github.event.workflow_run.path != '.github/workflows/auto-merge.yml'",
+                        "github.event.workflow_run.name != 'auto-merge'",
+                    )
+                }
+            ),
+            "judge runs when",
+        ),
+        (
             lambda w: judge(w)["permissions"].update({"contents": "write"}),
             "permissions are",
         ),
@@ -179,3 +206,24 @@ def test_each_departure_is_named(change: Any, named: str) -> None:  # noqa: ANN4
     changed = copy.deepcopy(workflow())
     change(changed)
     assert any(named in problem for problem in problems(changed)), problems(changed)
+
+
+def test_every_recorded_run_has_an_expectation() -> None:
+    assert {key(run) for run in RUNS} == set(STARTS_THE_JUDGE)
+
+
+@pytest.mark.parametrize("run", RUNS, ids=lambda run: " ".join(key(run)))
+def test_the_judge_starts_only_for_a_run_that_can_have_a_never_started_job(
+    run: dict[str, Any],
+) -> None:
+    """An auto-merge run replaced in its queue and a run that failed at startup have no jobs, so
+    the judge is skipped for them; every other run that didn't pass or skip is judged, as before."""
+    context = {**run_context(run), "github.workflow": "rerun-capacity"}
+    assert bool(evaluate(judge(workflow())["if"], context)) is STARTS_THE_JUDGE[key(run)]
+
+
+def test_the_judge_still_skips_its_own_runs() -> None:
+    own = {**run_context(RUNS[0]), "github.workflow": "rerun-capacity"}
+    own["github.event.workflow_run.name"] = "rerun-capacity"
+    own["github.event.workflow_run.conclusion"] = "failure"
+    assert not evaluate(judge(workflow())["if"], own)

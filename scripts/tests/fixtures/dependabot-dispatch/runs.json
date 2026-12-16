@@ -1,5 +1,6 @@
 [
   {
+    "conclusion": "success",
     "created_at": "2026-12-03T08:15:58Z",
     "event": "dynamic",
     "head_branch": "main",
@@ -8,6 +9,7 @@
     "path": "dynamic/dependabot/dependabot-updates"
   },
   {
+    "conclusion": "success",
     "created_at": "2026-12-03T08:17:15Z",
     "event": "pull_request",
     "head_branch": "dependabot/uv/pyyaml-6.0.4",
@@ -16,6 +18,7 @@
     "path": ".github/workflows/ci.yml"
   },
   {
+    "conclusion": "failure",
     "created_at": "2026-12-03T08:17:15Z",
     "event": "pull_request",
     "head_branch": "dependabot/uv/pyyaml-6.0.4",
@@ -24,6 +27,7 @@
     "path": ".github/workflows/guard.yml"
   },
   {
+    "conclusion": "success",
     "created_at": "2026-12-03T08:17:15Z",
     "event": "pull_request",
     "head_branch": "dependabot/uv/pyyaml-6.0.4",

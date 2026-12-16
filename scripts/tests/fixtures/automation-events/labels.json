@@ -1,0 +1,38 @@
+[
+  {
+    "action": "labeled",
+    "actor": "troupe-run-merge[bot]",
+    "created_at": "2026-12-16T08:49:01Z",
+    "issue_event_id": 39552612315,
+    "label": "auto-merged",
+    "pull_request": 821,
+    "repository": "troupe-run/troupe"
+  },
+  {
+    "action": "labeled",
+    "actor": "dependabot[bot]",
+    "created_at": "2026-12-14T00:17:48Z",
+    "issue_event_id": 39235538614,
+    "label": "dependencies",
+    "pull_request": 222,
+    "repository": "troupe-run/website"
+  },
+  {
+    "action": "labeled",
+    "actor": "martin-at-hpsgd",
+    "created_at": null,
+    "issue_event_id": null,
+    "label": "hold",
+    "pull_request": null,
+    "repository": "troupe-run/troupe"
+  },
+  {
+    "action": "unlabeled",
+    "actor": "martin-at-hpsgd",
+    "created_at": null,
+    "issue_event_id": null,
+    "label": "hold",
+    "pull_request": null,
+    "repository": "troupe-run/infrastructure"
+  }
+]
