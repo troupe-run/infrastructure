@@ -10,7 +10,7 @@ the one place it's declared, how every workflow step and hook names it, and the 
 ### Requirement: The supported Python is declared in one place
 The lower bound of `requires-python` in this repository's `pyproject.toml` SHALL be the supported Python: the version
 every script here and every delivered script runs on. ruff's target version and mypy's Python version SHALL name it.
-It SHALL be one of the Python versions troupe supports (troupe's `contributing/releasing.md`).
+It SHALL be the version `docs/tool-versions.md`, "Supported Python", names.
 
 #### Scenario: The tools target the supported Python
 - **WHEN** `pyproject.toml` declares `requires-python = ">=3.15"`
