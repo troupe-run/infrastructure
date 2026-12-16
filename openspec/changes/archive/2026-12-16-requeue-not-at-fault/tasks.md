@@ -83,8 +83,12 @@
   goes to the owner. The window had no real failure to replay; the tape tests cover it. The 4 `merge_conflict` drops
   (website#221 and #223, infrastructure#564, troupe#755) aren't `failed_checks`, so `find_drop` never takes them, as
   `test_a_conflict_drop_isnt_requeued` checks.
-- [ ] 5.4 With the infrastructure slot from the coordinator, run `uv run scripts/check.py` on the finished branch,
+- [x] 5.4 With the infrastructure slot from the coordinator, run `uv run scripts/check.py` on the finished branch,
   and record the result here.
+  Result (2026-12-16, the guard's full check on commit 80eb513f): every gate passed. That's ruff, mypy --strict and
+  its win32 run, complexity ("no new or edited function above 25"), size ("no added or grown file above 49,152
+  bytes"; `scripts/auto_merge.py` noted at 47,742, as before), 5178 tests passed and 25 skipped, tofu fmt, init and
+  validate. tflint isn't installed here, so CI runs it.
 
 ## Workflow follow-up
 
