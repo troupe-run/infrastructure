@@ -12,6 +12,8 @@ import guard
 pytestmark = pytest.mark.docs
 
 DOC = REPO / "docs" / "development-workflow.md"
+COMMIT_DOC = REPO / "docs" / "commit-checks.md"
+"""What a commit runs, split from DOC (archive-in-last-commit design D7)."""
 ROW = re.compile(r"^\| `([a-z-]+)` \| (git|Claude|GitHub) \|", re.MULTILINE)
 
 
@@ -34,16 +36,26 @@ def test_the_docs_state_the_check_timeout() -> None:
     minutes = guard.CHECK_TIMEOUT_SECONDS / 60
     assert minutes == int(minutes), "the doc states the limit in whole minutes"
     phrase = f"the commit refused after {int(minutes)} minutes (`CHECK_TIMEOUT_SECONDS`"
-    assert phrase in DOC.read_text(encoding="utf-8")
+    assert phrase in COMMIT_DOC.read_text(encoding="utf-8")
 
 
 def test_the_docs_example_declaration_is_one_the_guard_reads() -> None:
-    text = DOC.read_text(encoding="utf-8")
+    text = COMMIT_DOC.read_text(encoding="utf-8")
     example = text.split("```toml\nversion = 1\n", 1)[1].split("```", 1)[0]
     declaration = guard.check_paths("version = 1\n" + example)
     assert ("vcs_git", ("packages/troupe-vcs-git/tests/**", "packages/troupe/tests/**")) in (
         declaration.tests
     )
+
+
+def test_the_docs_name_the_checked_tree_record_and_the_ci_paths_script() -> None:
+    """archive-in-last-commit design D2, D4: the doc names the record and the script by the names
+    the code gives them, and the workflow doc points at it."""
+    text = COMMIT_DOC.read_text(encoding="utf-8")
+    assert f"`{guard.CHECKED_TREES}`" in text
+    assert f"{guard.HEAD_UNCHECKED}" in text
+    assert "`scripts/ci_paths.py`" in text
+    assert "[commit-checks.md](commit-checks.md)" in DOC.read_text(encoding="utf-8")
 
 
 def test_the_docs_name_the_review_s_required_check_and_how_to_re_run_it() -> None:

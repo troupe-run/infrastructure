@@ -225,6 +225,46 @@ def test_a_plain_commit_of_only_skipped_paths_skips_the_check(
     assert "the check is skipped" in result.stderr
 
 
+def test_an_archive_amended_into_the_last_commit_runs_only_what_it_moves(
+    make_repo: Callable[[], Repo],
+) -> None:
+    """archive-in-last-commit: the amend is judged on what it adds to a checked commit."""
+    repo = change_repo(make_repo)
+    repo.write("a.txt", "a, changed\n")
+    result = repo.commit("fix: change a")
+    assert result.returncode == 0, result.stderr
+    assert "guard: running scripts/check.py, the same check CI runs" in result.stderr
+    (repo.path / "openspec/changes/archive").mkdir(parents=True)
+    git(
+        repo.path,
+        "mv",
+        "openspec/changes/add-thing",
+        "openspec/changes/archive/2026-12-16-add-thing",
+    )
+    result = git(repo.path, "commit", "-q", "--amend", "--no-edit", check=False)
+    assert result.returncode == 0, result.stderr
+    assert "the check is skipped" in result.stderr
+    assert "isn't known checked" not in result.stderr
+    changed = git(repo.path, "show", "--name-only", "--format=", "HEAD").stdout.splitlines()
+    assert "a.txt" in changed
+    assert "openspec/changes/archive/2026-12-16-add-thing/tasks.md" in changed
+
+
+def test_a_commit_after_a_rebase_runs_the_full_check(make_repo: Callable[[], Repo]) -> None:
+    """A rebase replays commits without the hook, so their trees were never checked."""
+    repo = change_repo(make_repo)
+    git(repo.path, "switch", "-q", "main")
+    repo.write("b.txt", "b, on main\n")
+    git(repo.path, "-c", "core.hooksPath=/dev/null", "commit", "-q", "-am", "fix: change b")
+    git(repo.path, "switch", "-q", "add-thing")
+    git(repo.path, "rebase", "-q", "main")
+    repo.write("openspec/changes/add-thing/proposal.md", "# Proposal\n")
+    result = repo.commit("docs(openspec): add the proposal")
+    assert result.returncode == 0, result.stderr
+    assert "HEAD's tree isn't known checked, so the full check runs" in result.stderr
+    assert "the check is skipped" not in result.stderr
+
+
 def test_a_path_commit_leaving_out_an_unstaged_edit_is_refused_naming_it(
     make_repo: Callable[[], Repo],
 ) -> None:

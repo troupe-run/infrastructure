@@ -24,9 +24,13 @@ Every change, however small, follows one path. The full guide is the org's
    push has completed (the required `claude review completed` check passed, which also means its sessions together
    read every changed source and test file in full; prose it didn't read is a warning, and data is left to its tests;
    if it failed, re-run the run it names, or see "Claude's review" in the workflow doc if it failed for what it read)
-   and leaves no must-fix or decision open, **mark it ready** (`gh pr ready <n>`): CI runs, and posts its plan as
+   and leaves no must-fix or decision open, archive (step 6), and once that push's review is clean too, **mark it
+   ready** (`gh pr ready <n>`): CI runs, and posts its plan as
    evidence, at once for a member's change to data files under `tofu/`, or once the owner approves the run when it waits for them. A merge needs every conversation resolved ([docs/development-workflow.md](docs/development-workflow.md)).
-6. **`/openspec-archive-change`** runs on the branch before merging. Finish every push before the plan runs: each push
+6. **`/openspec-archive-change`** runs once the review is clean, before marking ready. The archive is amended into
+   the last implementation commit (`git commit -s --amend`), not a commit of its own, and lease-pushed. A later finding
+   is folded into the commit it belongs to, and the archive stays
+   ([docs/pull-requests.md](docs/pull-requests.md#working-on-a-pull-request)). Finish every push before the plan runs: each push
    plans again, and asks again for the owner's approval where the plan waits for one (README, "Changing the org"). The owner merges by rebase, through the merge
    queue, or the merge App queues a pull request that passes the safe-PR rule ([docs/pull-requests.md](docs/pull-requests.md#auto-merge),
    "Auto-merge"). An agent never merges.

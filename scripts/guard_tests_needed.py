@@ -1,8 +1,9 @@
 """Decide whether a pull request needs the guard's tests on every OS and Python, from its paths.
 
-Usage (in .github/workflows/ci.yml's `changes` job; the changed paths on stdin, one per line):
-    git diff --name-only --no-renames "$BASE...$HEAD" \
-        | uv run --no-config --no-project --python 3.14 scripts/guard_tests_needed.py
+Usage (in .github/workflows/ci.yml's `changes` job; the changed paths on stdin, one per line, as
+scripts/ci_paths.py lists them, though any list of paths works):
+    uv run --no-config --no-project --python 3.14 scripts/guard_tests_needed.py \
+        < "$RUNNER_TEMP/paths"
 
 Prints `guard=true` or `guard=false`, for $GITHUB_OUTPUT. Spec: ci-apply; run-checks-by-path
 design D5.
@@ -45,6 +46,8 @@ DEPENDS_ON = (
     # runner-capacity).
     ".github/workflows/rerun-capacity.yml",
     "scripts/runner_capacity.py",
+    # The same, for the script that picks the paths CI scopes by (spec: ci-paths).
+    "scripts/ci_paths.py",
     # The merge gates' measures, delivered too and run in troupe's check on every OS (spec:
     # quality-gates), and the real tool output its tests read.
     "scripts/quality_gates.py",

@@ -34,6 +34,7 @@ that closes the issue. Specs live in `openspec/specs/`.
 | `scripts/guard.py`, `scripts/guard_pytest.py`, `.githooks/`, `.claude/settings.json`, `.github/workflows/guard.yml` | The guard: this repo's own, and the source of every delivered copy |
 | `.agents/skills/`, `.claude/skills/` | OpenSpec's skills, as `openspec update` writes them at the version `guard.yml` pins. The files under `.agents/skills/` are delivered with the guard's, so every governed repository has the same skills; the `.claude/skills/` links are symlinks, which each repository keeps itself, and the guard's `skill-links` checks them. See "Moving the OpenSpec version" in [docs/tool-versions.md](docs/tool-versions.md#moving-the-openspec-version) |
 | `docs/development-workflow.md` | Every rule the guard enforces, and how an override works |
+| `docs/commit-checks.md` | What a commit runs before it's made, and what a pull request's CI scopes its check by |
 | `docs/pull-requests.md` | From pull request to merge: working on a pull request, linking issues, the merge gates and auto-merge |
 | `docs/tool-versions.md` | Tool versions: the OpenSpec pin and its skills, and the guard's Node and Python |
 | `docs/mutation-testing.md` | Mutation testing: the nightly run, the report on each ready pull request, and what each judges by |
@@ -211,7 +212,7 @@ Rejecting the approval applies nothing. To plan `main` again later, for example 
 **Ask for one plan approval.** On the owner's route, every push to a ready pull request that changes anything
 OpenTofu reads starts a new `plan (pull request)` that waits for approval, even a push that only changes `openspec/`, because `does it need a
 plan?` looks at the whole pull request. So do everything that pushes before marking it ready: the review's fixes, the
-archive, and a rebase onto `main` once any apply in progress has committed its state. The queue tests the merge on top
+archive (amended into the last commit, docs/pull-requests.md), and a rebase onto `main` once any apply in progress has committed its state. The queue tests the merge on top
 of `main`, and `plan (main)` plans `main`'s current state either way; the rebase keeps the posted plan honest as
 evidence.
 

@@ -1,9 +1,8 @@
 ## ADDED Requirements
 
 ### Requirement: The CI paths script is delivered with the guard's files
-The script that says which paths a pull request's CI scopes by (spec: ci-apply, "A ready pull request's OpenSpec-only
-push runs only what that push changed") SHALL be among the guard's delivered files, so every governed repository's
-CI decides it by one definition, changed only here.
+The script that says which paths a pull request's CI scopes by (spec: ci-paths) SHALL be among the guard's
+delivered files, so every governed repository's CI decides it by one definition, changed only here.
 
 #### Scenario: Every target gets the script
 - **WHEN** a change to `scripts/ci_paths.py` is merged here and its plan applied

@@ -1,6 +1,6 @@
 # What a change to these paths needs from scripts/check.py. Read by scripts/guard.py, before each commit and for
 # CI (`guard.py check-scope`), and by the guard_pytest plugin on every test run (spec: development-workflow;
-# docs/development-workflow.md). A path in no group needs the full check. This file is this repository's own; it
+# docs/commit-checks.md). A path in no group needs the full check. This file is this repository's own; it
 # isn't delivered.
 #
 # A scope still runs every gate but the tests, which narrow to those tagged with it (pytest: @pytest.mark.<scope>),

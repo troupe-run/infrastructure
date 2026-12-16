@@ -40,6 +40,9 @@ locals {
     # runner-capacity; rerun-never-started-jobs design D7).
     ".github/workflows/rerun-capacity.yml",
     "scripts/runner_capacity.py",
+    # Which paths a pull request's CI scopes by: an OpenSpec-only push since a head CI passed
+    # runs only what it changed (spec: ci-paths; archive-in-last-commit design D4).
+    "scripts/ci_paths.py",
     # OpenSpec's skills, as `openspec update` writes them at the version guard.yml pins, so every
     # repository has the same skills and a move regenerates once, here (spec: guard-delivery;
     # openspec-2-4-1 design D7, D8). Not their .claude/skills/ links, which are symlinks a

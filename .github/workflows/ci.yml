@@ -18,9 +18,11 @@ name: CI
 #
 # A pull request runs what its paths need (#78, run-checks-by-path; spec: ci-apply):
 #
-#   changes      what the changed paths need: guard.py check-scope reads scripts/check-paths.toml,
-#                and scripts/guard_tests_needed.py says whether the guard's legs must run. On a
-#                draft, nothing; on a push to main, nothing or everything (above)
+#   changes      what the changed paths need: scripts/ci_paths.py lists them (the whole pull
+#                request, or only an openspec/-only push since a head CI passed), guard.py
+#                check-scope reads scripts/check-paths.toml, and scripts/guard_tests_needed.py says
+#                whether the guard's legs must run. On a draft, nothing; on a push to main,
+#                nothing or everything (above)
 #   check        skipped when only skipped paths changed, scoped when only scoped ones did, and
 #                otherwise the full check
 #   guard tests  the required check for the legs: it passes when they passed, or were skipped
@@ -64,7 +66,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      # queue_passed.py reads CI's merge-queue runs.
+      # queue_passed.py reads CI's merge-queue runs, and ci_paths.py its pull request runs.
       actions: read
     outputs:
       scope: ${{ steps.draft.outputs.scope || steps.main.outputs.scope || steps.paths.outputs.scope }}
@@ -101,14 +103,20 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+      # ci_paths.py prints the pull request's whole diff, or, for a push that changed only
+      # openspec/ since a head CI passed, without rebasing, just that push's diff, so an archive
+      # amended into the last commit runs only what it moved (archive-in-last-commit design D4).
       - name: The pull request's changed paths
         id: paths
         if: github.event_name == 'pull_request' && !github.event.pull_request.draft
         env:
+          GH_TOKEN: ${{ github.token }}
+          ACTION: ${{ github.event.action }}
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          git diff --name-only --no-renames "$BASE...$HEAD" > "$RUNNER_TEMP/paths"
+          uv run --no-config --no-project --python 3.14 scripts/ci_paths.py --repository "$GITHUB_REPOSITORY" --workflow ci.yml --job check --action "$ACTION" --base "$BASE" --head "$HEAD" --before "$BEFORE" > "$RUNNER_TEMP/paths"
           uv run --no-config --no-project --python 3.14 scripts/guard.py check-scope < "$RUNNER_TEMP/paths" >> "$GITHUB_OUTPUT"
           uv run --no-config --no-project --python 3.14 scripts/guard_tests_needed.py < "$RUNNER_TEMP/paths" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"

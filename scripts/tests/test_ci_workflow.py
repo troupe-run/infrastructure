@@ -19,6 +19,13 @@ CHANGES_IF = "github.event_name != 'merge_group'"
 PULL_REQUEST_TYPES = ["opened", "synchronize", "reopened", "ready_for_review"]
 DRAFT = "github.event.pull_request.draft"
 CHECK_IF = "!cancelled() && needs.changes.outputs.scope != 'none'"
+PATHS_ENV = {
+    "GH_TOKEN": "${{ github.token }}",
+    "ACTION": "${{ github.event.action }}",
+    "BASE": "${{ github.event.pull_request.base.sha }}",
+    "HEAD": "${{ github.event.pull_request.head.sha }}",
+    "BEFORE": "${{ github.event.before }}",
+}
 LEGS_IF = (
     "!cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.guard == 'true')"
 )
@@ -78,12 +85,17 @@ def problems(workflow: dict[str, Any]) -> list[str]:
     paths = step(changes, "paths")
     if condition(paths) != f"github.event_name == 'pull_request' && !{DRAFT}":
         found.append(f"changes reads the paths on {condition(paths)!r}, not a ready pull request")
+    # ci_paths.py scopes by the push's own diff only when told the event and the previous head
+    # (archive-in-last-commit design D5).
+    for name, value in PATHS_ENV.items():
+        if paths.get("env", {}).get(name) != value:
+            found.append(f"changes doesn't pass ci_paths.py {name} as {value}")
     for output in ("scope", "check-args", "guard"):
         value = str(changes.get("outputs", {}).get(output, ""))
         if not all(f"steps.{ident}.outputs" in value for ident in ("draft", "main", "paths")):
             found.append(f"changes' output {output!r} doesn't come from all three answers")
     script = runs(changes)
-    for piece in ("--no-renames", "guard.py check-scope", "guard_tests_needed.py"):
+    for piece in ("ci_paths.py", "guard.py check-scope", "guard_tests_needed.py"):
         if piece not in script:
             found.append(f"changes doesn't run {piece!r}")
     for output in ("scope", "check-args", "guard"):
@@ -212,6 +224,15 @@ def test_the_paths_read_on_a_draft_too_is_named() -> None:
     workflow = copy.deepcopy(ci())
     step(workflow["jobs"]["changes"], "paths")["if"] = "github.event_name == 'pull_request'"
     assert any("reads the paths" in problem for problem in problems(workflow))
+
+
+@pytest.mark.parametrize("name", ["ACTION", "BEFORE", "GH_TOKEN"])
+def test_a_dropped_input_to_ci_paths_is_named(name: str) -> None:
+    """Without the event's action or previous head, ci_paths.py can't tell an OpenSpec-only push,
+    and without the token it can't read CI's runs (archive-in-last-commit design D5)."""
+    workflow = copy.deepcopy(ci())
+    step(workflow["jobs"]["changes"], "paths")["env"].pop(name)
+    assert f"changes doesn't pass ci_paths.py {name} as {PATHS_ENV[name]}" in problems(workflow)
 
 
 def test_a_dropped_check_args_is_named() -> None:
