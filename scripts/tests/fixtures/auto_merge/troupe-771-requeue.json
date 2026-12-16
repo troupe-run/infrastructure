@@ -1,0 +1,1677 @@
+{
+ "GET repos/troupe-run/troupe/actions/runs/49073571766/attempts/1/jobs?per_page=100": {
+  "jobs": [
+   {
+    "conclusion": "success",
+    "id": 150952419643,
+    "name": "what does it need?",
+    "run_attempt": 1,
+    "run_id": 49073571766,
+    "runner_id": 1000060261,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "skipped",
+      "name": "A draft runs nothing until it's ready",
+      "number": 2
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 3
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Did the merge queue pass this commit?",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 6
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "What this push changed",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150952472341,
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "run_attempt": 1,
+    "run_id": 49073571766,
+    "runner_id": 1000060269,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "success",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150952472349,
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "run_attempt": 1,
+    "run_id": 49073571766,
+    "runner_id": 1000060270,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150952472353,
+    "name": "check (macos-latest, Python 3.15)",
+    "run_attempt": 1,
+    "run_id": 49073571766,
+    "runner_id": 1000060263,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150952472360,
+    "name": "check (macos-latest, Python 3.14)",
+    "run_attempt": 1,
+    "run_id": 49073571766,
+    "runner_id": 1000060264,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150952472376,
+    "name": "check (windows-latest, Python 3.14, shard 2/2)",
+    "run_attempt": 1,
+    "run_id": 49073571766,
+    "runner_id": 1000060266,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150952472380,
+    "name": "check (windows-latest, Python 3.14, shard 1/2)",
+    "run_attempt": 1,
+    "run_id": 49073571766,
+    "runner_id": 1000060265,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150952472402,
+    "name": "check (windows-latest, Python 3.15, shard 1/2)",
+    "run_attempt": 1,
+    "run_id": 49073571766,
+    "runner_id": 1000060267,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150952472414,
+    "name": "check (windows-latest, Python 3.15, shard 2/2)",
+    "run_attempt": 1,
+    "run_id": 49073571766,
+    "runner_id": 1000060268,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150958270021,
+    "name": "check",
+    "run_attempt": 1,
+    "run_id": 49073571766,
+    "runner_id": 1000060302,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Which legs never got a runner",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "The legs' result",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   }
+  ],
+  "total_count": 10
+ },
+ "GET repos/troupe-run/troupe/actions/runs/49086999827/attempts/1/jobs?per_page=100": {
+  "jobs": [
+   {
+    "conclusion": "failure",
+    "id": 150994672922,
+    "name": "check (windows-latest, Python 3.14, shard 2/2)",
+    "run_attempt": 1,
+    "run_id": 49086999827,
+    "runner_id": 1000060569,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "failure",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150994673053,
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "run_attempt": 1,
+    "run_id": 49086999827,
+    "runner_id": 1000060567,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "success",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "failure",
+    "id": 150994673054,
+    "name": "check (macos-latest, Python 3.15)",
+    "run_attempt": 1,
+    "run_id": 49086999827,
+    "runner_id": 1000060573,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "failure",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150994673094,
+    "name": "check (macos-latest, Python 3.14)",
+    "run_attempt": 1,
+    "run_id": 49086999827,
+    "runner_id": 1000060574,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150994673097,
+    "name": "check (windows-latest, Python 3.15, shard 2/2)",
+    "run_attempt": 1,
+    "run_id": 49086999827,
+    "runner_id": 1000060570,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150994673100,
+    "name": "check (windows-latest, Python 3.14, shard 1/2)",
+    "run_attempt": 1,
+    "run_id": 49086999827,
+    "runner_id": 1000060571,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150994673112,
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "run_attempt": 1,
+    "run_id": 49086999827,
+    "runner_id": 1000060568,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 150994673181,
+    "name": "check (windows-latest, Python 3.15, shard 1/2)",
+    "run_attempt": 1,
+    "run_id": 49086999827,
+    "runner_id": 1000060572,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "skipped",
+    "id": 150994708471,
+    "name": "what does it need?",
+    "run_attempt": 1,
+    "run_id": 49086999827,
+    "runner_id": null,
+    "status": "completed",
+    "steps": []
+   },
+   {
+    "conclusion": "failure",
+    "id": 151003023807,
+    "name": "check",
+    "run_attempt": 1,
+    "run_id": 49086999827,
+    "runner_id": 1000060649,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Which legs never got a runner",
+      "number": 4
+     },
+     {
+      "conclusion": "failure",
+      "name": "The legs' result",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   }
+  ],
+  "total_count": 10
+ },
+ "GET repos/troupe-run/troupe/actions/runs?head_sha=61e3e8b3f52882f10becef39fdca5b7026b5fb25&per_page=100&page=1": {
+  "total_count": 3,
+  "workflow_runs": [
+   {
+    "conclusion": "failure",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-771-72d9d968c8b5f6a9a9afca40ecc14c4425357bee",
+    "head_sha": "61e3e8b3f52882f10becef39fdca5b7026b5fb25",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49086999827",
+    "id": 49086999827,
+    "name": "CI",
+    "run_attempt": 1,
+    "run_number": 2311,
+    "status": "completed",
+    "workflow_id": 381038087
+   },
+   {
+    "conclusion": "skipped",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-771-72d9d968c8b5f6a9a9afca40ecc14c4425357bee",
+    "head_sha": "61e3e8b3f52882f10becef39fdca5b7026b5fb25",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49086999789",
+    "id": 49086999789,
+    "name": "claude review",
+    "run_attempt": 1,
+    "run_number": 2140,
+    "status": "completed",
+    "workflow_id": 396877051
+   },
+   {
+    "conclusion": "success",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-771-72d9d968c8b5f6a9a9afca40ecc14c4425357bee",
+    "head_sha": "61e3e8b3f52882f10becef39fdca5b7026b5fb25",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49086999806",
+    "id": 49086999806,
+    "name": "guard",
+    "run_attempt": 1,
+    "run_number": 4016,
+    "status": "completed",
+    "workflow_id": 381111409
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/actions/runs?head_sha=9a076b1c2e2abc7ca88820f55b27ccb80dc0dbab&per_page=100&page=1": {
+  "total_count": 7,
+  "workflow_runs": [
+   {
+    "conclusion": "success",
+    "event": "pull_request",
+    "head_branch": "split-config-models",
+    "head_sha": "9a076b1c2e2abc7ca88820f55b27ccb80dc0dbab",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49073571766",
+    "id": 49073571766,
+    "name": "CI",
+    "run_attempt": 1,
+    "run_number": 2297,
+    "status": "completed",
+    "workflow_id": 381038087
+   },
+   {
+    "conclusion": "success",
+    "event": "pull_request",
+    "head_branch": "split-config-models",
+    "head_sha": "9a076b1c2e2abc7ca88820f55b27ccb80dc0dbab",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49073571776",
+    "id": 49073571776,
+    "name": "mutation-pr",
+    "run_attempt": 1,
+    "run_number": 632,
+    "status": "completed",
+    "workflow_id": 422089710
+   },
+   {
+    "conclusion": "success",
+    "event": "pull_request",
+    "head_branch": "split-config-models",
+    "head_sha": "9a076b1c2e2abc7ca88820f55b27ccb80dc0dbab",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49073228180",
+    "id": 49073228180,
+    "name": "CI",
+    "run_attempt": 1,
+    "run_number": 2296,
+    "status": "completed",
+    "workflow_id": 381038087
+   },
+   {
+    "conclusion": "success",
+    "event": "pull_request",
+    "head_branch": "split-config-models",
+    "head_sha": "9a076b1c2e2abc7ca88820f55b27ccb80dc0dbab",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49073228149",
+    "id": 49073228149,
+    "name": "mutation-pr",
+    "run_attempt": 1,
+    "run_number": 631,
+    "status": "completed",
+    "workflow_id": 422089710
+   },
+   {
+    "conclusion": "success",
+    "event": "pull_request",
+    "head_branch": "split-config-models",
+    "head_sha": "9a076b1c2e2abc7ca88820f55b27ccb80dc0dbab",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49073228175",
+    "id": 49073228175,
+    "name": "guard",
+    "run_attempt": 1,
+    "run_number": 3999,
+    "status": "completed",
+    "workflow_id": 381111409
+   },
+   {
+    "conclusion": "success",
+    "event": "pull_request",
+    "head_branch": "split-config-models",
+    "head_sha": "9a076b1c2e2abc7ca88820f55b27ccb80dc0dbab",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49073228244",
+    "id": 49073228244,
+    "name": "claude review",
+    "run_attempt": 1,
+    "run_number": 2129,
+    "status": "completed",
+    "workflow_id": 396877051
+   },
+   {
+    "conclusion": "success",
+    "event": "push",
+    "head_branch": "split-config-models",
+    "head_sha": "9a076b1c2e2abc7ca88820f55b27ccb80dc0dbab",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49073224745",
+    "id": 49073224745,
+    "name": "guard",
+    "run_attempt": 1,
+    "run_number": 3998,
+    "status": "completed",
+    "workflow_id": 381111409
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/check-runs/150994672922/annotations": [
+  {
+   "annotation_level": "failure",
+   "message": "Process completed with exit code 1."
+  }
+ ],
+ "GET repos/troupe-run/troupe/check-runs/150994673054/annotations": [
+  {
+   "annotation_level": "failure",
+   "message": "Process completed with exit code 1."
+  },
+  {
+   "annotation_level": "notice",
+   "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+  }
+ ],
+ "GET repos/troupe-run/troupe/check-runs/151003023807/annotations": [
+  {
+   "annotation_level": "failure",
+   "message": "Process completed with exit code 1."
+  }
+ ],
+ "GET repos/troupe-run/troupe/commits/61e3e8b3f52882f10becef39fdca5b7026b5fb25/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "failure",
+    "id": 151003023807,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 150994714094,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 150994712516,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 150994708471,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 150994704746,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 150994704322,
+    "name": "claude review (part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 150994675880,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 150994675385,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 150994675383,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 150994674706,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 150994674221,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "dco"
+    },
+    "conclusion": "success",
+    "id": 150994673297,
+    "name": "DCO",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 150994673181,
+    "name": "check (windows-latest, Python 3.15, shard 1/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 150994673112,
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 150994673100,
+    "name": "check (windows-latest, Python 3.14, shard 1/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 150994673097,
+    "name": "check (windows-latest, Python 3.15, shard 2/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 150994673094,
+    "name": "check (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "failure",
+    "id": 150994673054,
+    "name": "check (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 150994673053,
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "failure",
+    "id": 150994672922,
+    "name": "check (windows-latest, Python 3.14, shard 2/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 150994671969,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 21
+ },
+ "GET repos/troupe-run/troupe/issues/771/comments?per_page=100&page=1": [],
+ "GRAPHQL {\"after\": null, \"name\": \"troupe\", \"number\": 771, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "User",
+     "login": "martin-at-hpsgd"
+    },
+    "baseRefName": "main",
+    "body": "Closes #758\n\nThe generated `packages/troupe/src/troupe/core/config/models.py` had grown to about 47 KB, against the size gate's 48 KiB limit. Following the owner's decision on #758, the generator now splits its output instead of the gate being relaxed.\n\n## What changes\n\n- `scripts/generate_models.py` still generates once, from the bundled schemas. It then splits the result by its syntax tree into one module per schema, under `troupe.core.config.generated` (`actor`, `runtime`, `flow`, `source`, `theatre`, `config_changed`):\n  - A schema's own models go in its module.\n  - A copied definition used by one schema goes in that schema's module.\n  - A copy used by more than one schema is generated once, in `shared` (today that's `Tool`).\n  - The split refuses, with an error, a placement it can't make: copies that use each other, modules that would import each other, an owned name with no class, or a statement it can't place.\n- `models.py` re-exports all 40 generated models with `__all__`. Each import from it keeps working and gives the same object. The incidental typing and pydantic imports aren't re-exported (coordinator decision A, recorded in design D5).\n- The drift check (`--check`) covers every file in the package. It names a missing file, a stale file, and a file the schemas don't generate. Regenerating removes the extra file.\n- Ruff runs with `known-first-party = ['troupe']`, so the import order doesn't depend on what's already on disk.\n- The ruff per-file ignores and the complexity exclusion now cover `generated/**`, as they already did for the old `models.py`. No `[size.allow]` ceiling is added.\n\nThe largest generated file is now `actor.py`, at about 17 KB. A test checks that every generated file is within `quality-gates.toml`'s `block_above`.\n\n## Evidence\n\n- `test_config_models_split.py` checks each of the 40 names main exports: it's on `models`, and it's the same object as the class in its own generated module. It also checks the placement rules and their refusals, using hand-made generator output.\n- The integration tests check the drift check's missing, stale and extra-file reports, regenerating into a temporary root, and the size bound.\n- A syntax-tree comparison found all 40 classes identical to main's `models.py`.\n- The full `uv run scripts/check.py` passed at commit: 12811 passed, 21 skipped.\n\nOpenSpec change: `openspec/changes/split-config-models`. It adds one requirement to `config`, \"Config's generated types may span files, each type in one\".\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "changedFiles": 20,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 758,
+       "repository": {
+        "nameWithOwner": "troupe-run/troupe"
+       }
+      }
+     ]
+    },
+    "headRefName": "split-config-models",
+    "headRefOid": "9a076b1c2e2abc7ca88820f55b27ccb80dc0dbab",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/troupe"
+    },
+    "id": "PR_kwDOVEZa3s8AAAABWcnlIQ",
+    "isDraft": false,
+    "labels": {
+     "nodes": []
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "MERGEABLE",
+    "number": 771,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "OPEN",
+    "title": "refactor(config): generate config's models as a module per schema"
+   }
+  }
+ },
+ "GRAPHQL {\"last\": 100, \"name\": \"troupe\", \"number\": 771, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "timelineItems": {
+     "nodes": [
+      {
+       "__typename": "AddedToMergeQueueEvent",
+       "actor": {
+        "login": "martin-at-hpsgd"
+       },
+       "createdAt": "2026-12-13T08:02:41Z"
+      },
+      {
+       "__typename": "RemovedFromMergeQueueEvent",
+       "actor": {
+        "login": "github-merge-queue"
+       },
+       "beforeCommit": {
+        "oid": "61e3e8b3f52882f10becef39fdca5b7026b5fb25"
+       },
+       "createdAt": "2026-12-13T08:55:10Z",
+       "reason": "failed_checks"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

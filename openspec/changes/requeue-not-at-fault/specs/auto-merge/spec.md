@@ -203,8 +203,8 @@ no legs counts only beside a leg judged so.
 
 ### Requirement: A re-queue names its cause
 The run's line and the App's comment row for each drop it acts on SHALL name the cause: no runner, with the legs
-that never got one; no runner that GitHub reported as `abandoned`; or a flaky leg, with the legs that failed in the
-group and passed on the head.
+that never got one, whether or not GitHub reported the legs `abandoned`; or a flaky leg, with the legs that failed in
+the group and passed on the head.
 
 #### Scenario: A flaky re-queue
 - **WHEN** a group is re-queued for a flaky leg
@@ -212,5 +212,5 @@ group and passed on the head.
   the head
 
 #### Scenario: An abandoned re-queue
-- **WHEN** a group is re-queued for no runner and its aggregate said the legs' result was `abandoned`
-- **THEN** the row says GitHub reported the legs `abandoned`
+- **WHEN** troupe#789's fourth group is re-queued, whose aggregate failed on the legs' result `abandoned`
+- **THEN** the row says no runner and names `check (macos-latest, Python 3.14)`

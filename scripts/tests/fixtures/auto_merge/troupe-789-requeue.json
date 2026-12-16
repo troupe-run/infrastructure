@@ -1,0 +1,1015 @@
+{
+ "GET repos/troupe-run/troupe/actions/runs/49677478414/attempts/1/jobs?per_page=100": {
+  "jobs": [
+   {
+    "conclusion": "cancelled",
+    "id": 153017615519,
+    "name": "check (macos-latest, Python 3.14)",
+    "run_attempt": 1,
+    "run_id": 49677478414,
+    "runner_id": 0,
+    "status": "completed",
+    "steps": []
+   },
+   {
+    "conclusion": "success",
+    "id": 153017615901,
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "run_attempt": 1,
+    "run_id": 49677478414,
+    "runner_id": 1000063366,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 153017615950,
+    "name": "check (windows-latest, Python 3.15, shard 2/2)",
+    "run_attempt": 1,
+    "run_id": 49677478414,
+    "runner_id": 1000063437,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 153017615951,
+    "name": "check (windows-latest, Python 3.14, shard 2/2)",
+    "run_attempt": 1,
+    "run_id": 49677478414,
+    "runner_id": 1000063443,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 153017615985,
+    "name": "check (windows-latest, Python 3.14, shard 1/2)",
+    "run_attempt": 1,
+    "run_id": 49677478414,
+    "runner_id": 1000063367,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 153017615991,
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "run_attempt": 1,
+    "run_id": 49677478414,
+    "runner_id": 1000063414,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "success",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 153017616021,
+    "name": "check (macos-latest, Python 3.15)",
+    "run_attempt": 1,
+    "run_id": 49677478414,
+    "runner_id": 1000063394,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 153017616167,
+    "name": "check (windows-latest, Python 3.15, shard 1/2)",
+    "run_attempt": 1,
+    "run_id": 49677478414,
+    "runner_id": 1000063449,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Check (the same script as local runs)",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 6
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Keep the coverage report",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Install check (the documented install, from this commit)",
+      "number": 8
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 15
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 16
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 17
+     }
+    ]
+   },
+   {
+    "conclusion": "skipped",
+    "id": 153017617848,
+    "name": "what does it need?",
+    "run_attempt": 1,
+    "run_id": 49677478414,
+    "runner_id": null,
+    "status": "completed",
+    "steps": []
+   },
+   {
+    "conclusion": "failure",
+    "id": 153056561629,
+    "name": "check",
+    "run_attempt": 1,
+    "run_id": 49677478414,
+    "runner_id": 1000063648,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Which legs never got a runner",
+      "number": 4
+     },
+     {
+      "conclusion": "failure",
+      "name": "The legs' result",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   }
+  ],
+  "total_count": 10
+ },
+ "GET repos/troupe-run/troupe/actions/runs?head_sha=e80256d610c15e0f796dadf025ee31332bde67b3&per_page=100&page=1": {
+  "total_count": 3,
+  "workflow_runs": [
+   {
+    "conclusion": "skipped",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-789-90de906120dea4e7acce54ed3dc6c342c296fba2",
+    "head_sha": "e80256d610c15e0f796dadf025ee31332bde67b3",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49677478416",
+    "id": 49677478416,
+    "name": "claude review",
+    "run_attempt": 1,
+    "run_number": 2209,
+    "status": "completed",
+    "workflow_id": 396877051
+   },
+   {
+    "conclusion": "success",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-789-90de906120dea4e7acce54ed3dc6c342c296fba2",
+    "head_sha": "e80256d610c15e0f796dadf025ee31332bde67b3",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49677478343",
+    "id": 49677478343,
+    "name": "guard",
+    "run_attempt": 1,
+    "run_number": 4133,
+    "status": "completed",
+    "workflow_id": 381111409
+   },
+   {
+    "conclusion": "failure",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-789-90de906120dea4e7acce54ed3dc6c342c296fba2",
+    "head_sha": "e80256d610c15e0f796dadf025ee31332bde67b3",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49677478414",
+    "id": 49677478414,
+    "name": "CI",
+    "run_attempt": 1,
+    "run_number": 2390,
+    "status": "completed",
+    "workflow_id": 381038087
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/check-runs/153017615519/annotations": [
+  {
+   "annotation_level": "failure",
+   "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+  },
+  {
+   "annotation_level": "notice",
+   "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+  },
+  {
+   "annotation_level": "notice",
+   "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+  }
+ ],
+ "GET repos/troupe-run/troupe/check-runs/153056561629/annotations": [
+  {
+   "annotation_level": "failure",
+   "message": "Process completed with exit code 1."
+  },
+  {
+   "annotation_level": "failure",
+   "message": "check (macos-latest, Python 3.14): no runner (GitHub capacity), not a test failure; the merge queue drops this entry, and auto-merge re-queues #789; if it says it didn't, re-queue with gh pr merge 789 -R troupe-run/troupe --auto --rebase"
+  }
+ ],
+ "GET repos/troupe-run/troupe/commits/e80256d610c15e0f796dadf025ee31332bde67b3/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "failure",
+    "id": 153056561629,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 153017710155,
+    "name": "claude review (part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 153017624549,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 153017622427,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 153017621655,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 153017620736,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 153017619990,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 153017619640,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 153017618849,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 153017617965,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 153017617848,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 153017616167,
+    "name": "check (windows-latest, Python 3.15, shard 1/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 153017616021,
+    "name": "check (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 153017615991,
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 153017615985,
+    "name": "check (windows-latest, Python 3.14, shard 1/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 153017615951,
+    "name": "check (windows-latest, Python 3.14, shard 2/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 153017615950,
+    "name": "check (windows-latest, Python 3.15, shard 2/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 153017615901,
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "cancelled",
+    "id": 153017615519,
+    "name": "check (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "dco"
+    },
+    "conclusion": "success",
+    "id": 153017614993,
+    "name": "DCO",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 153017614380,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 21
+ },
+ "GET repos/troupe-run/troupe/compare/90de906120dea4e7acce54ed3dc6c342c296fba2...e80256d610c15e0f796dadf025ee31332bde67b3": {
+  "ahead_by": 1,
+  "behind_by": 0,
+  "commits": [
+   {
+    "commit": {
+     "author": {
+      "date": "2026-12-14T00:18:25Z",
+      "email": "49699333+dependabot[bot]@users.noreply.github.com",
+      "name": "dependabot[bot]"
+     },
+     "message": "chore(deps-dev): Bump types-pyyaml\n\nBumps [types-pyyaml](https://github.com/python/typeshed) from 6.0.12.20261122 to 6.0.12.20261206.\n- [Commits](https://github.com/python/typeshed/commits)\n\n---\nupdated-dependencies:\n- dependency-name: types-pyyaml\n  dependency-version: 6.0.12.20261206\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    "sha": "e80256d610c15e0f796dadf025ee31332bde67b3"
+   }
+  ],
+  "files": [
+   {
+    "additions": 1,
+    "deletions": 1,
+    "filename": "pyproject.toml",
+    "patch": "@@ -60,7 +60,7 @@ dev = [\n     \"pytest-xdist>=3.8\",\n     # scripts/tests/unit/test_ci_workflow.py reads CI's triggers and job conditions (ci-on-merge-queue design D2).\n     \"pyyaml>=6.0.4\",\n-    \"types-pyyaml>=6.0.12.20261122\",\n+    \"types-pyyaml>=6.0.12.20261206\",\n     \"coverage>=7.18.0\",\n     \"pytest-cov>=7.1.0\",\n     \"lizard>=1.26.1\",",
+    "sha": "97ff4b7c2986b87a22a0117fe13439c3d31380b8",
+    "status": "modified"
+   },
+   {
+    "additions": 4,
+    "deletions": 4,
+    "filename": "uv.lock",
+    "patch": "@@ -2052,7 +2052,7 @@ dev = [\n     { name = \"troupe-vcs-files\", editable = \"packages/troupe-vcs-files\" },\n     { name = \"troupe-vcs-git\", editable = \"packages/troupe-vcs-git\" },\n     { name = \"types-jsonschema\", specifier = \">=4.26\" },\n-    { name = \"types-pyyaml\", specifier = \">=6.0.12.20261122\" },\n+    { name = \"types-pyyaml\", specifier = \">=6.0.12.20261206\" },\n     { name = \"tzdata\", specifier = \">=2025.2\" },\n ]\n \n@@ -2091,11 +2091,11 @@ wheels = [\n \n [[package]]\n name = \"types-pyyaml\"\n-version = \"6.0.12.20261122\"\n+version = \"6.0.12.20261206\"\n source = { registry = \"https://pypi.org/simple\" }\n-sdist = { url = \"https://files.pythonhosted.org/packages/3d/fe/e4d32b089d06f3b5d2f3f1909b1cb450ce2e18ea6e2c1863d2b29ad0090e/types_pyyaml-6.0.12.20261122.tar.gz\", hash = \"sha256:7fa577c893a1db255cbb02320884ffcb97b7a219fe515bec6c5f15d5d3af41ed\", size = 19093, upload-time = \"2026-11-22T08:57:28.481Z\" }\n+sdist = { url = \"https://files.pythonhosted.org/packages/31/dd/e2571f7849bb0c7f9ce9f0808cce71474d88a270d9144096acb060102c11/types_pyyaml-6.0.12.20261206.tar.gz\", hash = \"sha256:1acf26554738b7149f32e6ee4337cbee0ac2223d385f8369fdfb0c2c6b70a44e\", size = 19114, upload-time = \"2026-12-06T09:35:27.316Z\" }\n wheels = [\n-    { url = \"https://files.pythonhosted.org/packages/4c/71/8dc5553ca25c3a4799ce789f8300d2c3933d427585222c431c77450ed60d/types_pyyaml-6.0.12.20261122-py3-none-any.whl\", hash = \"sha256:689fbbe883b60471166dede9dba6ac0dbdbcf0ea98062d7ec195430f5bbdb009\", size = 21356, upload-time = \"2026-11-22T08:57:27.509Z\" },\n+    { url = \"https://files.pythonhosted.org/packages/fe/99/a59d343930592abb2e520c22d5c4538e71f62772cfe0f94b8d9061ffed9d/types_pyyaml-6.0.12.20261206-py3-none-any.whl\", hash = \"sha256:ff9edf01ca2e513a10bfee745e6be045dc4e835491ecb4b2c55b583bfc6675a6\", size = 21375, upload-time = \"2026-12-06T09:35:26.401Z\" },\n ]\n \n [[package]]",
+    "sha": "5759f1c8c998c50f60b7a02190f7dc2e27052c58",
+    "status": "modified"
+   }
+  ],
+  "html_url": "https://github.com/troupe-run/troupe/compare/90de906120dea4e7acce54ed3dc6c342c296fba2...e80256d610c15e0f796dadf025ee31332bde67b3",
+  "status": "ahead",
+  "total_commits": 1
+ },
+ "GET repos/troupe-run/troupe/compare/main...2f0081054383949b2027da33725d23f0890d6cd9": {
+  "ahead_by": 1,
+  "behind_by": 65,
+  "commits": [
+   {
+    "commit": {
+     "author": {
+      "date": "2026-12-14T00:18:25Z",
+      "email": "49699333+dependabot[bot]@users.noreply.github.com",
+      "name": "dependabot[bot]"
+     },
+     "message": "chore(deps-dev): Bump types-pyyaml\n\nBumps [types-pyyaml](https://github.com/python/typeshed) from 6.0.12.20261122 to 6.0.12.20261206.\n- [Commits](https://github.com/python/typeshed/commits)\n\n---\nupdated-dependencies:\n- dependency-name: types-pyyaml\n  dependency-version: 6.0.12.20261206\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    "sha": "2f0081054383949b2027da33725d23f0890d6cd9"
+   }
+  ],
+  "files": [
+   {
+    "additions": 1,
+    "deletions": 1,
+    "filename": "pyproject.toml",
+    "patch": "@@ -60,7 +60,7 @@ dev = [\n     \"pytest-xdist>=3.8\",\n     # scripts/tests/unit/test_ci_workflow.py reads CI's triggers and job conditions (ci-on-merge-queue design D2).\n     \"pyyaml>=6.0.4\",\n-    \"types-pyyaml>=6.0.12.20261122\",\n+    \"types-pyyaml>=6.0.12.20261206\",\n     \"coverage>=7.18.0\",\n     \"pytest-cov>=7.1.0\",\n     \"lizard>=1.26.1\",",
+    "sha": "0e88ccda0a825121ecc3356de9f432cbfa647e9b",
+    "status": "modified"
+   },
+   {
+    "additions": 4,
+    "deletions": 4,
+    "filename": "uv.lock",
+    "patch": "@@ -2052,7 +2052,7 @@ dev = [\n     { name = \"troupe-vcs-files\", editable = \"packages/troupe-vcs-files\" },\n     { name = \"troupe-vcs-git\", editable = \"packages/troupe-vcs-git\" },\n     { name = \"types-jsonschema\", specifier = \">=4.26\" },\n-    { name = \"types-pyyaml\", specifier = \">=6.0.12.20261122\" },\n+    { name = \"types-pyyaml\", specifier = \">=6.0.12.20261206\" },\n     { name = \"tzdata\", specifier = \">=2025.2\" },\n ]\n \n@@ -2091,11 +2091,11 @@ wheels = [\n \n [[package]]\n name = \"types-pyyaml\"\n-version = \"6.0.12.20261122\"\n+version = \"6.0.12.20261206\"\n source = { registry = \"https://pypi.org/simple\" }\n-sdist = { url = \"https://files.pythonhosted.org/packages/3d/fe/e4d32b089d06f3b5d2f3f1909b1cb450ce2e18ea6e2c1863d2b29ad0090e/types_pyyaml-6.0.12.20261122.tar.gz\", hash = \"sha256:7fa577c893a1db255cbb02320884ffcb97b7a219fe515bec6c5f15d5d3af41ed\", size = 19093, upload-time = \"2026-11-22T08:57:28.481Z\" }\n+sdist = { url = \"https://files.pythonhosted.org/packages/31/dd/e2571f7849bb0c7f9ce9f0808cce71474d88a270d9144096acb060102c11/types_pyyaml-6.0.12.20261206.tar.gz\", hash = \"sha256:1acf26554738b7149f32e6ee4337cbee0ac2223d385f8369fdfb0c2c6b70a44e\", size = 19114, upload-time = \"2026-12-06T09:35:27.316Z\" }\n wheels = [\n-    { url = \"https://files.pythonhosted.org/packages/4c/71/8dc5553ca25c3a4799ce789f8300d2c3933d427585222c431c77450ed60d/types_pyyaml-6.0.12.20261122-py3-none-any.whl\", hash = \"sha256:689fbbe883b60471166dede9dba6ac0dbdbcf0ea98062d7ec195430f5bbdb009\", size = 21356, upload-time = \"2026-11-22T08:57:27.509Z\" },\n+    { url = \"https://files.pythonhosted.org/packages/fe/99/a59d343930592abb2e520c22d5c4538e71f62772cfe0f94b8d9061ffed9d/types_pyyaml-6.0.12.20261206-py3-none-any.whl\", hash = \"sha256:ff9edf01ca2e513a10bfee745e6be045dc4e835491ecb4b2c55b583bfc6675a6\", size = 21375, upload-time = \"2026-12-06T09:35:26.401Z\" },\n ]\n \n [[package]]",
+    "sha": "67faf8c383a4b768e5fc3db0305b4c1e0616e905",
+    "status": "modified"
+   }
+  ],
+  "html_url": "https://github.com/troupe-run/troupe/compare/main...2f0081054383949b2027da33725d23f0890d6cd9",
+  "status": "diverged",
+  "total_commits": 1
+ },
+ "GET repos/troupe-run/troupe/issues/789/comments?per_page=100&page=1": [],
+ "GRAPHQL {\"after\": null, \"name\": \"troupe\", \"number\": 789, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "Bot",
+     "databaseId": 49699333,
+     "login": "dependabot"
+    },
+    "baseRefName": "main",
+    "body": "Bumps [types-pyyaml](https://github.com/python/typeshed) from 6.0.12.20261122 to 6.0.12.20261206.\n<details>\n<summary>Commits</summary>\n<ul>\n<li>See full diff in <a href=\"https://github.com/python/typeshed/commits\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=types-pyyaml&package-manager=uv&previous-version=6.0.12.20261122&new-version=6.0.12.20261206)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\n\n\n</details>\n\nCloses #794",
+    "changedFiles": 2,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 794,
+       "repository": {
+        "nameWithOwner": "troupe-run/troupe"
+       }
+      }
+     ]
+    },
+    "headRefName": "dependabot/uv/types-pyyaml-6.0.12.20261206",
+    "headRefOid": "2f0081054383949b2027da33725d23f0890d6cd9",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/troupe"
+    },
+    "id": "PR_kwDOVEZa3s8AAAABWmlezQ",
+    "isDraft": false,
+    "labels": {
+     "nodes": [
+      {
+       "name": "dependencies"
+      },
+      {
+       "name": "python:uv"
+      }
+     ]
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "MERGEABLE",
+    "number": 789,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "OPEN",
+    "title": "chore(deps-dev): Bump types-pyyaml from 6.0.12.20261122 to 6.0.12.20261206"
+   }
+  }
+ },
+ "GRAPHQL {\"last\": 100, \"name\": \"troupe\", \"number\": 789, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "timelineItems": {
+     "nodes": [
+      {
+       "__typename": "AddedToMergeQueueEvent",
+       "actor": {
+        "login": "martin-at-hpsgd"
+       },
+       "createdAt": "2026-12-15T14:48:54Z"
+      },
+      {
+       "__typename": "RemovedFromMergeQueueEvent",
+       "actor": {
+        "login": "github-merge-queue"
+       },
+       "beforeCommit": {
+        "oid": "8de056f99b468ae3c086e71bc1f3631b7af0d4a4"
+       },
+       "createdAt": "2026-12-15T15:35:40Z",
+       "reason": "failed_checks"
+      },
+      {
+       "__typename": "AddedToMergeQueueEvent",
+       "actor": {
+        "login": "troupe-run-merge"
+       },
+       "createdAt": "2026-12-15T15:36:11Z"
+      },
+      {
+       "__typename": "RemovedFromMergeQueueEvent",
+       "actor": {
+        "login": "github-merge-queue"
+       },
+       "beforeCommit": {
+        "oid": "8b0e9f4ca11a373dcbaef40f719ce8d5ac341c09"
+       },
+       "createdAt": "2026-12-15T16:10:14Z",
+       "reason": "failed_checks"
+      },
+      {
+       "__typename": "AddedToMergeQueueEvent",
+       "actor": {
+        "login": "troupe-run-merge"
+       },
+       "createdAt": "2026-12-15T16:10:38Z"
+      },
+      {
+       "__typename": "RemovedFromMergeQueueEvent",
+       "actor": {
+        "login": "github-merge-queue"
+       },
+       "beforeCommit": {
+        "oid": "47924f421cc5d198e44e209ad1ecc9a860fe3a29"
+       },
+       "createdAt": "2026-12-15T16:33:31Z",
+       "reason": "failed_checks"
+      },
+      {
+       "__typename": "AddedToMergeQueueEvent",
+       "actor": {
+        "login": "martin-at-hpsgd"
+       },
+       "createdAt": "2026-12-15T23:48:58Z"
+      },
+      {
+       "__typename": "RemovedFromMergeQueueEvent",
+       "actor": {
+        "login": "github-merge-queue"
+       },
+       "beforeCommit": {
+        "oid": "e80256d610c15e0f796dadf025ee31332bde67b3"
+       },
+       "createdAt": "2026-12-16T01:09:59Z",
+       "reason": "failed_checks"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

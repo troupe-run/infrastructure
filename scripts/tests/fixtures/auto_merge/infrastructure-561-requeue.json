@@ -1,0 +1,1139 @@
+{
+ "GET repos/troupe-run/infrastructure/actions/runs/49566875418/attempts/1/jobs?per_page=100": {
+  "jobs": [
+   {
+    "conclusion": "success",
+    "id": 152621387668,
+    "name": "which targets does the delivery change?",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": 1000062952,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Run opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Compare the delivery with each target's main",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 152621389009,
+    "name": "check",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": 1000062954,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Run opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Run terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 6
+     },
+     {
+      "conclusion": "success",
+      "name": "Check (the same script as local runs)",
+      "number": 7
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337",
+      "number": 12
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 13
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 14
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 15
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 152621389270,
+    "name": "guard tests (ubuntu-latest, Python 3.14)",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": 1000062962,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "The guard's tests",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 152621389290,
+    "name": "guard tests (windows-latest, Python 3.14)",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": 1000062963,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "The guard's tests",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 152621389313,
+    "name": "guard tests (macos-latest, Python 3.15)",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": 1000062964,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "The guard's tests",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   },
+   {
+    "conclusion": "cancelled",
+    "id": 152621389464,
+    "name": "guard tests (macos-latest, Python 3.14)",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": 0,
+    "status": "completed",
+    "steps": []
+   },
+   {
+    "conclusion": "success",
+    "id": 152621389498,
+    "name": "guard tests (windows-latest, Python 3.15)",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": 1000062947,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Install",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "The guard's tests",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   },
+   {
+    "conclusion": "skipped",
+    "id": 152621391141,
+    "name": "what does it need?",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": null,
+    "status": "completed",
+    "steps": []
+   },
+   {
+    "conclusion": "success",
+    "id": 152621706432,
+    "name": "delivery preview (troupe)",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": 1000062971,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Run opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Run the target's checks on its main with the delivery written over it",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 152621706624,
+    "name": "delivery preview (website)",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": 1000062978,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Run opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Run the target's checks on its main with the delivery written over it",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 152621706668,
+    "name": "delivery preview (claude-plugins)",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": 1000062977,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Run opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "Run the target's checks on its main with the delivery written over it",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   },
+   {
+    "conclusion": "success",
+    "id": 152624075008,
+    "name": "delivery preview",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": 1000063000,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Which previews never got a runner",
+      "number": 4
+     },
+     {
+      "conclusion": "success",
+      "name": "The previews' result",
+      "number": 5
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   },
+   {
+    "conclusion": "failure",
+    "id": 152633565271,
+    "name": "guard tests",
+    "run_attempt": 1,
+    "run_id": 49566875418,
+    "runner_id": 1000063044,
+    "status": "completed",
+    "steps": [
+     {
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1
+     },
+     {
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2
+     },
+     {
+      "conclusion": "success",
+      "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 3
+     },
+     {
+      "conclusion": "success",
+      "name": "Which legs never got a runner",
+      "number": 4
+     },
+     {
+      "conclusion": "failure",
+      "name": "The legs' result",
+      "number": 5
+     },
+     {
+      "conclusion": "skipped",
+      "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+      "number": 9
+     },
+     {
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 10
+     },
+     {
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11
+     }
+    ]
+   }
+  ],
+  "total_count": 13
+ },
+ "GET repos/troupe-run/infrastructure/actions/runs?head_sha=faef6fa3363f7d930281965184cd6b7d844ff355&per_page=100&page=1": {
+  "total_count": 4,
+  "workflow_runs": [
+   {
+    "conclusion": "skipped",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-561-20965c9f860ed878694a7fbc5a93aa33ceb5aa95",
+    "head_sha": "faef6fa3363f7d930281965184cd6b7d844ff355",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49566875843",
+    "id": 49566875843,
+    "name": "tofu",
+    "run_attempt": 1,
+    "run_number": 1223,
+    "status": "completed",
+    "workflow_id": 381731365
+   },
+   {
+    "conclusion": "skipped",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-561-20965c9f860ed878694a7fbc5a93aa33ceb5aa95",
+    "head_sha": "faef6fa3363f7d930281965184cd6b7d844ff355",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49566875499",
+    "id": 49566875499,
+    "name": "claude review",
+    "run_attempt": 1,
+    "run_number": 970,
+    "status": "completed",
+    "workflow_id": 396753980
+   },
+   {
+    "conclusion": "success",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-561-20965c9f860ed878694a7fbc5a93aa33ceb5aa95",
+    "head_sha": "faef6fa3363f7d930281965184cd6b7d844ff355",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49566875604",
+    "id": 49566875604,
+    "name": "guard",
+    "run_attempt": 1,
+    "run_number": 2263,
+    "status": "completed",
+    "workflow_id": 381595988
+   },
+   {
+    "conclusion": "failure",
+    "event": "merge_group",
+    "head_branch": "gh-readonly-queue/main/pr-561-20965c9f860ed878694a7fbc5a93aa33ceb5aa95",
+    "head_sha": "faef6fa3363f7d930281965184cd6b7d844ff355",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49566875418",
+    "id": 49566875418,
+    "name": "CI",
+    "run_attempt": 1,
+    "run_number": 1383,
+    "status": "completed",
+    "workflow_id": 381231782
+   }
+  ]
+ },
+ "GET repos/troupe-run/infrastructure/check-runs/152621389464/annotations": [
+  {
+   "annotation_level": "failure",
+   "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+  },
+  {
+   "annotation_level": "notice",
+   "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+  }
+ ],
+ "GET repos/troupe-run/infrastructure/check-runs/152633565271/annotations": [
+  {
+   "annotation_level": "failure",
+   "message": "Process completed with exit code 1."
+  },
+  {
+   "annotation_level": "failure",
+   "message": "guard tests (macos-latest, Python 3.14): no runner (GitHub capacity), not a test failure; the merge queue drops this entry, and auto-merge re-queues #561; if it says it didn't, re-queue with gh pr merge 561 -R troupe-run/infrastructure --auto --rebase"
+  }
+ ],
+ "GET repos/troupe-run/infrastructure/commits/faef6fa3363f7d930281965184cd6b7d844ff355/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "failure",
+    "id": 152633565271,
+    "name": "guard tests",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 152624075008,
+    "name": "delivery preview",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 152621706668,
+    "name": "delivery preview (claude-plugins)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 152621706624,
+    "name": "delivery preview (website)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 152621706432,
+    "name": "delivery preview (troupe)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621515672,
+    "name": "plan (pull request)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621498239,
+    "name": "claude review (part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621397270,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621396125,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621395463,
+    "name": "board descriptions (main)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621395242,
+    "name": "apply (main)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621394907,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621394683,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621394672,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621393975,
+    "name": "plan (main)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621393261,
+    "name": "drift (out of band)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621392519,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621392007,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621391141,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "skipped",
+    "id": 152621391055,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 152621389498,
+    "name": "guard tests (windows-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "cancelled",
+    "id": 152621389464,
+    "name": "guard tests (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 152621389313,
+    "name": "guard tests (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 152621389290,
+    "name": "guard tests (windows-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 152621389270,
+    "name": "guard tests (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 152621389009,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 152621387668,
+    "name": "which targets does the delivery change?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "github-actions"
+    },
+    "conclusion": "success",
+    "id": 152621387666,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "slug": "dco"
+    },
+    "conclusion": "success",
+    "id": 152621387503,
+    "name": "DCO",
+    "status": "completed"
+   }
+  ],
+  "total_count": 29
+ },
+ "GET repos/troupe-run/infrastructure/compare/20965c9f860ed878694a7fbc5a93aa33ceb5aa95...faef6fa3363f7d930281965184cd6b7d844ff355": {
+  "ahead_by": 1,
+  "behind_by": 0,
+  "commits": [
+   {
+    "commit": {
+     "author": {
+      "date": "2026-12-14T00:17:20Z",
+      "email": "49699333+dependabot[bot]@users.noreply.github.com",
+      "name": "dependabot[bot]"
+     },
+     "message": "chore(deps): Bump actions/setup-node from 7.1.0 to 7.2.0\n\nBumps [actions/setup-node](https://github.com/actions/setup-node) from 7.1.0 to 7.2.0.\n- [Release notes](https://github.com/actions/setup-node/releases)\n- [Commits](https://github.com/actions/setup-node/compare/949feb2413d6458794dcd2491c4babbbce0c15c1...8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)\n\n---\nupdated-dependencies:\n- dependency-name: actions/setup-node\n  dependency-version: 7.2.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    "sha": "faef6fa3363f7d930281965184cd6b7d844ff355"
+   }
+  ],
+  "files": [
+   {
+    "additions": 1,
+    "deletions": 1,
+    "filename": ".github/workflows/guard.yml",
+    "patch": "@@ -64,7 +64,7 @@ jobs:\n             printf '%s\\n' \"$NODE_VERSION\" > .nvmrc\n             echo \"No .nvmrc here, so Node $NODE_VERSION, the guard's pin\"\n           fi\n-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0\n         with:\n           node-version-file: .nvmrc\n       - name: Install the OpenSpec CLI",
+    "sha": "f2342b3a1d590f0da90e9e9d104d1e8aaa2e6fa8",
+    "status": "modified"
+   },
+   {
+    "additions": 1,
+    "deletions": 1,
+    "filename": ".github/workflows/mutation-pr.yml",
+    "patch": "@@ -94,7 +94,7 @@ jobs:\n       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2\n         with:\n           python-version: \"3.15\"\n-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0\n         if: ${{ hashFiles('package-lock.json') != '' }}\n         with:\n           node-version-file: .nvmrc",
+    "sha": "0755a3d365ba85fbaf9b60eef9581188621b8078",
+    "status": "modified"
+   },
+   {
+    "additions": 1,
+    "deletions": 1,
+    "filename": ".github/workflows/mutation.yml",
+    "patch": "@@ -121,7 +121,7 @@ jobs:\n         if: steps.skip.outputs.skip != 'true'\n         with:\n           python-version: \"3.15\"\n-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0\n         if: steps.skip.outputs.skip != 'true' && matrix.repository == 'website'\n         with:\n           node-version-file: target/.nvmrc",
+    "sha": "b525d5bfa605c00e7a3b9c37e0ea789bf39120d3",
+    "status": "modified"
+   }
+  ],
+  "html_url": "https://github.com/troupe-run/infrastructure/compare/20965c9f860ed878694a7fbc5a93aa33ceb5aa95...faef6fa3363f7d930281965184cd6b7d844ff355",
+  "status": "ahead",
+  "total_commits": 1
+ },
+ "GET repos/troupe-run/infrastructure/compare/main...0f462c944ad2a2a3dd3076d4ca103bbb0e665158": {
+  "ahead_by": 1,
+  "behind_by": 27,
+  "commits": [
+   {
+    "commit": {
+     "author": {
+      "date": "2026-12-14T00:17:20Z",
+      "email": "49699333+dependabot[bot]@users.noreply.github.com",
+      "name": "dependabot[bot]"
+     },
+     "message": "chore(deps): Bump actions/setup-node from 7.1.0 to 7.2.0\n\nBumps [actions/setup-node](https://github.com/actions/setup-node) from 7.1.0 to 7.2.0.\n- [Release notes](https://github.com/actions/setup-node/releases)\n- [Commits](https://github.com/actions/setup-node/compare/949feb2413d6458794dcd2491c4babbbce0c15c1...8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)\n\n---\nupdated-dependencies:\n- dependency-name: actions/setup-node\n  dependency-version: 7.2.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    "sha": "0f462c944ad2a2a3dd3076d4ca103bbb0e665158"
+   }
+  ],
+  "files": [
+   {
+    "additions": 1,
+    "deletions": 1,
+    "filename": ".github/workflows/guard.yml",
+    "patch": "@@ -64,7 +64,7 @@ jobs:\n             printf '%s\\n' \"$NODE_VERSION\" > .nvmrc\n             echo \"No .nvmrc here, so Node $NODE_VERSION, the guard's pin\"\n           fi\n-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0\n         with:\n           node-version-file: .nvmrc\n       - name: Install the OpenSpec CLI",
+    "sha": "4db8d158567e251cd8c2e7d300d760d5173311c7",
+    "status": "modified"
+   },
+   {
+    "additions": 1,
+    "deletions": 1,
+    "filename": ".github/workflows/mutation-pr.yml",
+    "patch": "@@ -94,7 +94,7 @@ jobs:\n       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0\n         with:\n           python-version: \"3.15\"\n-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0\n         if: ${{ hashFiles('package-lock.json') != '' }}\n         with:\n           node-version-file: .nvmrc",
+    "sha": "7cc7f2a213e8b808d1c1a75fd20eed6c9ca683d9",
+    "status": "modified"
+   },
+   {
+    "additions": 1,
+    "deletions": 1,
+    "filename": ".github/workflows/mutation.yml",
+    "patch": "@@ -121,7 +121,7 @@ jobs:\n         if: steps.skip.outputs.skip != 'true'\n         with:\n           python-version: \"3.15\"\n-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0\n         if: steps.skip.outputs.skip != 'true' && matrix.repository == 'website'\n         with:\n           node-version-file: target/.nvmrc",
+    "sha": "6c515a793be807484d0272cb378063706959c49e",
+    "status": "modified"
+   }
+  ],
+  "html_url": "https://github.com/troupe-run/infrastructure/compare/main...0f462c944ad2a2a3dd3076d4ca103bbb0e665158",
+  "status": "diverged",
+  "total_commits": 1
+ },
+ "GET repos/troupe-run/infrastructure/issues/561/comments?per_page=100&page=1": [],
+ "GRAPHQL {\"after\": null, \"name\": \"infrastructure\", \"number\": 561, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "Bot",
+     "databaseId": 49699333,
+     "login": "dependabot"
+    },
+    "baseRefName": "main",
+    "body": "Bumps [actions/setup-node](https://github.com/actions/setup-node) from 7.1.0 to 7.2.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/actions/setup-node/releases\">actions/setup-node's releases</a>.</em></p>\n<blockquote>\n<h2>v7.2.0</h2>\n<h2>What's Changed</h2>\n<h3>Enhancements:</h3>\n<ul>\n<li>fix: avoid GitHub API rate limits for the Node manifest by <a href=\"https://github.com/BridgeAR\"><code>@\u200bBridgeAR</code></a> in <a href=\"https://redirect.github.com/actions/setup-node/pull/1627\">actions/setup-node#1627</a></li>\n<li>fix: exclude prereleases when resolving latest/current/node aliases by <a href=\"https://github.com/v-gowridurgad\"><code>@\u200bv-gowridurgad</code></a> in <a href=\"https://redirect.github.com/actions/setup-node/pull/1668\">actions/setup-node#1668</a></li>\n<li>feat: add allow-alpha input for Node.js alpha releases by <a href=\"https://github.com/v-priyagupta108\"><code>@\u200bv-priyagupta108</code></a> in <a href=\"https://redirect.github.com/actions/setup-node/pull/1674\">actions/setup-node#1674</a></li>\n<li>fix: send GitHub token instead of mirror-token to GitHub endpoints by <a href=\"https://github.com/EnesKartal\"><code>@\u200bEnesKartal</code></a> in <a href=\"https://redirect.github.com/actions/setup-node/pull/1669\">actions/setup-node#1669</a></li>\n</ul>\n<h3>Dependency updates:</h3>\n<ul>\n<li>Bump handlebars from 4.7.9 to 4.7.10 by <a href=\"https://github.com/dependabot\"><code>@\u200bdependabot</code></a> in <a href=\"https://redirect.github.com/actions/setup-node/pull/1648\">actions/setup-node#1648</a></li>\n<li>Bump undici from 6.29.0 to 6.29.1 and Package version update by <a href=\"https://github.com/dependabot\"><code>@\u200bdependabot</code></a> in <a href=\"https://redirect.github.com/actions/setup-node/pull/1658\">actions/setup-node#1658</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/BridgeAR\"><code>@\u200bBridgeAR</code></a> made their first contribution in <a href=\"https://redirect.github.com/actions/setup-node/pull/1627\">actions/setup-node#1627</a></li>\n<li><a href=\"https://github.com/EnesKartal\"><code>@\u200bEnesKartal</code></a> made their first contribution in <a href=\"https://redirect.github.com/actions/setup-node/pull/1669\">actions/setup-node#1669</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/actions/setup-node/compare/v7.1.0...v7.2.0\">https://github.com/actions/setup-node/compare/v7.1.0...v7.2.0</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/actions/setup-node/commit/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce\"><code>8fccf15</code></a> chore(deps): bump undici from 6.29.0 to 6.29.1 and Package version update (<a href=\"https://redirect.github.com/actions/setup-node/issues/1\">#1</a>...</li>\n<li><a href=\"https://github.com/actions/setup-node/commit/62c15e112d641025ceee90b90f9585f8ed44f3fa\"><code>62c15e1</code></a> fix: send GitHub token instead of mirror-token to GitHub endpoints (<a href=\"https://redirect.github.com/actions/setup-node/issues/1669\">#1669</a>)</li>\n<li><a href=\"https://github.com/actions/setup-node/commit/387287a7d32bdc8b6ab6db35e67b89becb1ef1b0\"><code>387287a</code></a> feat: add allow-alpha input for Node.js alpha releases (<a href=\"https://redirect.github.com/actions/setup-node/issues/1674\">#1674</a>)</li>\n<li><a href=\"https://github.com/actions/setup-node/commit/66f83c8206e0997178c8fd7bf1da9efccf5dd388\"><code>66f83c8</code></a> fix: exclude prereleases when resolving latest/current/node aliases (<a href=\"https://redirect.github.com/actions/setup-node/issues/1668\">#1668</a>)</li>\n<li><a href=\"https://github.com/actions/setup-node/commit/436c65619b12c9e37ff20a4700145cc387898a7d\"><code>436c656</code></a> Bump handlebars from 4.7.9 to 4.7.10 (<a href=\"https://redirect.github.com/actions/setup-node/issues/1648\">#1648</a>)</li>\n<li><a href=\"https://github.com/actions/setup-node/commit/101b3474143230c3562bd21f0b3c3f8254784571\"><code>101b347</code></a> fix: avoid GitHub API rate limits for the Node manifest (<a href=\"https://redirect.github.com/actions/setup-node/issues/1627\">#1627</a>)</li>\n<li>See full diff in <a href=\"https://github.com/actions/setup-node/compare/949feb2413d6458794dcd2491c4babbbce0c15c1...8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nCloses #566",
+    "changedFiles": 3,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 566,
+       "repository": {
+        "nameWithOwner": "troupe-run/infrastructure"
+       }
+      }
+     ]
+    },
+    "headRefName": "dependabot/github_actions/actions/setup-node-7.2.0",
+    "headRefOid": "0f462c944ad2a2a3dd3076d4ca103bbb0e665158",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/infrastructure"
+    },
+    "id": "PR_kwDOVEshGs8AAAABWmkseg",
+    "isDraft": false,
+    "labels": {
+     "nodes": [
+      {
+       "name": "dependencies"
+      },
+      {
+       "name": "github_actions"
+      }
+     ]
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "MERGEABLE",
+    "number": 561,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "OPEN",
+    "title": "chore(deps): Bump actions/setup-node from 7.1.0 to 7.2.0"
+   }
+  }
+ },
+ "GRAPHQL {\"last\": 100, \"name\": \"infrastructure\", \"number\": 561, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "timelineItems": {
+     "nodes": [
+      {
+       "__typename": "AddedToMergeQueueEvent",
+       "actor": {
+        "login": "martin-at-hpsgd"
+       },
+       "createdAt": "2026-12-15T13:03:34Z"
+      },
+      {
+       "__typename": "RemovedFromMergeQueueEvent",
+       "actor": {
+        "login": "github-merge-queue"
+       },
+       "beforeCommit": {
+        "oid": "43cd098a059dc49edb852776c79ac4e161944f12"
+       },
+       "createdAt": "2026-12-15T14:21:38Z",
+       "reason": "failed_checks"
+      },
+      {
+       "__typename": "AddedToMergeQueueEvent",
+       "actor": {
+        "login": "troupe-run-merge"
+       },
+       "createdAt": "2026-12-15T14:22:06Z"
+      },
+      {
+       "__typename": "RemovedFromMergeQueueEvent",
+       "actor": {
+        "login": "github-merge-queue"
+       },
+       "beforeCommit": {
+        "oid": "faef6fa3363f7d930281965184cd6b7d844ff355"
+       },
+       "createdAt": "2026-12-15T15:01:45Z",
+       "reason": "failed_checks"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

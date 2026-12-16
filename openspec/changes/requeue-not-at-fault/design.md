@@ -59,7 +59,8 @@ record and cap logic, and the owner asked for the existing path to be widened.
 
 ### D2. A flaky leg: it passed on the head, and its siblings passed in the group
 
-A job left in `other` is a flaky leg when all of these hold:
+A job left in `other` is a flaky leg when all of these hold. Only a job that ran (it has a runner) and concluded
+`failure` is considered: a leg cancelled after it started, or one that timed out, stays `other`.
 
 1. **It passed on the head.** Read the head's runs (`actions/runs?head_sha=<head>`), keep those with the group run's
    `workflow_id` that aren't `merge_group` runs, and take the newest by run number. It must be completed. In its
@@ -87,12 +88,14 @@ the cause: `<!-- requeue-group <sha> <kind> <cause> -->`. A row without one, wri
 At its cap, the row is `cap`, and the comment says which cause's cap was reached. A group already listed is never
 acted on again, whatever its cause. A new push starts a new record, as now.
 
-### D4. `abandoned` is a label on a no-runner drop
+### D4. `abandoned` is a no-runner drop, and isn't labelled
 
-At the job level, a leg GitHub calls `abandoned` is a never-started leg, so it's already `no-runner`. When any failed
-job's annotation in the group contains `` `abandoned` `` (troupe's `check_result.py` quotes the value), the row and
-the run's line say "GitHub reported the legs `abandoned`". It doesn't change the decision or the cap. `classify` gets
-the annotations it already reads, and the scan reuses them, so nothing more is read.
+At the job level, a leg GitHub calls `abandoned` is a never-started leg, so it's already `no-runner`, and the row
+names the leg. The word `abandoned` appears only in the aggregate's log: its check run's annotations are "Process
+completed with exit code 1" and `legs`' capacity line (read from troupe#789's `check`, job 153056561629). So the App
+doesn't say "abandoned". Reading the log for a label isn't worth a read per drop. Planned as a label from the
+annotations, and dropped during apply when the recorded group showed none. If #581 makes the aggregate annotate it,
+a label can follow then.
 
 ### D5. The diff match compares changed lines
 
@@ -134,8 +137,6 @@ updated where they name them.
   same-named job on the head, so it stays `other` and isn't re-queued.
 - [The compare API's patch omits a file that's too large] → Its blob SHA is compared, as now, which a moved base can
   change. Then it isn't re-queued, the safe side.
-- [GitHub rewords check_result's message] → Only the `abandoned` label is lost. The decision comes from the job's
-  annotations.
 
 ## Migration Plan
 

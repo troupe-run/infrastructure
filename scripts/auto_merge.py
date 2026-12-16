@@ -528,8 +528,7 @@ def not_queued_before(pr: PullRequest) -> Check:
         return Check(
             "queued once per head",
             False,
-            f"the App has a runner-capacity re-queue record for {pr.head[:7]}: queueing it again "
-            "is the owner's",
+            f"the App has a re-queue record for {pr.head[:7]}: queueing it again is the owner's",
         )
     if pr.head in pr.markers("queued"):
         return Check(
