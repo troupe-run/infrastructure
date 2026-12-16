@@ -174,8 +174,18 @@ def test_the_head_commit_is_judged_not_the_working_tree(repo: Repo) -> None:
     assert decision.rule == "skill-links"
 
 
-def test_the_pending_skills_are_the_router_alone() -> None:
-    assert frozenset({"openspec"}) == guard.SKILL_LINKS_PENDING
+def test_no_skill_is_pending() -> None:
+    assert frozenset() == guard.SKILL_LINKS_PENDING
+
+
+def test_the_routers_missing_link_fails_by_default(repo: Repo) -> None:
+    skill(repo, "openspec", linked=False)
+    commit(repo)
+    notes: list[str] = []
+    decision = guard.skill_links(repo.path, repo.head(), notes=notes)
+    assert decision.rule == "skill-links"
+    assert "openspec: .claude/skills/openspec is missing" in decision.problem
+    assert notes == []
 
 
 def test_the_ci_entry_fails_on_a_missing_link(

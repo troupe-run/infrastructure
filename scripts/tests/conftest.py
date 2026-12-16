@@ -19,6 +19,8 @@ from subprocess_deadline import pytest_runtest_call  # noqa: E402, F401
 import plan_target  # noqa: E402
 
 PASSING_CHECK = 'print("check: all gates passed")\n'
+OPENSPEC_CONFIG = "openspec/config.yaml"
+OPENSPEC_CONFIG_TEXT = "schema: spec-driven\nskillsScope: project\n"
 FAILING_CHECK = (
     'import sys\nprint("check: mypy --strict failed (exit 1) after 0.1s")\nsys.exit(1)\n'
 )
@@ -57,6 +59,10 @@ class Repo:
             if archived_on
             else f"openspec/changes/{name}"
         )
+        # An OpenSpec repository has its config, as `openspec init` writes it, which skills-scope
+        # requires (skill-links-strict design D4).
+        if not (self.path / OPENSPEC_CONFIG).exists():
+            self.write(OPENSPEC_CONFIG, OPENSPEC_CONFIG_TEXT)
         return self.write(f"{base}/tasks.md", tasks).parent
 
     def switch(self, branch: str) -> None:

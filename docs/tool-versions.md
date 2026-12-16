@@ -28,7 +28,9 @@ skill has no link. So a move goes like this:
    to every governed repository.
 4. **Anything else, per repository.** What step 1's diff changes outside the delivered files, such as a new skill's
    `.claude/skills/` link or a config line, gets a small pull request in each repository, blocked by the move's issue.
-   A new skill's link may be missing until then only if `SKILL_LINKS_PENDING` in `scripts/guard.py` names it.
+   A new skill's link may be missing until then only if `SKILL_LINKS_PENDING` in `scripts/guard.py` names it. The
+   set is empty between moves (#579): the move adds the name, and a last pull request, blocked by the follow-ups,
+   empties it again.
 
 Dependabot doesn't read a workflow's `env`, so it never proposes a new version. Instead, every Monday
 `.github/workflows/openspec-pin.yml` compares the pin with npm's latest `@fission-ai/openspec`, and while the pin is
