@@ -16,9 +16,10 @@
 
 ## 2. Re-check against troupe's main once troupe#797 has merged
 
-- [ ] 2.1 After troupe#797 merges, rebase onto `origin/main` and run `uv run scripts/oob.py`. Verify it reports nothing
+- [x] 2.1 After troupe#797 merges, rebase onto `origin/main` and run `uv run scripts/oob.py`. Verify it reports nothing
       about troupe's specs or Purposes; correct any entry it reports from troupe's `main` (design D1) and run it again.
-      Keep the output for the pull request
+      Keep the output for the pull request (troupe#797 merged as f8187d25; troupe `main` there has 69 specs; rebased
+      onto 7a481491; "oob: no differences", troupe specs and troupe label descriptions included; no entry corrected)
 
 ## 3. Verify
 
