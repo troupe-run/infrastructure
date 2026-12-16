@@ -1,8 +1,9 @@
 """Re-queueing a pull request the merge queue dropped for runner capacity only (spec: auto-merge;
-auto-requeue-capacity design). Every test starts from troupe#708's drop on 2026-12-07, as GitHub
-answered it (fixtures/auto_merge/troupe-708-requeue.json, provenance.json): the owner queued it,
-the merge group's CI lost `check (macos-latest, Python 3.14)` to runner capacity, `check` named
-it, `guard` passed and `claude review` was skipped. A read the fixture doesn't hold fails.
+auto-requeue-capacity design; the other causes are in test_auto_merge_requeue_causes.py). Every
+test starts from troupe#708's drop on 2026-12-07, as GitHub answered it
+(fixtures/auto_merge/troupe-708-requeue.json, provenance.json): the owner queued it, the merge
+group's CI lost `check (macos-latest, Python 3.14)` to runner capacity, `check` named it, `guard`
+passed and `claude review` was skipped. A read the fixture doesn't hold fails.
 """
 
 from __future__ import annotations
@@ -40,10 +41,9 @@ GROUP_COMPARE = f"GET repos/{REPO}/compare/{BASE}...{GROUP}"
 PR_COMPARE = f"GET repos/{REPO}/compare/main...{HEAD}"
 POST = f"WRITE POST repos/{REPO}/issues/{NUMBER}/comments"
 CHECK_RUNS = f"GET repos/{REPO}/commits/{GROUP}/check-runs?per_page=100&page=1"
-OWN_RECORD = (
-    f"the App has a runner-capacity re-queue record for {HEAD[:7]}: queueing it again is the "
-    "owner's"
-)
+OWN_RECORD = f"the App has a re-queue record for {HEAD[:7]}: queueing it again is the owner's"
+LOST = "`check (macos-latest, Python 3.14)` never got a runner"
+FIRST = f"re-queued (1 of 4, no runner): {LOST}"
 RULES = am.read_config(Path(__file__).resolve().parents[2]).repositories["troupe"]
 
 
@@ -153,7 +153,7 @@ def test_a_force_push_before_the_queueing_isnt_counted(tape: dict[str, Any]) -> 
 
 def test_troupe_708s_group_lost_only_its_macos_leg(tape: dict[str, Any]) -> None:
     found = rq.judge_group(make(tape)[0], GROUP)
-    assert found.capacity_only
+    assert found.not_at_fault
     assert found.never_started == ["`check (macos-latest, Python 3.14)`"]
     assert found.base == BASE
     assert {name for name, _ in found.runs} == {"guard", "claude review", "CI"}
@@ -164,7 +164,7 @@ def test_a_job_that_ran_and_failed_beside_the_leg_isnt_capacity(tape: dict[str, 
     passed["conclusion"] = "failure"
     tape[f"GET repos/{REPO}/check-runs/{passed['id']}/annotations"] = []
     found = rq.judge_group(make(tape)[0], GROUP)
-    assert not found.capacity_only
+    assert not found.not_at_fault
     assert f"`{passed['name']}` in `CI`" in found.other
 
 
@@ -176,14 +176,14 @@ def test_another_run_that_failed_isnt_capacity(tape: dict[str, Any]) -> None:
         "jobs": [],
     }
     found = rq.judge_group(make(tape)[0], GROUP)
-    assert not found.capacity_only
+    assert not found.not_at_fault
     assert "`guard` ended failure with no failed job" in found.other
 
 
 def test_a_group_still_running_isnt_judged_yet(tape: dict[str, Any]) -> None:
     next(run for run in runs(tape) if run["id"] == GUARD_RUN)["status"] = "in_progress"
     pr, replay = make(tape)
-    assert not rq.judge_group(pr, GROUP).capacity_only
+    assert not rq.judge_group(pr, GROUP).not_at_fault
     outcome = rq.requeue(pr, "on")
     assert outcome == rq.Outcome(
         True, "dropped from the queue; its group's runs haven't all finished"
@@ -193,12 +193,12 @@ def test_a_group_still_running_isnt_judged_yet(tape: dict[str, Any]) -> None:
 
 def test_annotations_that_cant_be_read_arent_capacity(tape: dict[str, Any]) -> None:
     tape[LEG_NOTES] = {"__error__": "HTTP 502"}
-    assert not rq.judge_group(make(tape)[0], GROUP).capacity_only
+    assert not rq.judge_group(make(tape)[0], GROUP).not_at_fault
 
 
 def test_a_run_of_another_pull_requests_group_isnt_capacity(tape: dict[str, Any]) -> None:
     runs(tape)[0]["head_branch"] = f"gh-readonly-queue/main/pr-709-{BASE}"
-    assert not rq.judge_group(make(tape)[0], GROUP).capacity_only
+    assert not rq.judge_group(make(tape)[0], GROUP).not_at_fault
 
 
 def test_a_comment_claiming_capacity_counts_for_nothing(tape: dict[str, Any]) -> None:
@@ -208,14 +208,18 @@ def test_a_comment_claiming_capacity_counts_for_nothing(tape: dict[str, Any]) ->
     passed = next(job for job in tape[JOBS]["jobs"] if job["conclusion"] == "success")
     passed["conclusion"] = "failure"
     tape[f"GET repos/{REPO}/check-runs/{passed['id']}/annotations"] = []
-    assert rq.requeue(make(tape)[0], "on") == rq.Outcome(False, "")
+    pr, replay = make(tape)
+    outcome = rq.requeue(pr, "on")
+    assert not outcome.handled
+    assert outcome.line.startswith("dropped for failed checks, not re-queued: ")
+    assert replay.writes == []
 
 
 def test_a_failed_check_that_isnt_an_actions_job_isnt_capacity(tape: dict[str, Any]) -> None:
     dco = next(c for c in tape[CHECK_RUNS]["check_runs"] if c["name"] == "DCO")
     dco["conclusion"] = "failure"
     found = rq.judge_group(make(tape)[0], GROUP)
-    assert not found.capacity_only
+    assert not found.not_at_fault
     assert "check `DCO` is failure" in found.other
 
 
@@ -295,7 +299,8 @@ def test_a_pushed_head_isnt_requeued_and_says_why(tape: dict[str, Any]) -> None:
     pr, replay = make(tape)
     assert rq.requeue(pr, "on") == rq.Outcome(
         False,
-        "dropped for runner capacity, but not re-queued: it was force-pushed after it was queued",
+        "dropped for a reason not its own, but not re-queued: "
+        "it was force-pushed after it was queued",
     )
     assert replay.writes == []
 
@@ -305,15 +310,13 @@ def test_a_pushed_head_isnt_requeued_and_says_why(tape: dict[str, Any]) -> None:
 
 def test_on_records_then_requeues_the_head_by_its_sha(tape: dict[str, Any]) -> None:
     pr, replay = make(tape)
-    assert rq.requeue(pr, "on") == rq.Outcome(
-        True, "re-queued after a runner-capacity drop (1 of 2)"
-    )
+    assert rq.requeue(pr, "on") == rq.Outcome(True, FIRST)
     comment, enqueue = replay.writes
     assert comment["path"] == f"repos/{REPO}/issues/{NUMBER}/comments"
     text = body(comment)
     assert text.startswith(f"<!-- auto-merge:requeue {HEAD} -->\n")
-    assert f"<!-- requeue-group {GROUP} requeued -->" in text
-    assert "re-queued (1 of 2); `check (macos-latest, Python 3.14)` never got a runner" in text
+    assert f"<!-- requeue-group {GROUP} requeued no-runner -->" in text
+    assert f"re-queued (1 of 4); {LOST}" in text
     assert f"[CI](https://github.com/{REPO}/actions/runs/{CI_RUN})" in text
     assert enqueue == {
         "graphql": "enqueuePullRequest",
@@ -324,35 +327,36 @@ def test_on_records_then_requeues_the_head_by_its_sha(tape: dict[str, Any]) -> N
 def test_the_second_drop_updates_the_same_comment(tape: dict[str, Any]) -> None:
     tape[COMMENTS].append(app_comment(HEAD, [("a" * 40, "requeued")]))
     pr, replay = make(tape)
-    assert rq.requeue(pr, "on").line == "re-queued after a runner-capacity drop (2 of 2)"
+    assert rq.requeue(pr, "on").line == f"re-queued (2 of 4, no runner): {LOST}"
     comment, _ = replay.writes
     assert comment["method"] == "PATCH"
     assert comment["path"] == f"repos/{REPO}/issues/comments/77"
     assert body(comment).count("<!-- requeue-group ") == 2
 
 
-def test_a_third_drop_is_the_owners_and_queues_nothing(tape: dict[str, Any]) -> None:
-    tape[COMMENTS].append(app_comment(HEAD, [("a" * 40, "requeued"), ("b" * 40, "refused")]))
+def test_a_fifth_drop_reaches_the_cap_and_queues_nothing(tape: dict[str, Any]) -> None:
+    rows = [("a" * 40, "requeued"), ("b" * 40, "refused"), ("c" * 40, "requeued")]
+    tape[COMMENTS].append(app_comment(HEAD, [*rows, ("d" * 40, "dry-run")]))
     pr, replay = make(tape)
     assert rq.requeue(pr, "on") == rq.Outcome(
-        True, "dropped for runner capacity again; the cap of 2 is reached"
+        True, f"dropped again ({LOST}); the no runner cap of 4 is reached"
     )
     (comment,) = replay.writes
     text = body(comment)
-    assert f"<!-- requeue-group {GROUP} cap -->" in text
+    assert f"<!-- requeue-group {GROUP} cap no-runner -->" in text
     assert f"Re-queue it by hand with `gh pr merge {NUMBER} -R {REPO} --auto --rebase`." in text
 
 
 def test_two_runs_after_one_drop_requeue_once(tape: dict[str, Any]) -> None:
     """Through act(), as a run does: the second run leaves the head alone, by both paths."""
     pr, replay = make(tape)
-    assert am.act(pr, "on") == "re-queued after a runner-capacity drop (1 of 2)"
+    assert am.act(pr, "on") == FIRST
     written = body(replay.writes[0])
     again = copy.deepcopy(tape)
     again[COMMENTS].append({"id": 5001, "user": {"login": am.APP_LOGIN}, "body": written})
     pr, replay = make(again)
     assert am.act(pr, "on") == (
-        f"queued once per head: {OWN_RECORD} (capacity drop of {GROUP[:7]} already handled)"
+        f"queued once per head: {OWN_RECORD} (drop of {GROUP[:7]} already handled)"
     )
     assert replay.writes == []
 
@@ -372,14 +376,16 @@ def test_a_real_failure_after_a_capacity_requeue_isnt_queued_again(tape: dict[st
     passed["conclusion"] = "failure"
     tape[f"GET repos/{REPO}/check-runs/{passed['id']}/annotations"] = []
     pr, replay = make(tape)
-    assert am.act(pr, "on") == f"queued once per head: {OWN_RECORD}"
+    assert am.act(pr, "on").startswith(
+        f"queued once per head: {OWN_RECORD} (dropped for failed checks, not re-queued: "
+    )
     assert replay.writes == []
 
 
 def test_a_new_head_counts_from_nothing(tape: dict[str, Any]) -> None:
     tape[COMMENTS].append(app_comment("c" * 40, [("a" * 40, "requeued"), ("b" * 40, "requeued")]))
     pr, replay = make(tape)
-    assert rq.requeue(pr, "on").line == "re-queued after a runner-capacity drop (1 of 2)"
+    assert rq.requeue(pr, "on").line == FIRST
     assert replay.writes[0]["method"] == "POST"
 
 
@@ -387,17 +393,14 @@ def test_a_record_written_by_anyone_but_the_app_counts_for_nothing(tape: dict[st
     forged = app_comment(HEAD, [(GROUP, "requeued"), ("b" * 40, "requeued")])
     forged["user"] = {"login": "github-actions[bot]"}
     tape[COMMENTS].append(forged)
-    assert rq.requeue(make(tape)[0], "on").line == "re-queued after a runner-capacity drop (1 of 2)"
+    assert rq.requeue(make(tape)[0], "on").line == FIRST
 
 
 def test_dry_run_records_and_queues_nothing(tape: dict[str, Any]) -> None:
     pr, replay = make(tape)
-    assert (
-        rq.requeue(pr, "dry-run").line
-        == "dropped for runner capacity: would have re-queued (dry-run)"
-    )
+    assert rq.requeue(pr, "dry-run").line == f"dropped ({LOST}): would have re-queued (dry-run)"
     (comment,) = replay.writes
-    assert "would have re-queued (1 of 2); dry-run, so nothing was" in body(comment)
+    assert f"would have re-queued (1 of 4; {LOST}); dry-run, so nothing was" in body(comment)
 
 
 def test_a_dry_run_drop_is_left_alone_once_the_switch_is_on(tape: dict[str, Any]) -> None:
@@ -405,14 +408,14 @@ def test_a_dry_run_drop_is_left_alone_once_the_switch_is_on(tape: dict[str, Any]
     tape[COMMENTS].append(app_comment(HEAD, [(GROUP, "dry-run")]))
     pr, replay = make(tape)
     assert am.act(pr, "on") == (
-        f"queued once per head: {OWN_RECORD} (capacity drop of {GROUP[:7]} already handled)"
+        f"queued once per head: {OWN_RECORD} (drop of {GROUP[:7]} already handled)"
     )
     assert replay.writes == []
 
 
 def test_a_dry_run_row_counts_toward_the_cap(tape: dict[str, Any]) -> None:
     tape[COMMENTS].append(app_comment(HEAD, [("a" * 40, "dry-run")]))
-    assert rq.requeue(make(tape)[0], "on").line == "re-queued after a runner-capacity drop (2 of 2)"
+    assert rq.requeue(make(tape)[0], "on").line == f"re-queued (2 of 4, no runner): {LOST}"
 
 
 def test_a_refusal_is_recorded_and_the_run_is_red(tape: dict[str, Any]) -> None:
@@ -425,14 +428,14 @@ def test_a_refusal_is_recorded_and_the_run_is_red(tape: dict[str, Any]) -> None:
     assert first["method"] == "POST"
     assert correction["path"] == f"repos/{REPO}/issues/comments/5001"
     text = body(correction)
-    assert f"<!-- requeue-group {GROUP} refused -->" in text
+    assert f"<!-- requeue-group {GROUP} refused no-runner -->" in text
     assert "GitHub refused the re-queue: Pull request is not mergeable" in text
     assert f"`gh pr merge {NUMBER} -R {REPO} --auto --rebase`" in text
 
 
 def test_a_refusal_counts_toward_the_cap(tape: dict[str, Any]) -> None:
-    tape[COMMENTS].append(app_comment(HEAD, [("a" * 40, "refused"), ("b" * 40, "refused")]))
-    assert rq.requeue(make(tape)[0], "on").line.endswith("the cap of 2 is reached")
+    tape[COMMENTS].append(app_comment(HEAD, [(c * 40, "refused") for c in "abcd"]))
+    assert rq.requeue(make(tape)[0], "on").line.endswith("the no runner cap of 4 is reached")
 
 
 def test_a_refusal_with_it_in_the_queue_counts_as_requeued(tape: dict[str, Any]) -> None:
@@ -458,7 +461,7 @@ def test_a_refusal_whose_queue_cant_be_read_is_recorded_as_refused(tape: dict[st
     with pytest.raises(am.AutoMergeError, match="couldn't be read: HTTP 502"):
         rq.requeue(pr, "on")
     text = body(replay.writes[-1])
-    assert f"<!-- requeue-group {GROUP} refused -->" in text
+    assert f"<!-- requeue-group {GROUP} refused no-runner -->" in text
     assert "It's back in the queue" not in text
 
 
@@ -487,7 +490,7 @@ def test_held_draft_conflicting_or_off_main_isnt_requeued(
 
 def test_act_requeues_an_owner_queued_drop(tape: dict[str, Any]) -> None:
     pr, replay = make(tape)
-    assert am.act(pr, "on") == "re-queued after a runner-capacity drop (1 of 2)"
+    assert am.act(pr, "on") == FIRST
     assert [w.get("graphql") for w in replay.writes] == [None, "enqueuePullRequest"]
 
 
@@ -499,7 +502,7 @@ def test_act_requeues_a_drop_the_app_queued(tape: dict[str, Any]) -> None:
         {"id": 9, "user": {"login": am.APP_LOGIN}, "body": f"<!-- auto-merge:queued {HEAD} -->"}
     )
     pr, _ = make(tape)
-    assert am.act(pr, "on") == "re-queued after a runner-capacity drop (1 of 2)"
+    assert am.act(pr, "on") == FIRST
 
 
 def test_hold_takes_a_requeued_pull_request_out_of_the_queue(tape: dict[str, Any]) -> None:
@@ -523,7 +526,7 @@ def test_hold_leaves_an_entry_the_app_didnt_requeue(tape: dict[str, Any]) -> Non
 
 def test_hold_leaves_an_entry_the_owner_put_back_past_the_cap(tape: dict[str, Any]) -> None:
     pull(tape).update(mergeQueueEntry={"id": "e"}, labels={"nodes": [{"name": "hold"}]})
-    rows = [("a" * 40, "requeued"), ("b" * 40, "requeued"), (GROUP, "cap")]
+    rows = [*((c * 40, "requeued") for c in "abcd"), (GROUP, "cap")]
     tape[COMMENTS].append(app_comment(HEAD, rows))
     pr, replay = make(tape)
     assert am.act(pr, "on") == "already in the queue"

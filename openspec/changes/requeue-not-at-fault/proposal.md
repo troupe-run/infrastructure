@@ -25,9 +25,8 @@ in that one path left drops that weren't the pull request's fault for the owner 
   latest attempt of the same workflow's run. Another leg of the same matrix job must have passed in the group. An
   aggregate that failed counts too, if it passed on the head. Any other failure is still real, and the pull request
   isn't re-queued.
-- **`abandoned` is named, not new.** A leg GitHub reports as `abandoned` is a leg that was never given a runner, and
-  it's already judged as capacity. The record says GitHub called it `abandoned` when an aggregate's annotation says
-  so.
+- **`abandoned` isn't new.** A leg GitHub reports as `abandoned` is a leg that was never given a runner, and it's
+  already judged as capacity. Only the cap stopped troupe#789's fourth drop. A test replays it.
 - **The diff match compares only the changed lines.** Per file it compares the status, the rename and each hunk's
   added and removed lines, and ignores context lines and hunk headers. The force-push check and the commit match
   (author, date, message) stay as they are.
