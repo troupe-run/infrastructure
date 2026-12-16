@@ -18,7 +18,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
-from conftest import SCRIPTS, Repo, clean_env, git
+from conftest import OPENSPEC_CONFIG, OPENSPEC_CONFIG_TEXT, SCRIPTS, Repo, clean_env, git
 
 import guard
 
@@ -375,6 +375,8 @@ def ci_repo(make_repo: Callable[[], Repo]) -> tuple[Repo, str]:
     base = repo.head()
     repo.switch("add-thing")
     shutil.copytree(FAIL / "openspec", repo.path / "openspec")
+    # The fixture is OpenSpec's input alone; a repository has its config too (skills-scope).
+    repo.write(OPENSPEC_CONFIG, OPENSPEC_CONFIG_TEXT)
     made = repo.commit("docs(openspec): propose add-thing")
     assert made.returncode == 0, made.stderr
     return repo, base
