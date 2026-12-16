@@ -68,16 +68,24 @@
   each copy names `--python 3.15`.
   Done 2026-12-16: `uv run scripts/claude_settings.py` rewrote the three copies; each names
   `--no-project --python 3.15 python` three times (SessionStart and both PreToolUse hooks); its 34 tests pass.
-- [ ] 4.4 `git grep -n '3\.14\|py314'` outside `openspec/changes/archive`: list every remaining hit in the pull
+- [x] 4.4 `git grep -n '3\.14\|py314'` outside `openspec/changes/archive`: list every remaining hit in the pull
   request with why it stays (history); `uv run scripts/python_pin.py` exits 0 and the full `uv run scripts/check.py`
   passes (with the slot).
 
+  Done 2026-12-16: `uv run scripts/python_pin.py` exits 0; the full check passed in commit `c6be2249`'s hook (all
+  gates; 5147 passed, 25 skipped, 267 s). What still names 3.14, all history: dated CI run names in
+  `scripts/tests/fixtures/auto_merge/` and `runner-capacity/` and the tests reading them
+  (`test_auto_merge_requeue.py`, `test_runner_capacity.py`); `test_python_pin.py` feeding the check stale versions;
+  the auto-merge spec's troupe#708 scenario; archived changes.
 ## 5. Delivery
 
-- [ ] 5.1 Name in the pull request the delivered files that change (hooks, `.claude/settings.json` per target, the
+- [x] 5.1 Name in the pull request the delivered files that change (hooks, `.claude/settings.json` per target, the
   delivered workflows' pins), that no required check changes (design D5), and the landing order: this, the apply,
   the delivered-hook check (workflow follow-up), then troupe#822.
 
+  Done 2026-12-16: the pull request's "Delivery" section names the delivered files (the three git hooks, each
+  target's `.claude/settings.json`, `guard.yml`, `claude-review.yml`, `rerun-capacity.yml`, `mutation-pr.yml` to
+  troupe only, and `scripts/runner_capacity.py`'s usage lines), says no required check changes, and gives the order.
 ## 6. website and claude-plugins
 
 - [x] 6.1 Send the coordinator a brief for each repository's own worker: the files there that name 3.14 and what each

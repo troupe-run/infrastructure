@@ -1,11 +1,10 @@
 ## MODIFIED Requirements
 
 ### Requirement: The check job runs the coverage and audit gates
-This repository's `check` job SHALL run on Linux with the newest supported Python (spec: python-pin),
-and SHALL run the dependency-audit gate (spec: quality-gates) with the rest of the check, against the base revision
-of the pull request or merge group it tests. It SHALL run the coverage gate only when the list names this repository
-(spec: mutation-testing). The guard's legs SHALL cover Linux on each supported version the `check` job doesn't. A
-scoped check SHALL NOT run the coverage gate, since its tests are a subset.
+This repository's `check` job SHALL run on Linux with the newest supported Python (spec: python-pin) and SHALL run
+the dependency-audit gate (spec: quality-gates) with the check, against the base of the pull request or merge group it
+tests. It SHALL run the coverage gate only when the list names this repository (spec: mutation-testing), and never in
+a scoped check. Guard legs SHALL cover Linux on each supported version the `check` job doesn't.
 
 #### Scenario: A ready pull request's check
 - **WHEN** a ready pull request changing `scripts/oob.py` is tested

@@ -647,11 +647,10 @@ missing. A local check without `tflint` SHALL say the gate is skipped and how to
 - **THEN** this repository's tests fail, naming both
 
 ### Requirement: The check job runs the coverage and audit gates
-This repository's `check` job SHALL run on Linux with Python 3.15, and SHALL run the dependency-audit gate (spec:
-quality-gates) with the rest of the check, against the base revision of the pull request or merge group it tests. It
-SHALL run the coverage gate only when the list names this repository (spec: mutation-testing). The guard's legs SHALL
-include Linux with the supported Python (spec: python-pin). A scoped check SHALL NOT run the coverage gate, since its
-tests are a subset.
+This repository's `check` job SHALL run on Linux with the newest supported Python (spec: python-pin) and SHALL run
+the dependency-audit gate (spec: quality-gates) with the check, against the base of the pull request or merge group it
+tests. It SHALL run the coverage gate only when the list names this repository (spec: mutation-testing), and never in
+a scoped check. Guard legs SHALL cover Linux on each supported version the `check` job doesn't.
 
 #### Scenario: A ready pull request's check
 - **WHEN** a ready pull request changing `scripts/oob.py` is tested
@@ -663,8 +662,9 @@ tests are a subset.
 - **THEN** the `check` job runs the scoped check, its complexity and audit gates, and measures no coverage
 
 #### Scenario: Linux is tested on the supported Python
-- **WHEN** a pull request runs the guard's legs
-- **THEN** one of them runs on Linux with the supported Python (3.14 today), and none runs on 3.12 or 3.13
+- **WHEN** a pull request runs the guard's legs with 3.15 the one supported Python
+- **THEN** the `check` job tests Linux on 3.15, no guard leg runs on Linux, and none runs on 3.14; during a transition
+  to 3.16, the `check` job runs on 3.16 and a guard leg tests Linux on 3.15
 
 ### Requirement: The delivery preview is a required check that reports on every run
 CI SHALL run the delivery preview (spec: guard-delivery) on each ready pull request, in the merge queue, and on
