@@ -1,7 +1,7 @@
 """Commit the state to a branch through GitHub's contents API, after a CI apply.
 
 Usage (in .github/workflows/tofu.yml, with the App's token in GH_TOKEN):
-    uv run --no-config --no-project --python 3.14 scripts/commit_state.py \
+    uv run --no-config --no-project --python 3.15 scripts/commit_state.py \
         --repo troupe-run/infrastructure --branch main \
         --path tofu/terraform.tfstate --planned <sha> --run-url <url>
 

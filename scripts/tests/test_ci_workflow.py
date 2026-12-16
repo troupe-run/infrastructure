@@ -313,11 +313,12 @@ def check_step(workflow: dict[str, Any]) -> dict[str, Any]:
     return next(s for s in steps if str(s.get("name", "")).startswith("Check ("))
 
 
-def test_the_check_job_is_the_coverage_leg_on_linux_with_python_3_15() -> None:
+def test_the_check_job_is_the_coverage_leg_on_linux_with_the_newest_supported_python() -> None:
     job = ci()["jobs"]["check"]
     assert job["runs-on"] == "ubuntu-latest"
     setup = next(s for s in job["steps"] if "setup-uv" in str(s.get("uses", "")))
-    assert setup["with"]["python-version"] == "3.15"
+    newest = ci()["jobs"]["guard-tests"]["strategy"]["matrix"]["python"][-1]
+    assert setup["with"]["python-version"] == newest == "3.15"
     assert check_step(ci())["env"]["QUALITY_GATES_LEG"] == "true"
 
 
@@ -334,21 +335,40 @@ def test_the_leg_fetches_history_and_passes_each_events_base() -> None:
     assert env["BEFORE"] == "${{ github.event.before }}"
 
 
-def test_the_guard_legs_test_linux_on_the_supported_python_and_nothing_older() -> None:
-    import python_pin
-
-    supported = python_pin.supported(REPO)
-    matrix = ci()["jobs"]["guard-tests"]["strategy"]["matrix"]
-    legs = {
+def guard_legs(matrix: dict[str, Any]) -> set[tuple[str, str]]:
+    return {
         (os, python)
         for os in matrix["os"]
         for python in matrix["python"]
         if {"os": os, "python": python} not in matrix.get("exclude", [])
     }
-    assert ("ubuntu-latest", supported) in legs
-    assert ("ubuntu-latest", "3.15") not in legs  # the check job runs the guard's tests there
-    assert {python for _, python in legs} == {"3.14", "3.15"}
-    assert len(legs) == 5
+
+
+def test_the_guard_legs_are_macos_and_windows_on_the_supported_python_alone() -> None:
+    """Outside a transition: the check job covers Linux, so no guard leg runs there, and nothing
+    older than the supported Python runs anywhere (spec: python-pin, ci-apply)."""
+    import python_pin
+
+    supported = python_pin.supported(REPO)
+    legs = guard_legs(ci()["jobs"]["guard-tests"]["strategy"]["matrix"])
+    assert legs == {("macos-latest", supported), ("windows-latest", supported)}
+
+
+def test_the_matrix_keeps_linux_so_adding_the_next_version_gives_linux_on_the_older_a_leg() -> None:
+    """The matrix keeps the exclude of Linux on the newest, so adding the next version is the
+    whole edit (python-3-15-only design D2)."""
+    matrix = ci()["jobs"]["guard-tests"]["strategy"]["matrix"]
+    newest = "3.16"
+    transition = {
+        **matrix,
+        "python": [*matrix["python"], newest],
+        "exclude": [{"os": "ubuntu-latest", "python": newest}],
+    }
+    assert guard_legs(transition) == {
+        (os, python)
+        for os in ("ubuntu-latest", "macos-latest", "windows-latest")
+        for python in ("3.15", "3.16")
+    } - {("ubuntu-latest", "3.16")}
 
 
 # tflint (lint-mutation design D1, D2)

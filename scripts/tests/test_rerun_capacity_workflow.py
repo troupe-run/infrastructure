@@ -35,7 +35,7 @@ ENV = {
     "ATTEMPT": "${{ github.event.workflow_run.run_attempt }}",
 }
 COMMAND = (
-    "uv run --no-config --no-project --python 3.14 scripts/runner_capacity.py rerun "
+    "uv run --no-config --no-project --python 3.15 scripts/runner_capacity.py rerun "
     '--repository "$GITHUB_REPOSITORY" --run-id "$RUN_ID" --attempt "$ATTEMPT"'
 )
 PINNED = r"[\w.-]+/[\w.-]+@[0-9a-f]{40}"

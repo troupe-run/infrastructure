@@ -1,7 +1,7 @@
 """Decide which commit a run on main plans, so every plan reads main's current state.
 
 Usage (in .github/workflows/tofu.yml's `plan` job, after a checkout of main with full history):
-    uv run --no-config --no-project --python 3.14 scripts/plan_target.py \
+    uv run --no-config --no-project --python 3.15 scripts/plan_target.py \
         --event "$EVENT" --commit "$COMMIT" \
         --state-author "$STATE_AUTHOR" --main origin/main --summary "$GITHUB_STEP_SUMMARY" \
         >> "$GITHUB_OUTPUT"

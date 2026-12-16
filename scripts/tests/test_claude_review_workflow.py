@@ -62,7 +62,7 @@ DOWNLOAD = "actions/download-artifact"
 # uv, which runs the inline steps on the supported Python, never the runner's own python3 (spec:
 # python-pin). Given no inputs: each step names its Python in its shell.
 SETUP_UV = "astral-sh/setup-uv"
-SHELL = "uv run --no-config --no-project --python 3.14 python {0}"
+SHELL = "uv run --no-config --no-project --python 3.15 python {0}"
 # The review App's client ID, written in the workflow: it isn't a secret (minting also needs the
 # key), and a variable set by an apply wouldn't exist for a pull request's run before its merge.
 REVIEW_APP_CLIENT_ID = re.compile(r"^Iv[0-9A-Za-z]{16,}$")
@@ -413,7 +413,7 @@ CAPACITY_STEP = {
     "env": {"GH_TOKEN": "${{ github.token }}", "HEAD_BRANCH": "${{ github.head_ref }}"},
 }
 CAPACITY_COMMAND = (
-    "uv run --no-config --no-project --python 3.14 scripts/runner_capacity.py legs "
+    "uv run --no-config --no-project --python 3.15 scripts/runner_capacity.py legs "
     '--repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" '
     '--attempt "$GITHUB_RUN_ATTEMPT" --event pull_request --head-branch "$HEAD_BRANCH"'
 )

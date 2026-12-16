@@ -2,7 +2,7 @@
 guard-delivery, "A delivery is checked against each target's main before it's applied";
 delivery-preview design).
 
-Usage (each under `uv run --no-config --no-project --python 3.14`):
+Usage (each under `uv run --no-config --no-project --python 3.15`):
     scripts/delivery_preview.py deliveries [--from REV]
     scripts/delivery_preview.py changed [--from REV]
     scripts/delivery_preview.py run --target NAME [--from REV]

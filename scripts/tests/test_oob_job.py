@@ -50,7 +50,7 @@ POLICY_TOKEN = {"permission-administration": "write"}
 POLICY_OUTPUT = "${{ steps.policy-token.outputs.token }}"
 # The actions the job may use; every other step only runs a command (D4).
 ACTIONS = ("actions/checkout@", "astral-sh/setup-uv@", "actions/create-github-app-token@")
-OOB_RUN = "uv run --no-config --no-project --python 3.14 scripts/oob.py --ci"
+OOB_RUN = "uv run --no-config --no-project --python 3.15 scripts/oob.py --ci"
 SHA_RUN = 'echo "sha=${RUN_SHA:-$GITHUB_SHA}" >> "$GITHUB_OUTPUT"'
 
 

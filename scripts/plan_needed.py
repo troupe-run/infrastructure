@@ -2,7 +2,7 @@
 
 Usage (in .github/workflows/tofu.yml's `changes` job; the changed paths on stdin, one per line):
     git diff --name-only "$BASE...$HEAD" \
-        | uv run --no-config --no-project --python 3.14 scripts/plan_needed.py
+        | uv run --no-config --no-project --python 3.15 scripts/plan_needed.py
 
 Prints `plan=true` or `plan=false`, for $GITHUB_OUTPUT. Spec: ci-apply; design D2 of
 required-checks.

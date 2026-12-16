@@ -3,10 +3,10 @@
 Usage (in .github/workflows/tofu.yml):
     tofu show -json main.tfplan > plan.json
     # GH_TOKEN: any token that can read the targets
-    uv run --no-config --no-project --python 3.14 scripts/hook_modes.py plan --plan-json plan.json \
+    uv run --no-config --no-project --python 3.15 scripts/hook_modes.py plan --plan-json plan.json \
         --out mode-plan.json --summary modes.md
     # GH_TOKEN: the App's, scoped to the repositories the mode plan names
-    uv run --no-config --no-project --python 3.14 scripts/hook_modes.py \
+    uv run --no-config --no-project --python 3.15 scripts/hook_modes.py \
         apply --mode-plan mode-plan.json
 
 Spec: guard-delivery ("A delivered file has its source's mode"); design: executable-hooks.
