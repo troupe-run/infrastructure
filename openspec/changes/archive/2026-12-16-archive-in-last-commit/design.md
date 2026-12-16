@@ -43,8 +43,9 @@ Once the review of the last push leaves nothing open, the agent runs `/openspec-
 change and the synced specs, runs `git commit --amend` (signed off, as every commit), and lease-pushes. When the
 review of that push is clean, it marks the pull request ready. A finding on that push is fixed in the commit it
 belongs to: `git commit --fixup=<sha>` then `git rebase --autosquash` with a non-interactive sequence editor. The
-archive stays in the last commit. The docs say this in the "Claude's review" section, in CLAUDE.md steps 5 and 6, in
-config.yaml's "Before archiving" bullet, and in the README's "Ask for one plan approval". The guard's SessionStart
+archive stays in the last commit. The docs say this in `docs/pull-requests.md` ("Working on a pull request"), with a
+line in development-workflow.md's "Claude's review", in CLAUDE.md steps 5 and 6, in config.yaml's "Before
+archiving" bullet, and in the README's "Ask for one plan approval". The guard's SessionStart
 hint changes from "-> archive on the branch -> merge" to "-> archive in the last commit, then mark ready -> merge".
 
 A task whose evidence comes from CI after the pull request is ready, such as a plan, can't be ticked before the
@@ -105,8 +106,9 @@ It prints the diff from `--before` (`git diff --name-only --no-renames BEFORE HE
    repository that skips `check` on an OpenSpec-only change falls back to the whole diff, which is safe.
 
 Otherwise it prints the whole diff (`git diff --name-only --no-renames BASE...HEAD`), today's input. Either way it
-writes a `::notice::` saying which diff it used and why. It reads with `GH_TOKEN` through `urllib`, with a
-30-second timeout, and treats any failure as "condition not met". It exits non-zero only if it can't list even the
+writes a `::notice::` saying which diff it used and why. It reads with `GH_TOKEN` through `gh api`, as
+`queue_passed.py` does, with a 30-second timeout on each git and gh call, and treats any failure as "condition not
+met", with a `::warning::` when a read failed. It exits non-zero only if it can't list even the
 whole diff. `changes` then fails, and the jobs after it run everything, as a failed `changes` does today.
 
 `check-scope` and `guard_tests_needed.py` read its output unchanged. For an archive push here that means
@@ -131,6 +133,20 @@ The `paths` step passes `github.event.action`, `github.event.before`, and the pu
 troupe's and website's `ci.yml` are their own, not delivered. Each gets an issue, on the board, to call the
 delivered `scripts/ci_paths.py` once this change's delivery lands, with `--job` naming its own required check job
 (troupe `check`, website `test`). claude-plugins gets none, since its full check takes seconds and it has no scopes.
+
+### D7: Split rather than raise the size caps
+
+`docs/development-workflow.md` is 43 bytes under its cap, and archiving this change into the development-workflow
+spec would put that spec over its cap, and ci-apply over the 48 KiB block. The owner's standing rule is to split
+rather than raise a cap (#577, #503). So:
+- "What a commit runs" and "A scope is a test tag" (about 9.4 KB, with no inbound anchors) move to a new
+  `docs/commit-checks.md`, which also takes the checked-tree record and `ci_paths.py`. development-workflow.md keeps
+  a pointer. This is part of #354's split.
+- The new requirements go in two new capabilities, `commit-checks` and `ci-paths`, and the archive order goes in
+  `pull-requests`, which is about 19 KB.
+- `scripts/guard.py` is the exception. Even compacted, the guard change takes it to 257,182 bytes, over its 256,000
+  ceiling. The owner chose (2026-12-16) to raise that ceiling to 258,048, the new size rounded up to the next KiB.
+  The split stays on #350, scheduled next as its own change, before #591 and #593.
 
 ## Risks / Trade-offs
 

@@ -17,6 +17,18 @@ origin/<branch>` after a fetch, never typing it. A long-iterated pull request is
 feature before it's marked ready. Its final tree must be identical to the reviewed head, and each commit passes the
 guard on its own (owner, 2026-12-01: squash merges declined).
 
+**The archive goes in the last commit** (spec: pull-requests; owner, 2026-12-16, #592). Once the review of the last
+push leaves no must-fix or decision open, run `/openspec-archive-change`, stage the moved change and the synced
+specs, fold them into the last implementation commit with `git commit -s --amend --no-edit`, and lease-push. There's
+no commit of its own for the archive. That push is reviewed like any other. When its review is clean, mark the
+pull request ready. A finding on it is fixed in the commit it belongs to (`git commit -s --fixup=<sha>`, then
+`GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash --signoff <base>`), and the archive stays in the last commit. The
+amend's pre-commit check runs only what the archive needs, because the commit under it was checked
+([commit-checks.md](commit-checks.md)). Archiving before marking ready means CI, which skips a draft, tests the
+pull request once. A task that can only be ticked from CI's result after it's ready, such as a plan in
+infrastructure, is met first where it can be (the owner runs the plan locally). Otherwise the archive is amended
+in after that run, and CI tests only what the archive changed (spec: ci-paths).
+
 **Sign-off on every commit.** Where `DCO` is a required check (troupe, infrastructure), every commit carries a
 `Signed-off-by:` trailer, even when it's signed: the merge queue rebuilds commits unsigned, so a signed-commit
 exemption doesn't hold in the merge group, and the entry becomes unmergeable (troupe #328). Before asking for a queue,

@@ -1,12 +1,13 @@
 """Tasks 2.1-2.3: the git-level rules as pure decisions."""
 
 import io
+import subprocess
 import time
 from collections.abc import Callable
 from pathlib import Path
 
 import pytest
-from conftest import FAILING_CHECK, PASSING_CHECK, Repo, git
+from conftest import FAILING_CHECK, PASSING_CHECK, Repo, clean_env, git
 from hypothesis import given
 from hypothesis import strategies as st
 
@@ -393,8 +394,14 @@ def recording_check(log: Path, exit_code: int = 0) -> str:
 
 
 def declared_repo(
-    make_repo: Callable[[], Repo], declaration: str | None = DECLARATION, exit_code: int = 0
+    make_repo: Callable[[], Repo],
+    declaration: str | None = DECLARATION,
+    exit_code: int = 0,
+    *,
+    checked_head: bool = True,
 ) -> tuple[Repo, Path]:
+    """A repository whose set-up commit is, with `checked_head`, recorded as checked, as its
+    pre-commit check would have recorded it (archive-in-last-commit design D2)."""
     repo = make_repo()
     log = repo.path.parent / f"{repo.path.name}-check.log"
     repo.write("scripts/check.py", recording_check(log, exit_code))
@@ -403,6 +410,8 @@ def declared_repo(
     repo.write("src.py", "x = 1\n")
     repo.change("add-thing")
     git(repo.path, "add", "-A")
+    if checked_head:
+        guard.record_checked_tree(repo.path)
     git(repo.path, "commit", "-q", "-m", "chore: set up")
     return repo, log
 
@@ -560,6 +569,189 @@ def test_a_path_in_two_overlapping_scopes_runs_both_scopes(make_repo: Callable[[
     decision, _ = checked(repo, "path1/blah.py")
     assert decision == guard.ALLOW
     assert runs(log) == ["--scope blah --scope blech"]
+
+
+# Rule: commit-checks, scoping only from a checked HEAD (archive-in-last-commit design D2, D3)
+
+NOT_CHECKED = "HEAD's tree isn't known checked, so the full check runs"
+
+
+def head_tree(repo: Repo) -> str:
+    return git(repo.path, "rev-parse", "HEAD^{tree}").stdout.strip()
+
+
+def recorded(repo: Repo) -> list[str]:
+    path = guard.checked_trees_path(repo.path)
+    assert path is not None
+    return path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+
+
+def test_the_record_lives_in_the_git_common_dir_outside_the_working_tree(
+    make_repo: Callable[[], Repo],
+) -> None:
+    repo = make_repo()
+    path = guard.checked_trees_path(repo.path)
+    assert path == (repo.path / ".git" / "guard-checked-trees").resolve()
+    assert guard.GUARD_DIR not in path.parts
+
+
+def test_a_scoped_commit_on_a_checked_head_runs_only_its_scope(
+    make_repo: Callable[[], Repo],
+) -> None:
+    repo, log = declared_repo(make_repo)
+    decision, said = checked(repo, "docs/a.md")
+    assert decision == guard.ALLOW
+    assert runs(log) == ["--scope docs"]
+    assert NOT_CHECKED not in said
+
+
+def test_a_head_no_check_judged_runs_the_full_check_and_says_why(
+    make_repo: Callable[[], Repo],
+) -> None:
+    """As after a rebase, which replays commits without the hook, or an overridden check."""
+    repo, log = declared_repo(make_repo)
+    repo.write("src.py", "x = 2\n")
+    git(repo.path, "commit", "-q", "-am", "fix: replayed without the hook")
+    decision, said = checked(repo, "docs/a.md")
+    assert decision == guard.ALLOW
+    assert runs(log) == [""]
+    assert NOT_CHECKED in said
+    assert said.index(NOT_CHECKED) < said.index("guard: running scripts/check.py")
+
+
+def test_only_skipped_paths_on_an_unchecked_head_run_the_full_check(
+    make_repo: Callable[[], Repo],
+) -> None:
+    repo, log = declared_repo(make_repo, checked_head=False)
+    decision, said = checked(repo, "openspec/changes/add-thing/design.md")
+    assert decision == guard.ALLOW
+    assert runs(log) == [""]
+    assert NOT_CHECKED in said
+
+
+def test_a_head_on_origin_main_is_trusted_without_a_record(
+    make_repo: Callable[[], Repo],
+) -> None:
+    """The first commit on a branch that starts at main's tip: CI and the queue passed it."""
+    repo, log = declared_repo(make_repo, checked_head=False)
+    git(repo.path, "update-ref", "refs/remotes/origin/main", "HEAD")
+    git(repo.path, "switch", "-q", "-c", "add-thing")
+    decision, _ = checked(repo, "docs/a.md")
+    assert decision == guard.ALLOW
+    assert runs(log) == ["--scope docs"]
+
+
+def test_a_head_ahead_of_origin_main_isn_t_trusted_by_it(make_repo: Callable[[], Repo]) -> None:
+    repo, log = declared_repo(make_repo, checked_head=False)
+    git(repo.path, "update-ref", "refs/remotes/origin/main", "HEAD~1")
+    decision, _ = checked(repo, "docs/a.md")
+    assert runs(log) == [""]
+    assert decision == guard.ALLOW
+
+
+def test_no_head_isn_t_trusted(make_repo: Callable[[], Repo]) -> None:
+    repo, _ = declared_repo(make_repo)
+    assert guard.head_unchecked(repo.path) is None
+    git(repo.path, "switch", "-q", "--orphan", "fresh")
+    assert guard.head_unchecked(repo.path) == NOT_CHECKED
+
+
+@pytest.mark.parametrize("record", ["missing", "unreadable", "malformed"])
+def test_a_record_that_can_t_vouch_for_head_runs_the_full_check(
+    make_repo: Callable[[], Repo], record: str
+) -> None:
+    repo, log = declared_repo(make_repo)
+    path = guard.checked_trees_path(repo.path)
+    assert path is not None
+    tree = head_tree(repo)
+    path.unlink()
+    if record == "unreadable":
+        path.mkdir()
+    elif record == "malformed":
+        path.write_text(f"{tree} trailing\n{tree[:-1]}\nx{tree}\n", encoding="utf-8")
+    decision, said = checked(repo, "docs/a.md")
+    assert decision == guard.ALLOW
+    assert runs(log) == [""]
+    assert NOT_CHECKED in said
+
+
+def test_a_passing_check_records_the_tree_it_judged(make_repo: Callable[[], Repo]) -> None:
+    repo, _ = declared_repo(make_repo)
+    decision, _ = checked(repo, "docs/a.md")
+    assert decision == guard.ALLOW
+    staged = git(repo.path, "write-tree").stdout.strip()
+    assert recorded(repo)[-1] == staged
+
+
+def test_a_skipped_check_records_the_tree_it_judged(make_repo: Callable[[], Repo]) -> None:
+    repo, log = declared_repo(make_repo)
+    decision, _ = checked(repo, "openspec/changes/add-thing/design.md")
+    assert decision == guard.ALLOW
+    assert runs(log) == []
+    assert recorded(repo)[-1] == git(repo.path, "write-tree").stdout.strip()
+
+
+def test_a_failing_check_records_nothing(make_repo: Callable[[], Repo]) -> None:
+    repo, _ = declared_repo(make_repo, exit_code=1)
+    before = recorded(repo)
+    decision, _ = checked(repo, "docs/a.md")
+    assert decision.rule == "commit-checks"
+    assert recorded(repo) == before
+
+
+def test_a_refused_commit_with_unstaged_changes_records_nothing(
+    make_repo: Callable[[], Repo],
+) -> None:
+    repo, _ = declared_repo(make_repo)
+    before = recorded(repo)
+    repo.write("docs/a.md", "staged\n")
+    git(repo.path, "add", "docs/a.md")
+    repo.write("src.py", "unstaged\n")
+    assert guard.commit_checks(repo.path, progress=io.StringIO()).rule == "commit-checks"
+    assert recorded(repo) == before
+
+
+def test_the_record_is_trimmed_to_its_newest_entries_past_its_limit(
+    make_repo: Callable[[], Repo],
+) -> None:
+    repo, _ = declared_repo(make_repo)
+    path = guard.checked_trees_path(repo.path)
+    assert path is not None
+    old = [f"{n:040x}" for n in range(guard.CHECKED_TREES_LIMIT)]
+    path.write_text("".join(f"{line}\n" for line in [*old, head_tree(repo)]), encoding="utf-8")
+    decision, _ = checked(repo, "docs/a.md")
+    assert decision == guard.ALLOW
+    kept = recorded(repo)
+    assert len(kept) == guard.CHECKED_TREES_KEEP
+    assert kept[-1] == git(repo.path, "write-tree").stdout.strip()
+    assert kept[-2] == head_tree(repo)
+    assert not list(path.parent.glob(f"{path.name}.*"))
+
+
+def test_folding_a_checked_fixup_by_autosquash_keeps_head_trusted(
+    make_repo: Callable[[], Repo],
+) -> None:
+    """A review fix folded with --fixup and --autosquash onto the same base ends on the tree the
+    fixup's check recorded (design D3)."""
+    repo, log = declared_repo(make_repo)
+    decision, _ = checked(repo, "docs/a.md")
+    assert decision == guard.ALLOW
+    git(repo.path, "commit", "-q", "-m", "docs: add a")
+    decision, _ = checked(repo, "docs/b.md")
+    assert decision == guard.ALLOW
+    git(repo.path, "commit", "-q", "--fixup=HEAD~1")
+    subprocess.run(
+        ["git", "rebase", "-q", "-i", "--autosquash", "HEAD~3"],
+        cwd=repo.path,
+        env={**clean_env(), "GIT_SEQUENCE_EDITOR": "true"},
+        check=True,
+        capture_output=True,
+    )
+    assert git(repo.path, "log", "--format=%s", "-1").stdout.strip() == "docs: add a"
+    decision, said = checked(repo, "openspec/changes/add-thing/design.md")
+    assert decision == guard.ALLOW
+    assert NOT_CHECKED not in said
+    assert runs(log) == ["--scope docs", "--scope docs"]
 
 
 # Rule: commit-message, text release notes read as markup (guard-markup-in-commit-messages).

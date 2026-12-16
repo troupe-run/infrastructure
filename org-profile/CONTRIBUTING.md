@@ -71,11 +71,13 @@ status; OpenSpec holds what the system does and how each change will do it.
    its sessions didn't together read every changed source and test file in full, the pull request isn't reviewed
    yet. A large pull request's reading is split across sessions, and data such as fixtures is left to the tests
    that use it; prose it didn't read in full is named in a warning, and the check passes. Once the review of the last push
-   leaves no must-fix or decision open, the pull request is marked ready for review, so CI's full run,
+   leaves no must-fix or decision open, the change is archived (step 5), and once that push's review is clean too,
+   the pull request is marked ready for review, so CI's full run,
    and the plan where there is one, test the code the review has finished with. The pull request can't merge while
    any conversation is open.
 5. **Before the merge,** the change is archived on its branch, which updates `openspec/specs/`, so the pull
-   request lands code, tests and specs together. It's merged once every conversation is resolved, by rebase, through
+   request lands code, tests and specs together. The archive is amended into the last implementation commit, not
+   a commit of its own, and a later fix is folded into the commit it belongs to. It's merged once every conversation is resolved, by rebase, through
    the repository's merge queue where it has one: the queue tests it on top of `main` and whatever is queued ahead of
    it, then lands what it tested.
 6. **After the merge,** the issue gets a comment linking the PR and the change, and is closed.

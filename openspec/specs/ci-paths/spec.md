@@ -1,4 +1,12 @@
-## ADDED Requirements
+# ci-paths Specification
+
+## Purpose
+
+Which paths a pull request's CI scopes its check and the guard's legs by: the pull request's whole diff, or, for a
+push that changed only OpenSpec's files since a head CI passed, that push's own diff. What a scope runs is
+`ci-apply`'s ("A change runs the checks its paths need"), and the pre-commit check's equivalent is `commit-checks`.
+
+## Requirements
 
 ### Requirement: A ready pull request's OpenSpec-only push runs only what that push changed
 When a ready pull request is updated, CI SHALL scope `check` and the guard's legs by the diff from the previous head

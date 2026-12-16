@@ -60,6 +60,17 @@ def test_the_context_states_the_workflow(make_repo: Callable[[], Repo]) -> None:
     assert "Only the owner can grant an override" in context
 
 
+def test_the_context_puts_the_archive_in_the_last_commit_before_marking_ready(
+    make_repo: Callable[[], Repo],
+) -> None:
+    """archive-in-last-commit design D1."""
+    context = session_start(make_repo())
+    archive = context.index("archive by amending the last commit")
+    assert context.index("act on Claude's review") < archive
+    assert archive < context.index("mark the PR ready") < context.index("-> merge")
+    assert "archive on the branch" not in context
+
+
 def test_the_context_says_when_the_branch_has_no_matching_change(
     make_repo: Callable[[], Repo],
 ) -> None:

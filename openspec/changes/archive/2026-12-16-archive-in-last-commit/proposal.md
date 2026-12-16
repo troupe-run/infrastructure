@@ -20,8 +20,9 @@ CI set again, locally or in a pull request's CI. The merge queue still runs ever
 - **The workflow says where the archive goes.** Once the review of the last push leaves nothing open, the change is
   archived into the last implementation commit (`git commit --amend`), not a commit of its own, and lease-pushed
   before the pull request is marked ready. A finding on that push is fixed in the commit it belongs to, and the
-  archive stays where it is. This goes in `docs/development-workflow.md`, the development-workflow spec,
-  `openspec/config.yaml`'s context, CLAUDE.md and the README's "Ask for one plan approval" (design D1).
+  archive stays where it is. This goes in `docs/pull-requests.md` (with a line in development-workflow.md's
+  "Claude's review"), the pull-requests spec, `openspec/config.yaml`'s context, CLAUDE.md and the README's "Ask for
+  one plan approval" (design D1).
 - **The commit check trusts HEAD only when it knows HEAD was checked** (guard, `commit_checks`). The hook already
   scopes a commit by its staged paths against HEAD, so an archive-only amend runs only the `openspec` scope. Scoping
   that way is safe only when HEAD's tree was itself checked. The guard now records the tree of every commit whose
@@ -46,14 +47,15 @@ Out of scope:
 
 ### New Capabilities
 
-None.
+- `commit-checks`: when the pre-commit check may scope by staged paths (a HEAD known to be checked), and the record
+  of checked trees. A new spec, because `development-workflow` is at its size cap (#353).
+- `ci-paths`: which diff a pull request's CI scopes by, so a ready pull request's push that changes only `openspec/`
+  since a head that passed CI runs only what that push needs. A new spec, because `ci-apply` would cross the size
+  gate's 48 KiB block.
 
 ### Modified Capabilities
 
-- `development-workflow`: where the archive goes, and when the commit check may scope by staged paths (a HEAD known
-  to be checked).
-- `ci-apply`: a ready pull request's push that changes only `openspec/` since a head that passed CI runs only what
-  that diff needs.
+- `pull-requests`: where the archive goes (amended into the last implementation commit before marking ready).
 - `guard-delivery`: `scripts/ci_paths.py` is one of the delivered files.
 
 ## Impact
@@ -64,5 +66,10 @@ None.
   delivery reaches every target in `guard_targets`: troupe, website and claude-plugins. The plan shows the changed
   `scripts/guard.py` and the new `scripts/ci_paths.py` once per target.
 - `.github/workflows/ci.yml` (this repository's own).
-- `docs/development-workflow.md`, `openspec/config.yaml`, CLAUDE.md, README.md.
+- `docs/development-workflow.md`'s "What a commit runs" section moves to a new `docs/commit-checks.md`, which gains
+  the checked-tree record and `ci_paths.py`. development-workflow.md is at its size cap, and the owner's standing
+  rule is to split rather than raise one (#354). The archive order goes in `docs/pull-requests.md`, with
+  `openspec/config.yaml`, CLAUDE.md and README.md. The two doc tests that read the moved section read the new file.
+- `org-profile/CONTRIBUTING.md`, the org's guide, which the plan writes to troupe-run/.github: steps 4 and 5 say
+  the archive goes in the last commit, before marking ready.
 - Follow-up issues: troupe `ci.yml`, website `ci.yml`.

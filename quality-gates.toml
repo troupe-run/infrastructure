@@ -33,16 +33,19 @@ exclude = ["**/fixtures/**", "openspec/changes/archive/**", "uv.lock", "tofu/ter
 # The files over block_above on 2026-11-19, each capped at its size then plus 16 KiB. Each has an issue to split it.
 # Remove an entry once its file is under block_above: the check fails on an entry that's no longer needed.
 [size.allow]
-# Raised for worker-force-push (#452) to its new size plus 16 KiB (owner, 2026-12-01); the split stays on #350.
-"scripts/guard.py" = 256000
+# Raised for worker-force-push (#452) to its new size plus 16 KiB (owner, 2026-12-01), then for archive-in-last-commit
+# (#592) to its new size rounded up to the next KiB (owner, 2026-12-16). The split stays on #350, scheduled next as
+# its own change, before #591 and #593.
+"scripts/guard.py" = 258048
 "scripts/tests/test_claude_review_workflow.py" = 195584
 ".github/workflows/claude-review.yml" = 136192
 # Lowered when xrepo-blocked-by (#503) moved the pull-request requirements to openspec/specs/pull-requests: its
 # new size rounded up to the next KiB (owner, 2026-12-07). The rest of the split stays on #353.
 "openspec/specs/development-workflow/spec.md" = 103424
 # Lowered when openspec-2-4-1 (#577) moved the tool-version sections to docs/tool-versions.md: its new size rounded
-# up to the next KiB (owner's direction to split rather than raise, 2026-12-13). The rest of the split stays on #354.
-"docs/development-workflow.md" = 83968
+# up to the next KiB (owner's direction to split rather than raise, 2026-12-13), and again when archive-in-last-commit
+# (#592) moved "What a commit runs" to docs/commit-checks.md. The rest of the split stays on #354.
+"docs/development-workflow.md" = 75776
 "scripts/tests/test_guard_dependabot.py" = 77824
 "scripts/tests/test_dependabot_issues.py" = 74752
 "openspec/specs/pr-review/spec.md" = 67584

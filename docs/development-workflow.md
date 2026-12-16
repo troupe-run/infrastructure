@@ -148,7 +148,9 @@ open. A probe pull request, which is never merged, is the one pull request marke
 [A probe pull request](pull-requests.md#a-probe-pull-request)).
 
 **Before the change is archived**, the session that owns it waits for the review of its last push and acts on each
-finding by its tier (spec: development-workflow, "Review findings are acted on before a change is archived"). The `main`
+finding by its tier (spec: development-workflow, "Review findings are acted on before a change is archived"). Then it
+amends the archive into the last implementation commit, not a commit of its own, and lease-pushes before marking the
+pull request ready ([The archive goes in the last commit](pull-requests.md#working-on-a-pull-request)). The `main`
 ruleset refuses a merge, and the merge queue, while any conversation is unresolved (spec: rulesets), and the owner
 merges only once every conversation is resolved: `gh pr merge` on a blocked pull request turns on auto-merge instead
 of refusing.
@@ -189,7 +191,7 @@ failure could post a real token.
 | `commit-branch-change` | git | a commit on a branch with no matching OpenSpec change (active, or archived on that branch), or on a detached HEAD. On GitHub, a `release-please--` branch is exempt by its name when it lives in a repository whose ruleset lets only the release App create or update those branches (`RELEASE_REPOSITORIES` in `scripts/guard.py`: troupe and claude-plugins). Who authored its commits isn't asked. For a pull request that's its head repository, so a fork's branch is never exempt; a run that names no repository exempts nothing. A Dependabot branch (`dependabot/<ecosystem>/<name>`; another name under `dependabot/` isn't trusted) is exempt on GitHub, on the same terms, in a repository whose ruleset lets only Dependabot create or update those branches (`DEPENDABOT_REPOSITORIES`: troupe, website, claude-plugins and this one), and only when every commit changes only dependency files (`package.json`, `package-lock.json`, `pyproject.toml`, `uv.lock`, or a workflow's `uses:` lines, with every other added or removed workflow line counting, whatever it begins with) and its subject is one minor or patch update, or a requirement update whose changed `package.json` and `pyproject.toml` lines move only version numbers, up, by a minor or patch step, or a `Bump X` subject that leaves out its versions, read from at least two agreeing readings (its message's `Bumps` line, the lock files and the manifest lines it changes), with any `update-type` in its message agreeing. A branch with a merge commit is never exempt: Dependabot doesn't make them. Its commits' authors and the pull request's title aren't read. One that fails a condition is refused saying which. A merge group is judged as a push to the branch it lands on, so the queue's own `gh-readonly-queue/...` branch, which matches no change, isn't judged: each pull request in the group passed this rule. That comes from GitHub's `merge_group` event, never from a branch's name, so a branch named like a queue's is judged like any other, and a `merge_group` payload without its base, head and branch fails saying so | propose the change, or switch to its branch; for a Dependabot update that isn't exempt, take it through an OpenSpec change (see "Dependabot pull requests") |
 | `commit-message` | git | a first line that isn't a Conventional Commit (`type(scope)!: subject`); `fixup!`, `squash!` and `amend!` are accepted when they name a Conventional Commit subject. It also refuses text release-please's notes parser reads as HTML, in the subject or a `BREAKING CHANGE:` note (which go into release notes): `<!--`, a tag such as `<NAME>`, `Vec<u8>` or `</details>`, or an entity for one (`&lt`, `&#`, `&amp`). After a release pull request merges, release-please parses its body, writes it back and parses it again, so such text drops the notes after it, or whole components (troupe-run/troupe#484). `a < b`, `<=` and an address such as `<a@b.c>` are fine, and the body and trailers aren't judged. The `guard` check applies the same rule to a pull request's title, which becomes the commit message if squash merging is ever turned on | use one of `feat fix docs build ci test refactor perf style chore revert`; write markup without angle brackets or entities (`TROUPE_RUNTIME_{NAME}_MODEL`), since backticks don't protect it |
 | `schema-commit-type` | git | a commit that changes, adds, moves or removes a file under `protocol/schemas/` under a type that releases nothing. release-please releases the protocol, and moves the version troupe records for its copy of the schemas, only for `feat`, `fix`, `perf` and `revert`, or a breaking change of any type (`!`, or a `BREAKING CHANGE:` or `BREAKING-CHANGE:` footer). Any other type would ship changed schemas under the old protocol version (#122). The paths are `SCHEMA_PATHS` and the types `RELEASING_TYPES`, both in `scripts/guard.py`. It judges the files the commit contains, including with `git commit -a` or `git commit <path>`, and a fixup by the type of the commit it names. A repository with no `protocol/schemas/` (today, everything but troupe) is never refused. An override excuses the local hook only: the `pre-push` hook and the `guard` check judge each commit again, so a schema change that merges has a releasing type | use `feat`, `fix`, `perf` or `revert` (e.g. `fix(protocol): <what changed>`), or mark it breaking; if the rest of the work shouldn't release, commit the schema change on its own |
-| `commit-checks` | git | a commit while tracked files have changes it leaves out, while `scripts/check.py` fails, or while `scripts/check-paths.toml` is malformed. The check runs only what the staged paths need (see below). It judges what the commit contains, including with `git commit -a` or `git commit <path>`, so `-a` goes ahead, and a path commit is refused while another tracked file has an edit, staged or not, that it leaves out, because the check runs on the working tree | stage or stash the changes, or with `git commit <path>` name them too or commit without paths; fix what the check reports, or the declaration |
+| `commit-checks` | git | a commit while tracked files have changes it leaves out, while `scripts/check.py` fails, or while `scripts/check-paths.toml` is malformed. The check runs only what the staged paths need ([commit-checks.md](commit-checks.md)). It judges what the commit contains, including with `git commit -a` or `git commit <path>`, so `-a` goes ahead, and a path commit is refused while another tracked file has an edit, staged or not, that it leaves out, because the check runs on the working tree | stage or stash the changes, or with `git commit <path>` name them too or commit without paths; fix what the check reports, or the declaration |
 | `archive-incomplete` | git | a commit that adds an archived change with an unticked task, judged on what the commit contains, including with `git commit -a` or `git commit <path>` | finish and tick every task first |
 | `edit-branch-change` | Claude | an Edit, Write, MultiEdit or NotebookEdit to a repository file when the branch has no matching change | switch to, or create, the change's branch |
 | `pr-closes-issue` | Claude | `gh pr create` into this repository whose `--body` or `--body-file` doesn't close an issue, or that uses `--fill` or stdin. A `--body` built by the shell (`$VAR`, `$(...)` or backticks, such as `"$(cat <<'EOF' ... EOF)"`) whose own text closes no issue can't be checked before it's sent, and is refused saying so; because the guard sees words after quoting is removed, literal text in single quotes that looks like an expansion gets the same message. Flags are read as gh reads them (`-b'…'`, `-b=…`, `-Fpr.md`, grouped `-db …`, and a flag-like value such as `--title --fill`), and the last body flag wins. The target is named by `--repo`/`-R`, else `GH_REPO`, else it's this repository; a PR into another repository isn't checked, and a target that can't be read, or a clone with no remote, counts as this one. `gh pr create --help` and `-h` go ahead, as help requests (see `gh-allow-list`). The `guard` check applies the same reading to every pull request's description, however it was opened (GitHub's UI, a bot, a session without hooks), and re-runs when it's edited: an empty description fails, and a payload whose description can't be read fails saying so. A release-please pull request is exempt where its branch is exempt from `commit-branch-change`; a Dependabot one isn't | add `Closes #<issue>`, or name the other repository with `--repo`; for a body built by the shell, write it to a file in an earlier command and pass `--body-file` with a literal path. On GitHub, edit the description (`gh pr edit <n> --body-file <file>`, or on GitHub) to add `Closes #<issue>` or `Closes owner/repo#<issue>` |
@@ -284,142 +286,8 @@ Probing tips:
 
 ## What a commit runs
 
-Before a commit, the guard runs `scripts/check.py`, the same check CI runs. Here the full check takes about 2-3
-minutes on macOS, nearly all of it the tests, which run in 4 worker processes (`TEST_WORKERS` in `scripts/check.py`):
-136 seconds at a load of 10-15 (measured 2026-11-16), against 564 seconds in one process. A fresh clone adds a
-one-time dependency and provider download. Whatever runs is announced before it starts, its output streams as it runs,
-and it's stopped and the commit refused after 30 minutes (`CHECK_TIMEOUT_SECONDS` in `scripts/guard.py`), over
-twice the longest passing check seen (#536).
-
-For agents: Claude Code stops a foreground command after 600 seconds. A commit whose check can take minutes (troupe's
-full check takes about 7 minutes, and longer under load, troupe#587) is run with `run_in_background`, or the tool
-kills it and the guard's message saying why the commit was refused is lost (#459).
-
-Here the check's gates are ruff, `ruff format --check`, `mypy --strict`, `mypy --platform win32` over the Python files
-`tofu/guard_delivery.tf` delivers (troupe's and website's checks run on Windows, and this repository's Windows legs run
-only the guard's tests, so a POSIX-only use in a delivered file is caught here: #369), the tests, `tofu fmt -check`,
-`tofu validate` and `tflint` (rules in `.tflint.hcl`). CI always runs `tflint`; a local check on a machine without it
-says the gate is skipped and how to install it, and runs the rest (lint-mutation design D2).
-
-A repository can say that some paths need less than the full check, in `scripts/check-paths.toml`. The file is the
-repository's own and isn't delivered, because what its tests read is its own knowledge:
-
-```toml
-version = 1
-
-[skip]          # no gate reads these
-paths = ["openspec/changes/archive/**"]
-
-[scopes.docs]   # only the tests tagged `docs` read these
-paths = ["docs/**", "plugins/runner-scripted/README.md"]
-
-[scopes.vcs_git]  # a package; its suite and the core suite reach it
-paths = ["packages/troupe-vcs-git/src/**", "packages/troupe-vcs-git/tests/**"]
-tests = ["packages/troupe-vcs-git/tests/**", "packages/troupe/tests/**"]
-```
-
-- **Entries** are an exact path (`plugins/runner-scripted/README.md`) or a directory and everything under it
-  (`docs/**`). No other wildcard is accepted.
-- **Scopes may overlap.** A path in two scopes runs both. A path can't be both skipped and in a scope.
-- **A scope's `tests`**, if it has one, lists the test directories it runs, each written `dir/**`. Every test under
-  one counts as tagged with the scope (below). The list can't be empty or name a file, and `[skip]` has none.
-- **Scope names** match `[a-z][a-z0-9_]*`, so each is a valid tag in any test runner. `none` and `full` are reserved.
-- **Anything else is malformed**, and refuses the commit, naming the file, the problem and the fix. That includes
-  other keys or tables, another `version`, and the bad entries above. A malformed file is never treated as missing.
-
-The guard lists the staged paths with rename detection off, so a file moved from `src/` into `openspec/` counts by
-both names. Then:
-
-| Staged paths | What runs |
-|---|---|
-| all skipped | nothing; the guard says so, naming the skip entries and `scripts/check-paths.toml` |
-| all skipped or in scopes | `scripts/check.py --scope <a> --scope <b>`, for every scope a path is in, sorted |
-| any path in no group, none at all, or `scripts/check-paths.toml` itself | the full check |
-
-With no `scripts/check-paths.toml`, every commit runs the full check. A commit that changes the declaration always
-runs the full check, so it can't widen itself and benefit in the same commit. This repository skips nothing (the size
-gate measures `openspec/`, so it's a scope no test is tagged with), and scopes its declarations, OpenTofu
-configuration and docs.
-
-**CI gets the same answer from the same code.** A workflow pipes the changed paths into `check-scope`:
-
-```bash
-git diff --name-only --no-renames "$BASE...$HEAD" \
-  | uv run --no-config --no-project --python 3.14 scripts/guard.py check-scope >> "$GITHUB_OUTPUT"
-```
-
-It prints two lines:
-
-| Decision | Output |
-|---|---|
-| nothing | `scope=none` and `check-args=` |
-| scopes | `scope=api,docs` and `check-args=--scope api --scope docs` |
-| full | `scope=full` and `check-args=` |
-
-A job reports success when `scope` is `none`, and otherwise runs `uv run scripts/check.py <check-args>`. That keeps
-a required check reporting even when nothing needs to run, which `paths-ignore` wouldn't. A malformed declaration
-fails the step, prints the same message as the commit hook, and prints no answer. CI still decides two things for
-itself: the base to compare against, and what to do when it can't work one out (a new branch, a force push, a shallow
-history). Then it passes no paths, and the answer is `full`.
-
-This repository's `ci.yml` asks in a `changes` job on each pull request. `check` is skipped (which counts as passed)
-on `none`, runs `check.py` with the scopes it's given, and runs the full check when `changes` failed. The same job asks
-`scripts/guard_tests_needed.py` whether the guard's tests must run on every OS and Python: only when a pull request
-changes what they depend on (the guard's files, its tests, the declaration, the Python project or `ci.yml`). One
-`guard tests` job reports for those legs, run or skipped. A draft runs neither until it's marked ready. A merge queue
-runs everything on the commit it tests, and a push to `main` runs everything again only when the queue didn't pass
-that exact commit (`scripts/queue_passed.py`; spec: ci-apply).
-
-### A scope is a test tag
-
-The guard passes scope names and doesn't know what they run. A repository that declares a scope makes its `check.py`
-keep this contract, whatever language it's in:
-
-- **Every gate still runs.** Linters, type checkers and `tofu validate` take seconds, so a scope can't skip a lint
-  error. Only the tests, the slow part, are narrowed.
-- **The tests narrow to those tagged with any of the scopes.**
-- **A scope the declaration doesn't list is refused**, before any gate runs, naming the scope and the file.
-- **A scope no test is tagged with passes**, after every other gate, and says there was nothing to test. The tag
-  check below makes that safe: a test that read the scope's paths without the tag would fail the next full run. (pytest
-  exits 5 when `-m` selects nothing, and this repository's `check.py` reads that as a pass, only in a scoped run.)
-
-With pytest, the tag is a marker named for the scope: `@pytest.mark.docs` on a test, or `pytestmark = pytest.mark.docs`
-on a module. `check.py` runs `pytest -m "api or docs"`, built by `guard.marker_expression`. This repository's
-`check.py` takes `--scope` too, for the scopes above.
-
-**Or the declaration tags whole directories.** Every test whose file is under one of a scope's `tests` directories
-counts as tagged with it, for `-m` and for the tag check below, as if the marker were written on it. `guard_pytest`
-adds the marker as the tests are collected, before `-m` selects, so a `--scope` run selects the same tests serially
-and under pytest-xdist (`-n`), and no `check.py` changes. That's for selecting whole suites, such as a package's and
-those that reach it, without a `pytestmark` in every module.
-
-A `tests` entry that no collected test is under fails the run, so a renamed directory can't quietly stop a suite
-running: a test named `scripts/check-paths.toml::scopes.<name>.tests[<i>]` fails, naming the scope, the entry and the
-fix. It carries the scope's marker, so the scope's own run fails too, rather than passing with nothing to test. A
-run given no paths (the full check, or any `--scope`) checks every entry. A run given paths checks only the entries
-inside them, so running one file or one suite never fails for another. A run selecting a different scope doesn't
-fail for it either; the full run does. The rule is `guard.directory_tags` and `guard.unmatched_tests`.
-
-**Every test run checks the tags.** A test fails if it reads a file under a scope's paths without that scope's tag,
-or reads a skipped path at all. The message names the test, the file and the tag to add. So a new test that reads
-`docs/` can't be left out of the `docs` scope unnoticed: the next full run fails it. For pytest, the check is the
-delivered plugin `scripts/guard_pytest.py`, loaded from the pytest configuration in `pyproject.toml`:
-
-```toml
-[tool.pytest.ini_options]
-pythonpath = ["scripts"]                  # wherever the repository keeps it on the path
-addopts = ["-p", "guard_pytest"]
-```
-
-It registers each declared scope as a marker, so `--strict-markers` accepts them and the declaration is the one
-list. It records each test's file reads through Python's `open` audit event, counting only files inside the
-repository. A file opened while a module is collected (its imports, a module-level read, parameters built from a
-file) counts for that module's tests only, whether the run is given no arguments, paths or node ids, with or without
-xdist. Reads made by a subprocess the test starts aren't seen. A scope whose tests read that way keeps its tags
-by hand, and its comment in `scripts/check-paths.toml` should say so.
-
-The rule itself is `guard.tag_violations`, which takes plain data: a test's id, its tags and the files it read.
-Another runner, such as vitest, follows the same contract with its own adapter that collects that data.
+Before a commit, the guard runs `scripts/check.py`, or only what the staged paths need: see
+[commit-checks.md](commit-checks.md), which also says what a pull request's CI scopes its check by.
 
 ## A job that never got a runner
 
