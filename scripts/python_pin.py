@@ -6,10 +6,10 @@ Spec: python-pin. The supported Python is the lower bound of `requires-python` i
 it: ruff's and mypy's targets; each `--python` in a workflow, a git hook or .claude/settings.json,
 which every `uv run --no-project` there must have (D2); `--no-config` on each such call in a
 workflow, so a pull request's checkout can't choose uv's settings (D3a); no workflow running the
-runner's own `python3` (D3); and the guard's test matrix, two versions starting at the supported
-one, with each setup-uv `python-version` one of them (D5, D6). Each problem names the file, the
-line and what it needs. It runs as a test (scripts/tests/test_python_pin.py), inside
-scripts/check.py.
+runner's own `python3` (D3); and the guard's test matrix, the supported Python alone or, during a
+transition, it and the next version, with each setup-uv `python-version` one the matrix names (D5,
+D6; python-3-15-only design D2). Each problem names the file, the line and what it needs. It runs
+as a test (scripts/tests/test_python_pin.py), inside scripts/check.py.
 
 Standard library only, like the guard, and text rather than YAML, so each line number is exact.
 """
@@ -25,14 +25,14 @@ CI = ".github/workflows/ci.yml"
 WORKFLOWS = ".github/workflows"
 HOOKS = ".githooks"
 SETTINGS = ".claude/settings.json"
-RULE = 'troupe\'s contributing/releasing.md, "Supported Python versions"'
+RULE = 'docs/tool-versions.md, "Supported Python"'
 
 _BOUND = re.compile(r"\s*>=\s*3\.(0|[1-9][0-9]*)\s*")
 """The one form the bound may take: a lower bound only, so nothing is guessed."""
 _PYTHON_FLAG = re.compile(r"--python[= ]+([^\s\"']+)")
 _UV_NO_PROJECT = re.compile(r"\buv run\b[^\n]*--no-project")
 _BARE_PYTHON3 = re.compile(r"(?<![\w./-])python3(?![\w.-])")
-"""python3 as a word: a command or a `shell:`, not part of a path such as bin/python3.14."""
+"""python3 as a word: a command or a `shell:`, not part of a path such as bin/python3.15."""
 _SETUP_PIN = re.compile(r"^\s*python-version:\s*[\"']?([^\"'\s#]+)")
 _MATRIX = re.compile(r"^\s*python:\s*\[(.*)\]\s*$")
 _ENTRY = re.compile(r"[\"'](3\.(?:0|[1-9][0-9]*))[\"']")
@@ -62,13 +62,13 @@ def problems(root: Path) -> list[str]:
         version = supported(root)
     except BoundError as error:
         return [str(error)]
-    pair = [version, _next(version)]
+    matrix_problems, matrix = _matrix(root, version)
     found = _tool_problems(root, version)
     for path in _pinned_files(root):
         found.extend(_pin_problems(root, path, version))
     for path in sorted((root / WORKFLOWS).glob("*.yml")):
-        found.extend(_workflow_problems(root, path, pair))
-    found.extend(_matrix_problems(root, pair))
+        found.extend(_workflow_problems(root, path, version, matrix))
+    found.extend(matrix_problems)
     return found
 
 
@@ -135,7 +135,7 @@ def _pin_problems(root: Path, path: Path, version: str) -> list[str]:
     return found
 
 
-def _workflow_problems(root: Path, path: Path, pair: list[str]) -> list[str]:
+def _workflow_problems(root: Path, path: Path, version: str, matrix: list[str]) -> list[str]:
     where = path.relative_to(root).as_posix()
     found = []
     for number, line in _lines(path):
@@ -148,20 +148,25 @@ def _workflow_problems(root: Path, path: Path, pair: list[str]) -> list[str]:
         if _BARE_PYTHON3.search(line):
             found.append(
                 f"{where}:{number}: runs the runner's own python3: set up uv earlier in the job "
-                f"and run it with `uv run --no-config --no-project --python {pair[0]}` "
+                f"and run it with `uv run --no-config --no-project --python {version}` "
                 "(spec: python-pin)."
             )
         pin = _SETUP_PIN.match(line)
-        if pin and not pin[1].startswith("${{") and pin[1] not in pair:
+        if pin and not pin[1].startswith("${{") and pin[1] not in matrix:
             found.append(
-                f'{where}:{number}: setup-uv names python-version "{pin[1]}": name one of the '
-                f"supported pair, {' or '.join(pair)} (spec: python-pin)."
+                f'{where}:{number}: setup-uv names python-version "{pin[1]}": name one the '
+                f"guard's tests' matrix names, {' or '.join(matrix)} ({RULE}; spec: python-pin)."
             )
     return found
 
 
-def _matrix_problems(root: Path, pair: list[str]) -> list[str]:
-    wanted = "[" + ", ".join(f'"{v}"' for v in pair) + "]"
+def _matrix(root: Path, version: str) -> tuple[list[str], list[str]]:
+    """The guard's tests' matrix's problems, and the versions a setup-uv step may name: the
+    matrix's when it's one of the two allowed, else the supported Python alone, so a stale
+    version isn't let through by the matrix that kept it."""
+    alone = [version]
+    transition = [version, _next(version)]
+    wanted = f"{_listed(alone)}, or {_listed(transition)} during a transition"
     lines = [
         (number, match[1])
         for number, line in _lines(root / CI)
@@ -170,17 +175,21 @@ def _matrix_problems(root: Path, pair: list[str]) -> list[str]:
     if len(lines) != 1:
         return [
             f"{CI} has {len(lines)} 'python: [...]' lines: keep exactly one, the guard's tests' "
-            f"matrix, naming {wanted} (spec: python-pin)."
-        ]
+            f"matrix, naming {wanted} ({RULE}; spec: python-pin)."
+        ], alone
     number, entries = lines[0]
     named = _ENTRY.findall(entries)
-    if named != pair or len([e for e in entries.split(",") if e.strip()]) != len(named):
-        return [
-            f"{CI}:{number}: the guard's tests' matrix is [{entries}]: it must be {wanted}, "
-            f"troupe's supported versions ({RULE}) starting at the supported Python "
-            "(spec: python-pin)."
-        ]
-    return []
+    written = [entry for entry in entries.split(",") if entry.strip()]
+    if named in (alone, transition) and len(written) == len(named):
+        return [], named
+    return [
+        f"{CI}:{number}: the guard's tests' matrix is [{entries}]: it must be {wanted}, the "
+        f"supported Python and, during a transition, the next ({RULE}; spec: python-pin)."
+    ], alone
+
+
+def _listed(versions: list[str]) -> str:
+    return "[" + ", ".join(f'"{v}"' for v in versions) + "]"
 
 
 if __name__ == "__main__":

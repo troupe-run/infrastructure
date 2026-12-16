@@ -94,7 +94,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.sha }}
         run: |
-          uv run --no-config --no-project --python 3.14 scripts/queue_passed.py --repository "$GITHUB_REPOSITORY" --sha "$SHA" >> "$GITHUB_OUTPUT"
+          uv run --no-config --no-project --python 3.15 scripts/queue_passed.py --repository "$GITHUB_REPOSITORY" --sha "$SHA" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'pull_request' && !github.event.pull_request.draft
@@ -116,9 +116,9 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
           BEFORE: ${{ github.event.before }}
         run: |
-          uv run --no-config --no-project --python 3.14 scripts/ci_paths.py --repository "$GITHUB_REPOSITORY" --workflow ci.yml --job check --action "$ACTION" --base "$BASE" --head "$HEAD" --before "$BEFORE" > "$RUNNER_TEMP/paths"
-          uv run --no-config --no-project --python 3.14 scripts/guard.py check-scope < "$RUNNER_TEMP/paths" >> "$GITHUB_OUTPUT"
-          uv run --no-config --no-project --python 3.14 scripts/guard_tests_needed.py < "$RUNNER_TEMP/paths" >> "$GITHUB_OUTPUT"
+          uv run --no-config --no-project --python 3.15 scripts/ci_paths.py --repository "$GITHUB_REPOSITORY" --workflow ci.yml --job check --action "$ACTION" --base "$BASE" --head "$HEAD" --before "$BEFORE" > "$RUNNER_TEMP/paths"
+          uv run --no-config --no-project --python 3.15 scripts/guard.py check-scope < "$RUNNER_TEMP/paths" >> "$GITHUB_OUTPUT"
+          uv run --no-config --no-project --python 3.15 scripts/guard_tests_needed.py < "$RUNNER_TEMP/paths" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
   check:
@@ -138,8 +138,9 @@ jobs:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          # The coverage leg: Linux with Python 3.15 (spec: quality-gates; owner, #321). The guard's
-          # legs below test Linux on the supported Python (spec: python-pin).
+          # The coverage leg: Linux with the newest supported Python (spec: quality-gates, ci-apply;
+          # owner, #321). The guard's legs below test Linux on any supported version this doesn't
+          # (spec: python-pin).
           python-version: "3.15"
           enable-cache: true
       - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
@@ -175,12 +176,12 @@ jobs:
           uv run scripts/check.py $CHECK_ARGS --base "$BASE"
 
   guard-tests:
-    # The guard's hooks run on contributors' machines, so its tests run on every OS and on each
-    # Python version troupe supports, which troupe's contributing/releasing.md decides ("Supported
-    # Python versions"): the lowest is the supported Python the hooks pin, this repository's
-    # requires-python, and scripts/python_pin.py fails the check if the matrix disagrees (spec:
-    # python-pin). The check job above covers Linux on the newest, the coverage leg (quality-gates
-    # design D5). Not required themselves: `guard tests` below reports for them.
+    # The guard's hooks run on contributors' machines, so its tests run on every OS and on the
+    # supported Python, the one the hooks pin (this repository's requires-python), and during a
+    # transition on the next version too: docs/tool-versions.md, "Supported Python", holds the rule,
+    # and scripts/python_pin.py fails the check if the matrix disagrees (spec: python-pin). The
+    # check job above covers Linux on the newest, the coverage leg (quality-gates design D5), so
+    # that leg is excluded here. Not required themselves: `guard tests` below reports for them.
     name: guard tests (${{ matrix.os }}, Python ${{ matrix.python }})
     needs: changes
     if: >-
@@ -192,7 +193,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python: ["3.14", "3.15"]
+        python: ["3.15"]
         exclude:
           - os: ubuntu-latest
             python: "3.15"
@@ -234,7 +235,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           HEAD_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: >-
-          uv run --no-config --no-project --python 3.14 scripts/runner_capacity.py legs
+          uv run --no-config --no-project --python 3.15 scripts/runner_capacity.py legs
           --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID"
           --attempt "$GITHUB_RUN_ATTEMPT" --event "$EVENT" --head-branch "$HEAD_BRANCH"
       - name: The legs' result
@@ -242,7 +243,7 @@ jobs:
           LEGS: ${{ needs.guard-tests.result }}
           CHANGES: ${{ needs.changes.result }}
           GUARD: ${{ needs.changes.outputs.guard }}
-        run: uv run --no-config --no-project --python 3.14 scripts/guard_tests_needed.py --result "$LEGS" "$CHANGES" "$GUARD"
+        run: uv run --no-config --no-project --python 3.15 scripts/guard_tests_needed.py --result "$LEGS" "$CHANGES" "$GUARD"
 
   # The delivery preview (spec: guard-delivery, "A delivery is checked against each target's main
   # before it's applied"; delivery-preview design D4). `deliveries` evaluates what the apply would
@@ -270,7 +271,7 @@ jobs:
       - name: Compare the delivery with each target's main
         id: changed
         run: |
-          uv run --no-config --no-project --python 3.14 scripts/delivery_preview.py changed >> "$GITHUB_OUTPUT"
+          uv run --no-config --no-project --python 3.15 scripts/delivery_preview.py changed >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
   delivery-preview:
@@ -298,7 +299,7 @@ jobs:
       - name: Run the target's checks on its main with the delivery written over it
         env:
           TARGET: ${{ matrix.target }}
-        run: uv run --no-config --no-project --python 3.14 scripts/delivery_preview.py run --target "$TARGET"
+        run: uv run --no-config --no-project --python 3.15 scripts/delivery_preview.py run --target "$TARGET"
 
   delivery-preview-result:
     name: delivery preview
@@ -325,7 +326,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           HEAD_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: >-
-          uv run --no-config --no-project --python 3.14 scripts/runner_capacity.py legs
+          uv run --no-config --no-project --python 3.15 scripts/runner_capacity.py legs
           --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID"
           --attempt "$GITHUB_RUN_ATTEMPT" --event "$EVENT" --head-branch "$HEAD_BRANCH"
       - name: The previews' result
@@ -333,4 +334,4 @@ jobs:
           PREVIEWS: ${{ needs.delivery-preview.result }}
           DELIVERIES: ${{ needs.deliveries.result }}
           TARGETS: ${{ needs.deliveries.outputs.targets }}
-        run: uv run --no-config --no-project --python 3.14 scripts/delivery_preview.py result "$PREVIEWS" "$DELIVERIES" "$TARGETS"
+        run: uv run --no-config --no-project --python 3.15 scripts/delivery_preview.py result "$PREVIEWS" "$DELIVERIES" "$TARGETS"

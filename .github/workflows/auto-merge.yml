@@ -56,7 +56,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: "3.14"
+          python-version: "3.15"
       # Once any permission is listed the token gets only those, so it asks for every one the App
       # is declared with in oob/app-installations.json, and the workflow test holds the two together
       # (#238). Queueing needs contents write (design D10's probe). The action declares no Variables

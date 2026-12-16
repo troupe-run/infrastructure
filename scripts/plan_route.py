@@ -2,7 +2,7 @@
 
 Usage (in .github/workflows/tofu-pr-plan.yml's `route` job, run from main's checkout, with the pull
 request's merge commit fetched as git objects only):
-    uv run --no-config --no-project --python 3.14 scripts/plan_route.py \
+    uv run --no-config --no-project --python 3.15 scripts/plan_route.py \
         --event "$GITHUB_EVENT_PATH" --repository "$GITHUB_REPOSITORY" --merge "$SHA" \
         --summary "$GITHUB_STEP_SUMMARY" >> "$GITHUB_OUTPUT"
 

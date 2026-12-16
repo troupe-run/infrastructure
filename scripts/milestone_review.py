@@ -2,7 +2,7 @@
 
 Usage (in .github/workflows/tofu.yml):
     tofu show -json pr.tfplan > plan.json
-    uv run --no-config --no-project --python 3.14 scripts/milestone_review.py \
+    uv run --no-config --no-project --python 3.15 scripts/milestone_review.py \
         --plan-json plan.json --summary review.md
 
 Spec: milestones ("A plan that closes a milestone lists the open issues with no milestone", "The

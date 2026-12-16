@@ -37,7 +37,7 @@ def test_the_check_job_can_write_issues_and_nothing_else() -> None:
     assert "environment" not in check
     step = next(s for s in check["steps"] if s.get("id") == "check")
     assert step["run"].startswith(
-        "uv run --no-config --no-project --python 3.14 scripts/openspec_pin.py "
+        "uv run --no-config --no-project --python 3.15 scripts/openspec_pin.py "
     )
     assert '--github-output "$GITHUB_OUTPUT"' in step["run"]
     assert step["env"] == {"GH_TOKEN": "${{ github.token }}"}

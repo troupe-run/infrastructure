@@ -78,9 +78,9 @@ need.
 **CI gets the same answer from the same code.** A workflow pipes the changed paths into `check-scope`:
 
 ```bash
-uv run --no-config --no-project --python 3.14 scripts/ci_paths.py --repository "$GITHUB_REPOSITORY" \
+uv run --no-config --no-project --python 3.15 scripts/ci_paths.py --repository "$GITHUB_REPOSITORY" \
   --workflow ci.yml --job check --action "$ACTION" --base "$BASE" --head "$HEAD" --before "$BEFORE" \
-  | uv run --no-config --no-project --python 3.14 scripts/guard.py check-scope >> "$GITHUB_OUTPUT"
+  | uv run --no-config --no-project --python 3.15 scripts/guard.py check-scope >> "$GITHUB_OUTPUT"
 ```
 
 `scripts/ci_paths.py`, delivered with the guard (spec: ci-paths), lists the pull request's whole diff

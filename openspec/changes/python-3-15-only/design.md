@@ -61,9 +61,7 @@ spec, `ci.yml`'s comment, `python_pin.py`'s messages and the README link to it. 
 
 Alternative: keep troupe's `contributing/releasing.md` as the source, as today. It's where the two-version rule was
 decided (troupe#593), but it's troupe's product document; the rule now governs what website and claude-plugins run as
-well, and infrastructure is the repository that moves first in every transition. **Open: the owner chooses (asked
-through the coordinator with the plan).** If troupe's document is chosen, this section shrinks to a link and the
-specs' references change; nothing else does.
+well, and infrastructure is the repository that moves first in every transition. The owner chose this section (owner decision, 2026-12-16, through the coordinator).
 
 ### D2. The matrix keeps its shape; the check accepts one or two versions
 
@@ -102,7 +100,8 @@ is listed in the pull request as history.
 3. Task 5 checks the delivered hooks (D6).
 4. troupe#822 lands. Before step 2 it can't: its check would refuse the delivered 3.14 pins once it allows 3.15 alone.
 5. website and claude-plugins: one small pull request each, own OpenSpec change, "part of
-   troupe-run/infrastructure#589". Independent of 1 to 4.
+   troupe-run/infrastructure#589", made by a worker of their own (owner decision, 2026-12-16: not from this
+   worktree). Independent of 1 to 4.
 
 No repository's required checks change: none names a Python leg, so the `guard tests (ubuntu-latest, Python 3.14)`
 and the 3.14 macOS/Windows legs simply stop, and the aggregate `guard tests` reports for what remains.
@@ -129,4 +128,3 @@ For each of troupe, website and claude-plugins, once the apply's delivery commit
 - **Offline contributors without 3.15** → the hook fails with uv's error naming 3.15 (unchanged behaviour); the
   README says `uv python install 3.15`.
 - **Fewer legs** → 3.14 bugs go unseen, by decision. macOS minutes halve, which is part of the point.
-- **D1 is open** → only document links depend on it.

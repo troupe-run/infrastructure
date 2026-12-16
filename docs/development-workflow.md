@@ -424,9 +424,9 @@ The OpenSpec pin, its skills and how a move goes are in
 
 See [tool-versions.md](tool-versions.md#the-guard-checks-node-version).
 
-### The guard's Python version
+### Supported Python
 
-See [tool-versions.md](tool-versions.md#the-guards-python-version).
+See [tool-versions.md](tool-versions.md#supported-python).
 
 ## The delivery preview
 
@@ -470,7 +470,7 @@ is red without the delivery, every preview of it fails until that's fixed.
 **Replaying a delivery locally**, for any revision of this repository against any revision of a target:
 
 ```
-uv run --no-config --no-project --python 3.14 scripts/delivery_preview.py run --target troupe \
+uv run --no-config --no-project --python 3.15 scripts/delivery_preview.py run --target troupe \
   [--from <infrastructure revision>] [--target-ref <target branch or commit> | --target-dir <checkout>]
 ```
 

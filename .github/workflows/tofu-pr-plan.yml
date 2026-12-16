@@ -98,7 +98,7 @@ jobs:
         env:
           SHA: ${{ steps.merge.outputs.sha || github.sha }}
         run: >-
-          uv run --no-config --no-project --python 3.14 scripts/plan_route.py --event "$GITHUB_EVENT_PATH"
+          uv run --no-config --no-project --python 3.15 scripts/plan_route.py --event "$GITHUB_EVENT_PATH"
           --repository "$GITHUB_REPOSITORY" --merge "$SHA" --summary "$GITHUB_STEP_SUMMARY"
           >> "$GITHUB_OUTPUT"
 
@@ -151,7 +151,7 @@ jobs:
           fi
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: "3.14"
+          python-version: "3.15"
           enable-cache: false
       - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
         with:
@@ -164,15 +164,15 @@ jobs:
           if [ "$MEMBER_ROUTE" = "true" ]; then
             lockfile=(-lockfile=readonly)
           fi
-          uv run --no-config --no-project --python 3.14 scripts/tofu.py init -input=false -no-color "${lockfile[@]}"
-          uv run --no-config --no-project --python 3.14 scripts/tofu.py plan -input=false -no-color -lock=false -out=pr.tfplan
-          uv run --no-config --no-project --python 3.14 scripts/tofu.py show -no-color pr.tfplan > "$RUNNER_TEMP/plan.txt"
+          uv run --no-config --no-project --python 3.15 scripts/tofu.py init -input=false -no-color "${lockfile[@]}"
+          uv run --no-config --no-project --python 3.15 scripts/tofu.py plan -input=false -no-color -lock=false -out=pr.tfplan
+          uv run --no-config --no-project --python 3.15 scripts/tofu.py show -no-color pr.tfplan > "$RUNNER_TEMP/plan.txt"
       # No rendering of the plan holds a key: the App's, the DNS token or the state passphrase
       # (spec: state-and-apply; ephemeral-state-passphrase D2). Before anything else reads plan.json.
       - name: The plan holds no key
         run: |
-          uv run --no-config --no-project --python 3.14 scripts/tofu.py show -json pr.tfplan > "$RUNNER_TEMP/plan.json"
-          uv run --no-config --no-project --python 3.14 scripts/plan_secrets.py "$RUNNER_TEMP/plan.txt" "$RUNNER_TEMP/plan.json"
+          uv run --no-config --no-project --python 3.15 scripts/tofu.py show -json pr.tfplan > "$RUNNER_TEMP/plan.json"
+          uv run --no-config --no-project --python 3.15 scripts/plan_secrets.py "$RUNNER_TEMP/plan.txt" "$RUNNER_TEMP/plan.json"
       # The whole plan, which the comment links to when it's too long to show (spec: ci-apply;
       # truncate-long-plans D5). Unzipped, so the artifact is plan.txt itself. Only after the check above.
       - name: Keep the full plan
@@ -188,13 +188,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          uv run --no-config --no-project --python 3.14 scripts/hook_modes.py plan --plan-json "$RUNNER_TEMP/plan.json" \
+          uv run --no-config --no-project --python 3.15 scripts/hook_modes.py plan --plan-json "$RUNNER_TEMP/plan.json" \
             --out "$RUNNER_TEMP/mode-plan.json" --summary "$RUNNER_TEMP/modes.md"
       # A failed check block is only a warning, and `tofu show` leaves it out of plan.txt (spec: dns;
       # manage-dns-as-code design D5). Annotate the run with each one, and summarise them below.
       - name: Check warnings
         run: |
-          uv run --no-config --no-project --python 3.14 scripts/plan_checks.py --plan-json "$RUNNER_TEMP/plan.json" \
+          uv run --no-config --no-project --python 3.15 scripts/plan_checks.py --plan-json "$RUNNER_TEMP/plan.json" \
             --summary "$RUNNER_TEMP/checks.md"
       # A plan that closes a milestone lists the open issues with no milestone (spec: milestones;
       # needed-for-milestones design D4), read with the infrastructure App's token, never this
@@ -213,7 +213,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.issues-token.outputs.token }}
         run: |
-          uv run --no-config --no-project --python 3.14 scripts/milestone_review.py --plan-json "$RUNNER_TEMP/plan.json" \
+          uv run --no-config --no-project --python 3.15 scripts/milestone_review.py --plan-json "$RUNNER_TEMP/plan.json" \
             --summary "$RUNNER_TEMP/review.md"
       - name: Post the plan on the pull request
         env:
@@ -241,6 +241,6 @@ jobs:
           } > "$head"
           # Whole if it fits in a comment, otherwise cut at a line with a note and a link to the full
           # plan, every resource change kept (spec: ci-apply; truncate-long-plans D1-D4).
-          uv run --no-config --no-project --python 3.14 scripts/plan_comment.py --target comment --head "$head" \
+          uv run --no-config --no-project --python 3.15 scripts/plan_comment.py --target comment --head "$head" \
             --plan "$RUNNER_TEMP/plan.txt" --plan-url "$PLAN_URL" --out "$body"
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body-file "$body"

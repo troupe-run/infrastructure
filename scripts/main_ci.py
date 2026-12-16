@@ -1,7 +1,7 @@
 """Wait for CI on main before a scheduled or manual run plans it, and fail when CI isn't green.
 
 Usage (in .github/workflows/tofu.yml's `plan` job, after a checkout of main with full history):
-    uv run --no-config --no-project --python 3.14 scripts/main_ci.py \
+    uv run --no-config --no-project --python 3.15 scripts/main_ci.py \
         --main origin/main --repository "$GITHUB_REPOSITORY" \
         --summary "$GITHUB_STEP_SUMMARY"
 

@@ -472,12 +472,12 @@ def test_the_weekly_run_keeps_its_readings_with_its_report_whatever_the_outcome(
 
 RUNS = {
     (WEEKLY, "Mutate"): (
-        "uv run --no-config --no-project --python 3.14 ../infra/scripts/mutation_run.py "
+        "uv run --no-config --no-project --python 3.15 ../infra/scripts/mutation_run.py "
         '"${args[@]}"',
         'uv run --no-sync python ../infra/scripts/mutation_run.py "${args[@]}"',
     ),
     (PR, "Mutate what changed"): (
-        'uv run --no-config --no-project --python 3.14 scripts/mutation_pr.py run "$BASE" "$HEAD" '
+        'uv run --no-config --no-project --python 3.15 scripts/mutation_pr.py run "$BASE" "$HEAD" '
         "out/pr-report.json",
         'uv run --no-sync python scripts/mutation_pr.py run "$BASE" "$HEAD" out/pr-report.json',
     ),

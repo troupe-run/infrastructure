@@ -2,7 +2,7 @@
 
 Usage (in .github/workflows/tofu.yml):
     tofu show -json main.tfplan > plan.json
-    uv run --no-config --no-project --python 3.14 scripts/plan_checks.py \
+    uv run --no-config --no-project --python 3.15 scripts/plan_checks.py \
         --plan-json plan.json --summary checks.md
 
 Spec: dns ("A record added outside OpenTofu is reported", "An inactive zone is reported");

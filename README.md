@@ -36,7 +36,7 @@ that closes the issue. Specs live in `openspec/specs/`.
 | `docs/development-workflow.md` | Every rule the guard enforces, and how an override works |
 | `docs/commit-checks.md` | What a commit runs before it's made, and what a pull request's CI scopes its check by |
 | `docs/pull-requests.md` | From pull request to merge: working on a pull request, linking issues, the merge gates and auto-merge |
-| `docs/tool-versions.md` | Tool versions: the OpenSpec pin and its skills, and the guard's Node and Python |
+| `docs/tool-versions.md` | Tool versions: the OpenSpec pin and its skills, the guard's Node, and the supported Python |
 | `docs/mutation-testing.md` | Mutation testing: the nightly run, the report on each ready pull request, and what each judges by |
 | `oob/` | What OpenTofu can't manage, and `scripts/oob.py`'s declarations |
 | `.github/workflows/schedules.yml`, `scripts/watch_schedules.py`, `scripts/watched-schedules.json` | The schedule watch: daily, it checks each scheduled workflow listed in `watched-schedules.json` (website's scheduled checks and this repository's own) is still on and has run on its schedule, and keeps one "Scheduled workflows stopped running" issue on the board while one isn't (spec: schedule-watch, #60). A new scheduled workflow is watched by adding it to the list |
@@ -54,7 +54,8 @@ that closes the issue. Specs live in `openspec/specs/`.
 
 You need:
 - [uv](https://docs.astral.sh/uv/), which fetches the Python the scripts and hooks run on (the lower bound of
-  `requires-python` in `pyproject.toml`; spec: python-pin) when it's missing;
+  `requires-python` in `pyproject.toml`; [tool-versions.md](docs/tool-versions.md#supported-python), "Supported
+  Python") when it's missing;
 - OpenTofu 1.8 or later (`brew install opentofu`);
 - optionally, TFLint at the version `.tflint.hcl` names (`go install github.com/terraform-linters/tflint@<version>`; the
   check's skip notice prints the exact command).
@@ -90,7 +91,7 @@ Claude Code session turns the hooks on too, and its hooks refuse the same shortc
   the owner. Otherwise ask `repos/<repo>/collaborators/<login>/permission`, as `claude-review.yml`'s gate does (#208).
 - **To see what a guard change does in troupe before it's delivered,** clone troupe fresh into a scratch directory
   (never a shared checkout) and run the branch's guard over it:
-  `GITHUB_REPOSITORY=troupe-run/troupe CLAUDE_PROJECT_DIR=$PWD uv run --no-project --python 3.14 <worktree>/scripts/guard.py ci --base <sha> --head HEAD --branch main`
+  `GITHUB_REPOSITORY=troupe-run/troupe CLAUDE_PROJECT_DIR=$PWD uv run --no-project --python 3.15 <worktree>/scripts/guard.py ci --base <sha> --head HEAD --branch main`
   (add `--title` for a pull request). The clone has no hooks turned on, so commit there normally; don't set
   `core.hooksPath`. Delete it after, and never push from it. For a target's own checks, use the delivery preview's
   replay (docs/development-workflow.md, "The delivery preview").
@@ -363,9 +364,9 @@ Every other managed repository has a ruleset named "protect main" on its default
 - **A pull request merges only when its required checks pass.** Each repository's checks are listed in
   `tofu/required-checks.json`, as GitHub names them (`guard (workflow rules)`, not the workflow's job id `guard`), each
   pinned to the App that posts it, so a status of the same name posted by anything else doesn't count. A skipped job
-  counts as passed. Here, the guard's five OS and Python legs report through one `guard tests` job, each target's
+  counts as passed. Here, the guard's OS and Python legs report through one `guard tests` job, each target's
   delivery preview through one `delivery preview` job, and in troupe its
-  twelve legs report through one `check` job: they run only when a pull request changes what they test, and a skipped
+  legs report through one `check` job: they run only when a pull request changes what they test, and a skipped
   matrix job reports under its unexpanded name, which no required check could match. A test checks this repository's list against its workflows; when you rename a job or
   change a matrix in troupe or the website, change the list here too, or their pull requests wait for a check that
   never reports.
