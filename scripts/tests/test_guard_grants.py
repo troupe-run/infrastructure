@@ -218,10 +218,13 @@ def test_an_attachment_under_the_temp_directory_is_granted(tmp_path: Path) -> No
 # Only the reviewed guard grants (D3)
 
 
-def with_origin_main(repo: Repo, guard_text: str | None) -> Path:
-    """Commit a scripts/guard.py (or none) and point origin/main at that commit."""
+def with_origin_main(repo: Repo, guard_text: str | None, *, modules: bool = True) -> Path:
+    """Commit a scripts/guard.py (or none), and each of its modules unless told not to, and point
+    origin/main at that commit."""
     if guard_text is not None:
         repo.write("scripts/guard.py", guard_text)
+        for module in guard.GUARD_MODULES if modules else ():
+            repo.write(module, f"# {module}\n")
         git(repo.path, "add", "-A")
         git(repo.path, "commit", "-q", "-m", "chore: add the guard")
     git(repo.path, "update-ref", "refs/remotes/origin/main", "HEAD")
@@ -238,6 +241,30 @@ def test_a_guard_edited_since_origin_main_is_not_reviewed(make_repo: Callable[[]
     repo = make_repo()
     running = with_origin_main(repo, "print('guard')\n")
     running.write_text("print('edited')\n", encoding="utf-8")
+    assert not guard.guard_is_reviewed(repo.path, running)
+
+
+def test_a_module_edited_since_origin_main_is_not_reviewed(make_repo: Callable[[], Repo]) -> None:
+    repo = make_repo()
+    running = with_origin_main(repo, "print('guard')\n")
+    (running.parent / "guard_gh.py").write_text("GH_GRANTED = 'everything'\n", encoding="utf-8")
+    assert not guard.guard_is_reviewed(repo.path, running)
+
+
+def test_a_module_missing_from_origin_main_is_not_reviewed(make_repo: Callable[[], Repo]) -> None:
+    repo = make_repo()
+    running = with_origin_main(repo, "print('guard')\n", modules=False)
+    for module in guard.GUARD_MODULES:
+        repo.write(module, f"# {module}\n")
+    assert not guard.guard_is_reviewed(repo.path, running)
+
+
+def test_a_module_missing_beside_the_running_guard_is_not_reviewed(
+    make_repo: Callable[[], Repo],
+) -> None:
+    repo = make_repo()
+    running = with_origin_main(repo, "print('guard')\n")
+    (running.parent / "guard_push.py").unlink()
     assert not guard.guard_is_reviewed(repo.path, running)
 
 

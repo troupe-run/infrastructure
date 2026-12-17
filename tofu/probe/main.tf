@@ -274,12 +274,30 @@ locals {
   adopt_readme = var.declared && fileexists("${path.module}/README.probe.md") ? toset(["probe"]) : toset([])
 
   # The same shape as the live delivery (../guard_delivery.tf): sources from this repository, the
-  # list generated, and a message that changes exactly when the content does (design D3).
-  probe_sources = var.probe_delivery ? {
-    "scripts/guard.py"            = file("${path.module}/../../scripts/guard.py")
-    ".github/workflows/guard.yml" = file("${path.module}/../../.github/workflows/guard.yml")
-    "probe-note.txt"              = var.probe_note
-  } : {}
+  # list generated, and a message that changes exactly when the content does (design D3). guard.py
+  # runs only with every module it imports beside it, so they're delivered with it: GUARD_MODULES
+  # in scripts/guard_facts.py names the same modules, and test_guard_modules.py checks this list
+  # against it (#350; split-guard-modules design D5).
+  probe_guard_files = [
+    "scripts/guard.py",
+    "scripts/guard_facts.py",
+    "scripts/guard_commits.py",
+    "scripts/guard_shell.py",
+    "scripts/guard_gh_words.py",
+    "scripts/guard_pr.py",
+    "scripts/guard_gh.py",
+    "scripts/guard_push.py",
+    "scripts/guard_claude.py",
+    "scripts/guard_range.py",
+    "scripts/guard_github.py",
+  ]
+  probe_sources = var.probe_delivery ? merge(
+    { for source in local.probe_guard_files : source => file("${path.module}/../../${source}") },
+    {
+      ".github/workflows/guard.yml" = file("${path.module}/../../.github/workflows/guard.yml")
+      "probe-note.txt"              = var.probe_note
+    },
+  ) : {}
   probe_list = var.probe_delivery ? {
     ".github/guard-delivery.json" = jsonencode({
       source = "troupe-run/infrastructure"

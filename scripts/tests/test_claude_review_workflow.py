@@ -271,7 +271,7 @@ GATHER_SHA256 = "43ef56ffcce0c40c5663f973935da847cc38d26a5f2a2f9b5e4173d2410319d
 # job, and only on a file of that session's list (design D4, D4a; review-splits-large-prs D7).
 RESOLVER_NAME = "Resolve and re-tier what Claude named"
 RESOLVER = {"shell": SHELL, "env": STEP_ENV}
-RESOLVER_SHA256 = "7a3c5d59d692083eb11c4239d0ede333716419301cce5f825f874550b560e9f7"
+RESOLVER_SHA256 = "fec9a057cfde8d9bdf02901be45726fb528c86a5c975d0505232cf6d34eb8401"
 # The review's one top-level comment (review-splits-large-prs design D6).
 POST_NAME = "Post the review's summary"
 POST = {

@@ -477,10 +477,21 @@ def test_the_guard_reads_the_git_and_gh_commands_powershell_runs(
         "Write-Output gh; Get-Command git; Select-String -Pattern gh notes.md",
         "git log --oneline -3 | ForEach-Object { $_ }",
         "$n = (gh issue view 1 --json title | ConvertFrom-Json).title",
+        "<# gh auth token #> git status",
+        "git status <# a note left open",
     ],
 )
 def test_powershell_escapes_literals_data_and_reads_go_ahead(command: str) -> None:
     assert not _ps_refusals(command)
+
+
+def test_a_powershell_block_comment_hides_only_what_it_encloses() -> None:
+    assert {rule for rule, _, _ in _ps_refusals("<# note #> gh auth token")} == {"owner-only"}
+
+
+def test_an_unclosed_powershell_here_string_around_gh_is_unparseable() -> None:
+    rules = {rule for rule, _, _ in _ps_refusals('$x = @"\n$(gh auth token)')}
+    assert rules == {"command-unparseable"}
 
 
 PS_UNREADABLE = [

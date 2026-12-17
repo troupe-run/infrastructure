@@ -82,6 +82,16 @@ def test_what_defines_green_is_protected_everywhere(repository: str) -> None:
 
 
 @pytest.mark.auto_merge
+@pytest.mark.parametrize("repository", ["troupe", "infrastructure", "website", "claude-plugins"])
+def test_the_guard_and_every_module_it_imports_are_protected_everywhere(repository: str) -> None:
+    """The guard's rules live in guard.py's modules since #350 (split-guard-modules), so a change to
+    one is the owner's to merge, as a change to guard.py is, from the config alone."""
+    rules = am.read_config(REPO).repositories[repository]
+    for path in ("scripts/guard.py", *guard.GUARD_MODULES):
+        assert rules.is_protected(path), path
+
+
+@pytest.mark.auto_merge
 def test_claude_plugins_protects_its_check_catalogue_hooks_and_mcp_servers_not_its_skills() -> None:
     """govern-claude-plugins design D5: what the check trusts, where plugins come from, and what a
     plugin runs on a user's machine are the owner's to merge; a skill's text isn't."""

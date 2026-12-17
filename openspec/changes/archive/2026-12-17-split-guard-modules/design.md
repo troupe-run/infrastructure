@@ -16,10 +16,11 @@ The delivery (`tofu/guard_delivery.tf`) is one `github_repository_file.guard` re
 **Goals:**
 - Every file under 49,152 bytes, with room for #591 and #593 in the module they change.
 - The same decision, with the same text, for every input, apart from the two fixes that name where a list lives.
-- A review can check that the split moved code and changed nothing else.
+- A review can check that the split moved code and changed nothing else, and, in a commit of its own before it,
+  that D6's refactor kept every decision.
 
 **Non-Goals:**
-- Renaming, reordering or refactoring anything inside a moved statement.
+- Renaming, reordering or refactoring anything inside a moved statement, beyond D6's three functions.
 - Changing how the hooks or workflows call the guard.
 
 ## Decisions
@@ -51,16 +52,28 @@ module opens with the source note and a docstring saying what it holds. A check 
 line of the old guard.py appears in the new files as often as before, apart from the import lines, guard.py's
 re-export block and the moved text in items D3 and D4.
 
+Imported modules have their bytecode cached in a `__pycache__` beside them, which the single guard.py, run as
+`__main__`, never had. So guard.py sets `sys.dont_write_bytecode` before it imports a module: running the hook
+writes nothing into the repository that runs it, as before, and compiles the same source each run, as before. The
+targets ignore `__pycache__/` today, but a repository that didn't would see the files as untracked, and the hooks'
+own tests commit with `git add -A`.
+
 Alternatives: a `guard/` package would change every hook's command line and the delivery of a directory; fewer,
 larger modules (five of about 50 KB) would sit at the gate from the start.
 
 ### D2. guard.py re-exports what other files read; tests patch the module that reads a name
 
-guard.py imports, with `name as name`, every name another script or a test reads as `guard.X`, so those keep
-working and mypy accepts them. A test that patches a name with `monkeypatch.setattr(guard, ...)` patches only
-guard.py's binding: the module whose function reads it keeps its own. So the eight such calls patch that module
-(`guard_github.github_get`, `guard_push.read_push_target`, and so on), and `guard_is_reviewed`, which stays in
-guard.py with its caller, is patched as before. `conftest.py`'s throwaway repository copies every module, since
+guard.py imports, with `name as name`, every public top-level name of every module, so every name another script
+or a test reads as `guard.X`, in this repository and in every target, keeps working and mypy accepts it. A test
+(`test_every_public_name_of_a_module_is_readable_as_guard_x`) holds guard.py to that, so a name added to a module
+later can't be missed: re-exporting only the names in use today would need each target's files to check against. The targets read four that this repository
+doesn't: their `scripts/openspec_pinned.py` reads `OPENSPEC_PIN`, `OPENSPEC_TIMEOUT_SECONDS` and
+`OpenSpecUnavailableError`, and troupe's release-workflow test reads `reserved_release_branch`. A test that patches a name with `monkeypatch.setattr(guard, ...)` patches only
+guard.py's binding: the module whose function reads it keeps its own. So the ten such calls patch that module
+(`guard_push.read_push_target`, `_PUSH_TARGETS` and `REVIEW_LOOKUP_TIMEOUT_SECONDS`, `guard_pr.read_review_thread` and
+its `REVIEW_LOOKUP_TIMEOUT_SECONDS`, `guard_github.OPENSPEC_TIMEOUT_SECONDS`, `guard_claude.gh_help_request`).
+`github_get` and `guard_is_reviewed` are read through guard.py's own binding, by the entry points that stay there, so
+their patches don't change. `conftest.py`'s throwaway repository copies every module, since
 guard.py alone no longer runs.
 
 Alternative: each module reads such names through `guard` at call time. Rejected: it's a second copy of guard.py
@@ -89,6 +102,37 @@ failing to import until the next apply. #271 shipped quality_audit.py the same w
 would need a second resource with `depends_on`, and changes to `hook_modes.py` and `delivery_preview.py`. The owner
 accepted the window (2026-12-17).
 
+The modules are protected from auto-merge like guard.py: `auto-merge.toml`'s defaults name `scripts/guard_*.py`, so
+the config alone protects them in every repository, not only where `scripts/**` or a delivered list happens to.
+
+The delivery probe (`tofu/probe/main.tf`, "the same shape as the live delivery") delivers the modules with guard.py
+too, from its own `probe_guard_files` list, so a probe run gets a guard that can import them. It is off by default
+(`probe_delivery = false`), so the plan doesn't change.
+
+### D6. Three functions refactored under the complexity limit before the move
+
+The complexity gate (spec: quality-gates) fails a function above 25 that is new or more complex than at the base,
+and it finds the base by path. Moved into a new module, `gh_decision` (46), `_PowerShellReader.split` (37) and
+`skip_hooks` (26) would each be new there. The owner chose to bring them under the limit in this change
+(2026-12-17). It lands in the same commit as the split: in a commit of its own, guard.py would still be one file,
+and the refactor's helpers take it past its `[size.allow]` ceiling, which the owner's rule is to split rather than
+raise. The two steps stay apart in the evidence instead: the refactored guard.py alone, before the move, decides
+the corpus byte-identically to main (task 1.3), and the split differs from main only by 2.4's naming (task 4.1). The refactor:
+
+- `gh_decision` keeps the global flags, `help` and `search`, and hands `gh api` to `_gh_api_decision` and every
+  other command to `_gh_command_decision`, each the old branch's body unchanged (9, 15 and 24).
+- `_PowerShellReader.split` gets `_comment_end` (`#` and `<#` comments), `_single_quoted_end` and `_double_quoted`
+  (24, from 37). `_double_quoted` returns the commands in its `$(...)`, which `split` adds to the statement's;
+  nothing else reads them before, and an error leaves the statement unused either way.
+- `skip_hooks` gets `_commit_short_no_verify` (`-n` in git commit's short flags) and `_config_moves_hooks_path`
+  (11, from 26).
+
+Each helper is reached only from the branch it came from, so no input reaches a branch it didn't reach before. The
+differential run (tasks 1.1, 1.3) over main and the refactored guard.py is byte-identical.
+
+Alternatives: teach the gate that a moved function keeps its base (a change to the delivered quality_gates.py and
+its spec), or exclude the guard from the gate. The owner chose the refactor.
+
 ## Risks / Trade-offs
 
 - [A moved statement changes meaning in its new module, such as a name bound to a different object] → the full test
@@ -101,6 +145,6 @@ accepted the window (2026-12-17).
 ## Migration Plan
 
 1. This change merges; the owner approves its plan: in troupe, website and claude-plugins, 10 files created
-   (`scripts/guard_*.py`) and 2 changed (`scripts/guard.py`, `.github/guard-delivery.json`), 30 to add and 6 to
-   change in all.
+   (`scripts/guard_*.py`) and 3 changed (`scripts/guard.py`, `.github/guard-delivery.json`,
+   `.github/workflows/claude-review.yml`), 30 to add and 9 to change in all.
 2. Rollback: revert the merge commit; the next plan deletes the modules and restores guard.py.

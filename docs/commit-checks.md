@@ -10,7 +10,7 @@ Before a commit, the guard runs `scripts/check.py`, the same check CI runs. Here
 minutes on macOS, nearly all of it the tests, which run in 4 worker processes (`TEST_WORKERS` in `scripts/check.py`):
 136 seconds at a load of 10-15 (measured 2026-11-16), against 564 seconds in one process. A fresh clone adds a
 one-time dependency and provider download. Whatever runs is announced before it starts, its output streams as it runs,
-and it's stopped and the commit refused after 30 minutes (`CHECK_TIMEOUT_SECONDS` in `scripts/guard.py`), over
+and it's stopped and the commit refused after 30 minutes (`CHECK_TIMEOUT_SECONDS` in `scripts/guard_commits.py`), over
 twice the longest passing check seen (#536).
 
 For agents: Claude Code stops a foreground command after 600 seconds. A commit whose check can take minutes (troupe's
