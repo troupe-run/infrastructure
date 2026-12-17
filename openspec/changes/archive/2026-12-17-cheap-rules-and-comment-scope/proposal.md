@@ -14,8 +14,8 @@ decides from paths alone: troupe's core source has no scope, so each comment-onl
 - **Cheap rules first (#591).** The commit hook runs every rule that needs no test run before `scripts/check.py`,
   never after. The check moves from the end of `pre-commit` to the end of `commit-msg`, after the message rules
   (`commit-message`, `schema-commit-type`), which read the message from the file git passes that hook. `pre-commit`
-  keeps its cheap rules (`commit-on-main`, the branch's change, unticked archived tasks, delivered files) and the
-  refusal for tracked changes the commit leaves out, so each still refuses in seconds. A wrong type or partial
+  keeps its cheap rules (`commit-on-main`, the branch's change, unticked archived tasks, delivered files), and the
+  check still begins by refusing tracked changes the commit leaves out, so each still refuses in seconds. A wrong type or partial
   staging is refused with no check run.
 - **Comment-only Python changes (#593).** A repository may add a `[comments]` table to `scripts/check-paths.toml`
   naming the declared scopes a comment-only change runs. A staged `.py` file is comment-only when its `tokenize`
@@ -37,14 +37,14 @@ None.
 
 ### Modified Capabilities
 
-- `development-workflow`: the commit hook runs the rules that need no test run before the check (ADDED requirement).
-- `commit-checks`: a repository may declare what a comment-only Python change runs, and CI's check-scope can give
-  the same answer from a base (ADDED requirements).
+- `commit-checks`: the commit hook runs the rules that need no test run before the check; a repository may declare
+  what a comment-only Python change runs, and CI's check-scope can give the same answer from a base (ADDED
+  requirements). The first sits here, not in `development-workflow`, whose main spec is at its size ceiling.
 
 ## Impact
 
 - `scripts/guard.py` (`run_pre_commit`, `run_commit_msg`, `check-scope --base`) and `scripts/guard_commits.py`
-  (`commit_checks` split into the staging refusal and the check; `check_paths` reads `[comments]`; `check_scope`
+  (`commit_checks` reads the comment-only test; `check_paths` reads `[comments]`; `check_scope`
   takes a comment-only test). Both stay under the 48 KB size gate; no module is added.
 - Tests in `scripts/tests/` for the order and each comment case.
 - `docs/commit-checks.md` and `docs/development-workflow.md` say where the check runs and how to declare

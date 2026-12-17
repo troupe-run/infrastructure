@@ -621,3 +621,24 @@ def test_a_grant_is_for_the_worktree_the_person_is_in_whatever_claude_project_di
     assert result.returncode == 0, result.stderr
     assert (own_override_dir(other) / "override.json").is_file()
     assert not (override_dir(repo) / "override.json").exists()
+
+
+def test_one_commit_checks_override_excuses_an_unstaged_edit_through_both_hooks(
+    make_repo: Callable[[], Repo],
+) -> None:
+    """#606's review: an override must be used once, not spent in pre-commit and then refused
+    again in commit-msg (cheap-rules-and-comment-scope design D1)."""
+    repo = make_repo()
+    repo.write("a.txt", "a\n")
+    repo.write("b.txt", "b\n")
+    repo.hooks_on()
+    repo.change("add-thing")
+    repo.switch("add-thing")
+    assert repo.commit("docs(openspec): propose add-thing").returncode == 0
+    repo.write("a.txt", "a, changed\n")
+    repo.write("b.txt", "b, changed\n")
+    assert grant(repo, "commit-checks", "--reason", "b.txt is another edit").returncode == 0
+    result = repo.commit("fix: change a", "a.txt")
+    assert result.returncode == 0, result.stderr
+    [entry] = log_lines(repo)
+    assert entry["allowed"] == "commit on add-thing"

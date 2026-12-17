@@ -151,10 +151,13 @@ def test_a_staged_schema_left_out_of_a_pathspec_commit_doesn_t_count(
 def commit_msg_with_index(
     repo: Repo, message: str, index: str, monkeypatch: pytest.MonkeyPatch
 ) -> int:
-    """Run the commit-msg entry as git runs it, with GIT_INDEX_FILE naming the index git commits."""
+    """Run the commit-msg entry as git runs it, with GIT_INDEX_FILE naming the index git commits.
+    The check it ends with passes here: these tests judge the message rules, and
+    test_guard_commit_order the check's place after them."""
     message_file = repo.path / ".git" / "COMMIT_EDITMSG"
     message_file.write_text(message, encoding="utf-8")
     monkeypatch.setenv("GIT_INDEX_FILE", index)
+    monkeypatch.setattr(guard, "commit_checks", lambda root: guard.ALLOW)
     return guard.run_commit_msg(repo.path, message_file)
 
 
