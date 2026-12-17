@@ -6,7 +6,11 @@ request's CI scopes its check by. The guard's rules and the rest of the workflow
 
 ## What a commit runs
 
-Before a commit, the guard runs `scripts/check.py`, the same check CI runs. Here the full check takes about 2-3
+Before a commit, the guard runs `scripts/check.py`, the same check CI runs. It runs last, in the `commit-msg` hook,
+once every rule that needs no test run has passed: the branch rules in `pre-commit`, then the message rules, which
+read the message git has just written (#591), then the refusal for tracked changes the commit leaves out. A wrong commit type, a non-conventional message or a commit
+that leaves out a tracked change is refused in seconds, with no check run. `git merge` runs only `commit-msg`, so a
+merge commit runs the check too. Here the full check takes about 2-3
 minutes on macOS, nearly all of it the tests, which run in 4 worker processes (`TEST_WORKERS` in `scripts/check.py`):
 136 seconds at a load of 10-15 (measured 2026-11-16), against 564 seconds in one process. A fresh clone adds a
 one-time dependency and provider download. Whatever runs is announced before it starts, its output streams as it runs,
@@ -58,6 +62,30 @@ both names. Then:
 | all skipped or in scopes | `scripts/check.py --scope <a> --scope <b>`, for every scope a path is in, sorted |
 | any path in no group, none at all, or `scripts/check-paths.toml` itself | the full check |
 
+**A comment-only Python change can run less** (#593). A repository opts in with a `[comments]` table naming declared
+scopes, for example a scope with no paths that no test is tagged with, so it runs every gate and no tests:
+
+```toml
+[scopes.gates]
+paths = []
+
+[comments]
+scopes = ["gates"]
+```
+
+A staged `.py` file is then comment-only when its `tokenize` stream, without its `#` comments and blank lines, equals
+its version at HEAD. It runs the `[comments]` scopes in place of what its path needs, and the guard lists it as
+`<path> (comments only)`; a path the declaration skips stays skipped. Some changes always count, and need what the
+path needs:
+
+- a docstring, which is a string the program reads (`__doc__`, an argparse description);
+- a comment a tool reads: one containing `type:`, `noqa`, `pragma`, `mypy:`, `fmt:`, `pyright:`, `ruff:`, `isort:`,
+  `pylint:` or `nosec` (`STEERING_COMMENT` in `scripts/guard_commits.py`), an encoding line or a shebang;
+- a new or deleted file (a move is both), or one that doesn't tokenize at HEAD or staged.
+
+Spacing inside a line isn't compared, since no program reads it; the scope's gates still lint it. With no `[comments]`
+table, no file is read and nothing changes.
+
 With no `scripts/check-paths.toml`, every commit runs the full check. A commit that changes the declaration always
 runs the full check, so it can't widen itself and benefit in the same commit. This repository skips nothing (the size
 gate measures `openspec/`, so it's a scope no test is tagged with), and scopes its declarations, OpenTofu
@@ -90,6 +118,10 @@ uv run --no-config --no-project --python 3.15 scripts/ci_paths.py --repository "
 amended into a ready pull request runs only what the archive needs. It reads CI's runs with `gh api` and the job's
 `GH_TOKEN`. Anything it can't read means the whole diff, with a warning, and a notice says which diff it used and
 why.
+
+With `--base <rev>` (the pull request's base), `check-scope` judges comment-only files against the merge base of
+`<rev>` and the checked-out head, as the commit hook judges them against HEAD. Without it, or when git can't find the
+merge base, no file counts as comment-only.
 
 It prints two lines:
 

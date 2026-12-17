@@ -29,10 +29,14 @@ guard_commits.py 33,123, against the 49,152-byte gate.
 
 ### D1. The check runs at the end of `commit-msg`, not `pre-commit`
 
-`run_pre_commit` keeps its cheap rules and ends with the staging refusal, split out of `commit_checks` as
-`commit_staging`. `run_commit_msg` yields `commit_message`, `schema_commit_type`, then `commit_checks`, which still
-begins with the same staging refusal, so a hook path that skipped `pre-commit` can't check a working tree that differs
-from the commit. `first_refusal` stops at the first refusal, so a refused message never reaches the check.
+`run_pre_commit` keeps its cheap rules (`commit-on-main`, the branch's change, unticked archived tasks, delivered
+files). `run_commit_msg` yields `commit_message`, `schema_commit_type`, then `commit_checks`, unchanged: it still
+begins by refusing tracked changes the commit leaves out, in seconds, before the check. `first_refusal` stops at the
+first refusal, so a refused message never reaches the check. The staging refusal stays inside `commit_checks`, judged
+once: split into `pre-commit` as well, a one-shot `commit-checks` override was spent there and the same edit refused
+again in `commit-msg` (#606's review).
+The check is judged as `commit on <branch>`, the action it had in `pre-commit`, not as the message, so an
+override's log entry for `commit-checks` reads as before.
 
 Git runs the two hooks together. `git commit` runs both unless `--no-verify`, which skips both. The sequencer
 (`cherry-pick`, `rebase`, `revert`) either commits in-process, running neither, or spawns `git commit`, passing `-n`
@@ -82,7 +86,7 @@ behaviour (the issue leaves what runs to the repository, and some may name tests
 
 ### D4. `check_scope` takes a comment-only test, consulted last
 
-`check_scope(paths, declaration, comment_only=None)`. For each path, the groups it matches decide first. A path that
+`check_scope(paths, declaration, is_comment_only=None)`. For each path, the groups it matches decide first. A path that
 matches only `[skip]` stays skipped. Otherwise, when the declaration has `[comments]`, a test was given, the path ends
 in `.py`, and the test says it's comment-only, the path counts as in the `[comments]` scopes instead of what it
 matched, and the announcement lists it as `<path> (comments only)`. Any other unmatched path means the full check.
