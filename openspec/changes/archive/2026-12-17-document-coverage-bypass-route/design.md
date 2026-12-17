@@ -20,7 +20,7 @@ without `--admin`, to agents (`owner-only`).
 
 ## Decisions
 
-- **Fill in the number and repository.** Pass `PR_NUMBER: ${{ github.event.pull_request.number }}` to the step, so
+- **Fill in the number and repository.** Pass `NUMBER: ${{ github.event.pull_request.number }}` (the name the workflow's other steps use) to the step, so
   the owner can copy the command as it stands. Accept the number only if it's all digits, and the repository only if
   it's `troupe-run/<name>` with GitHub's name characters. Otherwise print the `<n>` or `troupe-run/<repo>` placeholder.
   The message is only shown, never run, so a placeholder is the safe outcome; guessing a value would point the owner
