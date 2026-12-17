@@ -1,12 +1,12 @@
-"""The safe-PR rule's Dependabot path (spec: auto-merge, the Dependabot requirements;
+"""The safe-PR rule's Dependabot path (spec: auto-merge-dependabot;
 dependabot-auto-merge design D1-D9).
 
 The pull-request tests start from real pull requests as GitHub and git answered for them on
 2026-12-01 (fixtures/auto_merge, provenance.json): troupe#579 (a patch, a package's manifest),
 infrastructure#440 (a patch, the root pyproject.toml), website#168 (a 0.y minor, the root
-package.json), website#55 (a major), infrastructure#432 (an Actions update) and troupe#541 (a
-release-please pull request). Each test changes the one answer its scenario is about. A read the
-fixture doesn't hold fails the test.
+package.json), website#55 (a major) and troupe#541 (a release-please pull request). Actions
+updates are in test_auto_merge_actions.py. Each test changes the one answer its scenario is about. A
+read the fixture doesn't hold fails the test.
 """
 
 import base64
@@ -334,15 +334,6 @@ def test_two_lockfile_entries_of_one_name_are_refused() -> None:
         recorded.head, "uv.lock", text + '\n[[package]]\nname = "pydantic"\nversion = "1.10.0"\n'
     )
     refused(recorded, "the update", "lists pydantic 2 times")
-
-
-def test_an_actions_update_has_no_lockfile_versions_and_changes_workflows() -> None:
-    recorded = Recorded("infrastructure-432").green()
-    refused(
-        recorded, "dependency versions only", r"\.github/workflows/ci\.yml is neither a manifest"
-    )
-    assert "astral-sh/setup-uv's versions can't be read" in recorded.check("the update").saw
-    assert not recorded.check("protected").ok
 
 
 def test_with_no_update_types_listed_nothing_qualifies() -> None:

@@ -34,13 +34,16 @@ should have queued them, and the owner decided both the same day:
 
 ### New Capabilities
 
-None.
+- `auto-merge-dependabot`: the safe-PR rule's Dependabot path. Its ten requirements move out of `auto-merge`, word for
+  word except the two this change edits, with the four new Actions requirements beside them, so `auto-merge` stays
+  under the size limit (owner, 2026-12-17: split rather than raise; design D7).
 
 ### Modified Capabilities
 
-- `auto-merge`: who may start a head's runs on either path (re-runs by the org's own re-runners count), what the
-  Dependabot path accepts (Actions pins in workflow files, judged by their versions and pinned commits), what a
-  version-only workflow file is protected by, and the config's new settings.
+- `auto-merge`: who may start a head's runs (re-runs by the org's own re-runners count, on either path), the
+  config's new settings, and the Dependabot path's requirements removed, moved to `auto-merge-dependabot`, where
+  that path accepts Actions pins in workflow files, judged by their versions and pinned commits, and a proven
+  workflow file isn't protected by a default entry.
 
 ## Impact
 
@@ -48,7 +51,8 @@ None.
   `scripts/auto_merge_dependabot.py` (the starter condition, an Actions reader, the update and diff conditions), with
   their tests and recorded fixtures under `scripts/tests/fixtures/auto_merge/`.
 - `auto-merge.toml`: two new settings. It and `scripts/**` are protected, so the owner queues this pull request.
-- `docs/development-workflow.md`, `docs/pull-requests.md`.
+- `docs/development-workflow.md`, `docs/pull-requests.md`, `README.md`; the spec citations in `auto-merge.toml` and
+  the Dependabot path's modules and tests name `auto-merge-dependabot`.
 - The plan: these files aren't OpenTofu inputs or delivered files, so the plan is expected to show no changes. No
   delivered file changes, so no `guard_targets` target is touched.
 - Behaviour on GitHub: from the merge, the App queues a re-run-only head that otherwise qualifies, and Dependabot's

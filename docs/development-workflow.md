@@ -317,8 +317,10 @@ rule, and is delivered with the guard.
     `gh run rerun <id> -R <repo> --failed` by hand;
   - no newer run of that workflow exists for the branch.
 
-  Its job summary says what it decided, and why. A run Dependabot started is skipped: GitHub gives this workflow a
-  read-only token for one, so it's re-run by hand. A check that failed without naming the job, such as an aggregate
+  Its job summary says what it decided, and why. Its re-run isn't a push: auto-merge still counts the run as
+  started by whoever pushed (`rerunners` in `auto-merge.toml`). A run Dependabot started is skipped: GitHub gives
+  this workflow a read-only token for one, so it's re-run by hand, and auto-merge then leaves that pull request to
+  the owner. A check that failed without naming the job, such as an aggregate
   that doesn't call `legs` yet, blocks the re-run, so the run stays red as before.
 - **The merge queue isn't re-run.** By the time a merge-queue run fails, GitHub has already removed the pull request
   from the queue, and re-running the run doesn't put it back. When a queue run's only failures are jobs that never
@@ -588,7 +590,8 @@ In a governed repository, a Dependabot pull request takes one of two paths. The
   `6.0.12.20261030` is a patch. Raising a cap a minor step (`<0.20` to `<0.21`)
   counts as minor, as the bump to `0.20.0` would; what a cap protects is guarded by the product's tests. Every other
   check still applies, and its description closes its issue through the line `dependabot-issues` adds. A green
-  minor or patch one of manifests and lockfiles is queued by auto-merge; others wait for your merge.
+  minor or patch one of manifests, lockfiles and workflows' `uses:` pins is queued by auto-merge; others wait for your
+  merge.
 - **Anything else takes an OpenSpec change**: a major update (including a range that admits a new major, such as
   `<5` to `<6`), one whose versions can't be read (a requirement line that changes more than version numbers, lowers
   a version, or names another dependency; or a `Bump X` subject with fewer than two readings of its versions, or
@@ -671,9 +674,9 @@ the release rulesets in troupe and claude-plugins, is different: getting past it
   (`tofu/release.tf`) lets only the release App create or update those branches, so the name is proof. Not in this
   repository, which has no such ruleset, nor for a fork's branch. A test fails if an exempt repository loses its
   ruleset, or it stops reserving creation or update; the guard's deliveries wait for each one.
-- **Some security fixes wait for a person.** A major update takes an OpenSpec change and an Actions bump your merge,
-  so such a fix lands only once someone takes it. The alert is emailed to the owner and stays
-  open until the vulnerable version is gone from `main`.
+- **Some security fixes wait for a person.** A major update takes an OpenSpec change, and an Actions bump that
+  changes more than `uses:` pins your merge, so such a fix lands only once someone takes it. The alert is emailed to
+  the owner and stays open until the vulnerable version is gone from `main`.
 - **Overrides are local.** The `guard` check on GitHub ignores them, so nothing granted on one machine excuses a
   commit on `main`.
 - **Bash parsing is heuristic.** When a `git` or `gh` command can't be parsed, it's refused rather than guessed at.

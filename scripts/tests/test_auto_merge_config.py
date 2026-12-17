@@ -23,12 +23,14 @@ prose = ["openspec/**"]
 complexity_exclude = ["**/tests/**"]
 languages = ["python"]
 protected = [".github/**"]
+rerunners = ["github-actions[bot]"]
 
 [dependabot]
 updates = ["minor", "patch"]
 manifests = ["**/pyproject.toml", "**/package.json"]
 lockfiles = ["**/uv.lock", "**/package-lock.json"]
 pushers = ["dependabot[bot]"]
+actions = [".github/workflows/*.yml"]
 
 [repositories.troupe]
 protected = ["**/*masking*.py"]
@@ -171,6 +173,14 @@ def test_generated_and_prose_paths_are_told_apart() -> None:
         (('pushers = ["dependabot[bot]"]', 'pusher = ["dependabot[bot]"]'), "dependabot.pusher"),
         (('pushers = ["dependabot[bot]"]\n', ""), "dependabot.pushers"),
         (("[dependabot]\n", "[dependabot]\nreview = false\n"), "dependabot.review"),
+        (('rerunners = ["github-actions[bot]"]\n', ""), "defaults.rerunners"),
+        (
+            ('rerunners = ["github-actions[bot]"]', 'rerunners = "github-actions[bot]"'),
+            "defaults.rerunners",
+        ),
+        (("max_lines = 100", "rerunners = []"), "repositories.infrastructure.rerunners"),
+        (('actions = [".github/workflows/*.yml"]\n', ""), "dependabot.actions"),
+        (('actions = [".github/workflows/*.yml"]', "actions = true"), "dependabot.actions"),
     ],
 )
 def test_a_bad_config_fails_naming_the_key(change: tuple[str, str], named: str) -> None:
@@ -193,6 +203,44 @@ def test_the_committed_config_lets_dependabots_minor_and_patch_updates_through()
     for path in (".github/workflows/ci.yml", "requirements.txt", "src/a.py"):
         assert not dependabot.is_manifest(path), path
         assert not dependabot.is_lockfile(path), path
+
+
+@pytest.mark.auto_merge
+def test_the_committed_config_names_github_actions_as_the_only_rerunner() -> None:
+    """Owner, 2026-12-16 (#585): rerun-capacity re-runs with the workflow's token."""
+    for rules in am.read_config(REPO).repositories.values():
+        assert rules.rerunners == ("github-actions[bot]",)
+
+
+@pytest.mark.auto_merge
+def test_the_committed_config_reads_workflows_as_actions_files_and_nothing_else() -> None:
+    """Owner, 2026-12-16 (#588): Actions updates change only `.github/workflows/`."""
+    dependabot = am.read_config(REPO).dependabot
+    for path in (".github/workflows/ci.yml", ".github/workflows/release.yaml"):
+        assert dependabot.is_actions(path), path
+    for path in (
+        ".github/dependabot.yml",
+        ".github/actions/setup/action.yml",
+        ".github/workflows/sub/ci.yml",
+        "ci.yml",
+        "pyproject.toml",
+    ):
+        assert not dependabot.is_actions(path), path
+
+
+def test_a_repositorys_own_protected_entries_are_kept_apart_from_the_defaults() -> None:
+    config = am.parse_config(MINIMAL)
+    assert config.repositories["troupe"].own_protected == ("**/*masking*.py",)
+    assert config.repositories["troupe"].protected == (".github/**", "**/*masking*.py")
+    assert config.repositories["website"].own_protected == ()
+
+
+def test_no_actions_files_listed_turns_actions_updates_off() -> None:
+    config = am.parse_config(
+        MINIMAL.replace('actions = [".github/workflows/*.yml"]', "actions = []")
+    )
+    assert config.dependabot.actions == ()
+    assert not config.dependabot.is_actions(".github/workflows/ci.yml")
 
 
 def test_a_missing_dependabot_table_is_named() -> None:

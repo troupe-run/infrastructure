@@ -129,9 +129,9 @@ and is read strictly: a misspelt key or a missing file fails the check rather th
 ## Auto-merge
 
 A pull request that passes the safe-PR rule, decided in #319, is queued for merge without the owner, by the
-`troupe-run-merge` App. The rule is specified in the `auto-merge` spec, and `.github/workflows/auto-merge.yml` runs it
-here, on `main` only, for every governed repository. It never runs a pull request's code. Claude sessions
-still can't merge (`owner-only`).
+`troupe-run-merge` App. The rule is specified in the `auto-merge` spec, its Dependabot path in
+`auto-merge-dependabot`, and `.github/workflows/auto-merge.yml` runs it here, on `main` only, for every governed
+repository. It never runs a pull request's code. Claude sessions still can't merge (`owner-only`).
 
 **What qualifies.** Every one of these must hold:
 - the pull request isn't a draft or from a fork, and has no `hold` label;
@@ -139,7 +139,8 @@ still can't merge (`owner-only`).
 - Claude's review of the head read everything (coverage `complete`, not just the floor);
 - no conversation is open;
 - every commit is a person's, and signed off where the repository's main rules require DCO (website's don't);
-- its head was pushed by its author;
+- its head was pushed by its author (a check that the org's own automation re-ran, such as rerun-capacity, doesn't
+  count as anyone's push; a re-run by anyone else does);
 - its change is archived;
 - it closes no Decision, no `needs:owner` issue and no blocked issue;
 - it changes nothing protected;
@@ -158,8 +159,10 @@ counts. The protected list covers:
 
 **Dependabot's updates** (#447) take their own path, chosen from the author's account, where three conditions above
 are swapped: a person's commits, the author's push and the review become Dependabot's GitHub-signed commits, runs it
-started, and a diff of only manifests and lockfiles, each manifest only in named versions (a root one is then not
-protected). Minor and patch updates qualify, by lockfile versions (0.42 to 0.43 is minor). Majors, Actions bumps,
+started, and a diff of only manifests, lockfiles and workflows, each manifest only in named versions (a root one is
+then not protected) and each workflow only in named actions' `uses:` pins (it's then not protected by `.github/`,
+unless it's delivered). Minor and patch updates qualify, by lockfile versions or an action's pins (0.42 to 0.43 is
+minor), and each new SHA pin must be the commit its version's tag names (#588). Majors, any other workflow change,
 release-please and other bots stay manual. Settings: `[dependabot]` in `auto-merge.toml`.
 
 **The switch.** Each repository's variable `AUTO_MERGE` is `off`, `dry-run` or `on`. Unset is `off`, and any other
