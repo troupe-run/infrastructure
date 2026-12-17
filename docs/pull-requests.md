@@ -147,13 +147,16 @@ repository. It never runs a pull request's code. Claude sessions still can't mer
 - it's within the limits.
 
 The protected list and the limits are in `auto-merge.toml`: 800 changed code lines (lock files, fixtures,
-`openspec/`, `docs/` and Markdown left out), 30 files, a cyclomatic complexity of 15 for any function it adds or makes
-more complex, and a total rise of 40. A refactor that lowers complexity, or an edit that adds no branching, never
-counts. The protected list covers:
+`openspec/`, `docs/`, Markdown and tests left out; test lines are reported but have no limit, #586), 30 files (tests
+included), a cyclomatic complexity of 15 for any function it adds or makes more complex, and a total rise of 40. A
+refactor that lowers complexity, or an edit that adds no branching, never counts. The protected list covers:
 - `.github/`, the guard and every delivered file;
 - the merge gates' config and release configuration;
 - what defines green: `scripts/check.py`, `scripts/check-paths.toml`, and the root `pyproject.toml` and `package.json`;
-- in this repository, `tofu/`, `oob/` and every script, the rule's own included;
+- in this repository, `tofu/`, `oob/`, the delivered OpenSpec skills (`.agents/skills/`) and every script but its
+  tests and five inert files, the rule's own included
+  (a new script is protected until it's listed; each file's reason is in [protected-scripts.md](protected-scripts.md),
+  #587);
 - in troupe, credential and masking code;
 - deleting a component (a `pyproject.toml`, a `package.json` or a spec).
 

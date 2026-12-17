@@ -85,7 +85,7 @@ future script would start unprotected.
 ### D4. infrastructure's table
 
 ```toml
-protected = ["tofu/**", "oob/**", "org-profile/**", "auto-merge.toml", "scripts/**"]
+protected = ["tofu/**", "oob/**", "org-profile/**", "auto-merge.toml", "scripts/**", ".agents/skills/**"]
 unprotected = ["scripts/tests/**", "scripts/claude_settings.py", "scripts/dependabot_config.py",
                "scripts/generated_files.py", "scripts/mutation_locator_check.py", "scripts/watched-schedules.json"]
 ```
@@ -93,13 +93,21 @@ unprotected = ["scripts/tests/**", "scripts/claude_settings.py", "scripts/depend
 `claude_settings.py` and `dependabot_config.py` are generators run by hand; what they write is under `tofu/**`, which
 stays protected, so changing a generator alone changes nothing delivered. `generated_files.py` writes `.gitattributes`
 marks (that file's own protection is #603). `mutation_locator_check.py` is a developer's check of mutmut's diffs.
-`watched-schedules.json` is the list of schedules `watch_schedules.py` watches: data, not code.
+`watched-schedules.json` is the list of workflows whose schedules `watch_schedules.py` watches. That script is
+protected and reads the file at run time, so an auto-merged edit changes what the watch reports on, though it runs
+no code; the owner accepted it unprotected (2026-12-17, the plan's note 3).
+
+`.agents/skills/**` is new. Building D5 found that `tofu/guard_delivery.tf` delivers eleven OpenSpec skill files from
+there to every target, and nothing protected them here (infrastructure, as the source, has no delivered list). They're
+protected here because the rule the owner approved for #587 is that what's delivered stays protected; it only adds
+protection, so it needed no decision of its own (coordinator, 2026-12-17).
 
 ### D5. Tests keep the list honest, from the repository
 
 A new test module, `scripts/tests/test_auto_merge_protected_scripts.py`, reads the committed config and the tree:
 
-- **Delivered:** no path `tofu_text.delivered_files(tofu/guard_delivery.tf)` gives is unprotected.
+- **Delivered:** every path `tofu_text.delivered_files(tofu/guard_delivery.tf)` gives is protected, whether the
+  `unprotected` list would lift it or no entry names it, so a newly delivered file can't start unprotected.
 - **Workflows:** no `.github/workflows/*.yml` names an unprotected `scripts/` file.
 - **Imports:** no protected `scripts/*.py` imports an unprotected module (read with `ast`, top-level and nested
   imports alike).
@@ -116,6 +124,13 @@ the config doesn't give.
 `auto-merge`'s spec is 37 KB of the 48 KB gate. "Nothing protected changes" and the claude-plugins and release
 requirements move, word for word, to `auto-merge-protected`, with the three new ones. Citations that name the moved
 requirement ("spec: auto-merge, Nothing protected changes") are updated to the new capability.
+
+### D7. The config reader moves to `auto_merge_config.py`
+
+With `tests` and `unprotected`, `scripts/auto_merge.py` grew past the 48 KB size gate (51,592 bytes). The config
+section (the keys, `Limits`, `Rules`, `Config`, `parse_config`, `read_config`) moves unchanged into
+`scripts/auto_merge_config.py`, and `auto_merge` re-exports its names, so callers and tests keep `am.Rules` and
+`am.read_config`. The new file is protected by `scripts/**`, like every script.
 
 ## Risks / Trade-offs
 

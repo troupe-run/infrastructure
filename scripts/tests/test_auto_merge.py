@@ -555,7 +555,8 @@ def test_too_many_lines_isnt_queued(tape: dict[str, Any]) -> None:
     _file(tape, filename="packages/troupe/src/troupe/big.py", additions=1200)
     check = failed(tape)
     assert check.name == "size"
-    assert "lines 1236 > 800" in check.saw
+    # troupe#467's own 36 lines are tests, which don't count (#586).
+    assert check.saw.startswith("lines 1200 > 800")
 
 
 def test_lock_files_fixtures_and_prose_dont_count_toward_lines(tape: dict[str, Any]) -> None:
@@ -564,7 +565,7 @@ def test_lock_files_fixtures_and_prose_dont_count_toward_lines(tape: dict[str, A
     _file(tape, filename="openspec/changes/x/design.md", additions=600)
     verdict, _ = judged(tape)
     assert verdict.qualified, verdict.line()
-    assert "lines 36/800" in verdict.checks[-2].saw
+    assert verdict.checks[-2].saw.startswith("lines 0/800 (+36 test), files 6/30")
 
 
 def test_too_many_files_isnt_queued_but_generated_files_dont_count(tape: dict[str, Any]) -> None:
@@ -697,7 +698,7 @@ def test_the_record_says_what_each_condition_saw(tape: dict[str, Any]) -> None:
     assert "| required checks | all 4 green on d61dfd0: [check](https://github.com/" in body
     for line in (
         "| closed issues | no Decision, no needs:owner, nothing blocked: troupe-run/troupe#442 |",
-        "| size | lines 36/800, files 5/30, max complexity 0/15, increase 0/40 |",
+        "| size | lines 0/800 (+36 test), files 5/30, max complexity 0/15, increase 0/40 |",
         "| review | coverage complete on d61dfd0 |",
     ):
         assert line in body

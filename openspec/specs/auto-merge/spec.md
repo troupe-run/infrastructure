@@ -163,27 +163,6 @@ no open issue. An issue or dependency that can't be read SHALL fail the conditio
 - **WHEN** reading a closed issue's blocked-by list fails
 - **THEN** it isn't queued, and the run's summary names the issue
 
-### Requirement: Nothing protected changes
-A pull request SHALL qualify only when no changed path matches its repository's protected list and it deletes no
-component. Deleting any `pyproject.toml`, any `package.json`, or any `openspec/specs/*/spec.md` SHALL count as
-deleting a component. Every path in the repository's `.github/guard-delivery.json` SHALL be protected.
-
-#### Scenario: A workflow
-- **WHEN** a website pull request changes `.github/workflows/deploy.yml`
-- **THEN** it isn't queued
-
-#### Scenario: Masking code
-- **WHEN** a troupe pull request changes `packages/troupe/src/troupe/core/masking.py`
-- **THEN** it isn't queued
-
-#### Scenario: A deleted plugin
-- **WHEN** a troupe pull request deletes `plugins/runner-foo/pyproject.toml` with the rest of that plugin
-- **THEN** it isn't queued
-
-#### Scenario: The rule's own files
-- **WHEN** an infrastructure pull request changes `auto-merge.toml`, `scripts/auto_merge.py` or `oob/`
-- **THEN** it isn't queued
-
 ### Requirement: The change is within the size and complexity limits
 A pull request SHALL qualify only when its changed lines, its changed files, the highest cyclomatic complexity of any
 function it adds or makes more complex, and the sum of those rises (a new function's whole complexity) are each within
@@ -467,41 +446,6 @@ SHALL count as not yet reported.
 - **WHEN** the newest run of CI reports `check` as passed on the head
 - **THEN** that check counts as passed, whatever an older run reported
 
-### Requirement: claude-plugins protects what its plugins run and what its check trusts
-In claude-plugins, auto-merge SHALL treat as protected, besides the defaults: `scripts/**`, the check and its tests;
-`.claude-plugin/**`, the catalogue that says where each plugin is fetched from; and any plugin's hooks (`**/hooks/**`)
-and MCP servers (`**/.mcp.json`), which run commands on every machine that enables the plugin. A skill's Markdown
-SHALL NOT be protected by this (owner, 2026-12-06).
-
-#### Scenario: A change to the catalogue
-- **WHEN** a qualifying claude-plugins pull request changes `.claude-plugin/marketplace.json`
-- **THEN** it isn't queued
-
-#### Scenario: A plugin's hook
-- **WHEN** a claude-plugins pull request adds `plugins/x/hooks/hooks.json`
-- **THEN** it isn't queued
-
-#### Scenario: A skill's text
-- **WHEN** a claude-plugins pull request changes only a skill's `SKILL.md` and passes every other condition
-- **THEN** auto-merge queues it
-
-### Requirement: Release configuration is protected where release-please runs
-In each repository that releases with release-please (troupe and claude-plugins), a pull request that changes
-`release-please-config.json` or `.release-please-manifest.json` SHALL NOT be queued, because they decide what is
-released and at which version.
-
-#### Scenario: claude-plugins' release config
-- **WHEN** a claude-plugins pull request changes `release-please-config.json`
-- **THEN** it isn't queued
-
-#### Scenario: claude-plugins' release manifest
-- **WHEN** a claude-plugins pull request changes `.release-please-manifest.json`
-- **THEN** it isn't queued
-
-#### Scenario: troupe's release config
-- **WHEN** a troupe pull request changes `release-please-config.json` or `.release-please-manifest.json`
-- **THEN** it isn't queued
-
 ### Requirement: A merge-queue drop for runner capacity only is re-queued
 When the merge queue last removed an open pull request for failed checks, and every run of that merge group has
 finished and each that didn't pass did so only for jobs that never got a runner (spec: runner-capacity), and no
@@ -712,3 +656,45 @@ a re-run by anyone else, SHALL be judged by its triggering actor as before (owne
 #### Scenario: A re-run by a person
 - **WHEN** the owner re-runs a check on another person's pull request
 - **THEN** it isn't queued
+
+### Requirement: Test lines don't count toward the line limit
+The line count SHALL leave out every file the config lists as a test, as it leaves out generated files and prose, and
+test lines SHALL have no limit of their own (owner, 2026-12-17, #586). Test files SHALL still count toward the file
+limit, and the complexity limits SHALL still apply to every source function the pull request adds or makes more
+complex. The summary SHALL report the test lines beside the counted ones.
+
+#### Scenario: Only tests, past the old limit
+- **WHEN** a troupe pull request changes 1,442 lines of test files under `packages/troupe/tests/` and its OpenSpec
+  change, and no source (troupe#735's shape)
+- **THEN** its line count is 0, the summary reports the 1,442 test lines, and the size condition holds
+
+#### Scenario: Source past the limit beside tests
+- **WHEN** a pull request changes 2,347 lines of source and 287 lines of tests (troupe#771's shape)
+- **THEN** it isn't queued, and the summary says 2347 > 800
+
+#### Scenario: Tests don't lift the complexity limits
+- **WHEN** a pull request changes 157 source lines and 499 test lines, and a source function it changes reaches
+  complexity 16 (troupe#796's shape)
+- **THEN** it isn't queued, and the summary says max complexity 16 > 15
+
+#### Scenario: Test files count toward the file limit
+- **WHEN** a pull request adds one test to each of 40 test files
+- **THEN** it isn't queued for its 40 files (limit 30)
+
+### Requirement: The config names test files and a repository's unprotected paths
+`auto-merge.toml` SHALL name test files in a `tests` list among the defaults, covering each governed repository's test
+layout, and MAY give a repository's table an `unprotected` list beside its `protected` one. An `unprotected` list in a
+table with no `protected` list, or naming a literal path a default entry protects, SHALL fail the run, naming the key.
+
+#### Scenario: The committed test patterns
+- **WHEN** the config is read as delivered by this change
+- **THEN** `packages/troupe/tests/unit/test_x.py`, `scripts/tests/test_x.py`, `tests/e2e/header.spec.ts` and
+  `src/x.test.ts` are tests, and `packages/troupe/src/troupe/core/x.py` and `scripts/auto_merge.py` aren't
+
+#### Scenario: Unprotected with nothing to lift
+- **WHEN** a repository's table gives `unprotected` and no `protected`
+- **THEN** the run fails, naming `unprotected`, and queues nothing
+
+#### Scenario: Unprotecting a default entry's path
+- **WHEN** infrastructure's `unprotected` lists `scripts/guard.py`, which a default entry protects
+- **THEN** the run fails, naming `unprotected` and the default entry, and queues nothing

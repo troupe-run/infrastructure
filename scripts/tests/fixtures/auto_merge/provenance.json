@@ -111,5 +111,23 @@
   "recorded": "2026-12-17",
   "what": "anthropics/claude-code-action 1.0.290 to 1.0.296 (semver-patch) in claude-review.yml, pinned to the commit the annotated tag v1.0.296 names; qualifies once open (#588)",
   "how": "uv run scripts/auto_merge.py judge infrastructure 562 --every --tape <file>, from the merge-app-reruns-and-actions branch, as the owner's read-only login, so the tape holds the workflow files at the merge base and the head and the action's tag reads; then trimmed as troupe-734.json is (files, commits, comments, issues, check runs and workflow runs with run_attempt), and each workflow file cut, at both revisions alike, to its changed lines and three lines either side, so the lines that differ between them are exactly those the pull request changed. It had merged, so tests set it open and mergeable."
+ },
+ "troupe-735.json": {
+  "source": "https://github.com/troupe-run/troupe/pull/735",
+  "recorded": "2026-12-17",
+  "what": "test files and an OpenSpec change only, 1,442 counted lines; refused as recorded for `lines 1442 > 800` (and `ready`, as it had merged); tests set it open and mergeable (#586)",
+  "how": "uv run scripts/auto_merge.py judge troupe 735 --every --tape <file>, from the merge-app-tests-and-scripts branch, as the owner's read-only login, then trimmed as troupe-734.json was: patch bodies and API URL fields of files removed; commits cut to sha, their accounts' login, id and type, and the git commit without tree, url and comment count, its verification cut to verified and reason; comments to id, body, user and created_at; issues to labels, number, state and type; check runs to app id and slug, check_suite id, conclusion, html_url, id, name and status; workflow runs to id, name, event, head_sha, workflow_id, check_suite_id, run_attempt and the actors' login, id and type (the review runs also keep status, conclusion and created_at); a single commit's read to its sha, parents' sha and its files' filename, previous_filename, status, additions, deletions and changes."
+ },
+ "troupe-771.json": {
+  "source": "https://github.com/troupe-run/troupe/pull/771",
+  "recorded": "2026-12-17",
+  "what": "2,347 source lines and 287 test lines, refused as recorded for `lines 2634 > 800; max complexity 18 > 15; complexity increase 96 > 40` and for changing pyproject.toml and quality-gates.toml; the pull request as a whole, where troupe-771-requeue.json is its merge-queue drop (#586)",
+  "how": "uv run scripts/auto_merge.py judge troupe 771 --every --tape <file>, from the merge-app-tests-and-scripts branch, as the owner's read-only login, then trimmed as troupe-734.json was: patch bodies and API URL fields of files removed; commits cut to sha, their accounts' login, id and type, and the git commit without tree, url and comment count, its verification cut to verified and reason; comments to id, body, user and created_at; issues to labels, number, state and type; check runs to app id and slug, check_suite id, conclusion, html_url, id, name and status; workflow runs to id, name, event, head_sha, workflow_id, check_suite_id, run_attempt and the actors' login, id and type (the review runs also keep status, conclusion and created_at); a single commit's read to its sha, parents' sha and its files' filename, previous_filename, status, additions, deletions and changes."
+ },
+ "troupe-796.json": {
+  "source": "https://github.com/troupe-run/troupe/pull/796",
+  "recorded": "2026-12-17",
+  "what": "157 source lines and 499 test lines, refused as recorded for `max complexity 16 > 15; complexity increase 41 > 40`, as in all 14 of auto-merge's runs that judged it on 2026-12-15/16; the complexity isn't on the tape (it's measured on a clone), so tests give the measured (16, 41) (#586)",
+  "how": "uv run scripts/auto_merge.py judge troupe 796 --every --tape <file>, from the merge-app-tests-and-scripts branch, as the owner's read-only login, then trimmed as troupe-734.json was: patch bodies and API URL fields of files removed; commits cut to sha, their accounts' login, id and type, and the git commit without tree, url and comment count, its verification cut to verified and reason; comments to id, body, user and created_at; issues to labels, number, state and type; check runs to app id and slug, check_suite id, conclusion, html_url, id, name and status; workflow runs to id, name, event, head_sha, workflow_id, check_suite_id, run_attempt and the actors' login, id and type (the review runs also keep status, conclusion and created_at); a single commit's read to its sha, parents' sha and its files' filename, previous_filename, status, additions, deletions and changes."
  }
 }

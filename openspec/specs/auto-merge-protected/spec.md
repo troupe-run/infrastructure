@@ -1,6 +1,12 @@
-# Spec Delta
+# auto-merge-protected Specification
 
-## ADDED Requirements
+## Purpose
+
+The safe-PR rule's protected paths: which files a pull request may not change, or delete, and still be queued for
+auto-merge without the owner, in each repository; how a repository lifts its own entries with an unprotected list;
+and how that list is checked against what the repository delivers and runs.
+
+## Requirements
 
 ### Requirement: Nothing protected changes
 A pull request SHALL qualify only when no changed path matches its repository's protected list and it deletes no
@@ -58,7 +64,6 @@ released and at which version.
 - **WHEN** a troupe pull request changes `release-please-config.json` or `.release-please-manifest.json`
 - **THEN** it isn't queued
 
-
 ### Requirement: A repository's unprotected list lifts only its own entries
 A path that matches a repository's `unprotected` list SHALL NOT be protected by that repository's own `protected`
 entries. It SHALL still be protected by any default entry, and by the repository's delivered list. A path under a
@@ -90,6 +95,11 @@ in no workflow, aren't delivered to another repository and aren't imported by a 
 `scripts/tests/**`, `claude_settings.py`, `dependabot_config.py`, `generated_files.py`, `mutation_locator_check.py` and
 `watched-schedules.json` (owner, 2026-12-17, #587). `docs/protected-scripts.md` SHALL give each file's reason.
 
+#### Scenario: A delivered OpenSpec skill
+- **WHEN** an infrastructure pull request changes `.agents/skills/openspec-propose/SKILL.md`, which
+  `tofu/guard_delivery.tf` delivers
+- **THEN** it isn't queued
+
 #### Scenario: A script that runs with the merge App's key
 - **WHEN** an infrastructure pull request changes `scripts/auto_merge_git.py`
 - **THEN** it isn't queued
@@ -103,9 +113,13 @@ in no workflow, aren't delivered to another repository and aren't imported by a 
 - **THEN** it isn't queued
 
 ### Requirement: The unprotected list is checked against the repository
-infrastructure's check SHALL fail when any of its `unprotected` files is delivered (`tofu/guard_delivery.tf`), run by a
-workflow, or imported by a protected script; when an `unprotected` entry lifts no file in the repository; and when a
+infrastructure's check SHALL fail when any file `tofu/guard_delivery.tf` delivers isn't protected there; when any of
+its `unprotected` files is run by a workflow or imported by a protected script; when an `unprotected` entry lifts no file in the repository; and when a
 file in `scripts/` is missing from `docs/protected-scripts.md` or the doc names a file that doesn't exist.
+
+#### Scenario: A newly delivered file no entry names
+- **WHEN** `tofu/guard_delivery.tf` starts delivering `.agents/new/SKILL.md` and no protected entry names it
+- **THEN** the check fails, naming the file
 
 #### Scenario: An unprotected script starts running in a workflow
 - **WHEN** a workflow starts running `scripts/generated_files.py` while it is unprotected
