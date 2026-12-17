@@ -5,7 +5,7 @@
 version = 1
 
 [defaults]
-# Changed lines, leaving out `generated` and `prose`; changed files, leaving out `generated` only.
+# Changed lines, leaving out `generated`, `prose` and `tests`; changed files, leaving out `generated` only.
 max_lines = 800
 max_files = 30
 # Cyclomatic complexity (lizard) of any function the change adds or makes more complex, and the sum of those rises (a
@@ -14,6 +14,19 @@ max_function_complexity = 15
 max_complexity_increase = 40
 generated = ["**/uv.lock", "**/package-lock.json", "**/fixtures/**"]
 prose = ["openspec/**", "docs/**", "**/*.md"]
+# Test files, in each repository's layout. Their lines are reported, never limited, and they still count toward
+# max_files; a file renamed from source into a test path counts as source (owner, 2026-12-17, #586: no cap).
+tests = [
+  "**/tests/**",
+  "**/test_*.py",
+  "**/*_test.py",
+  "**/conftest.py",
+  "**/__tests__/**",
+  "**/*.test.ts",
+  "**/*.test.tsx",
+  "**/*.spec.ts",
+  "**/*.spec.tsx",
+]
 complexity_exclude = ["**/tests/**", "**/test_*.py"]
 languages = ["python", "typescript", "javascript"]
 # The org's own accounts whose re-run of a head's run isn't a push: a re-run uses the run's own head and event, so it
@@ -67,9 +80,23 @@ pushers = ["dependabot[bot]", "troupe-run-dependabot[bot]"]
 actions = [".github/workflows/*.yml", ".github/workflows/*.yaml"]
 
 [repositories.infrastructure]
-# Every script: the check and its tests, what runs unattended with an App's key, and the sources of
-# what's delivered, which as the source this repository has no delivered list for (owner, 2026-11-20).
-protected = ["tofu/**", "oob/**", "org-profile/**", "auto-merge.toml", "scripts/**"]
+# Every script stays protected unless `unprotected` names it: what runs with a write token or an App's key, what runs
+# beside the plan's secrets, the sources of what's delivered (this repository, as the source, has no delivered list),
+# what they import, and what decides green (owner, 2026-11-20). A new script is protected until a pull request the
+# owner merges lists it here. The OpenSpec skills under .agents/skills/ are delivered, so they stay protected (#587).
+protected = ["tofu/**", "oob/**", "org-profile/**", "auto-merge.toml", "scripts/**", ".agents/skills/**"]
+# Tests, and the files that read no secret, run in no workflow, aren't delivered and aren't imported by a protected
+# script (owner, 2026-12-17, #587). `unprotected` lifts only the entries above, never a default entry or a delivered
+# file. Each file's reason: docs/protected-scripts.md, which scripts/tests/test_auto_merge_protected_scripts.py holds
+# to this list.
+unprotected = [
+  "scripts/tests/**",
+  "scripts/claude_settings.py",
+  "scripts/dependabot_config.py",
+  "scripts/generated_files.py",
+  "scripts/mutation_locator_check.py",
+  "scripts/watched-schedules.json",
+]
 
 [repositories.troupe]
 # Credential and masking code, and their tests.

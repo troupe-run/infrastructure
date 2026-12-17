@@ -20,6 +20,7 @@ max_function_complexity = 15
 max_complexity_increase = 40
 generated = ["**/uv.lock"]
 prose = ["openspec/**"]
+tests = ["**/tests/**"]
 complexity_exclude = ["**/tests/**"]
 languages = ["python"]
 protected = [".github/**"]
@@ -61,7 +62,6 @@ def test_the_committed_config_protects_the_rules_own_files_and_troupes_masking()
         assert infrastructure.is_protected(path), path
     for path in (
         "scripts/dependabot_issues.py",
-        "scripts/tests/test_check.py",
         "scripts/quality_audit.py",
         "scripts/mutation.json",
         "pyproject.toml",
@@ -121,7 +121,8 @@ def test_claude_plugins_protects_its_check_catalogue_hooks_and_mcp_servers_not_i
 @pytest.mark.parametrize("repository", sorted(guard.RELEASE_REPOSITORIES))
 def test_release_pleases_config_is_protected_where_it_releases(repository: str) -> None:
     """What's released, and at which version, is the owner's to merge in each repository whose
-    release branches the guard exempts (spec: auto-merge; release-claude-plugins design D4)."""
+    release branches the guard exempts (spec: auto-merge-protected; release-claude-plugins design
+    D4)."""
     rules = am.read_config(REPO).repositories[repository.split("/")[1]]
     for path in ("release-please-config.json", ".release-please-manifest.json"):
         assert rules.is_protected(path), path
@@ -191,6 +192,24 @@ def test_generated_and_prose_paths_are_told_apart() -> None:
         (("max_lines = 100", "rerunners = []"), "repositories.infrastructure.rerunners"),
         (('actions = [".github/workflows/*.yml"]\n', ""), "dependabot.actions"),
         (('actions = [".github/workflows/*.yml"]', "actions = true"), "dependabot.actions"),
+        (('tests = ["**/tests/**"]\n', ""), "defaults.tests"),
+        (('tests = ["**/tests/**"]', 'tests = "**/tests/**"'), "defaults.tests"),
+        (("max_lines = 100", 'tests = ["**/tests/**"]'), "repositories.infrastructure.tests"),
+        (
+            ('protected = ["**/*masking*.py"]', 'unprotected = ["x.py"]'),
+            "repositories.troupe.unprotected",
+        ),
+        (
+            ('protected = ["**/*masking*.py"]', 'protected = ["src/**"]\nunprotected = "src/a.py"'),
+            "repositories.troupe.unprotected",
+        ),
+        (
+            (
+                'protected = ["**/*masking*.py"]',
+                'protected = [".x/**"]\nunprotected = [".github/a.yml"]',
+            ),
+            "repositories.troupe.unprotected",
+        ),
     ],
 )
 def test_a_bad_config_fails_naming_the_key(change: tuple[str, str], named: str) -> None:
@@ -278,3 +297,61 @@ def test_a_missing_file_is_an_error(tmp_path: Path) -> None:
 def test_invalid_toml_is_an_error() -> None:
     with pytest.raises(am.AutoMergeError, match="isn't valid TOML"):
         am.parse_config("version = ")
+
+
+def test_unprotecting_a_default_entrys_path_names_the_entry() -> None:
+    text = MINIMAL.replace(
+        'protected = ["**/*masking*.py"]', 'protected = [".x/**"]\nunprotected = [".github/a.yml"]'
+    )
+    with pytest.raises(am.AutoMergeError, match=re.escape("default entry `.github/**`")):
+        am.parse_config(text)
+
+
+def test_an_unprotected_pattern_that_overlaps_a_default_entry_is_legal_and_lifts_only_its_own() -> (
+    None
+):
+    text = MINIMAL.replace(
+        'protected = ["**/*masking*.py"]', 'protected = ["src/**"]\nunprotected = ["**/*.yml"]'
+    )
+    troupe = am.parse_config(text).repositories["troupe"]
+    assert troupe.is_protected(".github/workflows/ci.yml")
+    assert not troupe.is_protected("src/a.yml")
+    assert troupe.is_protected("src/a.py")
+
+
+@pytest.mark.auto_merge
+def test_the_committed_test_patterns_cover_each_repositorys_layout() -> None:
+    rules = am.read_config(REPO).repositories["troupe"]
+    for path in (
+        "packages/troupe/tests/unit/test_x.py",
+        "scripts/tests/test_x.py",
+        "tests/e2e/header.spec.ts",
+        "tests/unit/clock.test.ts",
+        "src/x.test.ts",
+        "src/components/__tests__/x.tsx",
+        "packages/troupe/conftest.py",
+    ):
+        assert rules.is_test(path), path
+    for path in ("packages/troupe/src/troupe/core/x.py", "scripts/auto_merge.py", "src/x.ts"):
+        assert not rules.is_test(path), path
+
+
+@pytest.mark.auto_merge
+def test_the_committed_config_unprotects_only_infrastructures_six_entries() -> None:
+    """Owner, 2026-12-17 (#587): fail closed; docs/protected-scripts.md gives each reason."""
+    config = am.read_config(REPO)
+    infrastructure = config.repositories["infrastructure"]
+    assert infrastructure.unprotected == (
+        "scripts/tests/**",
+        "scripts/claude_settings.py",
+        "scripts/dependabot_config.py",
+        "scripts/generated_files.py",
+        "scripts/mutation_locator_check.py",
+        "scripts/watched-schedules.json",
+    )
+    for name in ("troupe", "website", "claude-plugins"):
+        assert config.repositories[name].unprotected == (), name
+    for path in ("scripts/tests/test_check.py", "scripts/claude_settings.py"):
+        assert not infrastructure.is_protected(path), path
+    for path in ("scripts/auto_merge_git.py", "scripts/runner_capacity.py", "scripts/new.py"):
+        assert infrastructure.is_protected(path), path

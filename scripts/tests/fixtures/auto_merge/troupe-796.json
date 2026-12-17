@@ -1,0 +1,1372 @@
+{
+ "GET repos/troupe-run/troupe/actions/runs/49700154607/artifacts": {
+  "artifacts": [
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/16954497073/zip",
+    "created_at": "2026-12-16T02:19:23Z",
+    "digest": "sha256:8e01d8605f62a59e461d0f9f2c9b5cf9254291bfe3fcc7c88b76df8a2bad9b4d",
+    "expired": false,
+    "expires_at": "2027-01-15T02:19:23Z",
+    "id": 16954497073,
+    "name": "review-result",
+    "node_id": "MDg6QXJ0aWZhY3QxNjk1NDQ5NzA3Mw==",
+    "size_in_bytes": 229,
+    "updated_at": "2026-12-16T02:19:23Z",
+    "url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/16954497073",
+    "workflow_run": {
+     "head_branch": "ask-inputs-text",
+     "head_repository_id": 1413896926,
+     "head_sha": "aec5e90e3e01e8fcd6a878bf46daac6aa7cf0239",
+     "id": 49700154607,
+     "repository_id": 1413896926
+    }
+   }
+  ],
+  "total_count": 1
+ },
+ "GET repos/troupe-run/troupe/actions/runs/49700478502/artifacts": {
+  "artifacts": [
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/16954408491/zip",
+    "created_at": "2026-12-16T02:22:56Z",
+    "digest": "sha256:4f03186a8778e9a08a7bcc5bc71eaf1a448e503787e427c031b8ea19075e2981",
+    "expired": false,
+    "expires_at": "2027-01-15T02:22:55Z",
+    "id": 16954408491,
+    "name": "review-result",
+    "node_id": "MDg6QXJ0aWZhY3QxNjk1NDQwODQ5MQ==",
+    "size_in_bytes": 234,
+    "updated_at": "2026-12-16T02:22:56Z",
+    "url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/16954408491",
+    "workflow_run": {
+     "head_branch": "ask-inputs-text",
+     "head_repository_id": 1413896926,
+     "head_sha": "d179f61f48b2d05617c9056cf6752befe47fb0ae",
+     "id": 49700478502,
+     "repository_id": 1413896926
+    }
+   }
+  ],
+  "total_count": 1
+ },
+ "GET repos/troupe-run/troupe/actions/runs?head_sha=d179f61f48b2d05617c9056cf6752befe47fb0ae&event=pull_request&per_page=100&page=1": {
+  "total_count": 6,
+  "workflow_runs": [
+   {
+    "actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "check_suite_id": 134350147915,
+    "event": "pull_request",
+    "head_sha": "d179f61f48b2d05617c9056cf6752befe47fb0ae",
+    "id": 49701120955,
+    "name": "CI",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "workflow_id": 381038087
+   },
+   {
+    "actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "check_suite_id": 134350133766,
+    "event": "pull_request",
+    "head_sha": "d179f61f48b2d05617c9056cf6752befe47fb0ae",
+    "id": 49701115375,
+    "name": "mutation-pr",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "workflow_id": 422089710
+   },
+   {
+    "actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "check_suite_id": 134348531604,
+    "event": "pull_request",
+    "head_sha": "d179f61f48b2d05617c9056cf6752befe47fb0ae",
+    "id": 49700478465,
+    "name": "guard",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "workflow_id": 381111409
+   },
+   {
+    "actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "check_suite_id": 134348531675,
+    "event": "pull_request",
+    "head_sha": "d179f61f48b2d05617c9056cf6752befe47fb0ae",
+    "id": 49700478485,
+    "name": "CI",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "workflow_id": 381038087
+   },
+   {
+    "actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "check_suite_id": 134348531542,
+    "event": "pull_request",
+    "head_sha": "d179f61f48b2d05617c9056cf6752befe47fb0ae",
+    "id": 49700478421,
+    "name": "mutation-pr",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "workflow_id": 422089710
+   },
+   {
+    "actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "check_suite_id": 134348531715,
+    "event": "pull_request",
+    "head_sha": "d179f61f48b2d05617c9056cf6752befe47fb0ae",
+    "id": 49700478502,
+    "name": "claude review",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "workflow_id": 396877051
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/actions/workflows/claude-review.yml/runs?head_sha=aec5e90e3e01e8fcd6a878bf46daac6aa7cf0239&event=pull_request&per_page=100&page=1": {
+  "total_count": 1,
+  "workflow_runs": [
+   {
+    "actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "check_suite_id": 134347720079,
+    "conclusion": "success",
+    "created_at": "2026-12-16T02:17:14Z",
+    "event": "pull_request",
+    "head_sha": "aec5e90e3e01e8fcd6a878bf46daac6aa7cf0239",
+    "id": 49700154607,
+    "name": "claude review",
+    "run_attempt": 1,
+    "status": "completed",
+    "triggering_actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "workflow_id": 396877051
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/actions/workflows/claude-review.yml/runs?head_sha=d179f61f48b2d05617c9056cf6752befe47fb0ae&event=pull_request&per_page=100&page=1": {
+  "total_count": 1,
+  "workflow_runs": [
+   {
+    "actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "check_suite_id": 134348531715,
+    "conclusion": "success",
+    "created_at": "2026-12-16T02:19:25Z",
+    "event": "pull_request",
+    "head_sha": "d179f61f48b2d05617c9056cf6752befe47fb0ae",
+    "id": 49700478502,
+    "name": "claude review",
+    "run_attempt": 1,
+    "status": "completed",
+    "triggering_actor": {
+     "id": 160232611,
+     "login": "martin-at-hpsgd",
+     "type": "User"
+    },
+    "workflow_id": 396877051
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/commits/d179f61f48b2d05617c9056cf6752befe47fb0ae": {
+  "files": [
+   {
+    "additions": 0,
+    "changes": 0,
+    "deletions": 0,
+    "filename": "openspec/changes/archive/2026-12-16-ask-inputs-text/.openspec.yaml",
+    "previous_filename": "openspec/changes/ask-inputs-text/.openspec.yaml",
+    "status": "renamed"
+   },
+   {
+    "additions": 0,
+    "changes": 0,
+    "deletions": 0,
+    "filename": "openspec/changes/archive/2026-12-16-ask-inputs-text/design.md",
+    "previous_filename": "openspec/changes/ask-inputs-text/design.md",
+    "status": "renamed"
+   },
+   {
+    "additions": 0,
+    "changes": 0,
+    "deletions": 0,
+    "filename": "openspec/changes/archive/2026-12-16-ask-inputs-text/proposal.md",
+    "previous_filename": "openspec/changes/ask-inputs-text/proposal.md",
+    "status": "renamed"
+   },
+   {
+    "additions": 0,
+    "changes": 0,
+    "deletions": 0,
+    "filename": "openspec/changes/archive/2026-12-16-ask-inputs-text/specs/tools/spec.md",
+    "previous_filename": "openspec/changes/ask-inputs-text/specs/tools/spec.md",
+    "status": "renamed"
+   },
+   {
+    "additions": 1,
+    "changes": 2,
+    "deletions": 1,
+    "filename": "openspec/changes/archive/2026-12-16-ask-inputs-text/tasks.md",
+    "previous_filename": "openspec/changes/ask-inputs-text/tasks.md",
+    "status": "renamed"
+   },
+   {
+    "additions": 46,
+    "changes": 50,
+    "deletions": 4,
+    "filename": "openspec/specs/tools/spec.md",
+    "status": "modified"
+   }
+  ],
+  "parents": [
+   {
+    "sha": "aec5e90e3e01e8fcd6a878bf46daac6aa7cf0239"
+   }
+  ],
+  "sha": "d179f61f48b2d05617c9056cf6752befe47fb0ae"
+ },
+ "GET repos/troupe-run/troupe/commits/d179f61f48b2d05617c9056cf6752befe47fb0ae/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350147915
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701120955/job/153110897018",
+    "id": 153110897018,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350133766
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701115375/job/153105696397",
+    "id": 153105696397,
+    "name": "report on the pull request",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350147915
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701120955/job/153098598644",
+    "id": 153098598644,
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350147915
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701120955/job/153098598607",
+    "id": 153098598607,
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350147915
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701120955/job/153098598556",
+    "id": 153098598556,
+    "name": "check (windows-latest, Python 3.14, shard 1/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350147915
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701120955/job/153098598542",
+    "id": 153098598542,
+    "name": "check (windows-latest, Python 3.15, shard 1/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350147915
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701120955/job/153098598499",
+    "id": 153098598499,
+    "name": "check (windows-latest, Python 3.14, shard 2/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350147915
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701120955/job/153098598487",
+    "id": 153098598487,
+    "name": "check (windows-latest, Python 3.15, shard 2/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350147915
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701120955/job/153098598427",
+    "id": 153098598427,
+    "name": "check (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350147915
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701120955/job/153098598380",
+    "id": 153098598380,
+    "name": "check (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350133766
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701115375/job/153098492375",
+    "id": 153098492375,
+    "name": "mutate the changes",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350147915
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701120955/job/153098449478",
+    "id": 153098449478,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350133766
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701115375/job/153098435505",
+    "id": 153098435505,
+    "name": "mark the report after a push",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350133766
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701115375/job/153098434877",
+    "id": 153098434877,
+    "name": "take the mutate label off",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134350133766
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49701115375/job/153098432286",
+    "id": 153098432286,
+    "name": "is this repository mutation tested?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531715
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478502/job/153097975369",
+    "id": 153097975369,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531715
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478502/job/153097829541",
+    "id": 153097829541,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531715
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478502/job/153097827181",
+    "id": 153097827181,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531715
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478502/job/153097734773",
+    "id": 153097734773,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531715
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478502/job/153097237065",
+    "id": 153097237065,
+    "name": "claude review (follow-up 1, part 1 of 1)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531715
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478502/job/153097141500",
+    "id": 153097141500,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531715
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478502/job/153096523426",
+    "id": 153096523426,
+    "name": "claude review (part 1 of 1)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531675
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478485/job/153096370176",
+    "id": 153096370176,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531675
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478485/job/153096369187",
+    "id": 153096369187,
+    "name": "check (${{ matrix.os }}, Python ${{ matrix.python }}${{ ((matrix.shard && format(', shard {0}', matrix.shard)) || '') }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531715
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478502/job/153096368445",
+    "id": 153096368445,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531542
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478421/job/153096307648",
+    "id": 153096307648,
+    "name": "report on the pull request",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531542
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478421/job/153096307580",
+    "id": 153096307580,
+    "name": "mutate the changes",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531542
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478421/job/153096305999",
+    "id": 153096305999,
+    "name": "is this repository mutation tested?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531542
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478421/job/153096305494",
+    "id": 153096305494,
+    "name": "take the mutate label off",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531542
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478421/job/153096303529",
+    "id": 153096303529,
+    "name": "mark the report after a push",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531675
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478485/job/153096302806",
+    "id": 153096302806,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531715
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478502/job/153096302587",
+    "id": 153096302587,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348531604
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700478465/job/153096302396",
+    "id": 153096302396,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 1861,
+     "slug": "dco"
+    },
+    "check_suite": {
+     "id": 134348510110
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/runs/153096284823",
+    "id": 153096284823,
+    "name": "DCO",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134348517074
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/49700472442/job/153096281376",
+    "id": 153096281376,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 35
+ },
+ "GET repos/troupe-run/troupe/commits/d179f61f48b2d05617c9056cf6752befe47fb0ae/status": {
+  "commit_url": "https://api.github.com/repos/troupe-run/troupe/commits/d179f61f48b2d05617c9056cf6752befe47fb0ae",
+  "repository": {
+   "archive_url": "https://api.github.com/repos/troupe-run/troupe/{archive_format}{/ref}",
+   "assignees_url": "https://api.github.com/repos/troupe-run/troupe/assignees{/user}",
+   "blobs_url": "https://api.github.com/repos/troupe-run/troupe/git/blobs{/sha}",
+   "branches_url": "https://api.github.com/repos/troupe-run/troupe/branches{/branch}",
+   "collaborators_url": "https://api.github.com/repos/troupe-run/troupe/collaborators{/collaborator}",
+   "comments_url": "https://api.github.com/repos/troupe-run/troupe/comments{/number}",
+   "commits_url": "https://api.github.com/repos/troupe-run/troupe/commits{/sha}",
+   "compare_url": "https://api.github.com/repos/troupe-run/troupe/compare/{base}...{head}",
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/{+path}",
+   "contributors_url": "https://api.github.com/repos/troupe-run/troupe/contributors",
+   "deployments_url": "https://api.github.com/repos/troupe-run/troupe/deployments",
+   "description": "Your agents need a director. troupe runs your development process with a team of agents, asking only when it needs you.",
+   "downloads_url": "https://api.github.com/repos/troupe-run/troupe/downloads",
+   "events_url": "https://api.github.com/repos/troupe-run/troupe/events",
+   "fork": false,
+   "forks_url": "https://api.github.com/repos/troupe-run/troupe/forks",
+   "full_name": "troupe-run/troupe",
+   "git_commits_url": "https://api.github.com/repos/troupe-run/troupe/git/commits{/sha}",
+   "git_refs_url": "https://api.github.com/repos/troupe-run/troupe/git/refs{/sha}",
+   "git_tags_url": "https://api.github.com/repos/troupe-run/troupe/git/tags{/sha}",
+   "hooks_url": "https://api.github.com/repos/troupe-run/troupe/hooks",
+   "html_url": "https://github.com/troupe-run/troupe",
+   "id": 1413896926,
+   "issue_comment_url": "https://api.github.com/repos/troupe-run/troupe/issues/comments{/number}",
+   "issue_events_url": "https://api.github.com/repos/troupe-run/troupe/issues/events{/number}",
+   "issues_url": "https://api.github.com/repos/troupe-run/troupe/issues{/number}",
+   "keys_url": "https://api.github.com/repos/troupe-run/troupe/keys{/key_id}",
+   "labels_url": "https://api.github.com/repos/troupe-run/troupe/labels{/name}",
+   "languages_url": "https://api.github.com/repos/troupe-run/troupe/languages",
+   "merges_url": "https://api.github.com/repos/troupe-run/troupe/merges",
+   "milestones_url": "https://api.github.com/repos/troupe-run/troupe/milestones{/number}",
+   "name": "troupe",
+   "node_id": "R_kgDOVEZa3g",
+   "notifications_url": "https://api.github.com/repos/troupe-run/troupe/notifications{?since,all,participating}",
+   "owner": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/334442748?v=4",
+    "events_url": "https://api.github.com/users/troupe-run/events{/privacy}",
+    "followers_url": "https://api.github.com/users/troupe-run/followers",
+    "following_url": "https://api.github.com/users/troupe-run/following{/other_user}",
+    "gists_url": "https://api.github.com/users/troupe-run/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/troupe-run",
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "organizations_url": "https://api.github.com/users/troupe-run/orgs",
+    "received_events_url": "https://api.github.com/users/troupe-run/received_events",
+    "repos_url": "https://api.github.com/users/troupe-run/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/troupe-run/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/troupe-run/subscriptions",
+    "type": "Organization",
+    "url": "https://api.github.com/users/troupe-run",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "pulls_url": "https://api.github.com/repos/troupe-run/troupe/pulls{/number}",
+   "releases_url": "https://api.github.com/repos/troupe-run/troupe/releases{/id}",
+   "stargazers_url": "https://api.github.com/repos/troupe-run/troupe/stargazers",
+   "statuses_url": "https://api.github.com/repos/troupe-run/troupe/statuses/{sha}",
+   "subscribers_url": "https://api.github.com/repos/troupe-run/troupe/subscribers",
+   "subscription_url": "https://api.github.com/repos/troupe-run/troupe/subscription",
+   "tags_url": "https://api.github.com/repos/troupe-run/troupe/tags",
+   "teams_url": "https://api.github.com/repos/troupe-run/troupe/teams",
+   "trees_url": "https://api.github.com/repos/troupe-run/troupe/git/trees{/sha}",
+   "url": "https://api.github.com/repos/troupe-run/troupe"
+  },
+  "sha": "d179f61f48b2d05617c9056cf6752befe47fb0ae",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/troupe/commits/d179f61f48b2d05617c9056cf6752befe47fb0ae/status"
+ },
+ "GET repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main": {
+  "_links": {
+   "git": "https://api.github.com/repos/troupe-run/troupe/git/blobs/26fcc1ba7b0b2223976c9deeeb16611ac40f7cea",
+   "html": "https://github.com/troupe-run/troupe/blob/main/.github/guard-delivery.json",
+   "self": "https://api.github.com/repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main"
+  },
+  "content": "eyJmaWxlcyI6WyIuYWdlbnRzL3NraWxscy8ub3BlbnNwZWMtdGFyZ2V0Iiwi\nLmFnZW50cy9za2lsbHMvb3BlbnNwZWMtYXBwbHktY2hhbmdlL1NLSUxMLm1k\nIiwiLmFnZW50cy9za2lsbHMvb3BlbnNwZWMtYXJjaGl2ZS1jaGFuZ2UvU0tJ\nTEwubWQiLCIuYWdlbnRzL3NraWxscy9vcGVuc3BlYy1leHBsb3JlL1NLSUxM\nLm1kIiwiLmFnZW50cy9za2lsbHMvb3BlbnNwZWMtcHJvcG9zZS9TS0lMTC5t\nZCIsIi5hZ2VudHMvc2tpbGxzL29wZW5zcGVjLXN5bmMtc3BlY3MvU0tJTEwu\nbWQiLCIuYWdlbnRzL3NraWxscy9vcGVuc3BlYy11cGRhdGUtY2hhbmdlL1NL\nSUxMLm1kIiwiLmFnZW50cy9za2lsbHMvb3BlbnNwZWMvU0tJTEwubWQiLCIu\nYWdlbnRzL3NraWxscy9vcGVuc3BlYy9yZWZlcmVuY2VzL2Fuc3dlcnMubWQi\nLCIuYWdlbnRzL3NraWxscy9vcGVuc3BlYy9yZWZlcmVuY2VzL3Byb2plY3Qt\nY29uZmlnLm1kIiwiLmFnZW50cy9za2lsbHMvb3BlbnNwZWMvcmVmZXJlbmNl\ncy93aGVyZS10aGluZ3Mtc3RhbmQubWQiLCIuY2xhdWRlL3NldHRpbmdzLmpz\nb24iLCIuZ2l0aG9va3MvY29tbWl0LW1zZyIsIi5naXRob29rcy9wcmUtY29t\nbWl0IiwiLmdpdGhvb2tzL3ByZS1wdXNoIiwiLmdpdGh1Yi9kZXBlbmRhYm90\nLnltbCIsIi5naXRodWIvZ3VhcmQtZGVsaXZlcnkuanNvbiIsIi5naXRodWIv\nd29ya2Zsb3dzL2NsYXVkZS1yZXZpZXcueW1sIiwiLmdpdGh1Yi93b3JrZmxv\nd3MvZGVwZW5kYWJvdC1kaXNwYXRjaC55bWwiLCIuZ2l0aHViL3dvcmtmbG93\ncy9ndWFyZC55bWwiLCIuZ2l0aHViL3dvcmtmbG93cy9tdXRhdGlvbi1wci55\nbWwiLCIuZ2l0aHViL3dvcmtmbG93cy9yZXJ1bi1jYXBhY2l0eS55bWwiLCJz\nY3JpcHRzL2NpX3BhdGhzLnB5Iiwic2NyaXB0cy9ndWFyZC5weSIsInNjcmlw\ndHMvZ3VhcmRfcHl0ZXN0LnB5Iiwic2NyaXB0cy9tdXRhdGlvbi5qc29uIiwi\nc2NyaXB0cy9tdXRhdGlvbl9jaGlsZHJlbi5weSIsInNjcmlwdHMvbXV0YXRp\nb25fcHIucHkiLCJzY3JpcHRzL211dGF0aW9uX3JlcG9ydC5weSIsInNjcmlw\ndHMvbXV0YXRpb25fcnVuLnB5Iiwic2NyaXB0cy9tdXRhdGlvbl9zZXR0aW5n\ncy5weSIsInNjcmlwdHMvbXV0YXRpb25fc2hvdy5weSIsInNjcmlwdHMvbXV0\nYXRpb25fc3RhdGUucHkiLCJzY3JpcHRzL3F1YWxpdHlfYXVkaXQucHkiLCJz\nY3JpcHRzL3F1YWxpdHlfZ2F0ZXMucHkiLCJzY3JpcHRzL3J1bm5lcl9jYXBh\nY2l0eS5weSJdLCJzb3VyY2UiOiJ0cm91cGUtcnVuL2luZnJhc3RydWN0dXJl\nIn0K\n",
+  "download_url": "https://raw.githubusercontent.com/troupe-run/troupe/main/.github/guard-delivery.json",
+  "encoding": "base64",
+  "git_url": "https://api.github.com/repos/troupe-run/troupe/git/blobs/26fcc1ba7b0b2223976c9deeeb16611ac40f7cea",
+  "html_url": "https://github.com/troupe-run/troupe/blob/main/.github/guard-delivery.json",
+  "name": "guard-delivery.json",
+  "path": ".github/guard-delivery.json",
+  "sha": "26fcc1ba7b0b2223976c9deeeb16611ac40f7cea",
+  "size": 1263,
+  "type": "file",
+  "url": "https://api.github.com/repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main"
+ },
+ "GET repos/troupe-run/troupe/contents/openspec/changes/ask-inputs-text?ref=d179f61f48b2d05617c9056cf6752befe47fb0ae": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/troupe/issues/767": {
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "d73a4a",
+    "default": true,
+    "description": "Something isn't working",
+    "id": 12633606048,
+    "name": "bug",
+    "node_id": "LA_kwDOVEZa3s8AAAAC8QWHoA",
+    "url": "https://api.github.com/repos/troupe-run/troupe/labels/bug"
+   },
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "1D76DB",
+    "default": false,
+    "description": "The troupe command line: a thin client over the core, with its flags, output and exit codes",
+    "id": 12633608057,
+    "name": "cap:cli",
+    "node_id": "LA_kwDOVEZa3s8AAAAC8QWPeQ",
+    "url": "https://api.github.com/repos/troupe-run/troupe/labels/cap:cli"
+   },
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "1D76DB",
+    "default": false,
+    "description": "How actors and tools are arranged: in sequence, in parallel with fork and join, in loops, as swarms",
+    "id": 12633608814,
+    "name": "cap:flows",
+    "node_id": "LA_kwDOVEZa3s8AAAAC8QWSbg",
+    "url": "https://api.github.com/repos/troupe-run/troupe/labels/cap:flows"
+   }
+  ],
+  "number": 767,
+  "state": "closed",
+  "type": null
+ },
+ "GET repos/troupe-run/troupe/issues/767/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/troupe/issues/796/comments?per_page=100&page=1": [
+  {
+   "body": "## Claude's review of 63e42cadef64\n\nThis review ran 2 sessions, each reading its own part of the pull request; their findings are the inline conversations, and their summaries are below.\n\n### Part 1 of 1\n\n**No findings.** I found no must-fix, decision or nit.\n\n- **Correctness:** `value_text` reads a shaped value by its schema file and `$defs` fragment. An answer declaration reads as its type, and a choice's with its labels. A recommendation reads as its answer then its rationale, a detail as its count, and any other dict or list as compact JSON. The edge cases look right: an option without a label, a choice with no labelled options, a `MappingProxyType`, and a shape name from another schema or host. The brief's new `It asked for \u2026` line is added only when the step has an `answer` input and a recorded question. `rehearsal_lines.py` drops its special cases and uses `value_text` for every input.\n- **Tests:** their names match what their bodies check. The differential property test pins the unchanged readings against a copy of main's `value_text`. A unit test reads each shape name from `ask.json`. The end-to-end test covers nine answer types across status, the next step's brief and Steps.\n- **OpenSpec `ask-inputs-text`:** tasks 1.1\u20133.2 are ticked and each has code and a test behind it. 3.3 (full check) and 3.4 (mutation run) are unticked, which is honest, because I can't see their results. The delta spec matches the diff, including the modified rehearsal requirement and its new choice scenario.\n- **Issue #767:** the PR does what it asks. An ask's answer and recommendation no longer read as `None` in status, Steps or briefs, including the brief of an ask that ended before it paused.\n- **Commit messages (check 4):** I couldn't check them. The checkout is a single merge commit, so the branch's own commits and their `Signed-off-by` lines aren't visible to me.\n- **`CLAUDE.md` and the org guide:** nothing in the diff conflicts with them.\n- **Earlier findings:** `.review-threads.json` is empty, so there was nothing to resolve or re-tier.\n\n**Read:** all 16 files on my list in full, plus the diffs for the modified files; none skipped. I checked every other use of `value_text` and the unchanged callers:\n- `cli/render.py`: status tool lines, the answered-log line and the run output.\n- `cli/questions.py`: the recommendation line, which records its answer typed and so reads as before.\n- `step_tools.py`: Steps and the Set message.\n- `briefs.py`: briefs and direction inputs.\n\nI also read `CLAUDE.md` and the PR body.\n\n### Follow-up 1, part 1 of 1\n\nI found nothing on the five files on my list. This was a follow-up session, so I did check 1 only.\n\n**What I checked by reading**\n- `value_text.py` in core is only a docstring change. It still re-exports `duration_text` and `value_text` from the SDK.\n- `test_flows_answer.py` now expects the \"It asked for yes-no, recommending yes (the tests pass).\" line. This matches `ToolBrief.asked_for()` and `said()` in `briefs.py`. That line shows only if the ask's run recorded its inputs shaped, which I didn't verify.\n- `test_cli_question_unit.py` adds two recommendation cases. A choice with several labels reads \"Keep, Discard\", and one with free text reads `other: \"later\"`. Both follow `question_lines`, which calls `value_text`, and `_typed_text`.\n- `test_cli_rehearsal_lines_unit.py` expects inputs sorted by key, `yes (It's green.)` for the recommendation, `2 items` for the detail, and `choice: ship, hold`. I traced these through `tool_lines` and the SDK `_SHAPED` readers, and they agree.\n- `test_tool_briefs.py` adds three tests. One covers the \"It asked for\" line for a yes-no ask, one for a choice ask with a recommendation, and one for an ask that failed before it paused. The failed ask falls back to `given()` and ends \"It had no output.\" I traced all three through `Earlier.brief()`, `ToolBrief.asked_for()` and `said()`, and the expected strings match. Each test name says what its body checks.\n\n**Earlier findings:** `.review-threads.json` is empty, so there was nothing to resolve or re-tier.\n\n**Read:** all 5 files on my list in full, each with its diff: `core/value_text.py`, `test_flows_answer.py`, `test_cli_question_unit.py`, `test_cli_rehearsal_lines_unit.py` and `test_tool_briefs.py`. I also read `briefs.py`, the SDK `value_text.py` and `rehearsal_lines.py` in full, because I needed them to judge the tests. I read the recommendation lines of `cli/questions.py` too.\n\n**Uses of changed names:** I searched for `value_text` and `duration_text` imports. The users are `step_tools.py`, `questions.py`, `rehearsal_lines.py`, `render.py` (three places), `briefs.py` and the tests. The core re-export keeps all of them working.\n\nI didn't do checks 2 to 5 (the OpenSpec change, the closing issue, commit messages, `CLAUDE.md` and the contributing guide), since a lead session does them.\n\n### What the review read\n\nSource and test files read in full: 11 of 11 (measured from the sessions' Read calls).\nProse not read in full: `docs/the-company/flows.md`, `openspec/changes/ask-inputs-text/.openspec.yaml`.\n",
+   "created_at": "2026-12-14T06:39:36Z",
+   "id": 7690008084,
+   "user": {
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "type": "Bot"
+   }
+  },
+  {
+   "body": "## Claude's review of b1ee96dff247\n\nThis review ran 2 sessions, each reading its own part of the pull request; their findings are the inline conversations, and their summaries are below.\n\n### Part 1 of 1\n\n**No findings.** There are no must-fixes, decisions or nits. `.review-threads.json` was empty, so there were no earlier conversations to judge.\n\n- **Correctness:** `value_text` reads a shaped value by its schema file and `$defs` fragment.\n  - It reads an answer declaration as its type (a choice with its labels), a recommendation as its answer then rationale, and a detail as its count.\n  - Any other dict or list that isn't a typed value reads as compact JSON, never `None`.\n  - The brief's new `It asked for \u2026` line is in `ToolBrief.asked_for` and `said`. An ask that ended before it paused goes through `given()`, so its inputs also read as given.\n  - The rehearsal now uses `value_text` for every input. A choice answer there reads `choice: ship, hold`, and the yes-no line is unchanged.\n- **Tests:**\n  - The differential property test against main's copy pins the behaviour that mustn't change.\n  - The end-to-end test runs all nine answer types through the status tool line, the next step's brief and the Steps result.\n  - The unit tests cover each declaration, each form of recommendation, detail, unknown shapes and malformed options.\n  - Each test body checks what its name claims.\n- **OpenSpec change `ask-inputs-text`:** tasks 1.1 to 3.2 are ticked, and the code and tests behind them are in the diff. Tasks 3.3 (`scripts/check.py`) and 3.4 (the mutation run) are left unticked, which is honest. The delta spec's scenarios match the code and tests. `docs/the-company/flows.md` quotes the new brief line.\n- **Issue #767, \"Done when\":** an ask step's status line, its brief and Steps are tested end to end, and none contains `None`. The pull request does this.\n- **Commits:** both are Conventional Commits with a `Signed-off-by` line.\n- **`CLAUDE.md` and the contributing guide:** nothing in the diff breaks them.\n\n**What I read:** all 17 files on my list, in full, with the diffs of the modified ones. Uses of `value_text` outside the diff, all in the CLI and the plugin SDK:\n- `cli/render.py` (status tool line, answered lines), `cli/questions.py` (Recommended line) and `step_tools.py` (Steps, Output tool). These now read dicts and lists as JSON where they used to print `None`. The question's recommendation is recorded typed and still reads as before, which `test_cli_question_unit.py` pins.\n- `core/value_text.py` re-exports the same two names, so its importers are unaffected.\n\n### Follow-up 1, part 1 of 1\n\nNo findings on this follow-up. I found nothing to post, and `.review-threads.json` is empty, so there are no earlier conversations to resolve or re-tier.\n\nI read the four test files on my list and their diffs. I judged them by reading only, and ran no tests.\n\n- **`test_flows_answer.py`**: the added line `It asked for yes-no, recommending yes (the tests pass).` matches the new brief wording in `briefs.py` (the \"It asked for \u2026, recommending \u2026\" code at lines 82-89). The test sets the recommendation as `{\"answer\": \"yes\", \"rationale\": \"the tests pass\"}`.\n- **`test_cli_question_unit.py`**: the new parametrised recommendation test checks the label list (`Keep, Discard`) and the `other: \"later\"` form. Both go through `value_text`, which `questions.py:124-127` uses for `Recommended:`. The test name matches what it asserts.\n- **`test_cli_rehearsal_lines_unit.py`**: the changed expectation (`recommendation yes (It's green.)`) and the new choice test match `tool_lines`, which reads every input through `value_text`. The renamed test and the new one assert what their names say.\n- **`test_tool_briefs.py`**: the new `_asked` helper builds the shaped inputs. The new tests cover the \"It asked for \u2026 recommending \u2026\" line and the ended-before-pause brief that names its inputs. Both assert exact strings.\n\nUses of changed names I checked: `value_text` in `briefs.py` (all call sites), `tool_lines` and `_limit` in `rehearsal_lines.py`, and the `Recommended:` rendering in `questions.py`.\n\nI read all 4 files on my list in full, each with its diff.\n\n### What the review read\n\nSource and test files read in full: 11 of 11 (measured from the sessions' Read calls).\n",
+   "created_at": "2026-12-16T01:20:12Z",
+   "id": 7755653136,
+   "user": {
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "type": "Bot"
+   }
+  },
+  {
+   "body": "## Claude's review of aec5e90e3e01\n\n**No findings.** There are no must-fixes, nits or decisions. The review had no earlier conversations to judge.\n\n- **Correctness.** `value_text` now reads shaped values by their shape name: a declaration, a recommendation and a detail. Other dicts and lists read as compact JSON instead of `None`. Typed values read as before. The differential hypothesis test pins this against a copy of main's `value_text`.\n- **Tests.** The tests I read check what their names say. The end-to-end test covers all nine answer types through status, the next step's brief and Steps. `test_ask_inputs_text_unit.py` reads the shape names from `ask.json`, so a renamed shape fails it.\n- **Callers.** In `render.py` and `questions.py` the only change is that a value-less dict reads as JSON where it read `None`. The recommendation in `questions.py` is recorded typed, and a test pins its output. `step_tools.py` gets the new output as intended.\n- **OpenSpec `ask-inputs-text`.** Every ticked task has code and a test behind it. Task 3.3 (`check.py`) is honestly unticked. The change isn't archived yet, so `openspec/changes/ask-inputs-text/` should be archived before merge, per CLAUDE.md step 6. The delta spec matches the diff.\n- **Issue #767.** Its \"Done when\" asks for a test covering the status line, the brief and Steps with no `None`. `test_flows_ask_inputs_text.py` does that.\n- **Commits.** All three are Conventional Commits with a `Signed-off-by:` line.\n- **Docs.** `flows.md` quotes the new brief line.\n\nI read all 18 files on my list in full, along with the diffs of the source and test files that have one. I did not run any tests; CI's `check` does that.\n\nI checked the uses of the changed `value_text` in `render.py` (lines 175\u2013399), `questions.py` (line 127) and `step_tools.py` (lines 212 and 312\u2013314). I also checked `briefs.py` (`given`, `said`, the new `asked_for`) and `rehearsal_lines.py`. The removed `_input_text` and its three constants have no other users.\n\n### What the review read\n\nSource and test files read in full: 11 of 11 (measured from the sessions' Read calls).\n",
+   "created_at": "2026-12-16T02:19:14Z",
+   "id": 7756807507,
+   "user": {
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "type": "Bot"
+   }
+  },
+  {
+   "body": "## Claude's review of d179f61f48b2\n\nThis review ran 2 sessions, each reading its own part of the pull request; their findings are the inline conversations, and their summaries are below.\n\n### Part 1 of 1\n\nI found nothing to fix in this pull request, so there are no must-fix, decision or nit findings. I read the code and tests but ran none of them.\n\n- **Correctness:** `value_text` reads an ask's shaped inputs by shape name: a declaration as its type (a choice with its labels), a recommendation as its answer then rationale, and a detail as its count. Any other dict or list reads as compact JSON, so none reads as `None`. The shape names match the ones in `ask.json`, and `test_ask_inputs_text_unit.py` reads them from that file. `rehearsal_lines.py` drops its three special cases and uses `value_text`. The new `asked_for` line appears in an answered ask's brief only when the ask has an `answer` input. The end-to-end test covers status, the brief and Steps for all nine answer types.\n- **OpenSpec change `ask-inputs-text` (archived):** every task is ticked, and each has code and a test behind it. The delta spec matches the diff, and `openspec/specs/tools/spec.md` carries the new requirements and scenarios.\n- **Issue #767:** the PR does what the issue asks. Status, the brief and Steps no longer show `None` for an ask's inputs.\n- **Commits:** all four are Conventional Commits with a `Signed-off-by:` line.\n- **CLAUDE.md and the contributing guide:** nothing in the diff conflicts with either.\n- **Earlier findings:** `.review-threads.json` held no conversations, so there was nothing to resolve or re-tier.\n\n**Read:** all 17 files on my list, in full, with the diffs for those that have one.\n- I skimmed the second half of `test_value_text.py` and the changes to `test_flows_answer.py`, `test_cli_question_unit.py`, `test_cli_rehearsal_lines_unit.py` and `test_tool_briefs.py`, which only adjust expected strings.\n- **Uses of changed names checked:** `value_text` has callers in `step_tools.py`, `briefs.py`, `render.py`, `questions.py` and `rehearsal_lines.py`. Its new JSON fallback for unshaped dicts and lists changes no output that was meaningful before. The removed `_input_text` and its three constants have no remaining users.\n\n### Follow-up 1, part 1 of 1\n\nNo new findings on my files, and there were no earlier conversations to judge.\n\n**What I checked**\n- **`value_text` (SDK).**\n  - Shaped inputs go through a table keyed by schema file plus `$defs` fragment, so a different host reads the same and another schema's `declaration` doesn't match.\n  - A declaration reads as its type, or as `choice: a, b` for a choice. An option with no label is skipped.\n  - A recommendation reads as `answer (rationale)`, and a detail reads as a count.\n  - An unknown shape falls back to compact JSON. A dict with no `value` no longer prints `None`.\n  - The edge-case tests look right: the odd-`#` URI, a non-dict mapping, a declaration with no type, and a recommendation missing a key.\n- **Differential test.** The property test compares against a copy of the old function. The copy is faithful to the old code in the diff.\n- **`rehearsal_lines.py`.** The local `_input_text` helper and its constants are gone. A grep found no other uses. `tool_lines` now calls `value_text`, which also fixes the recommendation losing its rationale.\n- **`briefs.py`.** `asked_for` returns None without an `answer` input, so the old brief text still holds for asks recorded without inputs. The answered-ask brief adds the \"It asked for \u2026\" line. The integration test and the unit tests expect the new wording.\n- **Tests.** `test_cli_question_unit` covers the typed-recommendation cases and `test_cli_rehearsal_lines_unit` covers choice, singular item and shape reads. `test_tool_briefs` covers the ask brief and the ask that failed before it paused. Each test name matches what its body checks.\n- **Uses of changed names.** I searched the packages for the removed `_input_text`, `DECLARATION`, `RECOMMENDATION` and `DETAIL` constants and for importers of `rehearsal_lines`. The only importer is `commands.py`, which uses `tool_lines`, whose signature is unchanged. `core/value_text.py` still re-exports the same two names.\n\n**Read:** 9 of 9 files on my list, in full, with their diffs where one is listed. I did not do checks 2 to 5 (OpenSpec tasks, the closed issue, commit messages, `CLAUDE.md` and the org guide). They belong to the lead session.\n\n### What the review read\n\nSource and test files read in full: 11 of 11 (measured from the sessions' Read calls).\nProse not read in full: `docs/the-company/flows.md`, `openspec/changes/archive/2026-12-16-ask-inputs-text/.openspec.yaml`, `openspec/changes/archive/2026-12-16-ask-inputs-text/design.md`, `openspec/changes/archive/2026-12-16-ask-inputs-text/proposal.md`, `openspec/changes/archive/2026-12-16-ask-inputs-text/specs/tools/spec.md`, `openspec/specs/tools/spec.md`.\n",
+   "created_at": "2026-12-16T02:22:44Z",
+   "id": 7756875778,
+   "user": {
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "type": "Bot"
+   }
+  },
+  {
+   "body": "<!-- mutation-pr-report -->\n<!-- mutation-pr-head: d179f61f48b2d05617c9056cf6752befe47fb0ae -->\n### Mutation testing of this pull request's changes\n\nMeasured at `d179f61`, the pull request's head this run mutated.\n\n360 mutants on changed code: 335 caught, **4 surviving on changed lines**.\n\nNo test fails when these changed lines are changed:\n\n- `packages/troupe/src/troupe/core/runs/briefs.py:101` `troupe.core.runs.briefs.x\u01c1ToolBrief\u01c1said__mutmut_24`: `-        return answered if asked is None else f\"{asked}\\n{answered}\" / +        return answered if (asked is None) and False else f\"{asked}\\n{answered}\"`\n- `packages/troupe-plugin-sdk/src/troupe_plugin_sdk/value_text.py:95` `troupe_plugin_sdk.value_text.x__json__mutmut_2`: `-    return json.dumps(data, ensure_ascii=False, default=_plain) / +    return json.dumps(data, ensure_ascii=None, default=_plain)`\n- `packages/troupe-plugin-sdk/src/troupe_plugin_sdk/value_text.py:30` `troupe_plugin_sdk.value_text.x__shape_name__mutmut_11`: `-    return document.rsplit(\"/\", 1)[-1] + \"#\" + fragment / +    return document.rsplit(\"/\", )[-1] + \"#\" + fragment`\n- `packages/troupe-plugin-sdk/src/troupe_plugin_sdk/value_text.py:30` `troupe_plugin_sdk.value_text.x__shape_name__mutmut_14`: `-    return document.rsplit(\"/\", 1)[-1] + \"#\" + fragment / +    return document.rsplit(\"/\", 2)[-1] + \"#\" + fragment`\n\nAdd a test that fails for each, or exempt a line with the tool's own comment and a reason (`# pragma: no mutate`, `// Stryker disable next-line <mutator>: <reason>`).\n\nThis is a report: it doesn't block the merge (lint-mutation design D9).\n\nTime: plan 0s, mutation 863s, total 863s\n",
+   "created_at": "2026-12-16T02:38:55Z",
+   "id": 7757190733,
+   "user": {
+    "id": 41898282,
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   }
+  }
+ ],
+ "GET repos/troupe-run/troupe/pulls/796/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-14T06:24:19Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "committer": {
+     "date": "2026-12-16T01:16:52Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "docs(openspec): propose ask-inputs-text\n\nAn ask's answer and recommendation inputs read as None in status,\nbriefs and Steps (#767): value_text becomes the one renderer for\nshaped values, and the rehearsal's three special cases go.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "verification": {
+     "reason": "valid",
+     "verified": true
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "sha": "643c66dcc2d19041bbff298043aaaa271919f89a"
+  },
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-14T06:25:56Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "committer": {
+     "date": "2026-12-16T01:16:52Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "fix(values): read an ask's shaped inputs as given, never None\n\nAn ask's answer and recommendation inputs are recorded shaped, and\nvalue_text read their data as a typed value, so status, Steps and a\nfailed ask's brief showed \"answer None, recommendation None\" (#767).\n\nvalue_text now reads a shaped value by its shape: a declaration as\nits type and a choice's labels, a recommendation as its answer and\nrationale, a detail as its count, and anything else that isn't a\ntyped value as compact JSON. The rehearsal drops its own three\nspecial cases and reads inputs the same way. An answered ask's brief\nsays what it asked for and recommended, so the next step can tell\nwhether the answer took the recommendation.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "verification": {
+     "reason": "valid",
+     "verified": true
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "sha": "b1ee96dff24726a76570613c5685d24168290093"
+  },
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-16T02:07:52Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "committer": {
+     "date": "2026-12-16T02:07:52Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "test(values): kill value_text's mutants on malformed shaped data\n\nA declaration, recommendation or detail whose data isn't the shape's form\nreads as that data; options don't make a non-choice a choice; a shape is\nnamed by its schema file alone, and a fragment's own # isn't a file. The\nlocal mutation run of value_text.py kills 171 of 175; the rest are\nequivalent or on a line this change doesn't touch (tasks 3.4).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "verification": {
+     "reason": "valid",
+     "verified": true
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "sha": "aec5e90e3e01e8fcd6a878bf46daac6aa7cf0239"
+  },
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-16T02:18:06Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "committer": {
+     "date": "2026-12-16T02:18:06Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "docs(openspec): archive ask-inputs-text\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "verification": {
+     "reason": "valid",
+     "verified": true
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "sha": "d179f61f48b2d05617c9056cf6752befe47fb0ae"
+  }
+ ],
+ "GET repos/troupe-run/troupe/pulls/796/files?per_page=100&page=1": [
+  {
+   "additions": 3,
+   "changes": 5,
+   "deletions": 2,
+   "filename": "docs/the-company/flows.md",
+   "sha": "acdbe844914044c0c569525c5693dcc263bb6274",
+   "status": "modified"
+  },
+  {
+   "additions": 2,
+   "changes": 2,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-16-ask-inputs-text/.openspec.yaml",
+   "sha": "33092d66a07860256eb523aa222b64a49ce56cd6",
+   "status": "added"
+  },
+  {
+   "additions": 97,
+   "changes": 97,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-16-ask-inputs-text/design.md",
+   "sha": "4da52f6708b6eb2f459189eaf7289da1d1a4dc32",
+   "status": "added"
+  },
+  {
+   "additions": 46,
+   "changes": 46,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-16-ask-inputs-text/proposal.md",
+   "sha": "bacba87e731a4a93e52d62bfff8783fc8c93573c",
+   "status": "added"
+  },
+  {
+   "additions": 63,
+   "changes": 63,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-16-ask-inputs-text/specs/tools/spec.md",
+   "sha": "b575aba14d6b4ea8a895b682b0e9a819f14b4749",
+   "status": "added"
+  },
+  {
+   "additions": 41,
+   "changes": 41,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-16-ask-inputs-text/tasks.md",
+   "sha": "0e131ccc3a697f41afc77c41195e141e7d7001a2",
+   "status": "added"
+  },
+  {
+   "additions": 46,
+   "changes": 50,
+   "deletions": 4,
+   "filename": "openspec/specs/tools/spec.md",
+   "sha": "13be5cae39cd779794c51670d330eca52cf766bc",
+   "status": "modified"
+  },
+  {
+   "additions": 95,
+   "changes": 106,
+   "deletions": 11,
+   "filename": "packages/troupe-plugin-sdk/src/troupe_plugin_sdk/value_text.py",
+   "sha": "40954bde20cb0e1f0d6924d426ac655610828013",
+   "status": "modified"
+  },
+  {
+   "additions": 274,
+   "changes": 274,
+   "deletions": 0,
+   "filename": "packages/troupe-plugin-sdk/tests/unit/test_value_text.py",
+   "sha": "a99a0a07f5e5ad8b0566e1859e19a647c0d90ba8",
+   "status": "added"
+  },
+  {
+   "additions": 5,
+   "changes": 27,
+   "deletions": 22,
+   "filename": "packages/troupe/src/troupe/cli/rehearsal_lines.py",
+   "sha": "bf95f23e233dd2ef54641f20f019984a66a6cafd",
+   "status": "modified"
+  },
+  {
+   "additions": 15,
+   "changes": 17,
+   "deletions": 2,
+   "filename": "packages/troupe/src/troupe/core/runs/briefs.py",
+   "sha": "88bdd1525e32a3deea814238e21a74322137652d",
+   "status": "modified"
+  },
+  {
+   "additions": 4,
+   "changes": 7,
+   "deletions": 3,
+   "filename": "packages/troupe/src/troupe/core/value_text.py",
+   "sha": "63441cf8b8bf7e279952a5ce7be8387ae93aacb1",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 1,
+   "deletions": 0,
+   "filename": "packages/troupe/tests/integration/test_flows_answer.py",
+   "sha": "94b80a72dbc9673b0178d3bd103a3b0f320ddd6c",
+   "status": "modified"
+  },
+  {
+   "additions": 98,
+   "changes": 98,
+   "deletions": 0,
+   "filename": "packages/troupe/tests/integration/test_flows_ask_inputs_text.py",
+   "sha": "b2c7f9b71e85509177733cf008cccbeacd639dda",
+   "status": "added"
+  },
+  {
+   "additions": 31,
+   "changes": 31,
+   "deletions": 0,
+   "filename": "packages/troupe/tests/unit/test_ask_inputs_text_unit.py",
+   "sha": "5fe923a7df36fd7db8bd410725a14b8cfbf6bc33",
+   "status": "added"
+  },
+  {
+   "additions": 21,
+   "changes": 21,
+   "deletions": 0,
+   "filename": "packages/troupe/tests/unit/test_cli_question_unit.py",
+   "sha": "d3c7098503968b085c9bab880addc5b9a33adace",
+   "status": "modified"
+  },
+  {
+   "additions": 16,
+   "changes": 21,
+   "deletions": 5,
+   "filename": "packages/troupe/tests/unit/test_cli_rehearsal_lines_unit.py",
+   "sha": "b3988ace4162d19880c66e04256a3605de705f1b",
+   "status": "modified"
+  },
+  {
+   "additions": 51,
+   "changes": 53,
+   "deletions": 2,
+   "filename": "packages/troupe/tests/unit/test_tool_briefs.py",
+   "sha": "be456c359d66355f74949a7b3127421bfc1a5d68",
+   "status": "modified"
+  }
+ ],
+ "GET repos/troupe-run/troupe/rules/branches/main": [
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "check",
+      "integration_id": 15368
+     },
+     {
+      "context": "DCO",
+      "integration_id": 1861
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 120,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 2,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GRAPHQL {\"after\": null, \"name\": \"troupe\", \"number\": 796, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "User",
+     "login": "martin-at-hpsgd"
+    },
+    "baseRefName": "main",
+    "body": "Closes #767.\n\nAn `ask` step's `answer` and `recommendation` inputs read as `None` in `troupe status`, in Steps, and in the brief of an ask that ended before it paused. The inputs are recorded shaped (`{shape, data}`), and `value_text` read their data as a typed value. Neither a declaration nor a recommendation has a `value`.\n\nOpenSpec change: `openspec/changes/ask-inputs-text` (proposal, design D1\u2013D7, `tools` delta).\n\n## What changes\n\n- **`value_text` is now the one renderer for every typed or shaped value.** It reads a shaped value by its shape (schema file plus `$defs` fragment):\n  - an answer declaration reads as its type, and a choice's with its labels (`yes-no`, `choice: ship, hold`);\n  - a recommendation reads as its answer as given, then its rationale (`ship (it's one line)`, `a, b (\u2026)`, `other: \"later\" (\u2026)`);\n  - a detail reads as its count (`2 items`);\n  - any other dict or list that isn't a typed value reads as compact JSON. It no longer reads as `None`.\n- **`rehearsal_lines.py` drops its three special cases** (from #673) and reads every input with `value_text`. A rehearsal's choice answer now reads `choice: ship, hold`. A yes-no answer reads as before.\n- **An answered ask's brief says what it asked for:** `It asked for choice: ship, hold, recommending ship (it's one line).`, before who answered what. Before this, the next step's brief never showed an answered ask's inputs at all. `docs/the-company/flows.md` quotes the new line.\n\n## Proof, input \u2192 outcome\n\n- **End to end:** `test_flows_ask_inputs_text.py` performs an ask of each of the nine answer types, each with a recommendation, answers with it, then runs a scripted step that calls `Steps()`. For each type it checks three places: `troupe status`'s tool line, that step's brief, and its Steps result. Each shows the type and the recommendation as given, and none shows `None`.\n  - On main it failed with `tool: ask (answer None, headline Ship the writer's change?, recommendation None, synopsis writer wrote CHANGES.md.)`.\n- **Unit tests:** `value_text` for each declaration type, each form of recommendation, detail, unknown shapes and malformed inputs. Plus the brief with and without a recommendation, and a failed ask's brief. These failed on main.\n- **Unchanged behaviour is pinned:**\n  - A differential hypothesis test: typed values, shaped typed values, shaped strings and a bare `{value}` read exactly as main's copy of `value_text` read them. It passes on main too.\n  - `troupe question`'s typed several-label and other-text recommendations still read the same.\n  - The every-cue walkthrough page (#672) and the every-cue rehearsal (#673) show a yes-no ask without a recommendation, whose line is unchanged. Their tests pass, and neither needed an update.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "changedFiles": 18,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 767,
+       "repository": {
+        "nameWithOwner": "troupe-run/troupe"
+       }
+      }
+     ]
+    },
+    "headRefName": "ask-inputs-text",
+    "headRefOid": "d179f61f48b2d05617c9056cf6752befe47fb0ae",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/troupe"
+    },
+    "id": "PR_kwDOVEZa3s8AAAABWqeEmQ",
+    "isDraft": false,
+    "labels": {
+     "nodes": []
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "UNKNOWN",
+    "number": 796,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "MERGED",
+    "title": "fix(values): read an ask's shaped inputs as given, never None"
+   }
+  }
+ },
+ "RAW repos/troupe-run/troupe/actions/artifacts/16954408491/zip": {
+  "__base64__": "UEsDBBQACAAIANsSkF0AAAAAAAAAAAAAAAASAAAAcmV2aWV3LXJlc3VsdC5qc29uq1bKSE1MUbJSUEoxNLdMMzNMM7FIMkoxMDUzNE+2NDA1S04zMzc1SkpNSzUxT0sySExV0lFQSs4vSy1KTE8F6cvMS87PLchJLYHKpIBFE3NylGoBUEsHCEkWkLJUAAAAXQAAAFBLAQItAxQACAAIANsSkF1JFpCyVAAAAF0AAAASAAAAAAAAAAAAIACkgQAAAAByZXZpZXctcmVzdWx0Lmpzb25QSwUGAAAAAAEAAQBAAAAAlAAAAAAA"
+ },
+ "RAW repos/troupe-run/troupe/actions/artifacts/16954497073/zip": {
+  "__base64__": "UEsDBBQACAAIAGsSkF0AAAAAAAAAAAAAAAASAAAAcmV2aWV3LXJlc3VsdC5qc29uJctBDkAwEAXQqzSztiilLbf5pr8sKkTERtxdsH3Ju2QmkgxGQO3YWzramjFr8oghjrn1CVAPBM22cb1URnQ9uWPi+3RdtsKDv6fPUIrcD1BLBwgFm1GpTwAAAFsAAABQSwECLQMUAAgACABrEpBdBZtRqU8AAABbAAAAEgAAAAAAAAAAACAApIEAAAAAcmV2aWV3LXJlc3VsdC5qc29uUEsFBgAAAAABAAEAQAAAAI8AAAAAAA=="
+ }
+}

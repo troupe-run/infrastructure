@@ -28,9 +28,11 @@ and infrastructure's scripts stay protected unless a written, checked list says 
 - infrastructure keeps `scripts/**` protected and lists as unprotected only `scripts/tests/**` and four scripts and
   one data file that hold no credential, deliver nothing, run in no workflow and aren't imported by a protected script:
   `claude_settings.py`, `dependabot_config.py`, `generated_files.py`, `mutation_locator_check.py` and
-  `watched-schedules.json`.
+  `watched-schedules.json`. It also protects `.agents/skills/**`, the OpenSpec skills it delivers, which nothing
+  protected (found while building this; what's delivered stays protected).
 - `docs/protected-scripts.md` lists every file in `scripts/`, protected or not, with the reason. Tests derived from the
-  repository fail if an unprotected file is delivered, run by a workflow or imported by a protected script, if an
+  repository fail if a delivered file isn't protected, if an unprotected file is run by a workflow or imported by a
+  protected script, if an
   `unprotected` entry lifts nothing, or if a file in `scripts/` is missing from the doc.
 - Out of scope, filed as #603: `.gitattributes` isn't protected anywhere, though its `generated-by` marks make Claude's
   review skip a file.
