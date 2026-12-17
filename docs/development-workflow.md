@@ -132,9 +132,12 @@ That's Claude's own account; the check's warning and the table are what was meas
 warning, it has passed: act on the findings as usual, and mark the pull request ready once nothing is open. The
 warning stays on the run for the owner to see. When the check fails for coverage, the pull request hasn't been
 reviewed: don't mark it ready. Re-run the run it names, since its sessions may read more on another try, or ask the
-owner, who may review it by hand and bypass the rules. Until #280 carries coverage across a pull request's runs, each
-run reads all of the code again. The review's model is the `CLAUDE_REVIEW_MODEL` variable, declared once in
-`tofu/review.tf`.
+owner. The owner may review it by hand and merge it past the failed check with
+`gh pr merge <n> -R troupe-run/<repo> --rebase --admin`, which the check's message gives filled in (README, "The
+owner's bypass works only on pull requests"). That's the owner's alone: the guard refuses it to an agent
+(`owner-only`), and an armed auto-merge stays BLOCKED on the failed check until then. Nothing carries between runs:
+each run reads all of the code again (owner, 2026-12-17, on #280). The review's model is the `CLAUDE_REVIEW_MODEL`
+variable, declared once in `tofu/review.tf`.
 
 **A pull request opens as a draft, and is marked ready once its review is clean** (spec: development-workflow, "A
 pull request opens as a draft and is marked ready once its review is clean"). Open it with `gh pr create --draft`.

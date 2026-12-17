@@ -35,4 +35,4 @@ The gate itself is unchanged: what it measures, what fails it, and what warns.
 
 - `.github/workflows/claude-review.yml` is delivered to troupe, website and claude-plugins (`guard_targets`), so
   this change reaches them through a delivery plan the owner approves.
-- `docs/development-workflow.md`, `scripts/tests/test_claude_review_workflow.py`, `openspec/specs/pr-review`.
+- `docs/development-workflow.md`, `scripts/tests/test_claude_review_owner_route.py` (new) and `test_claude_review_workflow.py`, `openspec/specs/pr-review`.

@@ -440,9 +440,10 @@ COMPLETED_STEP = {
         "CODE": "${{ needs.resolve.outputs.code }}",
         "UNREAD": "${{ needs.resolve.outputs.unread }}",
         "UNMEASURED": "${{ needs.resolve.outputs.unmeasured }}",
+        "NUMBER": "${{ github.event.pull_request.number }}",
     },
 }
-COMPLETED_SHA256 = "5a5583f59cca88275099a99086dcb1be8f65e20c72efd93693f6eef85871b561"
+COMPLETED_SHA256 = "c5b014724714b783ae37d3f112e19c53ab0a86cafdfb03cc8235ab9f91adf0de"
 # Before the check decides, the head's result is written and uploaded for auto-merge to read (spec:
 # pr-review, "The review's result for the head is recorded for auto-merge"; auto-merge design D6).
 RESULT_STEP_NAME = "Record the review's result for the head"
@@ -1865,6 +1866,7 @@ def test_a_review_that_didn_t_complete_fails_naming_the_run_to_re_run(
     assert len(errors) == 1, done.stdout
     assert named in errors[0]
     assert "gh run rerun 41258918187" in errors[0]
+    assert "--admin" not in done.stdout
 
 
 @pytest.mark.parametrize(
