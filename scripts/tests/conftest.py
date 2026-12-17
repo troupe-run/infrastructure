@@ -77,7 +77,10 @@ class Repo:
 
     def hooks_on(self, check_script: str = PASSING_CHECK) -> None:
         shutil.copytree(REPO / ".githooks", self.path / ".githooks")
-        self.write("scripts/guard.py", (SCRIPTS / "guard.py").read_text(encoding="utf-8"))
+        import guard
+
+        for path in ("scripts/guard.py", *guard.GUARD_MODULES):
+            self.write(path, (REPO / path).read_text(encoding="utf-8"))
         self.write("scripts/check.py", check_script)
         git(self.path, "add", "-A")
         git(self.path, "commit", "-q", "-m", "chore: add the guard")
@@ -200,10 +203,11 @@ def no_push_reads(monkeypatch: pytest.MonkeyPatch) -> None:
     """The force-push rule reads GitHub through gh. No test reaches the network: unless a test
     passes its own reader, every read fails, so a force-push that gets that far is refused
     (test_guard_force_push judges the rule)."""
-    import guard
+    import guard_push
 
     def unreadable(repository: str, branch: str) -> object:
-        raise guard.PushLookupError(f"a test read {repository} {branch}, which no fake answers")
+        message = f"a test read {repository} {branch}, which no fake answers"
+        raise guard_push.PushLookupError(message)
 
-    monkeypatch.setattr(guard, "read_push_target", unreadable)
-    monkeypatch.setattr(guard, "_PUSH_TARGETS", {})
+    monkeypatch.setattr(guard_push, "read_push_target", unreadable)
+    monkeypatch.setattr(guard_push, "_PUSH_TARGETS", {})

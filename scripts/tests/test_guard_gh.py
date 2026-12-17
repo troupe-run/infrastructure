@@ -16,6 +16,7 @@ from hypothesis import HealthCheck, assume, given, settings
 from hypothesis import strategies as st
 
 import guard
+import guard_claude
 
 GH_RULES = ("owner-only", "gh-allow-list")
 
@@ -77,6 +78,13 @@ def rule(command: str, cwd: Path | None = None) -> str | None:
 )
 def test_each_listed_read_is_allowed(command: str) -> None:
     assert rule(command) is None
+
+
+def test_a_flag_before_the_command_group_is_stepped_over_but_not_its_value() -> None:
+    # gh_decision steps over leading flags only, so a leading flag's value is read as the group,
+    # and an unknown group is refused. This pins that behaviour through the split-guard-modules
+    # refactor (design D6); the refusal is the safe side.
+    assert rule("gh -R troupe-run/troupe pr list") == "gh-allow-list"
 
 
 @pytest.mark.parametrize(
@@ -292,7 +300,7 @@ def test_mutations_with_and_without_a_way_ask_the_owner_only_for_those_without()
     assert "For addComment, run gh issue comment <n>" in found.fix
     assert found.fix.endswith(
         "For deleteIssue, ask the owner, or add it to the list in troupe-run/infrastructure "
-        "(scripts/guard.py)."
+        "(scripts/guard_gh.py)."
     )
     assert "addComment, ask" not in found.fix
 
@@ -1002,7 +1010,7 @@ def test_a_command_outside_the_help_shape_is_decided_as_if_there_were_no_help_ru
     command = shlex.join(words)
     with_rule = guard.shell_decisions(command, Path.cwd())
     with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(guard, "gh_help_request", lambda words: False, raising=False)
+        patch.setattr(guard_claude, "gh_help_request", lambda words: False, raising=False)
         without_rule = guard.shell_decisions(command, Path.cwd())
     assert with_rule == without_rule
 

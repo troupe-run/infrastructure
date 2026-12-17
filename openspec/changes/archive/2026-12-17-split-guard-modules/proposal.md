@@ -11,6 +11,10 @@ change `commit_checks`, wait to land in the split files.
 
 ## What Changes
 
+- **Three functions already over the complexity limit are refactored under it before they move** (design D6),
+  in the same commit: `gh_decision` (46), `_PowerShellReader.split` (37) and `skip_hooks` (26). The
+  complexity gate compares a function with the same file at the base, so moved into a new module each would count
+  as new and fail it. Each keeps its logic; branches move into named helpers (owner, 2026-12-17).
 - **guard.py is split into ten modules plus itself, each under 49,152 bytes** (design D1). Every top-level statement
   moves verbatim, with its comments, to the module for its concern; guard.py keeps the entry points the hooks and
   workflows call (`python scripts/guard.py <entry>`), and re-exports every name other scripts and the tests read as
@@ -45,6 +49,8 @@ None.
 
 - `development-workflow`: "The guard grants the gh commands it allows" says only a guard whose every file matches
   `origin/main` grants, and its edited-guard scenario covers a module.
+- `development-workflow`: "A pull request is validated for what it touches" counts a change to any of the guard's
+  modules as a change to the guard, so it validates every spec, and its version-moving scenario names a module.
 - `pull-requests`: "The guard grants an agent's lease push of its own pull request's branch", the same.
 - `guard-delivery`: an ADDED requirement that the guard's modules are delivered with it, so a fresh clone of each
   target runs every hook.
@@ -53,11 +59,12 @@ None.
 
 - `scripts/guard.py` and ten new `scripts/guard_*.py` modules; `scripts/guard_tests_needed.py`;
   `quality-gates.toml`; `tofu/guard_delivery.tf`; docs that point at a list's place in guard.py.
-- Tests: `scripts/tests/conftest.py` copies every module into its throwaway repository, and the eight
-  `monkeypatch.setattr(guard, ...)` calls patch the module whose code reads the name (design D2). A new test covers
-  an edited module, and one checks `GUARD_MODULES`.
+- Tests: `scripts/tests/conftest.py` copies every module into its throwaway repository, and the ten
+  `monkeypatch.setattr(guard, ...)` calls whose name another module reads patch that module (design D2). New tests
+  cover an edited or missing module, and check `GUARD_MODULES`.
 - **Delivered files, in every target in `guard_targets`: troupe, website and claude-plugins.** Each gets ten new
-  `scripts/guard_*.py` files, a changed `scripts/guard.py` and a changed `.github/guard-delivery.json`. The plan:
-  30 to add, 6 to change, 0 to destroy. The owner approves it, and the owner accepted the seconds-long window in
+  `scripts/guard_*.py` files, a changed `scripts/guard.py`, a changed `.github/guard-delivery.json`, and a changed
+  `.github/workflows/claude-review.yml` (a comment naming where `REVIEW_LABEL` and `REVIEW_BOT` now live). The plan:
+  30 to add, 9 to change, 0 to destroy. The owner approves it, and the owner accepted the seconds-long window in
   which a target's new guard.py can arrive before its modules (2026-12-17; design D5).
 - #350 is closed by this change's pull request.

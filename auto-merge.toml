@@ -28,6 +28,9 @@ protected = [
   ".githooks/**",
   ".claude/**",
   "scripts/guard.py",
+  # The modules guard.py imports (#350; split-guard-modules), protected like guard.py wherever the rule runs, not
+  # only where a delivered list names them.
+  "scripts/guard_*.py",
   "scripts/guard_pytest.py",
   "scripts/quality_gates.py",
   "quality-gates.toml",

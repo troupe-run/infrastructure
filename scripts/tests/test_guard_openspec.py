@@ -21,6 +21,7 @@ import pytest
 from conftest import OPENSPEC_CONFIG, OPENSPEC_CONFIG_TEXT, SCRIPTS, Repo, clean_env, git
 
 import guard
+import guard_github
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "openspec-strict"
 FAIL = FIXTURES / "fail"
@@ -90,6 +91,7 @@ EVERYTHING = guard.OpenSpecScope(everything=True)
         ),
         pytest.param(["openspec/config.yaml"], "x", True, True, guard.OpenSpecScope(), id="config"),
         pytest.param(["scripts/guard.py"], "x", True, True, EVERYTHING, id="the-guard"),
+        pytest.param(["scripts/guard_shell.py"], "x", True, True, EVERYTHING, id="a-guard-module"),
         pytest.param([".github/workflows/guard.yml"], "x", True, True, EVERYTHING, id="the-pin"),
         pytest.param(["README.md"], "main", False, True, EVERYTHING, id="a-push-to-main"),
         pytest.param([], "main", False, True, EVERYTHING, id="an-empty-push-to-main"),
@@ -360,7 +362,7 @@ def test_a_validation_that_outlives_the_timeout_fails(
 ) -> None:
     bin_dir = stub_openspec(tmp_path / "bin", captured("pass"), sleep=30)
     monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
-    monkeypatch.setattr(guard, "OPENSPEC_TIMEOUT_SECONDS", 2.0)
+    monkeypatch.setattr(guard_github, "OPENSPEC_TIMEOUT_SECONDS", 2.0)
     decision = guard.openspec_strict(PASS, EVERYTHING)
     assert decision.rule == "openspec-strict"
     assert "ran for more than 2 seconds" in decision.problem

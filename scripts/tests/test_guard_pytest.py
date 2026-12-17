@@ -3,7 +3,7 @@ and scope-test-directories tasks 3.1-3.2: it tags the tests under a scope's `tes
 and guard-pytest-selection tasks 1.1-1.4: a selection by node id charges a test only its reads.
 
 Each test runs pytest in a subprocess, on a throwaway project holding this repository's guard.py
-and guard_pytest.py, as a governed repository would (design D9).
+(with its modules) and guard_pytest.py, as a governed repository would (design D9).
 """
 
 import os
@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 from conftest import SCRIPTS
+
+import guard
 
 DECLARATION = """\
 version = 1
@@ -35,7 +37,8 @@ def project(
 ) -> Path:
     root = tmp_path / "project"
     (root / "scripts").mkdir(parents=True)
-    for name in ("guard.py", "guard_pytest.py"):
+    modules = (Path(module).name for module in guard.GUARD_MODULES)
+    for name in ("guard.py", "guard_pytest.py", *modules):
         (root / "scripts" / name).write_text((SCRIPTS / name).read_text(encoding="utf-8"))
     if declaration is not None:
         (root / "scripts" / "check-paths.toml").write_text(declaration, encoding="utf-8")

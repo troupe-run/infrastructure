@@ -96,7 +96,8 @@ NOT fall back to allowing it.
 ### Requirement: The guard grants an agent's lease push of its own pull request's branch
 In a Claude Code session, the guard SHALL grant the lease push that "An agent force-pushes only its own pull request's
 branch, with a lease on its tip" allows, so it runs without a prompt or auto mode's check. As for a `gh` grant, only a
-guard identical to the one on `origin/main` SHALL grant it, and a person's own `deny` and `ask` rules SHALL still apply.
+guard whose every file is identical to `origin/main`'s SHALL grant it, and a person's own `deny` and `ask` rules SHALL
+still apply.
 
 #### Scenario: A worker folds review fixes
 - **WHEN** an agent runs the allowed lease push of its own pull request's branch, with the guard matching `origin/main`
@@ -107,7 +108,7 @@ guard identical to the one on `origin/main` SHALL grant it, and a person's own `
 - **THEN** the guard allows it but doesn't grant it, and Claude Code decides as it does today
 
 #### Scenario: A guard edited on a branch
-- **WHEN** the running `scripts/guard.py` differs from the one on `origin/main`
+- **WHEN** the running `scripts/guard.py`, or any of the modules it imports, differs from the one on `origin/main`
 - **THEN** the guard doesn't grant the lease push, and still refuses every other force-push
 
 ### Requirement: The workflow says how to link a blocker in another repository

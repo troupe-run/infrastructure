@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 
 import guard
+import guard_pr
 
 BOT = {"__typename": "Bot", "login": "troupe-run-review"}
 # A person could register the App's login as a user account: only a Bot is the review.
@@ -156,7 +157,7 @@ def lookup(monkeypatch: pytest.MonkeyPatch) -> list[str]:
         read.append(thread_id)
         return THREADS.get(thread_id)
 
-    monkeypatch.setattr(guard, "read_review_thread", fake)
+    monkeypatch.setattr(guard_pr, "read_review_thread", fake)
     return read
 
 
@@ -410,7 +411,7 @@ def test_a_lookup_that_outlives_its_timeout_refuses_the_resolve(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     on_path(monkeypatch, stub_gh(tmp_path / "bin", "{}", sleep=30))
-    monkeypatch.setattr(guard, "REVIEW_LOOKUP_TIMEOUT_SECONDS", 1.0)
+    monkeypatch.setattr(guard_pr, "REVIEW_LOOKUP_TIMEOUT_SECONDS", 1.0)
     refused = gh_refusal(resolve("PRRT_nit"))
     assert refused is not None
     assert "couldn't be read" in refused.problem
@@ -480,6 +481,6 @@ def test_a_reply_to_the_replies_endpoint_s_fix_names_the_allowed_reply_filled_in
 def test_the_guard_s_delivered_python_is_ascii_only() -> None:
     # Copied with a platform's default encoding, a non-ASCII character breaks the import on Windows
     # before Python 3.15, where that encoding is cp1252, not UTF-8.
-    for name in ("guard.py", "guard_pytest.py"):
+    for name in ("guard.py", "guard_pytest.py", *(Path(m).name for m in guard.GUARD_MODULES)):
         text = (Path(guard.__file__).parent / name).read_text(encoding="utf-8")
         assert text.isascii(), [line for line in text.splitlines() if not line.isascii()]

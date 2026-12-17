@@ -31,6 +31,17 @@ from collections.abc import Iterable, Sequence
 DEPENDS_ON = (
     # The guard's files, delivered to every governed repository (tofu/guard_delivery.tf).
     "scripts/guard.py",
+    # The modules guard.py imports (GUARD_MODULES in scripts/guard_facts.py).
+    "scripts/guard_facts.py",
+    "scripts/guard_commits.py",
+    "scripts/guard_shell.py",
+    "scripts/guard_gh_words.py",
+    "scripts/guard_pr.py",
+    "scripts/guard_gh.py",
+    "scripts/guard_push.py",
+    "scripts/guard_claude.py",
+    "scripts/guard_range.py",
+    "scripts/guard_github.py",
     "scripts/guard_pytest.py",
     ".githooks/",
     ".claude/settings.json",

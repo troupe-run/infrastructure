@@ -64,6 +64,7 @@ def test_a_command_without_git_or_gh_isn_t_parsed_at_all() -> None:
         "git commit --no-verify -m 'fix: x'",
         "git commit -n -m 'fix: x'",
         "git commit -anm 'fix: x'",
+        "git commit --message 'fix: x' -n",
         "git push --no-verify",
         "git -c core.hooksPath=/dev/null commit -m 'fix: x'",
         "git -c core.hookspath= commit -m 'fix: x'",
@@ -83,6 +84,9 @@ def test_skipping_or_redirecting_the_git_hooks_is_refused(command: str) -> None:
     [
         "git commit -m 'fix: no -n here'",
         "git commit -m -n",
+        "git commit --message -n",
+        "git commit -m 'fix: x' -- -n",
+        "git config user.name Someone",
         "git commit -am 'fix: x'",
         "git config core.hooksPath .githooks",
         "git config --get core.hooksPath",
@@ -768,11 +772,12 @@ def test_the_entry_point_writes_to_a_given_stream(make_repo: Callable[[], Repo])
 
 
 def reviewed(repo: Repo) -> Repo:
-    """Put this guard on the repository's origin/main, so the hook running it is reviewed."""
+    """Put this guard, with its modules, on origin/main, so the hook running it is reviewed."""
     # Bytes, not text: the reviewed check compares bytes, and text mode rewrites line endings
     # on Windows.
     (repo.path / "scripts").mkdir(exist_ok=True)
-    (repo.path / "scripts" / "guard.py").write_bytes((SCRIPTS / "guard.py").read_bytes())
+    for path in ("scripts/guard.py", *guard.GUARD_MODULES):
+        (repo.path / path).write_bytes((SCRIPTS / Path(path).name).read_bytes())
     git(repo.path, "add", "-A")
     git(repo.path, "commit", "-q", "-m", "chore: add the guard")
     git(repo.path, "update-ref", "refs/remotes/origin/main", "HEAD")

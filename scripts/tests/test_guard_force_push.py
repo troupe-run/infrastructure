@@ -15,6 +15,7 @@ from subprocess_deadline import SUBPROCESS_DEADLINE
 from test_guard_review_threads import on_path, stub_gh
 
 import guard
+import guard_push
 
 REAL_READ = guard.read_push_target
 BRANCH = "fold-fixes"
@@ -75,7 +76,7 @@ class GitHub:
 @pytest.fixture
 def github(monkeypatch: pytest.MonkeyPatch, worker: Worker) -> GitHub:
     fake = GitHub(worker)
-    monkeypatch.setattr(guard, "read_push_target", fake.read)
+    monkeypatch.setattr(guard_push, "read_push_target", fake.read)
     return fake
 
 
@@ -125,7 +126,7 @@ def test_the_lease_push_through_git_c_reads_the_named_worktree(
 
 def test_a_sha_256_lease_is_full(worker: Worker, monkeypatch: pytest.MonkeyPatch) -> None:
     sha = "a" * 64
-    monkeypatch.setattr(guard, "read_push_target", lambda r, b: target(sha))
+    monkeypatch.setattr(guard_push, "read_push_target", lambda r, b: target(sha))
     assert judge(worker.lease(sha), worker.path) == (guard.ALLOW, True)
 
 
@@ -447,7 +448,7 @@ def test_an_origin_that_isn_t_on_github_is_refused(worker: Worker, github: GitHu
 
 @pytest.fixture
 def real_read(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(guard, "read_push_target", REAL_READ)
+    monkeypatch.setattr(guard_push, "read_push_target", REAL_READ)
 
 
 PAYLOAD = {
@@ -553,7 +554,7 @@ def test_a_read_that_outlives_its_timeout_refuses_the_force_push(
     worker: Worker, real_read: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     on_path(monkeypatch, stub_gh(tmp_path / "bin", "{}", sleep=30))
-    monkeypatch.setattr(guard, "REVIEW_LOOKUP_TIMEOUT_SECONDS", 1.0)
+    monkeypatch.setattr(guard_push, "REVIEW_LOOKUP_TIMEOUT_SECONDS", 1.0)
     assert "more than 1 second" in refusal(worker.lease(), worker.path).problem
 
 

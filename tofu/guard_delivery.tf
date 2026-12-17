@@ -17,6 +17,19 @@ locals {
 
   guard_files = toset([
     "scripts/guard.py",
+    # The modules guard.py imports, split from it to keep each file short enough to review in one read
+    # (#350; split-guard-modules design D5). GUARD_MODULES in scripts/guard_facts.py names the same
+    # files, and a test checks the two agree.
+    "scripts/guard_facts.py",
+    "scripts/guard_commits.py",
+    "scripts/guard_shell.py",
+    "scripts/guard_gh_words.py",
+    "scripts/guard_pr.py",
+    "scripts/guard_gh.py",
+    "scripts/guard_push.py",
+    "scripts/guard_claude.py",
+    "scripts/guard_range.py",
+    "scripts/guard_github.py",
     # The pytest adapter for the guard's tag check (commit-check-paths design D9).
     "scripts/guard_pytest.py",
     # The merge gates' measures, so every repository measures alike (spec: quality-gates;
