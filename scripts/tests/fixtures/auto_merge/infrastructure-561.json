@@ -1,0 +1,964 @@
+{
+ "GET repos/actions/setup-node/git/ref/tags/v7.2.0": {
+  "node_id": "MDM6UmVmMTg5NDc2OTA0OnJlZnMvdGFncy92Ny4yLjA=",
+  "object": {
+   "sha": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+   "type": "commit",
+   "url": "https://api.github.com/repos/actions/setup-node/git/commits/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
+  },
+  "ref": "refs/tags/v7.2.0",
+  "url": "https://api.github.com/repos/actions/setup-node/git/refs/tags/v7.2.0"
+ },
+ "GET repos/troupe-run/infrastructure/actions/runs?head_sha=238a54aa7449308ca8d8276ef530ce24bbe31b36&event=pull_request&per_page=100&page=1": {
+  "total_count": 6,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "troupe-run-dependabot[bot]"
+    },
+    "check_suite_id": 134013962760,
+    "event": "pull_request",
+    "head_sha": "238a54aa7449308ca8d8276ef530ce24bbe31b36",
+    "id": 49576008049,
+    "name": "guard",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "login": "troupe-run-dependabot[bot]"
+    },
+    "workflow_id": 381595988
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "check_suite_id": 134013672275,
+    "event": "pull_request",
+    "head_sha": "238a54aa7449308ca8d8276ef530ce24bbe31b36",
+    "id": 49575901244,
+    "name": "guard",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    },
+    "workflow_id": 381595988
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "check_suite_id": 134013669795,
+    "event": "pull_request",
+    "head_sha": "238a54aa7449308ca8d8276ef530ce24bbe31b36",
+    "id": 49575900599,
+    "name": "CI",
+    "run_attempt": 2,
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "workflow_id": 381231782
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "check_suite_id": 134013669873,
+    "event": "pull_request",
+    "head_sha": "238a54aa7449308ca8d8276ef530ce24bbe31b36",
+    "id": 49575900617,
+    "name": "mutation-pr",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    },
+    "workflow_id": 421564017
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "check_suite_id": 134013669942,
+    "event": "pull_request",
+    "head_sha": "238a54aa7449308ca8d8276ef530ce24bbe31b36",
+    "id": 49575900646,
+    "name": "claude review",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    },
+    "workflow_id": 396753980
+   },
+   {
+    "actor": {
+     "login": "dependabot[bot]"
+    },
+    "check_suite_id": 134013669941,
+    "event": "pull_request",
+    "head_sha": "238a54aa7449308ca8d8276ef530ce24bbe31b36",
+    "id": 49575900640,
+    "name": "guard",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "login": "dependabot[bot]"
+    },
+    "workflow_id": 381595988
+   }
+  ]
+ },
+ "GET repos/troupe-run/infrastructure/commits/238a54aa7449308ca8d8276ef530ce24bbe31b36/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153049070894",
+    "id": 153049070894,
+    "name": "guard tests",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153018043260",
+    "id": 153018043260,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153018028919",
+    "id": 153018028919,
+    "name": "delivery preview (troupe)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153018024145",
+    "id": 153018024145,
+    "name": "guard tests (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153018017488",
+    "id": 153018017488,
+    "name": "delivery preview (website)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153018010443",
+    "id": 153018010443,
+    "name": "guard tests (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153018000427",
+    "id": 153018000427,
+    "name": "delivery preview (claude-plugins)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153017953350",
+    "id": 153017953350,
+    "name": "guard tests (windows-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153017952741",
+    "id": 153017952741,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153017952514",
+    "id": 153017952514,
+    "name": "guard tests (windows-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153017952175",
+    "id": 153017952175,
+    "name": "delivery preview",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153017951459",
+    "id": 153017951459,
+    "name": "which targets does the delivery change?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669795
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900599/job/153017949776",
+    "id": 153017949776,
+    "name": "guard tests (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013962760
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49576008049/job/152654200227",
+    "id": 152654200227,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013658269
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575897379/job/152653890972",
+    "id": 152653890972,
+    "name": "plan (pull request)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669942
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900646/job/152653799579",
+    "id": 152653799579,
+    "name": "claude review (part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013672275
+    },
+    "conclusion": "cancelled",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575901244/job/152653760138",
+    "id": 152653760138,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669942
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900646/job/152653737156",
+    "id": 152653737156,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669942
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900646/job/152653736823",
+    "id": 152653736823,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669942
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900646/job/152653734940",
+    "id": 152653734940,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669942
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900646/job/152653734879",
+    "id": 152653734879,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669942
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900646/job/152653734654",
+    "id": 152653734654,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669942
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900646/job/152653733150",
+    "id": 152653733150,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669873
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900617/job/152653732851",
+    "id": 152653732851,
+    "name": "report on the pull request",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669942
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900646/job/152653732778",
+    "id": 152653732778,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669873
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900617/job/152653731531",
+    "id": 152653731531,
+    "name": "mutate the changes",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669942
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900646/job/152653731026",
+    "id": 152653731026,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669873
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900617/job/152653730370",
+    "id": 152653730370,
+    "name": "is this repository mutation tested?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669873
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900617/job/152653730321",
+    "id": 152653730321,
+    "name": "take the mutate label off",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013669873
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575900617/job/152653727580",
+    "id": 152653727580,
+    "name": "mark the report after a push",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013658269
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575897379/job/152653712269",
+    "id": 152653712269,
+    "name": "does it need a plan?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 1861,
+     "slug": "dco"
+    },
+    "check_suite": {
+     "id": 134013606644
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/runs/152653704782",
+    "id": 152653704782,
+    "name": "DCO",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 134013617814
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/infrastructure/actions/runs/49575883987/job/152653661269",
+    "id": 152653661269,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 33
+ },
+ "GET repos/troupe-run/infrastructure/commits/238a54aa7449308ca8d8276ef530ce24bbe31b36/status": {
+  "commit_url": "https://api.github.com/repos/troupe-run/infrastructure/commits/238a54aa7449308ca8d8276ef530ce24bbe31b36",
+  "repository": {
+   "archive_url": "https://api.github.com/repos/troupe-run/infrastructure/{archive_format}{/ref}",
+   "assignees_url": "https://api.github.com/repos/troupe-run/infrastructure/assignees{/user}",
+   "blobs_url": "https://api.github.com/repos/troupe-run/infrastructure/git/blobs{/sha}",
+   "branches_url": "https://api.github.com/repos/troupe-run/infrastructure/branches{/branch}",
+   "collaborators_url": "https://api.github.com/repos/troupe-run/infrastructure/collaborators{/collaborator}",
+   "comments_url": "https://api.github.com/repos/troupe-run/infrastructure/comments{/number}",
+   "commits_url": "https://api.github.com/repos/troupe-run/infrastructure/commits{/sha}",
+   "compare_url": "https://api.github.com/repos/troupe-run/infrastructure/compare/{base}...{head}",
+   "contents_url": "https://api.github.com/repos/troupe-run/infrastructure/contents/{+path}",
+   "contributors_url": "https://api.github.com/repos/troupe-run/infrastructure/contributors",
+   "deployments_url": "https://api.github.com/repos/troupe-run/infrastructure/deployments",
+   "description": "How the troupe-run org builds software: the org as code (OpenTofu), the development workflow and its guardrails",
+   "downloads_url": "https://api.github.com/repos/troupe-run/infrastructure/downloads",
+   "events_url": "https://api.github.com/repos/troupe-run/infrastructure/events",
+   "fork": false,
+   "forks_url": "https://api.github.com/repos/troupe-run/infrastructure/forks",
+   "full_name": "troupe-run/infrastructure",
+   "git_commits_url": "https://api.github.com/repos/troupe-run/infrastructure/git/commits{/sha}",
+   "git_refs_url": "https://api.github.com/repos/troupe-run/infrastructure/git/refs{/sha}",
+   "git_tags_url": "https://api.github.com/repos/troupe-run/infrastructure/git/tags{/sha}",
+   "hooks_url": "https://api.github.com/repos/troupe-run/infrastructure/hooks",
+   "html_url": "https://github.com/troupe-run/infrastructure",
+   "id": 1414209818,
+   "issue_comment_url": "https://api.github.com/repos/troupe-run/infrastructure/issues/comments{/number}",
+   "issue_events_url": "https://api.github.com/repos/troupe-run/infrastructure/issues/events{/number}",
+   "issues_url": "https://api.github.com/repos/troupe-run/infrastructure/issues{/number}",
+   "keys_url": "https://api.github.com/repos/troupe-run/infrastructure/keys{/key_id}",
+   "labels_url": "https://api.github.com/repos/troupe-run/infrastructure/labels{/name}",
+   "languages_url": "https://api.github.com/repos/troupe-run/infrastructure/languages",
+   "merges_url": "https://api.github.com/repos/troupe-run/infrastructure/merges",
+   "milestones_url": "https://api.github.com/repos/troupe-run/infrastructure/milestones{/number}",
+   "name": "infrastructure",
+   "node_id": "R_kgDOVEshGg",
+   "notifications_url": "https://api.github.com/repos/troupe-run/infrastructure/notifications{?since,all,participating}",
+   "owner": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/334442748?v=4",
+    "events_url": "https://api.github.com/users/troupe-run/events{/privacy}",
+    "followers_url": "https://api.github.com/users/troupe-run/followers",
+    "following_url": "https://api.github.com/users/troupe-run/following{/other_user}",
+    "gists_url": "https://api.github.com/users/troupe-run/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/troupe-run",
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "organizations_url": "https://api.github.com/users/troupe-run/orgs",
+    "received_events_url": "https://api.github.com/users/troupe-run/received_events",
+    "repos_url": "https://api.github.com/users/troupe-run/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/troupe-run/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/troupe-run/subscriptions",
+    "type": "Organization",
+    "url": "https://api.github.com/users/troupe-run",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "pulls_url": "https://api.github.com/repos/troupe-run/infrastructure/pulls{/number}",
+   "releases_url": "https://api.github.com/repos/troupe-run/infrastructure/releases{/id}",
+   "stargazers_url": "https://api.github.com/repos/troupe-run/infrastructure/stargazers",
+   "statuses_url": "https://api.github.com/repos/troupe-run/infrastructure/statuses/{sha}",
+   "subscribers_url": "https://api.github.com/repos/troupe-run/infrastructure/subscribers",
+   "subscription_url": "https://api.github.com/repos/troupe-run/infrastructure/subscription",
+   "tags_url": "https://api.github.com/repos/troupe-run/infrastructure/tags",
+   "teams_url": "https://api.github.com/repos/troupe-run/infrastructure/teams",
+   "trees_url": "https://api.github.com/repos/troupe-run/infrastructure/git/trees{/sha}",
+   "url": "https://api.github.com/repos/troupe-run/infrastructure"
+  },
+  "sha": "238a54aa7449308ca8d8276ef530ce24bbe31b36",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/infrastructure/commits/238a54aa7449308ca8d8276ef530ce24bbe31b36/status"
+ },
+ "GET repos/troupe-run/infrastructure/contents/.github/guard-delivery.json?ref=main": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/infrastructure/contents/openspec/changes/dependabot/github_actions/actions/setup-node-7.2.0?ref=238a54aa7449308ca8d8276ef530ce24bbe31b36": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/infrastructure/issues/561/comments?per_page=100&page=1": [
+  {
+   "body": "Dropped from the merge queue for runner capacity, not a test failure: `guard tests (macos-latest, Python 3.15)` never got a GitHub-hosted runner in [this merge-queue run](https://github.com/troupe-run/infrastructure/actions/runs/49546496933). Auto-merge re-queues it automatically, the same head up to its limit, and says so here. If it says it didn't, re-queue with `gh pr merge 561 -R troupe-run/infrastructure --auto --rebase`.\n\n(Posted by `rerun-capacity`; spec: runner-capacity.)",
+   "created_at": "2026-12-15T13:44:16Z",
+   "id": 7737016326,
+   "user": {
+    "id": 41898282,
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   }
+  },
+  {
+   "body": "Dropped from the merge queue for runner capacity, not a test failure: `guard tests (macos-latest, Python 3.15)` never got a GitHub-hosted runner in [this merge-queue run](https://github.com/troupe-run/infrastructure/actions/runs/49554638140). Auto-merge re-queues it automatically, the same head up to its limit, and says so here. If it says it didn't, re-queue with `gh pr merge 561 -R troupe-run/infrastructure --auto --rebase`.\n\n(Posted by `rerun-capacity`; spec: runner-capacity.)",
+   "created_at": "2026-12-15T14:21:37Z",
+   "id": 7738099020,
+   "user": {
+    "id": 41898282,
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   }
+  },
+  {
+   "body": "<!-- auto-merge:requeue 0f462c944ad2a2a3dd3076d4ca103bbb0e665158 -->\n**Runner capacity: auto-merge re-queues this** at `0f462c944ad2a2a3dd3076d4ca103bbb0e665158`. The merge queue dropped it because jobs never got a GitHub-hosted runner, not because anything failed, so the same head is queued again, at most 2 times.\n\n| Drop | Merge group and its runs | What auto-merge did |\n|---|---|---|\n| 1 | <!-- requeue-group 43cd098a059dc49edb852776c79ac4e161944f12 requeued --> `43cd098`: [claude review](https://github.com/troupe-run/infrastructure/actions/runs/49554638104), [tofu](https://github.com/troupe-run/infrastructure/actions/runs/49554638003), [guard](https://github.com/troupe-run/infrastructure/actions/runs/49554637994), [CI](https://github.com/troupe-run/infrastructure/actions/runs/49554638140) | re-queued (1 of 2); `guard tests (macos-latest, Python 3.15)` never got a runner |\n\nIt's back in the queue. To stop it, add the `hold` label. How this works: https://github.com/troupe-run/infrastructure/blob/main/docs/pull-requests.md#auto-merge",
+   "created_at": "2026-12-15T14:22:04Z",
+   "id": 7738112224,
+   "user": {
+    "id": 358707182,
+    "login": "troupe-run-merge[bot]",
+    "type": "Bot"
+   }
+  },
+  {
+   "body": "Dropped from the merge queue for runner capacity, not a test failure: `guard tests (macos-latest, Python 3.15)` never got a GitHub-hosted runner in [this merge-queue run](https://github.com/troupe-run/infrastructure/actions/runs/49564521071). Auto-merge re-queues it automatically, the same head up to its limit, and says so here. If it says it didn't, re-queue with `gh pr merge 561 -R troupe-run/infrastructure --auto --rebase`.\n\n(Posted by `rerun-capacity`; spec: runner-capacity.)",
+   "created_at": "2026-12-15T14:52:28Z",
+   "id": 7739021854,
+   "user": {
+    "id": 41898282,
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   }
+  },
+  {
+   "body": "Dropped from the merge queue for runner capacity, not a test failure: `guard tests (macos-latest, Python 3.14)` never got a GitHub-hosted runner in [this merge-queue run](https://github.com/troupe-run/infrastructure/actions/runs/49566875418). Auto-merge re-queues it automatically, the same head up to its limit, and says so here. If it says it didn't, re-queue with `gh pr merge 561 -R troupe-run/infrastructure --auto --rebase`.\n\n(Posted by `rerun-capacity`; spec: runner-capacity.)",
+   "created_at": "2026-12-15T15:01:54Z",
+   "id": 7739305250,
+   "user": {
+    "id": 41898282,
+    "login": "github-actions[bot]",
+    "type": "Bot"
+   }
+  }
+ ],
+ "GET repos/troupe-run/infrastructure/issues/566": {
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "0366d6",
+    "default": false,
+    "description": "Pull requests that update a dependency file",
+    "id": 12827579711,
+    "name": "dependencies",
+    "node_id": "LA_kwDOVEshGs8AAAAC_JVVPw",
+    "url": "https://api.github.com/repos/troupe-run/infrastructure/labels/dependencies"
+   }
+  ],
+  "number": 566,
+  "state": "closed",
+  "type": {
+   "color": "yellow",
+   "created_at": "2026-09-27T08:12:13Z",
+   "description": "A specific piece of work",
+   "id": 883401968,
+   "is_enabled": true,
+   "name": "Task",
+   "node_id": "IT_kwDOE-8w_M40p6Tw",
+   "updated_at": "2026-09-27T08:12:13Z"
+  }
+ },
+ "GET repos/troupe-run/infrastructure/issues/566/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/infrastructure/pulls/561/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "id": 49699333,
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-15T15:26:29Z",
+     "email": "49699333+dependabot[bot]@users.noreply.github.com",
+     "name": "dependabot[bot]"
+    },
+    "committer": {
+     "date": "2026-12-15T15:26:29Z",
+     "email": "noreply@github.com",
+     "name": "GitHub"
+    },
+    "message": "chore(deps): Bump actions/setup-node from 7.1.0 to 7.2.0\n\nBumps [actions/setup-node](https://github.com/actions/setup-node) from 7.1.0 to 7.2.0.\n- [Release notes](https://github.com/actions/setup-node/releases)\n- [Commits](https://github.com/actions/setup-node/compare/949feb2413d6458794dcd2491c4babbbce0c15c1...8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)\n\n---\nupdated-dependencies:\n- dependency-name: actions/setup-node\n  dependency-version: 7.2.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+    "verification": {
+     "reason": "valid",
+     "verified": true
+    }
+   },
+   "committer": {
+    "id": 19864447,
+    "login": "web-flow",
+    "type": "User"
+   },
+   "sha": "238a54aa7449308ca8d8276ef530ce24bbe31b36"
+  }
+ ],
+ "GET repos/troupe-run/infrastructure/pulls/561/files?per_page=100&page=1": [
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": ".github/workflows/guard.yml",
+   "sha": "4d3ea9c838a56b58aaae2b0f48476aef9a42003a",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": ".github/workflows/mutation-pr.yml",
+   "sha": "0755a3d365ba85fbaf9b60eef9581188621b8078",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "changes": 2,
+   "deletions": 1,
+   "filename": ".github/workflows/mutation.yml",
+   "sha": "b525d5bfa605c00e7a3b9c37e0ea789bf39120d3",
+   "status": "modified"
+  }
+ ],
+ "GET repos/troupe-run/infrastructure/rules/branches/main": [
+  {
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "guard tests",
+      "integration_id": 15368
+     },
+     {
+      "context": "plan (pull request)",
+      "integration_id": 15368
+     },
+     {
+      "context": "delivery preview",
+      "integration_id": 15368
+     },
+     {
+      "context": "check",
+      "integration_id": 15368
+     },
+     {
+      "context": "DCO",
+      "integration_id": 1861
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 120,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 2,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895453,
+   "ruleset_source": "troupe-run/infrastructure",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GIT merge-base infrastructure 561 238a54aa7449308ca8d8276ef530ce24bbe31b36": "8ce11b4f075d5a2b5cf03195fec16195103fc52f",
+ "GIT show infrastructure 238a54aa7449308ca8d8276ef530ce24bbe31b36 .github/workflows/guard.yml": {
+  "__base64__": "ICAgICAgICAgICAgcHJpbnRmICclc1xuJyAiJE5PREVfVkVSU0lPTiIgPiAubnZtcmMKICAgICAgICAgICAgZWNobyAiTm8gLm52bXJjIGhlcmUsIHNvIE5vZGUgJE5PREVfVkVSU0lPTiwgdGhlIGd1YXJkJ3MgcGluIgogICAgICAgICAgZmkKICAgICAgLSB1c2VzOiBhY3Rpb25zL3NldHVwLW5vZGVAOGZjY2YxNTFlM2JhODAzOGMzMDBmODNiNDBjOGZkMWU5NGY5YzVjZSAjIHY3LjIuMAogICAgICAgIHdpdGg6CiAgICAgICAgICBub2RlLXZlcnNpb24tZmlsZTogLm52bXJjCiAgICAgIC0gbmFtZTogSW5zdGFsbCB0aGUgT3BlblNwZWMgQ0xJCg=="
+ },
+ "GIT show infrastructure 238a54aa7449308ca8d8276ef530ce24bbe31b36 .github/workflows/mutation-pr.yml": {
+  "__base64__": "ICAgICAgLSB1c2VzOiBhc3RyYWwtc2gvc2V0dXAtdXZAMzYzMDBiYWIzZjYxYjg0ZTE5ZjMyYjZiZDI2Yjc4OTdmM2M3ZTk1MSAjIHYxMC40LjIKICAgICAgICB3aXRoOgogICAgICAgICAgcHl0aG9uLXZlcnNpb246ICIzLjE1IgogICAgICAtIHVzZXM6IGFjdGlvbnMvc2V0dXAtbm9kZUA4ZmNjZjE1MWUzYmE4MDM4YzMwMGY4M2I0MGM4ZmQxZTk0ZjljNWNlICMgdjcuMi4wCiAgICAgICAgaWY6ICR7eyBoYXNoRmlsZXMoJ3BhY2thZ2UtbG9jay5qc29uJykgIT0gJycgfX0KICAgICAgICB3aXRoOgogICAgICAgICAgbm9kZS12ZXJzaW9uLWZpbGU6IC5udm1yYwo="
+ },
+ "GIT show infrastructure 238a54aa7449308ca8d8276ef530ce24bbe31b36 .github/workflows/mutation.yml": {
+  "__base64__": "ICAgICAgICBpZjogc3RlcHMuc2tpcC5vdXRwdXRzLnNraXAgIT0gJ3RydWUnCiAgICAgICAgd2l0aDoKICAgICAgICAgIHB5dGhvbi12ZXJzaW9uOiAiMy4xNSIKICAgICAgLSB1c2VzOiBhY3Rpb25zL3NldHVwLW5vZGVAOGZjY2YxNTFlM2JhODAzOGMzMDBmODNiNDBjOGZkMWU5NGY5YzVjZSAjIHY3LjIuMAogICAgICAgIGlmOiBzdGVwcy5za2lwLm91dHB1dHMuc2tpcCAhPSAndHJ1ZScgJiYgbWF0cml4LnJlcG9zaXRvcnkgPT0gJ3dlYnNpdGUnCiAgICAgICAgd2l0aDoKICAgICAgICAgIG5vZGUtdmVyc2lvbi1maWxlOiB0YXJnZXQvLm52bXJjCg=="
+ },
+ "GIT show infrastructure 8ce11b4f075d5a2b5cf03195fec16195103fc52f .github/workflows/guard.yml": {
+  "__base64__": "ICAgICAgICAgICAgcHJpbnRmICclc1xuJyAiJE5PREVfVkVSU0lPTiIgPiAubnZtcmMKICAgICAgICAgICAgZWNobyAiTm8gLm52bXJjIGhlcmUsIHNvIE5vZGUgJE5PREVfVkVSU0lPTiwgdGhlIGd1YXJkJ3MgcGluIgogICAgICAgICAgZmkKICAgICAgLSB1c2VzOiBhY3Rpb25zL3NldHVwLW5vZGVAOTQ5ZmViMjQxM2Q2NDU4Nzk0ZGNkMjQ5MWM0YmFiYmJjZTBjMTVjMSAjIHY3LjEuMAogICAgICAgIHdpdGg6CiAgICAgICAgICBub2RlLXZlcnNpb24tZmlsZTogLm52bXJjCiAgICAgIC0gbmFtZTogSW5zdGFsbCB0aGUgT3BlblNwZWMgQ0xJCg=="
+ },
+ "GIT show infrastructure 8ce11b4f075d5a2b5cf03195fec16195103fc52f .github/workflows/mutation-pr.yml": {
+  "__base64__": "ICAgICAgLSB1c2VzOiBhc3RyYWwtc2gvc2V0dXAtdXZAMzYzMDBiYWIzZjYxYjg0ZTE5ZjMyYjZiZDI2Yjc4OTdmM2M3ZTk1MSAjIHYxMC40LjIKICAgICAgICB3aXRoOgogICAgICAgICAgcHl0aG9uLXZlcnNpb246ICIzLjE1IgogICAgICAtIHVzZXM6IGFjdGlvbnMvc2V0dXAtbm9kZUA5NDlmZWIyNDEzZDY0NTg3OTRkY2QyNDkxYzRiYWJiYmNlMGMxNWMxICMgdjcuMS4wCiAgICAgICAgaWY6ICR7eyBoYXNoRmlsZXMoJ3BhY2thZ2UtbG9jay5qc29uJykgIT0gJycgfX0KICAgICAgICB3aXRoOgogICAgICAgICAgbm9kZS12ZXJzaW9uLWZpbGU6IC5udm1yYwo="
+ },
+ "GIT show infrastructure 8ce11b4f075d5a2b5cf03195fec16195103fc52f .github/workflows/mutation.yml": {
+  "__base64__": "ICAgICAgICBpZjogc3RlcHMuc2tpcC5vdXRwdXRzLnNraXAgIT0gJ3RydWUnCiAgICAgICAgd2l0aDoKICAgICAgICAgIHB5dGhvbi12ZXJzaW9uOiAiMy4xNSIKICAgICAgLSB1c2VzOiBhY3Rpb25zL3NldHVwLW5vZGVAOTQ5ZmViMjQxM2Q2NDU4Nzk0ZGNkMjQ5MWM0YmFiYmJjZTBjMTVjMSAjIHY3LjEuMAogICAgICAgIGlmOiBzdGVwcy5za2lwLm91dHB1dHMuc2tpcCAhPSAndHJ1ZScgJiYgbWF0cml4LnJlcG9zaXRvcnkgPT0gJ3dlYnNpdGUnCiAgICAgICAgd2l0aDoKICAgICAgICAgIG5vZGUtdmVyc2lvbi1maWxlOiB0YXJnZXQvLm52bXJjCg=="
+ },
+ "GRAPHQL {\"after\": null, \"name\": \"infrastructure\", \"number\": 561, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "Bot",
+     "databaseId": 49699333,
+     "login": "dependabot"
+    },
+    "baseRefName": "main",
+    "body": "Bumps [actions/setup-node](https://github.com/actions/setup-node) from 7.1.0 to 7.2.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/actions/setup-node/releases\">actions/setup-node's releases</a>.</em></p>\n<blockquote>\n<h2>v7.2.0</h2>\n<h2>What's Changed</h2>\n<h3>Enhancements:</h3>\n<ul>\n<li>fix: avoid GitHub API rate limits for the Node manifest by <a href=\"https://github.com/BridgeAR\"><code>@\u200bBridgeAR</code></a> in <a href=\"https://redirect.github.com/actions/setup-node/pull/1627\">actions/setup-node#1627</a></li>\n<li>fix: exclude prereleases when resolving latest/current/node aliases by <a href=\"https://github.com/v-gowridurgad\"><code>@\u200bv-gowridurgad</code></a> in <a href=\"https://redirect.github.com/actions/setup-node/pull/1668\">actions/setup-node#1668</a></li>\n<li>feat: add allow-alpha input for Node.js alpha releases by <a href=\"https://github.com/v-priyagupta108\"><code>@\u200bv-priyagupta108</code></a> in <a href=\"https://redirect.github.com/actions/setup-node/pull/1674\">actions/setup-node#1674</a></li>\n<li>fix: send GitHub token instead of mirror-token to GitHub endpoints by <a href=\"https://github.com/EnesKartal\"><code>@\u200bEnesKartal</code></a> in <a href=\"https://redirect.github.com/actions/setup-node/pull/1669\">actions/setup-node#1669</a></li>\n</ul>\n<h3>Dependency updates:</h3>\n<ul>\n<li>Bump handlebars from 4.7.9 to 4.7.10 by <a href=\"https://github.com/dependabot\"><code>@\u200bdependabot</code></a> in <a href=\"https://redirect.github.com/actions/setup-node/pull/1648\">actions/setup-node#1648</a></li>\n<li>Bump undici from 6.29.0 to 6.29.1 and Package version update by <a href=\"https://github.com/dependabot\"><code>@\u200bdependabot</code></a> in <a href=\"https://redirect.github.com/actions/setup-node/pull/1658\">actions/setup-node#1658</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/BridgeAR\"><code>@\u200bBridgeAR</code></a> made their first contribution in <a href=\"https://redirect.github.com/actions/setup-node/pull/1627\">actions/setup-node#1627</a></li>\n<li><a href=\"https://github.com/EnesKartal\"><code>@\u200bEnesKartal</code></a> made their first contribution in <a href=\"https://redirect.github.com/actions/setup-node/pull/1669\">actions/setup-node#1669</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/actions/setup-node/compare/v7.1.0...v7.2.0\">https://github.com/actions/setup-node/compare/v7.1.0...v7.2.0</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/actions/setup-node/commit/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce\"><code>8fccf15</code></a> chore(deps): bump undici from 6.29.0 to 6.29.1 and Package version update (<a href=\"https://redirect.github.com/actions/setup-node/issues/1\">#1</a>...</li>\n<li><a href=\"https://github.com/actions/setup-node/commit/62c15e112d641025ceee90b90f9585f8ed44f3fa\"><code>62c15e1</code></a> fix: send GitHub token instead of mirror-token to GitHub endpoints (<a href=\"https://redirect.github.com/actions/setup-node/issues/1669\">#1669</a>)</li>\n<li><a href=\"https://github.com/actions/setup-node/commit/387287a7d32bdc8b6ab6db35e67b89becb1ef1b0\"><code>387287a</code></a> feat: add allow-alpha input for Node.js alpha releases (<a href=\"https://redirect.github.com/actions/setup-node/issues/1674\">#1674</a>)</li>\n<li><a href=\"https://github.com/actions/setup-node/commit/66f83c8206e0997178c8fd7bf1da9efccf5dd388\"><code>66f83c8</code></a> fix: exclude prereleases when resolving latest/current/node aliases (<a href=\"https://redirect.github.com/actions/setup-node/issues/1668\">#1668</a>)</li>\n<li><a href=\"https://github.com/actions/setup-node/commit/436c65619b12c9e37ff20a4700145cc387898a7d\"><code>436c656</code></a> Bump handlebars from 4.7.9 to 4.7.10 (<a href=\"https://redirect.github.com/actions/setup-node/issues/1648\">#1648</a>)</li>\n<li><a href=\"https://github.com/actions/setup-node/commit/101b3474143230c3562bd21f0b3c3f8254784571\"><code>101b347</code></a> fix: avoid GitHub API rate limits for the Node manifest (<a href=\"https://redirect.github.com/actions/setup-node/issues/1627\">#1627</a>)</li>\n<li>See full diff in <a href=\"https://github.com/actions/setup-node/compare/949feb2413d6458794dcd2491c4babbbce0c15c1...8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nCloses #566",
+    "changedFiles": 3,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 566,
+       "repository": {
+        "nameWithOwner": "troupe-run/infrastructure"
+       }
+      }
+     ]
+    },
+    "headRefName": "dependabot/github_actions/actions/setup-node-7.2.0",
+    "headRefOid": "238a54aa7449308ca8d8276ef530ce24bbe31b36",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/infrastructure"
+    },
+    "id": "PR_kwDOVEshGs8AAAABWmkseg",
+    "isDraft": false,
+    "labels": {
+     "nodes": [
+      {
+       "name": "dependencies"
+      },
+      {
+       "name": "github_actions"
+      }
+     ]
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "UNKNOWN",
+    "number": 561,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "MERGED",
+    "title": "chore(deps): Bump actions/setup-node from 7.1.0 to 7.2.0"
+   }
+  }
+ }
+}

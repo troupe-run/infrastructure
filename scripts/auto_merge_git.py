@@ -1,7 +1,7 @@
-"""Auto-merge's git data (spec: auto-merge; auto-merge design D2, dependabot-auto-merge design D6):
-one blobless bare clone per repository, the complexity measured on copies of a change's files, and
-files read at two revisions. Nothing of a pull request's is run. Split from auto_merge.py to keep
-each file one review's read.
+"""Auto-merge's git data (specs: auto-merge, auto-merge-dependabot; auto-merge design D2,
+dependabot-auto-merge design D6): one blobless bare clone per repository, the complexity measured on
+copies of a change's files, and files read at two revisions. Nothing of a pull request's is run.
+Split from auto_merge.py to keep each file one review's read.
 """
 
 from __future__ import annotations

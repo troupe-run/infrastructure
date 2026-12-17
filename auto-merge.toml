@@ -16,6 +16,10 @@ generated = ["**/uv.lock", "**/package-lock.json", "**/fixtures/**"]
 prose = ["openspec/**", "docs/**", "**/*.md"]
 complexity_exclude = ["**/tests/**", "**/test_*.py"]
 languages = ["python", "typescript", "javascript"]
+# The org's own accounts whose re-run of a head's run isn't a push: a re-run uses the run's own head and event, so it
+# can't change what's merged. rerun-capacity re-runs with the workflow's token, as github-actions[bot] (owner,
+# 2026-12-16, #585). A first attempt, or a re-run by anyone else, still counts as started by whoever triggered it.
+rerunners = ["github-actions[bot]"]
 # Never auto-merged. A repository's own `protected` adds to these. Every path in a repository's
 # .github/guard-delivery.json, and deleting a component (a pyproject.toml, a package.json or an
 # openspec/specs/*/spec.md), are protected as well, by the rule itself.
@@ -38,13 +42,15 @@ protected = [
   "package.json",
 ]
 
-# The Dependabot path (spec: auto-merge; dependabot-auto-merge design, #447). A pull request whose author is
+# The Dependabot path (spec: auto-merge-dependabot; dependabot-auto-merge design, #447). A pull request whose author is
 # Dependabot's account, read from the API, is judged on it: every commit Dependabot's and signed by GitHub, every run
 # for its head started by one of `pushers`, each named dependency's update in `updates` (from the lockfiles' versions,
-# agreeing with Dependabot's metadata), and only `manifests` and `lockfiles` changed, each manifest only in named
-# dependencies' version specifiers. A manifest that passes isn't protected; everything else above still is, so
-# Actions updates (.github/**) stay manual.
-# - Minor and patch qualify, majors stay manual (owner, 2026-11-28, #427: "Minor + patch; Actions stay manual").
+# or an action's pins, agreeing with Dependabot's metadata), and only `manifests`, `lockfiles` and `actions` changed:
+# each manifest only in named dependencies' version specifiers, each Actions file only in named actions' `uses:` pins,
+# each new SHA pin its tag's commit. A manifest that passes isn't protected by an entry that is itself a manifest, and
+# an Actions file that passes isn't protected by the defaults above; any other entry, and a delivered file, still is.
+# - Minor and patch qualify, majors stay manual (owner, 2026-11-28, #427). Actions updates qualify the same way (owner,
+#   2026-12-16, #588, replacing #427's "Actions stay manual"); `actions = []` keeps them manual.
 # - In 0.y.z a y change counts as minor and a z change as patch; 0 to 1 is major (owner, 2026-12-01, #447).
 # - On this path the diff check stands in for Claude's review, which skips bots' pull requests (owner, 2026-12-01,
 #   #447: "Mechanical diff check"). Every other condition still applies.
@@ -55,6 +61,7 @@ manifests = ["**/pyproject.toml", "**/package.json"]
 lockfiles = ["**/uv.lock", "**/package-lock.json"]
 # troupe-run-dependabot links the issue by editing the body, which starts runs; it can't push (oob/README.md).
 pushers = ["dependabot[bot]", "troupe-run-dependabot[bot]"]
+actions = [".github/workflows/*.yml", ".github/workflows/*.yaml"]
 
 [repositories.infrastructure]
 # Every script: the check and its tests, what runs unattended with an App's key, and the sources of

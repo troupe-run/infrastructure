@@ -1,6 +1,6 @@
-"""The safe-PR rule's Dependabot path (spec: auto-merge, "A Dependabot pull request is judged on
-the Dependabot path"; dependabot-auto-merge design D2-D5, D8): its settings, the readers of
-Dependabot's metadata, versions, lockfiles and manifests, and its conditions' logic, which
+"""The safe-PR rule's Dependabot path (spec: auto-merge-dependabot, "A Dependabot pull request is
+judged on the Dependabot path"; dependabot-auto-merge design D2-D5, D8): its settings, the readers
+of Dependabot's metadata, versions, lockfiles and manifests, and its conditions' logic, which
 auto_merge.py names and records. Split from auto_merge.py to keep each file one review's read.
 """
 
@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from pathlib import PurePosixPath
 from typing import TYPE_CHECKING
 
+import auto_merge_runs
 from auto_merge_github import _dict, _text, get_all
 from quality_gates import excluded
 
@@ -46,6 +47,12 @@ class DependabotRules:
     manifests: tuple[str, ...]
     lockfiles: tuple[str, ...]
     pushers: tuple[str, ...]
+    actions: tuple[str, ...] = ()
+    """The workflow files whose `uses:` pins an Actions update may change
+    (merge-app-reruns-and-actions design D2)."""
+
+    def is_actions(self, path: str) -> bool:
+        return excluded(path, self.actions)
 
     def is_manifest(self, path: str) -> bool:
         return excluded(path, self.manifests)
@@ -403,32 +410,26 @@ def commit_problems(item: Mapping[str, object]) -> list[str]:
 
 
 def started(pr: PullRequest) -> Result:
-    """Every pull_request run for the head started by an account `dependabot.pushers` lists (D3)."""
-    runs = get_all(
-        pr.gh,
-        f"repos/{pr.full}/actions/runs?head_sha={pr.head}&event=pull_request",
-        "workflow_runs",
-    )
+    """Every pull_request run for the head started by an account `dependabot.pushers` lists, a
+    re-run by one of the org's re-runners aside (D3; merge-app-reruns-and-actions D1)."""
+    runs = [
+        _dict(run, "workflow run")
+        for run in get_all(
+            pr.gh,
+            f"repos/{pr.full}/actions/runs?head_sha={pr.head}&event=pull_request",
+            "workflow_runs",
+        )
+    ]
     if not runs:
         return False, (
             f"no workflow ran for {pr.head[:7]} from a pull request event, so who started it "
             "can't be read"
         )
     allowed = pr.rules.dependabot.pushers
-    others = set()
-    for run in runs:
-        run = _dict(run, "workflow run")
-        for role in ("actor", "triggering_actor"):
-            who = run.get(role)
-            login = who.get("login") if isinstance(who, dict) else None
-            if login not in allowed:
-                others.add(str(login))
-    if others:
-        return False, (
-            f"runs for {pr.head[:7]} were started by {', '.join(sorted(others))}, not only "
-            f"{', '.join(allowed)}"
-        )
-    return True, f"all {len(runs)} run(s) for {pr.head[:7]} started by Dependabot"
+    ok, saw = auto_merge_runs.started(runs, allowed, pr.rules.rerunners, pr.head, "Dependabot")
+    if not ok:
+        saw += f" ({', '.join(allowed)})"
+    return ok, saw
 
 
 def _lockfile_move(pr: PullRequest, name: str) -> tuple[str, str] | None:
@@ -465,7 +466,12 @@ def _specifier_moves(pr: PullRequest, name: str) -> list[Move]:
 
 def _judge(pr: PullRequest, named: Update) -> tuple[str, str | None]:
     """What one named dependency's update was seen as, and why it doesn't qualify, or None."""
+    import auto_merge_actions  # it imports this module
+
     allowed = pr.rules.dependabot.updates
+    pins = [m for m in pr.actions.moves if m.new.repository == named.name]
+    if pins:  # an action, read from its pins (merge-app-reruns-and-actions design D4, D5)
+        return auto_merge_actions.judge(pr, named, pins, allowed)
     lock = _lockfile_move(pr, named.name)
     if named.kind is not None:
         if lock is None:
@@ -548,24 +554,31 @@ def manifest_results(pr: PullRequest) -> dict[str, str | None]:
 
 
 def versions_only_check(pr: PullRequest) -> Result:
-    """Only manifests and lockfiles change, each manifest only in named versions (D5)."""
+    """Only manifests, lockfiles and Actions files change, each manifest only in named versions
+    (D5), each Actions file only in named actions' pins (merge-app-reruns-and-actions D3)."""
     rules = pr.rules.dependabot
     problems = []
+    lockfiles = 0
     for file in pr.files:
         path = _text(file.get("filename"), "filename")
-        if not rules.is_manifest(path) and not rules.is_lockfile(path):
-            problems.append(f"{path} is neither a manifest nor a lockfile")
+        lockfiles += rules.is_lockfile(path)
+        if not (rules.is_manifest(path) or rules.is_lockfile(path) or rules.is_actions(path)):
+            problems.append(f"{path} is neither a manifest, a lockfile nor an Actions file")
     if problems:
         return False, "; ".join(problems[:10])
     try:
         named = describe(pr.updates)
     except UnreadableError as error:
         return False, f"the update can't be read: {error}"
-    manifests = pr.manifests
+    manifests, actions = pr.manifests, pr.actions
     problems.extend(f"{path}: {why}" for path, why in manifests.items() if why is not None)
+    problems.extend(f"{path}: {why}" for path, why in sorted(actions.problems.items()))
     if problems:
         return False, "; ".join(problems[:10])
+    pinned = (
+        f"; {len(actions.proven)} Actions file(s) changed only in pins" if actions.proven else ""
+    )
     return True, (
         f"{len(manifests)} manifest(s) changed only in the versions of {named}; "
-        f"{len(pr.files) - len(manifests)} lockfile(s)"
+        f"{lockfiles} lockfile(s){pinned}"
     )

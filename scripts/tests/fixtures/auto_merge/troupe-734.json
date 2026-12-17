@@ -1,0 +1,1071 @@
+{
+ "GET repos/troupe-run/troupe/actions/runs/48324036277/artifacts": {
+  "artifacts": [
+   {
+    "archive_download_url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/16294803878/zip",
+    "created_at": "2026-12-09T14:29:12Z",
+    "digest": "sha256:55c6e3ebd00592f159f2eb33d2f794525fc2227be2cd8ccce041798a14d7081e",
+    "expired": false,
+    "expires_at": "2027-01-08T14:29:12Z",
+    "id": 16294803878,
+    "name": "review-result",
+    "node_id": "MDg6QXJ0aWZhY3QxNjI5NDgwMzg3OA==",
+    "size_in_bytes": 230,
+    "updated_at": "2026-12-09T14:29:12Z",
+    "url": "https://api.github.com/repos/troupe-run/troupe/actions/artifacts/16294803878",
+    "workflow_run": {
+     "head_branch": "unit-tests-runs-inputs-rehearsals",
+     "head_repository_id": 1413896926,
+     "head_sha": "09ff76e94d54c4e40a7c5585c8fb478e8c5d1846",
+     "id": 48324036277,
+     "repository_id": 1413896926
+    }
+   }
+  ],
+  "total_count": 1
+ },
+ "GET repos/troupe-run/troupe/actions/runs?head_sha=09ff76e94d54c4e40a7c5585c8fb478e8c5d1846&event=pull_request&per_page=100&page=1": {
+  "total_count": 6,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "check_suite_id": 130635260412,
+    "event": "pull_request",
+    "head_sha": "09ff76e94d54c4e40a7c5585c8fb478e8c5d1846",
+    "id": 48324631603,
+    "name": "CI",
+    "run_attempt": 2,
+    "triggering_actor": {
+     "login": "github-actions[bot]"
+    },
+    "workflow_id": 381038087
+   },
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "check_suite_id": 130635260064,
+    "event": "pull_request",
+    "head_sha": "09ff76e94d54c4e40a7c5585c8fb478e8c5d1846",
+    "id": 48324631458,
+    "name": "mutation-pr",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "workflow_id": 422089710
+   },
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "check_suite_id": 130633602958,
+    "event": "pull_request",
+    "head_sha": "09ff76e94d54c4e40a7c5585c8fb478e8c5d1846",
+    "id": 48324036277,
+    "name": "claude review",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "workflow_id": 396877051
+   },
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "check_suite_id": 130633603279,
+    "event": "pull_request",
+    "head_sha": "09ff76e94d54c4e40a7c5585c8fb478e8c5d1846",
+    "id": 48324036399,
+    "name": "mutation-pr",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "workflow_id": 422089710
+   },
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "check_suite_id": 130633603149,
+    "event": "pull_request",
+    "head_sha": "09ff76e94d54c4e40a7c5585c8fb478e8c5d1846",
+    "id": 48324036332,
+    "name": "guard",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "workflow_id": 381111409
+   },
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "check_suite_id": 130633602939,
+    "event": "pull_request",
+    "head_sha": "09ff76e94d54c4e40a7c5585c8fb478e8c5d1846",
+    "id": 48324036246,
+    "name": "CI",
+    "run_attempt": 1,
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "workflow_id": 381038087
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/actions/workflows/claude-review.yml/runs?head_sha=09ff76e94d54c4e40a7c5585c8fb478e8c5d1846&event=pull_request&per_page=100&page=1": {
+  "total_count": 1,
+  "workflow_runs": [
+   {
+    "actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "check_suite_id": 130633602958,
+    "conclusion": "success",
+    "created_at": "2026-12-09T14:27:21Z",
+    "event": "pull_request",
+    "head_sha": "09ff76e94d54c4e40a7c5585c8fb478e8c5d1846",
+    "id": 48324036277,
+    "name": "claude review",
+    "run_attempt": 1,
+    "status": "completed",
+    "triggering_actor": {
+     "login": "martin-at-hpsgd"
+    },
+    "workflow_id": 396877051
+   }
+  ]
+ },
+ "GET repos/troupe-run/troupe/commits/09ff76e94d54c4e40a7c5585c8fb478e8c5d1846/check-runs?per_page=100&page=1": {
+  "check_runs": [
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260412
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631603/job/148426086742",
+    "id": 148426086742,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260412
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631603/job/148400971060",
+    "id": 148400971060,
+    "name": "check (windows-latest, Python 3.14, shard 1/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260412
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631603/job/148400960519",
+    "id": 148400960519,
+    "name": "check (ubuntu-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260412
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631603/job/148400946434",
+    "id": 148400946434,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260412
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631603/job/148400940991",
+    "id": 148400940991,
+    "name": "check (windows-latest, Python 3.15, shard 1/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260412
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631603/job/148400862661",
+    "id": 148400862661,
+    "name": "check (windows-latest, Python 3.14, shard 2/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260412
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631603/job/148400862107",
+    "id": 148400862107,
+    "name": "check (windows-latest, Python 3.15, shard 2/2)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260412
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631603/job/148400861520",
+    "id": 148400861520,
+    "name": "check (macos-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260412
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631603/job/148400860101",
+    "id": 148400860101,
+    "name": "check (ubuntu-latest, Python 3.14)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260412
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631603/job/148400860011",
+    "id": 148400860011,
+    "name": "check (macos-latest, Python 3.15)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260064
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631458/job/148376812216",
+    "id": 148376812216,
+    "name": "report on the pull request",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260064
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631458/job/148376378908",
+    "id": 148376378908,
+    "name": "mutate the changes",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130635260064
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324631458/job/148376260357",
+    "id": 148376260357,
+    "name": "is this repository mutation tested?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633602958
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036277/job/148375341988",
+    "id": 148375341988,
+    "name": "claude review completed",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633602958
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036277/job/148375095443",
+    "id": 148375095443,
+    "name": "claude review (follow-up 2, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633602958
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036277/job/148375093260",
+    "id": 148375093260,
+    "name": "plan follow-up 2",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633602958
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036277/job/148375093177",
+    "id": 148375093177,
+    "name": "resolve and report",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633602958
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036277/job/148375092375",
+    "id": 148375092375,
+    "name": "claude review (follow-up 1, part ${{ matrix.part }} of ${{ matrix.of }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633602958
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036277/job/148374907884",
+    "id": 148374907884,
+    "name": "plan follow-up 1",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633602958
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036277/job/148374367260",
+    "id": 148374367260,
+    "name": "claude review (part 1 of 1)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633602958
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036277/job/148374208927",
+    "id": 148374208927,
+    "name": "plan the review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633602939
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036246/job/148374205699",
+    "id": 148374205699,
+    "name": "check",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633602939
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036246/job/148374205385",
+    "id": 148374205385,
+    "name": "check (${{ matrix.os }}, Python ${{ matrix.python }}${{ ((matrix.shard && format(', shard {0}', matrix.shard)) || '') }})",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633603279
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036399/job/148374105549",
+    "id": 148374105549,
+    "name": "report on the pull request",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633603279
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036399/job/148374105096",
+    "id": 148374105096,
+    "name": "mutate the changes",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633603279
+    },
+    "conclusion": "skipped",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036399/job/148374103846",
+    "id": 148374103846,
+    "name": "is this repository mutation tested?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633602939
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036246/job/148374100146",
+    "id": 148374100146,
+    "name": "what does it need?",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633602958
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036277/job/148374100001",
+    "id": 148374100001,
+    "name": "does this need a review",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633603149
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324036332/job/148374099735",
+    "id": 148374099735,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 1861,
+     "slug": "dco"
+    },
+    "check_suite": {
+     "id": 130633541747
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/runs/148374053306",
+    "id": 148374053306,
+    "name": "DCO",
+    "status": "completed"
+   },
+   {
+    "app": {
+     "id": 15368,
+     "slug": "github-actions"
+    },
+    "check_suite": {
+     "id": 130633550137
+    },
+    "conclusion": "success",
+    "html_url": "https://github.com/troupe-run/troupe/actions/runs/48324017568/job/148374027645",
+    "id": 148374027645,
+    "name": "guard (workflow rules)",
+    "status": "completed"
+   }
+  ],
+  "total_count": 31
+ },
+ "GET repos/troupe-run/troupe/commits/09ff76e94d54c4e40a7c5585c8fb478e8c5d1846/status": {
+  "commit_url": "https://api.github.com/repos/troupe-run/troupe/commits/09ff76e94d54c4e40a7c5585c8fb478e8c5d1846",
+  "repository": {
+   "archive_url": "https://api.github.com/repos/troupe-run/troupe/{archive_format}{/ref}",
+   "assignees_url": "https://api.github.com/repos/troupe-run/troupe/assignees{/user}",
+   "blobs_url": "https://api.github.com/repos/troupe-run/troupe/git/blobs{/sha}",
+   "branches_url": "https://api.github.com/repos/troupe-run/troupe/branches{/branch}",
+   "collaborators_url": "https://api.github.com/repos/troupe-run/troupe/collaborators{/collaborator}",
+   "comments_url": "https://api.github.com/repos/troupe-run/troupe/comments{/number}",
+   "commits_url": "https://api.github.com/repos/troupe-run/troupe/commits{/sha}",
+   "compare_url": "https://api.github.com/repos/troupe-run/troupe/compare/{base}...{head}",
+   "contents_url": "https://api.github.com/repos/troupe-run/troupe/contents/{+path}",
+   "contributors_url": "https://api.github.com/repos/troupe-run/troupe/contributors",
+   "deployments_url": "https://api.github.com/repos/troupe-run/troupe/deployments",
+   "description": "Your agents need a director. troupe runs your development process with a team of agents, asking only when it needs you.",
+   "downloads_url": "https://api.github.com/repos/troupe-run/troupe/downloads",
+   "events_url": "https://api.github.com/repos/troupe-run/troupe/events",
+   "fork": false,
+   "forks_url": "https://api.github.com/repos/troupe-run/troupe/forks",
+   "full_name": "troupe-run/troupe",
+   "git_commits_url": "https://api.github.com/repos/troupe-run/troupe/git/commits{/sha}",
+   "git_refs_url": "https://api.github.com/repos/troupe-run/troupe/git/refs{/sha}",
+   "git_tags_url": "https://api.github.com/repos/troupe-run/troupe/git/tags{/sha}",
+   "hooks_url": "https://api.github.com/repos/troupe-run/troupe/hooks",
+   "html_url": "https://github.com/troupe-run/troupe",
+   "id": 1413896926,
+   "issue_comment_url": "https://api.github.com/repos/troupe-run/troupe/issues/comments{/number}",
+   "issue_events_url": "https://api.github.com/repos/troupe-run/troupe/issues/events{/number}",
+   "issues_url": "https://api.github.com/repos/troupe-run/troupe/issues{/number}",
+   "keys_url": "https://api.github.com/repos/troupe-run/troupe/keys{/key_id}",
+   "labels_url": "https://api.github.com/repos/troupe-run/troupe/labels{/name}",
+   "languages_url": "https://api.github.com/repos/troupe-run/troupe/languages",
+   "merges_url": "https://api.github.com/repos/troupe-run/troupe/merges",
+   "milestones_url": "https://api.github.com/repos/troupe-run/troupe/milestones{/number}",
+   "name": "troupe",
+   "node_id": "R_kgDOVEZa3g",
+   "notifications_url": "https://api.github.com/repos/troupe-run/troupe/notifications{?since,all,participating}",
+   "owner": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/334442748?v=4",
+    "events_url": "https://api.github.com/users/troupe-run/events{/privacy}",
+    "followers_url": "https://api.github.com/users/troupe-run/followers",
+    "following_url": "https://api.github.com/users/troupe-run/following{/other_user}",
+    "gists_url": "https://api.github.com/users/troupe-run/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/troupe-run",
+    "id": 334442748,
+    "login": "troupe-run",
+    "node_id": "O_kgDOE-8w_A",
+    "organizations_url": "https://api.github.com/users/troupe-run/orgs",
+    "received_events_url": "https://api.github.com/users/troupe-run/received_events",
+    "repos_url": "https://api.github.com/users/troupe-run/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/troupe-run/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/troupe-run/subscriptions",
+    "type": "Organization",
+    "url": "https://api.github.com/users/troupe-run",
+    "user_view_type": "public"
+   },
+   "private": false,
+   "pulls_url": "https://api.github.com/repos/troupe-run/troupe/pulls{/number}",
+   "releases_url": "https://api.github.com/repos/troupe-run/troupe/releases{/id}",
+   "stargazers_url": "https://api.github.com/repos/troupe-run/troupe/stargazers",
+   "statuses_url": "https://api.github.com/repos/troupe-run/troupe/statuses/{sha}",
+   "subscribers_url": "https://api.github.com/repos/troupe-run/troupe/subscribers",
+   "subscription_url": "https://api.github.com/repos/troupe-run/troupe/subscription",
+   "tags_url": "https://api.github.com/repos/troupe-run/troupe/tags",
+   "teams_url": "https://api.github.com/repos/troupe-run/troupe/teams",
+   "trees_url": "https://api.github.com/repos/troupe-run/troupe/git/trees{/sha}",
+   "url": "https://api.github.com/repos/troupe-run/troupe"
+  },
+  "sha": "09ff76e94d54c4e40a7c5585c8fb478e8c5d1846",
+  "state": "pending",
+  "statuses": [],
+  "total_count": 0,
+  "url": "https://api.github.com/repos/troupe-run/troupe/commits/09ff76e94d54c4e40a7c5585c8fb478e8c5d1846/status"
+ },
+ "GET repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main": {
+  "_links": {
+   "git": "https://api.github.com/repos/troupe-run/troupe/git/blobs/26fcc1ba7b0b2223976c9deeeb16611ac40f7cea",
+   "html": "https://github.com/troupe-run/troupe/blob/main/.github/guard-delivery.json",
+   "self": "https://api.github.com/repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main"
+  },
+  "content": "eyJmaWxlcyI6WyIuYWdlbnRzL3NraWxscy8ub3BlbnNwZWMtdGFyZ2V0Iiwi\nLmFnZW50cy9za2lsbHMvb3BlbnNwZWMtYXBwbHktY2hhbmdlL1NLSUxMLm1k\nIiwiLmFnZW50cy9za2lsbHMvb3BlbnNwZWMtYXJjaGl2ZS1jaGFuZ2UvU0tJ\nTEwubWQiLCIuYWdlbnRzL3NraWxscy9vcGVuc3BlYy1leHBsb3JlL1NLSUxM\nLm1kIiwiLmFnZW50cy9za2lsbHMvb3BlbnNwZWMtcHJvcG9zZS9TS0lMTC5t\nZCIsIi5hZ2VudHMvc2tpbGxzL29wZW5zcGVjLXN5bmMtc3BlY3MvU0tJTEwu\nbWQiLCIuYWdlbnRzL3NraWxscy9vcGVuc3BlYy11cGRhdGUtY2hhbmdlL1NL\nSUxMLm1kIiwiLmFnZW50cy9za2lsbHMvb3BlbnNwZWMvU0tJTEwubWQiLCIu\nYWdlbnRzL3NraWxscy9vcGVuc3BlYy9yZWZlcmVuY2VzL2Fuc3dlcnMubWQi\nLCIuYWdlbnRzL3NraWxscy9vcGVuc3BlYy9yZWZlcmVuY2VzL3Byb2plY3Qt\nY29uZmlnLm1kIiwiLmFnZW50cy9za2lsbHMvb3BlbnNwZWMvcmVmZXJlbmNl\ncy93aGVyZS10aGluZ3Mtc3RhbmQubWQiLCIuY2xhdWRlL3NldHRpbmdzLmpz\nb24iLCIuZ2l0aG9va3MvY29tbWl0LW1zZyIsIi5naXRob29rcy9wcmUtY29t\nbWl0IiwiLmdpdGhvb2tzL3ByZS1wdXNoIiwiLmdpdGh1Yi9kZXBlbmRhYm90\nLnltbCIsIi5naXRodWIvZ3VhcmQtZGVsaXZlcnkuanNvbiIsIi5naXRodWIv\nd29ya2Zsb3dzL2NsYXVkZS1yZXZpZXcueW1sIiwiLmdpdGh1Yi93b3JrZmxv\nd3MvZGVwZW5kYWJvdC1kaXNwYXRjaC55bWwiLCIuZ2l0aHViL3dvcmtmbG93\ncy9ndWFyZC55bWwiLCIuZ2l0aHViL3dvcmtmbG93cy9tdXRhdGlvbi1wci55\nbWwiLCIuZ2l0aHViL3dvcmtmbG93cy9yZXJ1bi1jYXBhY2l0eS55bWwiLCJz\nY3JpcHRzL2NpX3BhdGhzLnB5Iiwic2NyaXB0cy9ndWFyZC5weSIsInNjcmlw\ndHMvZ3VhcmRfcHl0ZXN0LnB5Iiwic2NyaXB0cy9tdXRhdGlvbi5qc29uIiwi\nc2NyaXB0cy9tdXRhdGlvbl9jaGlsZHJlbi5weSIsInNjcmlwdHMvbXV0YXRp\nb25fcHIucHkiLCJzY3JpcHRzL211dGF0aW9uX3JlcG9ydC5weSIsInNjcmlw\ndHMvbXV0YXRpb25fcnVuLnB5Iiwic2NyaXB0cy9tdXRhdGlvbl9zZXR0aW5n\ncy5weSIsInNjcmlwdHMvbXV0YXRpb25fc2hvdy5weSIsInNjcmlwdHMvbXV0\nYXRpb25fc3RhdGUucHkiLCJzY3JpcHRzL3F1YWxpdHlfYXVkaXQucHkiLCJz\nY3JpcHRzL3F1YWxpdHlfZ2F0ZXMucHkiLCJzY3JpcHRzL3J1bm5lcl9jYXBh\nY2l0eS5weSJdLCJzb3VyY2UiOiJ0cm91cGUtcnVuL2luZnJhc3RydWN0dXJl\nIn0K\n",
+  "download_url": "https://raw.githubusercontent.com/troupe-run/troupe/main/.github/guard-delivery.json",
+  "encoding": "base64",
+  "git_url": "https://api.github.com/repos/troupe-run/troupe/git/blobs/26fcc1ba7b0b2223976c9deeeb16611ac40f7cea",
+  "html_url": "https://github.com/troupe-run/troupe/blob/main/.github/guard-delivery.json",
+  "name": "guard-delivery.json",
+  "path": ".github/guard-delivery.json",
+  "sha": "26fcc1ba7b0b2223976c9deeeb16611ac40f7cea",
+  "size": 1263,
+  "type": "file",
+  "url": "https://api.github.com/repos/troupe-run/troupe/contents/.github/guard-delivery.json?ref=main"
+ },
+ "GET repos/troupe-run/troupe/contents/openspec/changes/unit-tests-runs-inputs-rehearsals?ref=09ff76e94d54c4e40a7c5585c8fb478e8c5d1846": {
+  "__status__": 404
+ },
+ "GET repos/troupe-run/troupe/issues/715": {
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "BFD4F2",
+    "default": false,
+    "description": "Tests that wouldn't notice a change: raised by the weekly mutation run",
+    "id": 13124547028,
+    "name": "test-quality",
+    "node_id": "LA_kwDOVEZa3s8AAAADDkix1A",
+    "url": "https://api.github.com/repos/troupe-run/troupe/labels/test-quality"
+   }
+  ],
+  "number": 715,
+  "state": "closed",
+  "type": {
+   "color": "yellow",
+   "created_at": "2026-09-27T08:12:13Z",
+   "description": "A specific piece of work",
+   "id": 883401968,
+   "is_enabled": true,
+   "name": "Task",
+   "node_id": "IT_kwDOE-8w_M40p6Tw",
+   "updated_at": "2026-09-27T08:12:13Z"
+  }
+ },
+ "GET repos/troupe-run/troupe/issues/715/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/troupe/issues/716": {
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "BFD4F2",
+    "default": false,
+    "description": "Tests that wouldn't notice a change: raised by the weekly mutation run",
+    "id": 13124547028,
+    "name": "test-quality",
+    "node_id": "LA_kwDOVEZa3s8AAAADDkix1A",
+    "url": "https://api.github.com/repos/troupe-run/troupe/labels/test-quality"
+   }
+  ],
+  "number": 716,
+  "state": "closed",
+  "type": {
+   "color": "yellow",
+   "created_at": "2026-09-27T08:12:13Z",
+   "description": "A specific piece of work",
+   "id": 883401968,
+   "is_enabled": true,
+   "name": "Task",
+   "node_id": "IT_kwDOE-8w_M40p6Tw",
+   "updated_at": "2026-09-27T08:12:13Z"
+  }
+ },
+ "GET repos/troupe-run/troupe/issues/716/dependencies/blocked_by?per_page=100&page=1": [],
+ "GET repos/troupe-run/troupe/issues/734/comments?per_page=100&page=1": [
+  {
+   "body": "## Claude's review of a4409bb61991\n\nI found nothing to fix in this pull request.\n\n- **Tests:** The assertions are specific: full error code, problem, fix and details, and the order in which refusals are named. The test names match what their bodies check.\n- **Counts:** The task counts match the code. Inputs has 27 test functions plus 2 extra parametrized cases, which makes 29. Rehearsals has 17 plus 1, which makes 18.\n- **Tasks:** Every ticked task has its tests in the diff. The mutation scores and survivors are recorded in `tasks.md` and the PR body. I couldn't check those scores, because I don't run the repository's code. The \"Workflow follow-up\" item is correctly unticked.\n- **Specs:** `skip_specs: true` fits a tests-only change, and there are no delta specs to check.\n- **Issues:** `Closes #715` and `Closes #716` match the two modules covered. I didn't read the issues' \"Done when\" lines, because `gh issue view` wasn't available to me.\n- **Commits:** I saw Conventional Commit subjects with `Signed-off-by` on the two commits I could read in full. The output cut off the third commit's body, and I couldn't re-run the check.\n- **Earlier findings:** `.review-threads.json` is empty, so there are none to judge.\n\n**What I read:** all 6 files on my list in full: the four OpenSpec files and both test files. I also read `CLAUDE.md` and `.org-guide/CONTRIBUTING.md`. The pull request adds no source change and renames no names, so there were no uses of changed names to search for. I didn't open the modules under test (`inputs.py`, `rehearsals.rehearsed`), so I judged the tests by reading them, not against the code they exercise.\n\n### What the review read\n\nSource and test files read in full: 2 of 2 (measured from the sessions' Read calls).\n",
+   "created_at": "2026-12-09T13:48:57Z",
+   "id": 7553144074,
+   "user": {
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "type": "Bot"
+   }
+  },
+  {
+   "body": "## Claude's review of 09ff76e94d54\n\nNo findings.\n\n- **Tests.** Both new files are tests only. Their assertions check what their names claim: full error code, problem, fix and details for each refusal, ordering cases with two faulty inputs, and rehearsal output compared against independently computed hash and length summaries. The names of the tests I read match what their bodies check.\n- **Counts.** The tasks and PR body say 29 and 18 tests. I counted 29 in `test_runs_inputs_unit.py` and 18 in `test_runs_rehearsals_unit.py`, counting each parametrized case.\n- **OpenSpec.** The archived change `2026-12-10-unit-tests-runs-inputs-rehearsals` matches the branch name. Every task is ticked and has its tests behind it. The mutation scores in tasks 1.2, 2.2 and 3.2 are recorded measurements. I can't re-run mutmut, so I haven't checked them. `skip_specs: true` fits a tests-only change, and the PR adds no delta specs.\n- **Issues.** The PR closes #715 and #716, and it adds the unit tests those issues ask for. I didn't open the issues themselves, so I haven't checked their \"Done when\" wording against the PR.\n- **Commits.** All four are Conventional Commits with `Signed-off-by`.\n- **Earlier threads.** `.review-threads.json` is empty, so there were none to judge.\n\n**Read.** I read all 6 files on my list in full. Uses of changed names: the PR changes no source, so I only checked that the names the tests rely on exist, `values.DateTime` and the `Session(theatre, env, clock, zone)` fields. I did not run any tests.\n\n### What the review read\n\nSource and test files read in full: 2 of 2 (measured from the sessions' Read calls).\n",
+   "created_at": "2026-12-09T14:29:00Z",
+   "id": 7554289412,
+   "user": {
+    "id": 348180451,
+    "login": "troupe-run-review[bot]",
+    "type": "Bot"
+   }
+  }
+ ],
+ "GET repos/troupe-run/troupe/pulls/734/commits?per_page=100&page=1": [
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-09T12:26:11Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "committer": {
+     "date": "2026-12-09T12:26:11Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "docs(openspec): propose unit-tests-runs-inputs-rehearsals\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "verification": {
+     "reason": "valid",
+     "verified": true
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "sha": "f4eb714f72a2ecd34c88674f8cabb674c11b6f15"
+  },
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-09T13:13:15Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "committer": {
+     "date": "2026-12-09T13:13:15Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "test(runs): unit-test a performance's inputs in-process\n\ntroupe.core.runs.inputs scored 0% in the nightly mutation run: its\ntests run perform in a subprocess, which mutmut can't see. These unit\ntests check parsing and every input refusal in-process; locally 160 of\n162 mutants are caught (98.8%).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "verification": {
+     "reason": "valid",
+     "verified": true
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "sha": "05f8b406d45ea9ddea465634e93c8cadc9e97379"
+  },
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-09T13:38:05Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "committer": {
+     "date": "2026-12-09T13:38:05Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "test(runs): unit-test what a rehearsal shows in-process\n\ntroupe.core.runs.rehearsals scored 0% in the nightly mutation run: its\ntests run perform in a subprocess, which mutmut can't see. These unit\ntests build rehearsals from real plans in-process; locally 120 of 122\nmutants are caught (98.4%).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "verification": {
+     "reason": "valid",
+     "verified": true
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "sha": "a4409bb61991cdfb41c02b34231ece09ee5b4e96"
+  },
+  {
+   "author": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "commit": {
+    "author": {
+     "date": "2026-12-09T14:27:09Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "committer": {
+     "date": "2026-12-09T14:27:09Z",
+     "email": "160232611+martin-at-hpsgd@users.noreply.github.com",
+     "name": "Martin Lau"
+    },
+    "message": "docs(openspec): archive unit-tests-runs-inputs-rehearsals\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Martin Lau <160232611+martin-at-hpsgd@users.noreply.github.com>",
+    "verification": {
+     "reason": "valid",
+     "verified": true
+    }
+   },
+   "committer": {
+    "id": 160232611,
+    "login": "martin-at-hpsgd",
+    "type": "User"
+   },
+   "sha": "09ff76e94d54c4e40a7c5585c8fb478e8c5d1846"
+  }
+ ],
+ "GET repos/troupe-run/troupe/pulls/734/files?per_page=100&page=1": [
+  {
+   "additions": 3,
+   "changes": 3,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-10-unit-tests-runs-inputs-rehearsals/.openspec.yaml",
+   "sha": "a7164e23198a89cda6607057fef847d8062267b7",
+   "status": "added"
+  },
+  {
+   "additions": 64,
+   "changes": 64,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-10-unit-tests-runs-inputs-rehearsals/design.md",
+   "sha": "d93fdcaef61f9743b3a43909c64e8a13403a2b59",
+   "status": "added"
+  },
+  {
+   "additions": 44,
+   "changes": 44,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-10-unit-tests-runs-inputs-rehearsals/proposal.md",
+   "sha": "3c632b21ee6afb17d740d0b9e5f8717269e23a66",
+   "status": "added"
+  },
+  {
+   "additions": 37,
+   "changes": 37,
+   "deletions": 0,
+   "filename": "openspec/changes/archive/2026-12-10-unit-tests-runs-inputs-rehearsals/tasks.md",
+   "sha": "5c2e2013c5e6ad2fd4c67aaddc436f34baf70ba5",
+   "status": "added"
+  },
+  {
+   "additions": 290,
+   "changes": 290,
+   "deletions": 0,
+   "filename": "packages/troupe/tests/unit/test_runs_inputs_unit.py",
+   "sha": "0f1feeb75ef5befa60f77bed100e8c6c1a38a770",
+   "status": "added"
+  },
+  {
+   "additions": 269,
+   "changes": 269,
+   "deletions": 0,
+   "filename": "packages/troupe/tests/unit/test_runs_rehearsals_unit.py",
+   "sha": "1951b0b7fe3c8010361d689e986a9911872a54a7",
+   "status": "added"
+  }
+ ],
+ "GET repos/troupe-run/troupe/rules/branches/main": [
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "deletion"
+  },
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "required_linear_history"
+  },
+  {
+   "parameters": {
+    "allowed_merge_methods": [
+     "rebase"
+    ],
+    "dismiss_stale_reviews_on_push": false,
+    "dismissal_restriction": {
+     "allowed_actors": [],
+     "enabled": false
+    },
+    "require_code_owner_review": false,
+    "require_extra_approval_for_unattributed_changes": true,
+    "require_last_push_approval": false,
+    "required_approving_review_count": 0,
+    "required_review_thread_resolution": true,
+    "required_reviewers": []
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "pull_request"
+  },
+  {
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "non_fast_forward"
+  },
+  {
+   "parameters": {
+    "do_not_enforce_on_create": false,
+    "required_status_checks": [
+     {
+      "context": "check",
+      "integration_id": 15368
+     },
+     {
+      "context": "DCO",
+      "integration_id": 1861
+     },
+     {
+      "context": "guard (workflow rules)",
+      "integration_id": 15368
+     },
+     {
+      "context": "claude review completed",
+      "integration_id": 15368
+     }
+    ],
+    "strict_required_status_checks_policy": false
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "required_status_checks"
+  },
+  {
+   "parameters": {
+    "check_response_timeout_minutes": 120,
+    "grouping_strategy": "ALLGREEN",
+    "max_entries_to_build": 2,
+    "max_entries_to_merge": 5,
+    "merge_method": "REBASE",
+    "min_entries_to_merge": 1,
+    "min_entries_to_merge_wait_minutes": 0
+   },
+   "ruleset_id": 24895454,
+   "ruleset_source": "troupe-run/troupe",
+   "ruleset_source_type": "Repository",
+   "type": "merge_queue"
+  }
+ ],
+ "GRAPHQL {\"after\": null, \"name\": \"troupe\", \"number\": 734, \"owner\": \"troupe-run\"}": {
+  "repository": {
+   "pullRequest": {
+    "author": {
+     "__typename": "User",
+     "login": "martin-at-hpsgd"
+    },
+    "baseRefName": "main",
+    "body": "Closes #715\nCloses #716\n\n`troupe.core.runs.inputs` and `troupe.core.runs.rehearsals` scored 0% in the nightly mutation run. Their tests run\n`troupe perform` in a subprocess, which mutmut can't see. This adds in-process unit tests for both. Only tests\nchange (OpenSpec change `unit-tests-runs-inputs-rehearsals`, `skip_specs`).\n\n- `test_runs_inputs_unit.py` (29 tests): parsing into typed values in declared order. Every\n  `performance.input-refused` is asserted in full (problem, fix, details): an input that's undeclared, missing,\n  given twice when it isn't a choice of several, or of a refused value. Also: which input is named first, a name\n  that isn't one never shown, an actor given inputs, `machine_recording`, and recorded inputs read back.\n- `test_runs_rehearsals_unit.py` (18 tests): `rehearsed` over real plan objects (`_StepPlan`, `_ToolStepPlan`,\n  `_Ready`) and a stand-in `_Prepared` with only the `admission` a rehearsal reads. Covers an actor's run in full,\n  a flow's steps, each step's direction (hash and length), tool inputs with input references resolved and\n  step-output references shown, base, runtime and approvers, and an actor performance with a tool's step refused.\n\n## Mutation scores (local)\n\nmutmut 3.8.1, unit tests only, one module at a time, 2 children, memory cap nulled in a throwaway clone only.\nCI's mutation-pr mutates only changed source, so the next nightly run confirms these.\n\n| Module | Before | After | Left |\n|---|---|---|---|\n| `troupe.core.runs.inputs` | 0 of 162 | 160 of 162 (98.8%) | 2 equivalent |\n| `troupe.core.runs.rehearsals` | 0 of 122 | 120 of 122 (98.4%) | 2 equivalent |\n\nSurvivors left, each equivalent:\n- inputs: `\"aeiou\"` \u2192 `\"XXaeiouXX\"` (no type's name starts with X). Also `values.parse(field=None)`: the field\n  only words `values`' own message, which `parse` replaces with its own.\n- rehearsals: `\"utf-8\"` \u2192 `\"UTF-8\"` (same codec). Also `direction_for(..., None, ...)` for `[]`: it only tests\n  earlier steps for truth.\n\n#694 (`troupe.core.runs.resume`) stays open and follows in its own PR once troupe#724 merges.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "changedFiles": 6,
+    "closingIssuesReferences": {
+     "nodes": [
+      {
+       "number": 715,
+       "repository": {
+        "nameWithOwner": "troupe-run/troupe"
+       }
+      },
+      {
+       "number": 716,
+       "repository": {
+        "nameWithOwner": "troupe-run/troupe"
+       }
+      }
+     ]
+    },
+    "headRefName": "unit-tests-runs-inputs-rehearsals",
+    "headRefOid": "09ff76e94d54c4e40a7c5585c8fb478e8c5d1846",
+    "headRepository": {
+     "nameWithOwner": "troupe-run/troupe"
+    },
+    "id": "PR_kwDOVEZa3s8AAAABVc7oXQ",
+    "isDraft": false,
+    "labels": {
+     "nodes": []
+    },
+    "mergeQueueEntry": null,
+    "mergeable": "UNKNOWN",
+    "number": 734,
+    "reviewDecision": null,
+    "reviewThreads": {
+     "nodes": [],
+     "pageInfo": {
+      "endCursor": null,
+      "hasNextPage": false
+     }
+    },
+    "state": "MERGED",
+    "title": "test(runs): unit-test runs.inputs and runs.rehearsals in-process"
+   }
+  }
+ },
+ "RAW repos/troupe-run/troupe/actions/artifacts/16294803878/zip": {
+  "__base64__": "UEsDBBQACAAIAKVziV0AAAAAAAAAAAAAAAASAAAAcmV2aWV3LXJlc3VsdC5qc29uJcsxCoAwDADAr0hmhwpJm/qbmKQ6VCoiLuLfRV0P7oLFxWDsIORSUvSMRqjoGCQpEZNymTCxs5INjBH6DrSdvsvs79O2btUP/90+k1rhfgBQSwcIuO1HDlAAAABbAAAAUEsBAi0DFAAIAAgApXOJXbjtRw5QAAAAWwAAABIAAAAAAAAAAAAgAKSBAAAAAHJldmlldy1yZXN1bHQuanNvblBLBQYAAAAAAQABAEAAAACQAAAAAAA="
+ }
+}

@@ -31,7 +31,9 @@ from functools import cached_property
 from pathlib import Path
 from typing import Protocol
 
+import auto_merge_actions
 import auto_merge_dependabot as dependabot
+import auto_merge_runs
 from auto_merge_dependabot import (
     DEPENDABOT_ID,
     UPDATE_TYPES,
@@ -83,8 +85,8 @@ __all__ = [
 """Re-exported from auto_merge_github, where the transport lives."""
 
 LIMIT_KEYS = ("max_lines", "max_files", "max_function_complexity", "max_complexity_increase")
-LIST_KEYS = ("generated", "prose", "complexity_exclude", "languages", "protected")
-DEPENDABOT_KEYS = ("updates", "manifests", "lockfiles", "pushers")
+LIST_KEYS = ("generated", "prose", "complexity_exclude", "languages", "protected", "rerunners")
+DEPENDABOT_KEYS = ("updates", "manifests", "lockfiles", "pushers", "actions")
 
 
 # --- Config (design D4) ---------------------------------------------------------------------------
@@ -109,6 +111,11 @@ class Rules:
     languages: tuple[str, ...]
     protected: tuple[str, ...]
     dependabot: DependabotRules
+    own_protected: tuple[str, ...] = ()
+    """The repository's own entries, which `protected` holds too: a proven Actions file is exempt
+    from the defaults' entries only (merge-app-reruns-and-actions design D6)."""
+    rerunners: tuple[str, ...] = ()
+    """The org's own accounts whose re-run of a head's run isn't a push (design D1)."""
 
     def is_generated(self, path: str) -> bool:
         return excluded(path, self.generated)
@@ -199,6 +206,7 @@ def parse_config(text: str) -> Config:
         manifests=_strings(bot, "dependabot", "manifests"),
         lockfiles=_strings(bot, "dependabot", "lockfiles"),
         pushers=_strings(bot, "dependabot", "pushers"),
+        actions=_strings(bot, "dependabot", "actions"),
     )
 
     repositories = _table(data, "", "repositories")
@@ -230,6 +238,8 @@ def parse_config(text: str) -> Config:
             languages=languages,
             protected=(*_strings(defaults, "defaults", "protected"), *extra),
             dependabot=dependabot,
+            own_protected=extra,
+            rerunners=_strings(defaults, "defaults", "rerunners"),
         )
     return Config(rules, dependabot)
 
@@ -492,6 +502,11 @@ class PullRequest:
         """Each changed manifest, and why it's more than named versions, or None (design D5)."""
         return dependabot.manifest_results(self)
 
+    @cached_property
+    def actions(self) -> auto_merge_actions.Reading:
+        """Each changed Actions file's pins, or why it's more (merge-app-reruns-and-actions D3)."""
+        return auto_merge_actions.read(self)
+
 
 # --- The conditions, cheapest first (design D3) ---------------------------------------------------
 
@@ -685,34 +700,19 @@ def commits(pr: PullRequest) -> Check:
 
 
 def pushed_by_author(pr: PullRequest) -> Check:
-    """Every pull_request run for the head was started by the author (design D12)."""
-    runs = pr.workflow_runs
-    if not runs:
+    """Every pull_request run for the head was started by the author, a re-run by one of the org's
+    re-runners aside (design D12; merge-app-reruns-and-actions D1)."""
+    if not pr.workflow_runs:
         return Check(
             "pushed by the author",
             False,
             f"no workflow ran for {pr.head[:7]} from a pull request event, so who pushed it "
             "can't be read",
         )
-    others = set()
-    for run in runs:
-        for role in ("actor", "triggering_actor"):
-            who = run.get(role)
-            login = who.get("login") if isinstance(who, dict) else None
-            if login != pr.author:
-                others.add(str(login))
-    if others:
-        return Check(
-            "pushed by the author",
-            False,
-            f"runs for {pr.head[:7]} were started by {', '.join(sorted(others))}, not the "
-            f"author {pr.author}",
-        )
-    return Check(
-        "pushed by the author",
-        True,
-        f"all {len(runs)} run(s) for {pr.head[:7]} started by {pr.author}",
+    ok, saw = auto_merge_runs.started(
+        pr.workflow_runs, (pr.author,), pr.rules.rerunners, pr.head, f"the author {pr.author}"
     )
+    return Check("pushed by the author", ok, saw)
 
 
 # --- The Dependabot path's conditions, in auto_merge_dependabot (dependabot-auto-merge D2-D5) -----
@@ -833,11 +833,13 @@ def protected(pr: PullRequest) -> Check:
     shipped = delivered(pr)
     # On the Dependabot path, a manifest proved to change only named versions isn't a hit for the
     # protected entries that are themselves manifests (the root ones); any other entry, or a
-    # delivered file, still is (dependabot-auto-merge design D7).
-    proven: set[str] = set()
+    # delivered file, still is (dependabot-auto-merge design D7). An Actions file proved to change
+    # only pins is a hit only for the repository's own entries (merge-app-reruns-and-actions D6).
+    proven: dict[str, tuple[str, ...]] = {}
     if pr.dependabot:
-        proven = {path for path, why in pr.manifests.items() if why is None}
-    others = tuple(p for p in pr.rules.protected if not pr.rules.dependabot.is_manifest(p))
+        others = tuple(p for p in pr.rules.protected if not pr.rules.dependabot.is_manifest(p))
+        proven = {path: others for path, why in pr.manifests.items() if why is None}
+        proven |= dict.fromkeys(pr.actions.proven, pr.rules.own_protected)
     hits, exempt = [], []
     for file in pr.files:
         paths = [_text(file.get("filename"), "filename")]
@@ -845,7 +847,7 @@ def protected(pr: PullRequest) -> Check:
             paths.append(str(file["previous_filename"]))
         for path in paths:
             unprotected = path in proven and file.get("status") == "modified"
-            if unprotected and not excluded(path, others) and path not in shipped:
+            if unprotected and not excluded(path, proven[path]) and path not in shipped:
                 if pr.rules.is_protected(path):
                     exempt.append(path)
             elif pr.rules.is_protected(path) or path in shipped:
