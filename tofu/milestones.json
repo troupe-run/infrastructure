@@ -34,14 +34,14 @@
     {
       "key": "0.5.0",
       "title": "0.6.0",
-      "state": "open",
+      "state": "closed",
       "description": "Cues: a run can pause and carry on. Tools a flow runs as steps and an agent can call (starting with wait), and questions with a structured brief, asked by an agent or a flow"
     },
     {
       "key": "0.6.0",
       "title": "0.7.0",
       "state": "open",
-      "description": "Roles: people, their identities and the roles they hold; gates and escalations reach a role, for selective approval"
+      "description": "Roles: config names people, the identities that are them (git email, OS login, TROUPE_ACTOR) and the roles they hold. A question, gate or escalation reaches whoever holds its role, and lineage records which person answered, in which role"
     },
     {
       "key": "0.7.0",
