@@ -14,6 +14,16 @@ import mutation_settings as ms
 pytestmark = pytest.mark.mutation
 
 
+def days_ago(days: int) -> str:
+    """A fill date `days` before today, as mutation_run reads today (UTC): a literal date ages past
+    `full_refresh_days` and takes the refresh path its test wasn't written for (#614)."""
+    return str(datetime.datetime.now(datetime.UTC).date() - datetime.timedelta(days=days))
+
+
+# The window the fixture settings give, which three_repositories hands main().
+FULL_REFRESH_DAYS = ms.load_settings(SETTINGS_THREE.read_text(encoding="utf-8")).full_refresh_days
+
+
 @pytest.fixture(autouse=True)
 def three_repositories(monkeypatch: pytest.MonkeyPatch) -> None:
     """main() reads the settings from run.SETTINGS: give it the fixture's three repositories."""
@@ -166,9 +176,10 @@ def test_a_killed_runs_finished_results_are_harvested_from_disk(
     meta.write_text(json.dumps({"exit_code_by_key": {"calc.x_add__mutmut_1": 1}}), encoding="utf-8")
     state = tmp_path / "state"
     (state / "scripts").mkdir(parents=True)
+    filled = days_ago(2)
     (state / "manifest.json").write_text(
         json.dumps(
-            {"version": 1, "mutmut": "3.8.1", "units": {"scripts": {"filled_since": "2026-11-20"}}}
+            {"version": 1, "mutmut": "3.8.1", "units": {"scripts": {"filled_since": filled}}}
         ),
         encoding="utf-8",
     )
@@ -179,7 +190,7 @@ def test_a_killed_runs_finished_results_are_harvested_from_disk(
     assert json.loads((state / "scripts" / "src" / "calc.py.meta").read_text(encoding="utf-8"))
     manifest = json.loads((state / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["units"]["scripts"]["saved_by"] == "44"
-    assert manifest["units"]["scripts"]["filled_since"] == "2026-11-20"
+    assert manifest["units"]["scripts"]["filled_since"] == filled
     unit = json.loads(record.read_text(encoding="utf-8"))["units"]["scripts"]
     assert unit["saved"]
     assert unit["discarded"] == [
@@ -199,12 +210,13 @@ def test_a_killed_refresh_is_harvested_as_a_fresh_fill_not_with_its_stale_date(
     meta.write_text(json.dumps({"exit_code_by_key": {"calc.x_add__mutmut_1": 1}}), encoding="utf-8")
     state = tmp_path / "state"
     (state / "scripts").mkdir(parents=True)
-    stale = {"version": 1, "mutmut": "3.8.1", "units": {"scripts": {"filled_since": "2026-01-01"}}}
+    since = days_ago(FULL_REFRESH_DAYS + 1)
+    stale = {"version": 1, "mutmut": "3.8.1", "units": {"scripts": {"filled_since": since}}}
     (state / "manifest.json").write_text(json.dumps(stale), encoding="utf-8")
     record = tmp_path / "out" / "state-infrastructure.json"
     assert run.main(["state-harvest", "infrastructure", str(repo), str(state), str(record)]) == 0
     manifest = json.loads((state / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["units"]["scripts"]["filled_since"] != "2026-01-01"
+    assert manifest["units"]["scripts"]["filled_since"] != since
 
 
 def test_a_killed_full_refresh_dispatch_is_harvested_as_a_fresh_fill(
@@ -217,15 +229,11 @@ def test_a_killed_full_refresh_dispatch_is_harvested_as_a_fresh_fill(
     meta.write_text(json.dumps({"exit_code_by_key": {"calc.x_add__mutmut_1": 1}}), encoding="utf-8")
     state = tmp_path / "state"
     (state / "scripts").mkdir(parents=True)
-    recent = datetime.datetime.now(datetime.UTC).date() - datetime.timedelta(days=10)
-    manifest = {
-        "version": 1,
-        "mutmut": "3.8.1",
-        "units": {"scripts": {"filled_since": str(recent)}},
-    }
+    recent = days_ago(10)
+    manifest = {"version": 1, "mutmut": "3.8.1", "units": {"scripts": {"filled_since": recent}}}
     (state / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     monkeypatch.setenv("MUTATION_FULL_REFRESH", "true")
     record = tmp_path / "out" / "state-infrastructure.json"
     assert run.main(["state-harvest", "infrastructure", str(repo), str(state), str(record)]) == 0
     kept = json.loads((state / "manifest.json").read_text(encoding="utf-8"))
-    assert kept["units"]["scripts"]["filled_since"] != str(recent)
+    assert kept["units"]["scripts"]["filled_since"] != recent
