@@ -56,7 +56,6 @@ Checked and left, because the code compares them with a clock the test passes in
 
 ## Risks / Trade-offs
 
-- [A clock read through an alias the AST walk doesn't know, such as `from datetime import datetime as dt`] → the walk
-  matches the attribute name (`now`, `utcnow`, `today`) on any name bound to `datetime` or `date`, through imports
-  as written in `scripts/`, and the inventory's own check that every entry still has a read shows the walk finds all
-  six today.
+- [A clock read the walk doesn't recognise] → it resolves the names a file binds to the `datetime` module and to its
+  `datetime` and `date` classes, aliases included, and a test covers each spelling the scripts use. A read through
+  something else (a helper module that re-exports the clock) would be missed; none exists today.

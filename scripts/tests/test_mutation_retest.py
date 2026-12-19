@@ -528,7 +528,10 @@ def harvest(
     repo, _ = scratch_checkout(tmp_path)
     write(repo / "scripts/tests", {"unit/test_new.py": "def test_add_value(): ...\n"})
     write(repo / "mutants", {"src/calc.py.meta": meta({KEY: 1})})
-    entry: dict[str, object] = {"filled_since": "2026-11-20"}
+    # Relative to today, as mutation_run reads it: harvest compares it with the real clock, and a
+    # literal date ages past full_refresh_days (#614).
+    filled = str(datetime.datetime.now(datetime.UTC).date() - datetime.timedelta(days=2))
+    entry: dict[str, object] = {"filled_since": filled}
     if printed is not None:
         entry["tests_fingerprint"] = printed
     state = tmp_path / "state"
@@ -538,6 +541,8 @@ def harvest(
     assert run.main(["state-harvest", "infrastructure", str(repo), str(state), str(record)]) == 0
     saved = json.loads((state / "manifest.json").read_text(encoding="utf-8"))
     unit: dict[str, object] = saved["units"]["scripts"]
+    # A state inside the window is harvested with its own fill date, not as a fresh fill.
+    assert unit["filled_since"] == filled
     return unit
 
 
