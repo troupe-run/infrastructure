@@ -132,7 +132,7 @@
   {
     "name": "cap:roles",
     "color": "1D76DB",
-    "description": "Jobs in a process, such as reviewer; who holds each, and routing work to roles"
+    "description": "A theatre's declared roles and the people who hold them, and sending questions and gates to roles"
   },
   {
     "name": "cap:runs",

@@ -59,7 +59,8 @@ Asked of the owner through the coordinator on 2026-12-20:
 - `cap:identity`. A, recommended: keep it. B: `Working out who is acting and which person that is, through a chain
   of sources, or refusing to guess` (100 characters).
 
-The owner's answer: pending.
+The owner chose option A for `cap:roles` and kept `cap:identity` and `cap:config` as they are (2026-12-20, through
+the coordinator).
 
 ### D3. No `cap:people` label
 
