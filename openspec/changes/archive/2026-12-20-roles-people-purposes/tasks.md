@@ -2,25 +2,28 @@
 
 ## 1. Record the Purposes and the descriptions
 
-- [ ] 1.1 Read the `people` and `roles` Purposes through `scripts/oob.py`'s `purpose()` from troupe's `main`, and add
+- [x] 1.1 Read the `people` and `roles` Purposes through `scripts/oob.py`'s `purpose()` from troupe's `main`, and add
       them to `oob/troupe-spec-purposes.json` where design D1 says. Verify that the file has 71 entries, that its keys
       stay sorted, that the entries match the design's quotes, and that `git diff` shows only those two lines added
-- [ ] 1.2 Apply the owner's answers on `cap:roles` and `cap:identity` (design D2) to `tofu/labels/troupe.json`, and
+      (troupe `main` 439ef51d: 71 entries, sorted, matching the design's quotes, two lines added)
+- [x] 1.2 Apply the owner's answers on `cap:roles` and `cap:identity` (design D2) to `tofu/labels/troupe.json`, and
       record them in design D2. Verify that the file still holds 36 labels, that `git diff tofu/labels/` shows only
       what the owner chose, that any new description is at most 100 characters, and that `scripts/tests/test_labels.py`
-      passes
-- [ ] 1.3 Check `cap:config` against the Purposes (design D2) and leave it unchanged. Verify that `git diff tofu/labels/`
-      doesn't change it
-- [ ] 1.4 Fast-forward onto `origin/main` and run `uv run scripts/oob.py`. Keep the output for the pull request.
+      passes (owner: `cap:roles` option A, `cap:identity` kept; 36 labels, only `cap:roles` changed, 97 characters,
+      26 passed)
+- [x] 1.3 Check `cap:config` against the Purposes (design D2) and leave it unchanged. Verify that `git diff tofu/labels/`
+      doesn't change it (unchanged)
+- [x] 1.4 Fast-forward onto `origin/main` and run `uv run scripts/oob.py`. Keep the output for the pull request.
       Verify that it reports nothing about troupe's specs or Purposes. The only other things of this change's it may
       report are the board's options for any label that 1.2 reworded. If it reports anything else of this change's,
-      stop and revise the change
+      stop and revise the change (0 behind `origin/main` 7b77a82f, troupe `main` d66caff4: only the board's `roles`
+      option, "oob: 1 difference(s)")
 
 ## 2. Verify
 
-- [ ] 2.1 Run `openspec validate roles-people-purposes --strict` and verify that it passes
-- [ ] 2.2 Run `uv run scripts/check.py`, with the coordinator's slot, keeping its output in a scratch file. Verify that
-      every gate passes
+- [x] 2.1 Run `openspec validate roles-people-purposes --strict` and verify that it passes (valid)
+- [x] 2.2 Run `uv run scripts/check.py`, with the coordinator's slot, keeping its output in a scratch file. Verify that
+      every gate passes (all gates passed)
 
 ## Workflow follow-up
 
