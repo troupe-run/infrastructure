@@ -29,6 +29,11 @@ naming the entry and the field, and SHALL NOT be skipped.
 - **WHEN** the declaration is read
 - **THEN** it lists `troupe-run/infrastructure`'s `.github/workflows/openspec-pin.yml` with an age limit of 8 days
 
+#### Scenario: Each repository's weekly dependency report is watched
+- **WHEN** the declaration is read
+- **THEN** it lists `.github/workflows/dependency-report.yml` in each of `troupe-run/infrastructure`,
+  `troupe-run/troupe` and `troupe-run/website`, each with an age limit of 8 days
+
 #### Scenario: A malformed entry
 - **WHEN** an entry's age limit is not a positive whole number, or the entry has a field the declaration doesn't
   define
