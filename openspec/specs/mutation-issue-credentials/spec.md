@@ -1,7 +1,7 @@
 # mutation-issue-credentials Specification
 
 ## Purpose
-Declares the credential infrastructure's weekly mutation run uses to keep its test-quality issues in troupe, website and
+Declares the credential infrastructure's nightly mutation run uses to keep its test-quality issues in troupe, website and
 infrastructure: the `troupe-run-test-quality` App's installation, which can write issues and nothing else, the
 main-only `mutation-issues` environment in infrastructure that holds its key, and the variable that names the App.
 

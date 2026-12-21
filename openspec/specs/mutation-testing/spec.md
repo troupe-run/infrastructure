@@ -2,7 +2,7 @@
 
 ## Purpose
 Mutation testing of the repositories one list in infrastructure names for coverage and mutation testing (troupe, since
-#332), which reports and never blocks a merge. A weekly run keeps one
+#332), which reports and never blocks a merge. A nightly run keeps one
 `test-quality` issue on the roadmap board for each module whose score is under the threshold or below its recorded
 baseline, which only moves up, and names the pull request that added each new surviving mutant. On each ready pull
 request, a report mutates the changed code and comments with the survivors on its changed lines and the run's time.
@@ -44,7 +44,7 @@ unknown or malformed setting SHALL fail the check.
 
 #### Scenario: Fewer mutants at once
 - **WHEN** the settings say 2 mutants run at once
-- **THEN** the weekly run and the pull request report each run mutmut with at most 2 children
+- **THEN** the scheduled run and the pull request report each run mutmut with at most 2 children
 
 ### Requirement: A module's score counts untested code against it
 A module's mutation score SHALL be the mutants caught (killed, timed out or crashed) as a percentage of the mutants
@@ -165,22 +165,23 @@ as having no baselines.
 - **THEN** that repository's issues are left alone, and the run fails naming the file, the module and the key
 
 ### Requirement: New survivors are attributed to the pull request that added them
-The weekly run SHALL call a surviving mutant new when the line it mutates was last changed by a commit that isn't in the
-previous weekly run's tested commit for that repository. The module's issue SHALL list new survivors first, each naming
-the commit and the merged pull request that contains it, so GitHub cross-references the issue on that pull request.
-With no previous run to compare with, no survivor SHALL be called new.
+The scheduled run SHALL call a surviving mutant new when the line it mutates was last changed by a commit that isn't
+in the previous successful scheduled run's tested commit for that repository, a dispatch included. The module's issue
+SHALL list new survivors first, each naming the commit and the merged pull request that contains it, so GitHub
+cross-references the issue on that pull request. With no previous run to compare with, no survivor SHALL be called
+new.
 
 #### Scenario: A pull request adds an untested branch
-- **WHEN** a pull request merged since the last weekly run adds a line whose mutant survives
+- **WHEN** a pull request merged since the previous scheduled run adds a line whose mutant survives
 - **THEN** the module's issue lists that survivor under new survivors, naming the pull request, and the pull request's
   timeline shows the issue mentioning it
 
 #### Scenario: An old survivor
-- **WHEN** a survivor's line was last changed before the previous weekly run's tested commit
+- **WHEN** a survivor's line was last changed before the previous successful scheduled run's tested commit
 - **THEN** it's listed with the other survivors, with no pull request named
 
 #### Scenario: The first run
-- **WHEN** no previous weekly run's report is available
+- **WHEN** no previous successful scheduled run's report is available
 - **THEN** no survivor is called new
 
 ### Requirement: Each ready pull request's changed code is mutation tested, as a report
@@ -253,15 +254,15 @@ head, and SHALL read the report as data against a closed schema.
 - **THEN** it writes no comment and fails, naming the field
 
 ### Requirement: The repositories that get coverage and mutation testing are named in one place
-One list in troupe-run/infrastructure SHALL name the repositories that get coverage and mutation testing: the weekly
-mutation run, the pull request mutation report, and a coverage gate. The weekly run's jobs, and which repositories
+One list in troupe-run/infrastructure SHALL name the repositories that get coverage and mutation testing: the scheduled
+mutation run, the pull request mutation report, and a coverage gate. The scheduled run's jobs, and which repositories
 receive the pull request report, SHALL follow it and nothing else. Infrastructure's own check SHALL measure coverage
 only when the list names infrastructure. Adding a repository SHALL take one pull request to the list.
 
 #### Scenario: The list today
 - **WHEN** the list names only troupe
-- **THEN** the weekly run mutates troupe alone, only troupe receives the pull request report, and infrastructure's own
-  check measures no coverage
+- **THEN** the scheduled run mutates troupe alone, only troupe receives the pull request report, and infrastructure's
+  own check measures no coverage
 
 #### Scenario: A repository is taken off the list
 - **WHEN** a pull request removes website from the list, and website held the delivered pull request report
@@ -293,7 +294,7 @@ can't run under the tool at all SHALL be deselected in the settings, with its re
 - **THEN** the child finds troupe's tests, as it does outside the run
 
 ### Requirement: A mutation run records the resources it uses
-While a weekly or pull request mutation run mutates, its job SHALL record the runner's memory, swap, disk and load at
+While a scheduled or pull request mutation run mutates, its job SHALL record the runner's memory, swap, disk and load at
 least once a minute, both in the job's log and in a file uploaded with the run's report, so a run whose runner is lost
 still leaves what it last recorded.
 
@@ -356,7 +357,7 @@ unchanged.
 
 ### Requirement: A run's report names its crashed mutants
 A mutation run's report SHALL record each crashed mutant as it records a survivor: its name, path, line and change,
-and the tool's exit code where it gives one. The weekly run's summary SHALL list them with what each ended, so the
+and the tool's exit code where it gives one. The scheduled run's summary SHALL list them with what each ended, so the
 owner can decide on exclusions from them. No mutant SHALL be excluded without the owner.
 
 #### Scenario: A mutant crashes its tests
@@ -411,7 +412,7 @@ set from a recorded run's measured peaks, never by arithmetic on the cgroup's li
 - **THEN** reading the settings fails, naming the setting, its value and the range
 
 #### Scenario: The cap troupe runs under
-- **WHEN** troupe's weekly run reads the settings
+- **WHEN** troupe's scheduled run reads the settings
 - **THEN** each mutant's process is capped at 2,048 MB, set from dry run 44693481824's peaks (mutmut's own 1,111 MB
   and the largest ordinary mutant's 1,270 MB of virtual size, plus half, rounded up to 256 MB)
 
@@ -449,7 +450,7 @@ mutmut's own diff starts the function, so comments directly above a function don
 
 ### Requirement: A survivor that can't be attributed is named, and the report stands
 When the commit that last changed a survivor's line can't be found, the run SHALL report that survivor with no commit
-and not new, log why, and write the report. The weekly summary SHALL name each such survivor as unattributed.
+and not new, log why, and write the report. The scheduled run's summary SHALL name each such survivor as unattributed.
 
 #### Scenario: A blame fails
 - **WHEN** `git blame` fails for one survivor's line

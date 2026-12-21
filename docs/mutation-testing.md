@@ -36,7 +36,10 @@ functions or lines it changed are mutated once, on its merge with its base, when
 One comment lists the mutants that survive on changed lines, with the head it measured and the run's time. A later
 push or a reopen mutates nothing, and the comment then says it measured an older head (#553). To mutate the current
 head, add the `mutate` label, which the run takes off; re-running a run mutates the head it measured. It's a report:
-not a required check, and it succeeds when it finds survivors. To answer a survivor, add a test that fails for it, or
+not a required check, and it succeeds when it finds survivors. An agent may add `mutate` to its own pull request when
+the report from when it was marked ready measured an older head (owner, 2026-12-19, #609). A run costs about 35
+minutes of a runner and still doesn't gate the merge, so add it when the survivors need answering before the merge,
+not as a routine step after every push. To answer a survivor, add a test that fails for it, or
 exempt the line with the tool's own comment and a reason (`# pragma: no mutate`,
 `// Stryker disable next-line <mutator>: <reason>`). Most of its time is mutmut's pass over the unit's selected tests.
 
