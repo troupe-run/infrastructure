@@ -40,8 +40,8 @@
     {
       "key": "0.6.0",
       "title": "0.7.0",
-      "state": "open",
-      "description": "Roles: config names people, the identities that are them (git email, OS login, TROUPE_ACTOR) and the roles they hold. A question, gate or escalation reaches whoever holds its role, and lineage records which person answered, in which role"
+      "state": "closed",
+      "description": "Roles: config names people, the emails that are them and the roles they hold. A question, gate or escalation reaches whoever holds its role, and lineage records which person answered, in which role"
     },
     {
       "key": "0.7.0",

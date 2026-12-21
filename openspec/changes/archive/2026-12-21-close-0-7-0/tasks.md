@@ -2,38 +2,53 @@
 
 ## 1. Close 0.7.0 and correct its description
 
-- [ ] 1.1 Record 0.7.0's corrected description, the owner's decision relayed by the orchestrator, word for word.
+- [x] 1.1 Record 0.7.0's corrected description, the owner's decision relayed by the orchestrator, word for word.
   Verify it reached this worker as the owner's (the task prompt says "owner decision, 2026-12-21").
-- [ ] 1.2 In `tofu/milestones.json`, change the entry titled 0.7.0 (key `0.6.0`): its `state` from `open` to
+  Done (owner, 2026-12-21, through the orchestrator): "Roles: config names people, the emails that are them and the
+  roles they hold. A question, gate or escalation reaches whoever holds its role, and lineage records which person
+  answered, in which role".
+- [x] 1.2 In `tofu/milestones.json`, change the entry titled 0.7.0 (key `0.6.0`): its `state` from `open` to
   `closed`, and its `description` to 1.1's wording. Leave 0.8.0 (key `0.7.0`) as it is. Rename
   `test_today_s_release_in_progress_is_0_7_0` to `..._is_0_8_0`, asserting `0.8.0`. Verify `git diff` changes only
   those, and `uv run scripts/check.py` passes.
-- [ ] 1.3 Check troupe-run/troupe#880 has merged and its install check is green. Verify
+  Done: with 1.1's wording; see the commit's check.
+- [x] 1.3 Check troupe-run/troupe#880 has merged and its install check is green. Verify
   `gh pr view 880 -R troupe-run/troupe --json state` reads `MERGED`, and the release install check's run for
   troupe-run-v0.7.0 succeeded.
-- [ ] 1.4 Check 0.7.0 is empty of open issues. Verify
+  Done: troupe-run/troupe#880 merged 2026-12-21 09:24Z; release install check run 50769520124 (troupe-run-v0.7.0)
+  succeeded.
+- [x] 1.4 Check 0.7.0 is empty of open issues. Verify
   `gh issue list -R troupe-run/<repo> --milestone 0.7.0 --state open` lists nothing for troupe, infrastructure,
   website and claude-plugins. If one is still open, wait for it or ask the owner. Don't close the milestone over it.
-- [ ] 1.5 Open a draft pull request with `Closes #631`, using `--body-file`. Its body names the expected plan:
+  Done: 0 open in troupe, infrastructure, website and claude-plugins (2026-12-21).
+- [x] 1.5 Open a draft pull request with `Closes #631`, using `--body-file`. Its body names the expected plan:
   `0 to add, 5 to change, 0 to destroy`. Act on Claude's review. Verify that the review of the last push completed
   with no must-fix or decision open. No local plan: CI's plan is the evidence (#261), checked on the final head under
   "Workflow follow-up".
-- [ ] 1.6 Rebase this branch onto `origin/main` after its latest state commit. Verify
+  Done: #632. Claude's review of b99d2174 had no findings.
+- [x] 1.6 Rebase this branch onto `origin/main` after its latest state commit. Verify
   `git rev-list --count HEAD..origin/main` is 0.
+  Done: 0 behind; origin/main is still 8f5a0448.
 
 ## 2. Outcomes for the issues with no milestone
 
-- [ ] 2.1 Comment on #631 with the list of open issues with no milestone that were opened since 0.7.0 was scoped
+- [x] 2.1 Comment on #631 with the list of open issues with no milestone that were opened since 0.7.0 was scoped
   (`gh issue list -R troupe-run/<repo> --state open --search "no:milestone created:>=2026-12-18"`, troupe,
   infrastructure, website and claude-plugins). Group them, one line per issue, marking those that #607 already gave an
   outcome. Give each new one an outcome, through the orchestrator: into a milestone (which one), `parked` (with the
   reason to come back), or closed as not planned. Verify the comment is on #631.
-- [ ] 2.2 Carry out each outcome the owner gives, as the owner words it: set the milestone, add the `parked` label with
+  Done: issuecomment-7910692457 lists 15: 14 new and #631 itself, none on #607's record (counts corrected in
+  issuecomment-7910706857).
+- [x] 2.2 Carry out each outcome the owner gives, as the owner words it: set the milestone, add the `parked` label with
   a comment giving the reason, or run
   `gh issue close <n> -R troupe-run/<repo> --reason "not planned" --comment "<why>"`. Verify by re-running 2.1's query:
   it should list only issues the owner parked or kept open.
-- [ ] 2.3 Record the outcomes on #631 in one comment: each issue, its outcome, and the owner's reason where given.
+  Done: troupe#839 moved into 0.8.0. The query then lists the 13 the owner kept open as upkeep, and #631 (closed by
+  this change's pull request).
+- [x] 2.3 Record the outcomes on #631 in one comment: each issue, its outcome, and the owner's reason where given.
   Verify every issue from 2.1's list appears in it.
+  Done: issuecomment-7910838943 (owner, 2026-12-21, through the orchestrator) accounts for all 14: 1 into 0.8.0, and
+  13 upkeep. Nothing was parked or closed as not planned.
 
 ## Workflow follow-up
 
