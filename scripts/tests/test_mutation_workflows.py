@@ -1,4 +1,4 @@
-"""The weekly mutation run and the pull request report hold no secret where they run code, never
+"""The scheduled mutation run and the pull request report hold no secret where they run code, never
 block a merge, and keep their budgets and token in step with their declarations (spec:
 mutation-testing, mutation-issue-credentials; lint-mutation design D3, D4, D9)."""
 
@@ -29,7 +29,7 @@ import mutation_settings as ms
 
 pytestmark = [pytest.mark.mutation, pytest.mark.oob, pytest.mark.tofu, pytest.mark.schedules]
 
-WEEKLY = REPO / ".github" / "workflows" / "mutation.yml"
+SCHEDULED = REPO / ".github" / "workflows" / "mutation.yml"
 PR = REPO / ".github" / "workflows" / "mutation-pr.yml"
 SETTINGS = ms.load_settings((REPO / "scripts" / "mutation.json").read_text(encoding="utf-8"))
 APP = "troupe-run-test-quality"
@@ -46,11 +46,11 @@ def triggers(workflow: dict[Any, Any]) -> set[str]:
     return set(workflow.get(True) or workflow.get("on") or {})
 
 
-# The weekly run
+# The scheduled run
 
 
-def test_the_weekly_run_runs_on_its_schedule_and_by_hand_only() -> None:
-    workflow = load(WEEKLY)
+def test_the_scheduled_run_runs_on_its_schedule_and_by_hand_only() -> None:
+    workflow = load(SCHEDULED)
     assert triggers(workflow) == {"schedule", "workflow_dispatch"}
     # Nightly: each run resumes from the last one's kept state (#378).
     assert workflow[True]["schedule"] == [{"cron": "23 3 * * *"}]
@@ -59,7 +59,7 @@ def test_the_weekly_run_runs_on_its_schedule_and_by_hand_only() -> None:
 
 
 def test_the_mutate_job_holds_no_secret_and_has_the_budget() -> None:
-    mutate = load(WEEKLY)["jobs"]["mutate"]
+    mutate = load(SCHEDULED)["jobs"]["mutate"]
     assert mutate["permissions"] == {"contents": "read", "actions": "read"}
     assert "environment" not in mutate
     assert "secrets." not in json.dumps(mutate)
@@ -76,14 +76,14 @@ def run_targets(tmp_path: Path, named: str) -> tuple[subprocess.CompletedProcess
     out = tmp_path / "github-output"
     out.touch()
     env = dict(os.environ) | {"NAMED": named, "GITHUB_OUTPUT": str(out)}
-    script = step_script(WEEKLY, "targets", "The repositories the list names")
+    script = step_script(SCHEDULED, "targets", "The repositories the list names")
     done = subprocess.run(
         ["bash", "-c", script], cwd=REPO, env=env, capture_output=True, text=True, check=False
     )
     return done, out.read_text(encoding="utf-8")
 
 
-def test_the_weekly_runs_repositories_are_the_lists(tmp_path: Path) -> None:
+def test_the_scheduled_runs_repositories_are_the_lists(tmp_path: Path) -> None:
     """One list names the repositories that get mutation testing (#332): the jobs follow it."""
     done, output = run_targets(tmp_path, "all")
     assert done.returncode == 0, done.stderr
@@ -109,7 +109,7 @@ def test_a_dispatch_naming_a_repository_the_list_doesnt_fails_naming_the_list(
 
 
 def test_the_dispatch_names_its_repository_as_text_not_a_fixed_choice() -> None:
-    inputs = load(WEEKLY)[True]["workflow_dispatch"]["inputs"]
+    inputs = load(SCHEDULED)[True]["workflow_dispatch"]["inputs"]
     assert inputs["repository"] == {
         "description": "One repository scripts/mutation.json lists, or all",
         "type": "string",
@@ -118,7 +118,7 @@ def test_the_dispatch_names_its_repository_as_text_not_a_fixed_choice() -> None:
 
 
 def test_the_issues_job_checks_out_only_this_repository_and_asks_for_the_apps_permissions() -> None:
-    issues = load(WEEKLY)["jobs"]["issues"]
+    issues = load(SCHEDULED)["jobs"]["issues"]
     assert environment_of(issues) == "mutation-issues"
     assert issues["permissions"] == {"contents": "read", "pull-requests": "read"}
     for step in steps_using(issues, "actions/checkout"):
@@ -134,7 +134,7 @@ def test_the_issues_job_checks_out_only_this_repository_and_asks_for_the_apps_pe
 
 
 def test_the_token_asking_for_more_than_the_app_is_granted_is_named() -> None:
-    issues = load(WEEKLY)["jobs"]["issues"]
+    issues = load(SCHEDULED)["jobs"]["issues"]
     [mint] = steps_using(issues, "create-github-app-token")
     mint["with"]["permission-pull-requests"] = "write"
     problems = token_problems(
@@ -150,7 +150,7 @@ def test_the_token_asking_for_more_than_the_app_is_granted_is_named() -> None:
 
 
 def test_the_board_job_adds_only_issues_in_the_three_repositories() -> None:
-    board = load(WEEKLY)["jobs"]["board"]
+    board = load(SCHEDULED)["jobs"]["board"]
     assert environment_of(board) == "board"
     script = board["steps"][-1]["run"]
     assert (
@@ -158,7 +158,7 @@ def test_the_board_job_adds_only_issues_in_the_three_repositories() -> None:
     )
 
 
-def test_the_weekly_run_is_watched_for_stopping() -> None:
+def test_the_scheduled_run_is_watched_for_stopping() -> None:
     watched = json.loads((REPO / "scripts" / "watched-schedules.json").read_text(encoding="utf-8"))
     assert {
         "repository": "infrastructure",
@@ -173,17 +173,17 @@ CACHE = "actions/cache"
 
 
 def mutate_steps() -> list[dict[str, Any]]:
-    steps: list[dict[str, Any]] = load(WEEKLY)["jobs"]["mutate"]["steps"]
+    steps: list[dict[str, Any]] = load(SCHEDULED)["jobs"]["mutate"]["steps"]
     return steps
 
 
-def weekly_step(name: str) -> dict[str, Any]:
+def scheduled_step(name: str) -> dict[str, Any]:
     [step] = [s for s in mutate_steps() if s.get("name") == name]
     return step
 
 
 def test_a_dispatch_can_name_one_unit_or_ask_for_a_full_refresh() -> None:
-    inputs = load(WEEKLY)[True]["workflow_dispatch"]["inputs"]
+    inputs = load(SCHEDULED)[True]["workflow_dispatch"]["inputs"]
     assert inputs["unit"]["type"] == "string"
     assert inputs["unit"]["default"] == ""
     assert inputs["full-refresh"] == {
@@ -191,7 +191,7 @@ def test_a_dispatch_can_name_one_unit_or_ask_for_a_full_refresh() -> None:
         "type": "boolean",
         "default": False,
     }
-    mutate = weekly_step("Mutate")
+    mutate = scheduled_step("Mutate")
     assert mutate["env"]["UNIT"] == "${{ inputs.unit }}"
     assert mutate["env"]["MUTATION_FULL_REFRESH"] == "${{ inputs.full-refresh }}"
     assert 'args+=(--unit "$UNIT")' in mutate["run"]
@@ -213,7 +213,7 @@ def test_the_state_is_restored_before_mutating_newest_first_by_repository_and_mu
         "restore-keys": "${{ steps.state.outputs.prefix }}",
     }
     assert names.index("Restore the kept state") < names.index("Mutate")
-    env = weekly_step("Mutate")["env"]
+    env = scheduled_step("Mutate")["env"]
     assert env["MUTATION_STATE"] == "${{ github.workspace }}/state"
     assert env["MUTATION_PREVIOUS_STATE"] == (
         "${{ runner.temp }}/previous/state-${{ matrix.repository }}.json"
@@ -224,7 +224,7 @@ def test_the_state_is_restored_before_mutating_newest_first_by_repository_and_mu
 def test_the_repositorys_baselines_are_kept_before_the_run_whatever_it_exits() -> None:
     """A run that exits 3 for lost state still hands on its report, so the issues job must get
     the baselines too: copied before the run, or a below-baseline issue is closed (#380)."""
-    script = weekly_step("Mutate")["run"]
+    script = scheduled_step("Mutate")["run"]
     assert script.index('cp quality-gates.toml "../out/quality-gates-$REPOSITORY.toml"') < (
         script.index("run_contained uv run --no-config --no-project")
     )
@@ -404,9 +404,9 @@ def sampler_block(path: Path, job: str, step: str) -> str:
 def test_both_runs_record_the_runners_resources_the_same_way() -> None:
     """Both mutate jobs carry the one sampler, so a lost runner leaves readings either way
     (#337; mutation-resources design D1)."""
-    weekly = sampler_block(WEEKLY, "mutate", "Mutate")
+    scheduled = sampler_block(SCHEDULED, "mutate", "Mutate")
     pr = sampler_block(PR, "mutate", "Mutate what changed")
-    assert weekly == pr
+    assert scheduled == pr
 
 
 def test_the_sampler_logs_and_files_a_reading_a_minute_and_reports_the_lowest(
@@ -427,7 +427,7 @@ def test_the_sampler_logs_and_files_a_reading_a_minute_and_reports_the_lowest(
     earlier = ("09:00:00 mem_available_mb=3000", "09:01:00 mem_available_mb=1500",
                "09:02:00 mem_available_mb=2500")  # fmt: skip
     readings.write_text("\n".join(earlier) + "\n", encoding="utf-8")
-    script = "set -euo pipefail\n" + sampler_block(WEEKLY, "mutate", "Mutate") + "\nsleep 2.5\n"
+    script = "set -euo pipefail\n" + sampler_block(SCHEDULED, "mutate", "Mutate") + "\nsleep 2.5\n"
     env = dict(os.environ) | {
         "RESOURCES": str(readings),
         "RESOURCES_MEMINFO": str(meminfo),
@@ -454,10 +454,10 @@ def test_the_sampler_logs_and_files_a_reading_a_minute_and_reports_the_lowest(
     assert "lowest free memory: 1500 MB at 09:01:00 UTC" in summary.read_text(encoding="utf-8")
 
 
-def test_the_weekly_run_keeps_its_readings_with_its_report_whatever_the_outcome() -> None:
+def test_the_scheduled_run_keeps_its_readings_with_its_report_whatever_the_outcome() -> None:
     """The readings file is inside out/, which the report upload carries on any outcome but
     cancelled (#337)."""
-    steps = load(WEEKLY)["jobs"]["mutate"]["steps"]
+    steps = load(SCHEDULED)["jobs"]["mutate"]["steps"]
     [mutate] = [s for s in steps if s.get("name") == "Mutate"]
     assert mutate["env"]["RESOURCES"] == (
         "${{ github.workspace }}/out/resources-${{ matrix.repository }}.log"
@@ -471,7 +471,7 @@ def test_the_weekly_run_keeps_its_readings_with_its_report_whatever_the_outcome(
 
 
 RUNS = {
-    (WEEKLY, "Mutate"): (
+    (SCHEDULED, "Mutate"): (
         "uv run --no-config --no-project --python 3.15 ../infra/scripts/mutation_run.py "
         '"${args[@]}"',
         'uv run --no-sync python ../infra/scripts/mutation_run.py "${args[@]}"',
@@ -568,7 +568,7 @@ CONTAINED = pytest.mark.skipif(
 
 def run_contained(tmp_path: Path, command: str, **env: str) -> subprocess.CompletedProcess[str]:
     """The block, run in a fresh session of its own, so nothing it does reaches this test."""
-    script = "set -euo pipefail\n" + containment_block(WEEKLY, "Mutate") + "\n" + command + "\n"
+    script = "set -euo pipefail\n" + containment_block(SCHEDULED, "Mutate") + "\n" + command + "\n"
     return subprocess.run(
         ["bash", "-c", script], cwd=tmp_path, env=dict(os.environ) | env,
         capture_output=True, text=True, check=False, timeout=120, start_new_session=True,
@@ -699,7 +699,7 @@ def test_a_stat_line_with_no_closing_paren_is_an_error_not_reaped() -> None:
 
 def test_the_runs_init_waits_for_the_command_rather_than_becoming_it() -> None:
     """The restoring bash stays pid 1 of the namespace, so it reaps orphans (#347, design D1)."""
-    block = containment_block(WEEKLY, "Mutate")
+    block = containment_block(SCHEDULED, "Mutate")
     assert """bash -c 'source "$1"; shift; "$@"; exit $?' restore""" in block
     assert 'exec "$@"' not in block
 
@@ -715,7 +715,7 @@ def test_the_command_keeps_its_stdin_and_default_sigint(tmp_path: Path) -> None:
         "print('stdin', sys.stdin.read().strip())\n",
         encoding="utf-8",
     )
-    block = containment_block(WEEKLY, "Mutate")
+    block = containment_block(SCHEDULED, "Mutate")
     done = subprocess.run(
         ["bash", "-c", f"set -euo pipefail\n{block}\nrun_contained python3 {script}\n"],
         cwd=tmp_path, input="piped\n", capture_output=True, text=True, check=False, timeout=120,
@@ -763,7 +763,7 @@ def test_a_status_above_128_is_reported_as_the_signal_it_means(tmp_path: Path) -
 def test_a_run_that_kills_its_own_group_fails_the_step_and_spares_its_shell(
     tmp_path: Path,
 ) -> None:
-    """The weekly step itself, with a stand-in run that kills its own process group. The script
+    """The scheduled step itself, with a stand-in run that kills its own process group. The script
     runs in a fresh session, so even a broken step can't reach this test."""
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
@@ -783,7 +783,7 @@ def test_a_run_that_kills_its_own_group_fails_the_step_and_spares_its_shell(
         "RESOURCES_SECONDS": "30",
     }
     done = subprocess.run(
-        ["bash", "-e", "-c", step_script(WEEKLY, "mutate", "Mutate")],
+        ["bash", "-e", "-c", step_script(SCHEDULED, "mutate", "Mutate")],
         cwd=tmp_path / "target", env=env, capture_output=True, text=True, check=False,
         timeout=60, start_new_session=True,
     )  # fmt: skip
@@ -821,7 +821,7 @@ def run_sampler_exit(
     (bin_dir / "sudo").write_text("#!/bin/sh\n" + body, encoding="utf-8")
     (bin_dir / "sudo").chmod(0o755)
     readings = tmp_path / "out" / readings_name
-    script = "set -euo pipefail\n" + sampler_block(WEEKLY, "mutate", "Mutate") + "\nexit 0\n"
+    script = "set -euo pipefail\n" + sampler_block(SCHEDULED, "mutate", "Mutate") + "\nexit 0\n"
     env = (
         dict(os.environ)
         | {
@@ -911,7 +911,7 @@ def test_neither_workflow_is_a_required_check() -> None:
     required = json.loads((REPO / "tofu" / "required-checks.json").read_text(encoding="utf-8"))
     contexts = {check["context"] for checks in required.values() for check in checks}
     names = {
-        job.get("name", key) for path in (WEEKLY, PR) for key, job in load(path)["jobs"].items()
+        job.get("name", key) for path in (SCHEDULED, PR) for key, job in load(path)["jobs"].items()
     }
     assert not contexts & names, contexts & names
 
@@ -938,7 +938,7 @@ def test_the_pull_request_report_and_what_it_runs_are_delivered() -> None:
         "scripts/mutation_state.py",
     }
     assert needed <= delivered, needed - delivered
-    # The weekly run, its issue upkeep and the App's credential stay here.
+    # The scheduled run, its issue upkeep and the App's credential stay here.
     assert not {".github/workflows/mutation.yml", "scripts/mutation_issues.py"} & delivered
     # Only to the targets the one list names (#332): the delivery reads it, and nothing else.
     tf = (REPO / "tofu" / "guard_delivery.tf").read_text(encoding="utf-8")
@@ -1007,7 +1007,7 @@ def test_a_previous_run_that_skipped_the_repository_calls_nothing_new_and_doesnt
         "RUNNER_TEMP": str(tmp_path),
         "GITHUB_OUTPUT": str(out),
     }
-    script = step_script(WEEKLY, "mutate", "The previous run's tested commit")
+    script = step_script(SCHEDULED, "mutate", "The previous run's tested commit")
     done = subprocess.run(
         ["bash", "-c", script], env=env, capture_output=True, text=True, check=False
     )
@@ -1025,7 +1025,7 @@ def test_every_tflint_and_tofu_install_matches_ci() -> None:
         for s in ci["jobs"]["check"]["steps"]
         if str(s.get("uses", "")).startswith("opentofu/setup-opentofu@")
     ]
-    for path, job in ((WEEKLY, "mutate"), (PR, "mutate")):
+    for path, job in ((SCHEDULED, "mutate"), (PR, "mutate")):
         steps = load(path)["jobs"][job]["steps"]
         tflint = [
             s for s in steps if str(s.get("uses", "")).startswith("terraform-linters/setup-tflint@")
@@ -1078,11 +1078,14 @@ def test_without_peaks_the_step_prints_no_summary_and_ends_cleanly(
 
 
 def test_both_runs_name_their_peaks_file_and_scripts_and_keep_the_file() -> None:
-    [weekly] = [s for s in load(WEEKLY)["jobs"]["mutate"]["steps"] if s.get("name") == "Mutate"]
+    [scheduled] = [
+        s for s in load(SCHEDULED)["jobs"]["mutate"]["steps"] if s.get("name") == "Mutate"
+    ]
     assert (
-        weekly["env"]["PEAKS"] == "${{ github.workspace }}/out/peaks-${{ matrix.repository }}.log"
+        scheduled["env"]["PEAKS"]
+        == "${{ github.workspace }}/out/peaks-${{ matrix.repository }}.log"
     )
-    assert weekly["env"]["MUTATION_SCRIPTS"] == "${{ github.workspace }}/infra/scripts"
+    assert scheduled["env"]["MUTATION_SCRIPTS"] == "${{ github.workspace }}/infra/scripts"
     [upload] = [
         s for s in load(PR)["jobs"]["mutate"]["steps"]
         if s.get("with", {}).get("name") == "resources"

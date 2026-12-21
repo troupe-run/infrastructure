@@ -30,7 +30,7 @@ def three_repositories(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(run, "SETTINGS", SETTINGS_THREE)
 
 
-def weekly(
+def scheduled(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, previous: dict[str, Any] | None = None
 ) -> tuple[int, Path, Path]:
     """A scheduled run of infrastructure's one unit, keeping state in tmp_path/state."""
@@ -52,7 +52,7 @@ def weekly(
 def test_a_first_fill_saves_the_state_and_records_it(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    code, out, state = weekly(tmp_path, monkeypatch)
+    code, out, state = scheduled(tmp_path, monkeypatch)
     assert code == 0
     assert out.exists()
     assert (state / "scripts" / "src" / "calc.py.meta").exists()
@@ -69,7 +69,7 @@ def test_state_the_previous_run_saved_but_gone_fails_the_run_after_its_report(
 ) -> None:
     """An evicted cache must show, never pass silently: the report is still written."""
     previous = {"version": 1, "repository": "infrastructure", "units": {"scripts": {"saved": True}}}
-    code, out, _ = weekly(tmp_path, monkeypatch, previous)
+    code, out, _ = scheduled(tmp_path, monkeypatch, previous)
     assert code == 3
     assert out.exists()
     record = json.loads((out.parent / "state-infrastructure.json").read_text(encoding="utf-8"))
@@ -135,7 +135,7 @@ def test_a_unit_the_last_run_didnt_run_but_kept_is_noticed_when_its_state_is_gon
     """A unit dispatch's record runs one unit but its saved entry keeps the others: an eviction
     after it must still fail for every unit that entry held."""
     previous = {"version": 1, "repository": "infrastructure", "units": {}, "kept": ["scripts"]}
-    code, _, _ = weekly(tmp_path, monkeypatch, previous)
+    code, _, _ = scheduled(tmp_path, monkeypatch, previous)
     assert code == 3
 
 

@@ -166,14 +166,14 @@ def survivor_at(line: int) -> mr.Survivor:
     return mr.Survivor(f"m.x__mutmut_{line}", "m.py", line, "-x\n+y")
 
 
-def weekly(commit: str) -> mr.Report:
+def scheduled(commit: str) -> mr.Report:
     one = mr.Module(1, 2, 0, 0, 0, 0, True, (survivor_at(1), survivor_at(2)))
     return mr.Report("troupe", commit, None, {"m": one})
 
 
 def test_a_survivor_on_a_line_changed_since_the_last_run_is_new(tmp_path: Path) -> None:
     repo, old, new = scratch(tmp_path)
-    attributed = mr.attribute(weekly(new), repo, previous=old)
+    attributed = mr.attribute(scheduled(new), repo, previous=old)
     first, second = attributed.modules["m"].survivors
     assert (first.commit, first.new) == (old, False)
     assert (second.commit, second.new) == (new, True)
@@ -182,7 +182,7 @@ def test_a_survivor_on_a_line_changed_since_the_last_run_is_new(tmp_path: Path) 
 
 def test_without_a_previous_run_no_survivor_is_new(tmp_path: Path) -> None:
     repo, _, new = scratch(tmp_path)
-    attributed = mr.attribute(weekly(new), repo, previous=None)
+    attributed = mr.attribute(scheduled(new), repo, previous=None)
     assert [s.new for s in attributed.modules["m"].survivors] == [False, False]
     assert all(s.commit for s in attributed.modules["m"].survivors)
 
@@ -206,7 +206,7 @@ def test_a_survivor_blame_cant_read_is_left_unattributed_and_the_rest_stand(tmp_
 
 def test_with_every_blame_read_nothing_is_unattributed(tmp_path: Path) -> None:
     repo, old, new = scratch(tmp_path)
-    assert mr.unattributed(mr.attribute(weekly(new), repo, previous=old)) == []
+    assert mr.unattributed(mr.attribute(scheduled(new), repo, previous=old)) == []
 
 
 # mutmut's results (design D3). The meta file and diff are shaped as mutmut 3.8.1 writes them

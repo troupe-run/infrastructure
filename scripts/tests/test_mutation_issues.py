@@ -42,7 +42,7 @@ def survivors(count: int, new: bool = False, commit: str | None = None) -> tuple
 
 def module(killed: int, survived: int = 0, finished: bool = True, **extra: int) -> mr.Module:
     new = bool(extra.pop("new", 0))
-    # Every survivor in a weekly report is attributed; only a failed blame leaves none (#377).
+    # Every survivor in a scheduled report is attributed; only a failed blame leaves none (#377).
     commit = "b" * 40 if new else "a" * 40
     return mr.Module(
         killed=killed,
