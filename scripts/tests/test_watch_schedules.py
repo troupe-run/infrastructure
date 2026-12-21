@@ -78,6 +78,15 @@ def test_the_weekly_openspec_pin_check_is_watched_for_8_days() -> None:
     assert ws.Watched("infrastructure", "openspec-pin.yml", 8) in ws.load_declaration(text)
 
 
+@pytest.mark.parametrize("repository", ["infrastructure", "troupe", "website"])
+def test_each_repository_s_weekly_dependency_report_is_watched_for_8_days(repository: str) -> None:
+    """It runs weekly, so 8 days allows a week and GitHub's lateness (watch-dependency-report
+    design D1). Without the watch, a schedule GitHub switched off would leave advisories no gate
+    blocks on unreported (#329)."""
+    text = (REPO / "scripts" / "watched-schedules.json").read_text(encoding="utf-8")
+    assert ws.Watched(repository, "dependency-report.yml", 8) in ws.load_declaration(text)
+
+
 @pytest.mark.parametrize(
     ("entry", "named"),
     [

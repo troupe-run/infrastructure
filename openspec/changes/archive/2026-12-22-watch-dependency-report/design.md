@@ -37,6 +37,14 @@ opens a false "Scheduled workflows stopped running" issue.
 website's goes after `vocabulary-daily.yml`, infrastructure's after `openspec-pin.yml`, and troupe's, the first for
 that repository, at the end. The order has no meaning to the watch; grouping by repository keeps the file readable.
 
+### D4. Not watched: infrastructure's `tofu.yml`
+
+Turning it off by hand also stops every plan and apply after a merge, which the owner sees at the next merge;
+inactivity pauses the watch along with it (owner, 2026-12-22). This replaces watch-website-link-check design D2's
+reason, which no longer matched the other infrastructure entries: each of them is watched only for being turned off
+by hand, and has no second sign like a missing apply. `schedules.yml`, the watch itself, stays unwatched too: if it's
+off, nothing reports.
+
 ## Risks / Trade-offs
 
 - [Two weekly slots in a row are dropped] → the watch reports it on the ninth day. That's the watch doing its job, and

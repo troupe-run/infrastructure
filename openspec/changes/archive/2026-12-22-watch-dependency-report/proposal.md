@@ -36,7 +36,7 @@ None.
 
 ## Impact
 
-- `scripts/watched-schedules.json`, `scripts/tests/test_watch_schedules.py`.
+- `scripts/watched-schedules.json`, `scripts/tests/test_watch_schedules.py`, and the README's row for the watch.
 - troupe is watched for the first time. The watch already reads other repositories (website) with the same token, and
   troupe is public, so nothing about access changes.
 - Nothing under `tofu/` changes, so the plan should show no changes. The pull request is still planned, with the
