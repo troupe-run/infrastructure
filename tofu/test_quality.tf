@@ -5,7 +5,7 @@
 # oob/app-installations.json.
 
 # Holds TEST_QUALITY_APP_PRIVATE_KEY, which the owner sets from 1Password (oob/README.md). Only a
-# run on main may use it, and no admin may bypass that. No reviewers: the workflow runs weekly,
+# run on main may use it, and no admin may bypass that. No reviewers: the workflow runs nightly,
 # unattended, and each write is an issue edit. Removing or weakening it fails
 # scripts/tests/test_main_only_environments.py.
 resource "github_repository_environment" "mutation_issues" {

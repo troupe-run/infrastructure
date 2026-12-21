@@ -38,6 +38,21 @@ The development workflow's "Mutation testing" section only points to `docs/mutat
 who does what, so the permission is added beside the sentence that describes the label. No requirement changes: the
 spec already says adding the label mutates the head, and who may add a label isn't specified there.
 
+### D4. The whole class, except the tests' names
+
+The owner's rule is to fix the whole class: the code comments, `tofu/test_quality.tf`'s comment and the `test-quality`
+label's description are reworded here. The code has no "weekly" mode, key or function (the budget keys are
+`budget_minutes` and `pr_budget_minutes`), so what's left is the tests' identifiers (`WEEKLY`, `weekly()`, test names),
+a mechanical rename across five test files that #641 takes. The recorded auto-merge fixtures quote the old label
+description as GitHub returned it, and stay.
+
+## Migration Plan
+
+The plan updates two delivered files in troupe (`scripts/mutation_report.py`, `scripts/mutation_run.py`; website and
+claude-plugins don't receive them) and the `test-quality` label in every managed repository, all in place. The
+delivery needs troupe's delivery preview to pass and CI green on all three OSes, as any delivery does. Rolling back is
+reverting the commit, which the next plan delivers the same way.
+
 ## Risks / Trade-offs
 
 - [A reworded requirement quietly changes meaning] → each MODIFIED requirement differs from the main spec only in the

@@ -7,6 +7,6 @@
   {
     "name": "test-quality",
     "color": "BFD4F2",
-    "description": "Tests that wouldn't notice a change: raised by the weekly mutation run"
+    "description": "Tests that wouldn't notice a change: raised by the nightly mutation run"
   }
 ]
