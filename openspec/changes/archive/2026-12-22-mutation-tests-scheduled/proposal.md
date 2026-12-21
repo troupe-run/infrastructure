@@ -28,8 +28,8 @@ Tests only. Every rename keeps the test's body and assertions as they are.
 
 What stays "weekly", because it is weekly or is a record: the dependency report, Dependabot's schedule, the OpenSpec
 pin check, website's link check (`links-weekly.yml`) and its fixtures, the auto-merge fixtures
-(`scripts/tests/fixtures/auto_merge/troupe-734.json`, `troupe-735.json`), which quote the label's old description as
-GitHub returned it, and archived changes.
+in `scripts/tests/fixtures/auto_merge/`, which record GitHub's responses at the time (`troupe-734.json` and
+`troupe-735.json` quote the label's old description, `troupe-675.json` a review's text), and archived changes.
 
 ## Capabilities
 

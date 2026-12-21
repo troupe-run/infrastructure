@@ -198,7 +198,7 @@ def test_a_pull_request_that_changed_no_unit_runs_nothing(tmp_path: Path) -> Non
     assert recorder.commands == []
 
 
-def test_a_weekly_run_has_the_weekly_budget(
+def test_a_scheduled_run_has_the_scheduled_budget(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     (tmp_path / "scripts").mkdir()
@@ -888,7 +888,7 @@ def test_a_pull_request_names_only_its_units(
     ]
 
 
-def test_a_weekly_stryker_run_mutates_the_settings_globs(
+def test_a_scheduled_stryker_run_mutates_the_settings_globs(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     seen: list[list[str]] = []
