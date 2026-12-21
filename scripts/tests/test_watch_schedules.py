@@ -71,6 +71,13 @@ def test_the_dependabot_issues_backstop_is_watched_for_2_days() -> None:
     assert ws.Watched("infrastructure", "dependabot-issues.yml", 2) in ws.load_declaration(text)
 
 
+def test_the_weekly_openspec_pin_check_is_watched_for_8_days() -> None:
+    """It runs weekly, so 8 days allows a week and GitHub's lateness (watch-openspec-pin design
+    D1). Without the watch, a schedule GitHub switched off would let a release go unseen (#577)."""
+    text = (REPO / "scripts" / "watched-schedules.json").read_text(encoding="utf-8")
+    assert ws.Watched("infrastructure", "openspec-pin.yml", 8) in ws.load_declaration(text)
+
+
 @pytest.mark.parametrize(
     ("entry", "named"),
     [
