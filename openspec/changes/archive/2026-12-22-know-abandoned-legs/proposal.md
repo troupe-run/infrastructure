@@ -47,8 +47,7 @@ None.
 ## Impact
 
 - Code: `scripts/runner_capacity.py` (delivered), `scripts/guard_tests_needed.py`, `scripts/delivery_preview.py`,
-  `.github/workflows/claude-review.yml` (delivered), and their tests. `docs/development-workflow.md`, "A job that
-  never got a runner".
+  `.github/workflows/claude-review.yml` (delivered), and their tests. `docs/pull-requests.md`, "Auto-merge".
 - Delivery: `scripts/runner_capacity.py` and `.github/workflows/claude-review.yml` change for every target in
   `guard_targets`: troupe, website and claude-plugins. The plan shows one change for each of the two files in each
   target. The delivery preview in this pull request's CI runs each target's check with them.
