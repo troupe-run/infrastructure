@@ -456,3 +456,76 @@ def test_a_run_with_more_jobs_than_one_page_isnt_judged_on_part_of_them() -> Non
     assert fake.writes == []
     with pytest.raises(runner_capacity.ReadError, match="101 jobs"):
         runner_capacity.read_jobs(fake, "troupe-run/infrastructure", INFRA_QUEUE_RUN, 1)
+
+
+# --- A check's result: what GitHub reports, and what each means (know-abandoned-legs D1, D4) ---
+
+ABANDONED_QUEUE_RUN = 50935861235  # troupe#889's queue run: GitHub gave `check` LEGS=abandoned
+
+
+def test_the_known_results_are_githubs_documented_four_and_abandoned() -> None:
+    assert runner_capacity.RESULTS == ("success", "failure", "cancelled", "skipped", "abandoned")
+
+
+@pytest.mark.parametrize("result", ["cancelled", "abandoned"])
+def test_a_cancelled_or_abandoned_result_points_at_the_jobs_named_as_no_runner(result: str) -> None:
+    problem = runner_capacity.result_problem("the legs'", result)
+    assert problem.startswith(f"the legs' result is {result}")
+    assert 'named above as "no runner (GitHub capacity)"' in problem
+    assert "that line says what happens next" in problem
+    assert "isn't one GitHub is known to report" not in problem
+
+
+def test_an_abandoned_result_says_what_github_means_by_it() -> None:
+    problem = runner_capacity.result_problem("the legs'", "abandoned")
+    assert "GitHub's result when one of them never got a runner" in problem
+    assert runner_capacity.ABANDONED in problem
+    assert "GitHub's result" not in runner_capacity.result_problem("the legs'", "cancelled")
+
+
+def test_a_failed_result_points_at_each_jobs_own_check_and_not_at_capacity() -> None:
+    problem = runner_capacity.result_problem("the previews'", "failure")
+    assert problem == "the previews' result is failure: each one's own check names what went wrong"
+
+
+def test_an_empty_result_says_none_was_given() -> None:
+    assert runner_capacity.result_problem("the legs'", "") == (
+        "the legs' result is empty: the check was given none"
+    )
+
+
+@pytest.mark.parametrize("result", ["timed_out", "success", "skipped", "Abandoned"])
+def test_any_other_result_is_refused_naming_it_and_the_five_known(result: str) -> None:
+    problem = runner_capacity.result_problem("the legs'", result)
+    assert problem == (
+        f"the legs' result `{result}` isn't one GitHub is known to report "
+        "(success, failure, cancelled, skipped, abandoned)"
+    )
+
+
+def abandoned_queue_run() -> FakeGh:
+    return FakeGh(ABANDONED_QUEUE_RUN)  # its recorded annotations: `check` named the leg
+
+
+def test_an_abandoned_runs_leg_is_never_started_and_its_check_a_follower() -> None:
+    found = classified(abandoned_queue_run())
+    assert [job.name for job in found.never_started] == ["check (macos-latest, Python 3.15)"]
+    assert [job.name for job in found.followers] == ["check"]
+    assert found.other == []
+
+
+def test_an_abandoned_queue_run_takes_the_no_runner_path_and_tells_its_pull_request() -> None:
+    fake = abandoned_queue_run()
+    found = classified(fake)
+    decision = decide(run_of(fake), found, 0, "troupe-run/troupe")
+    assert (decision.action, decision.pull_request) == ("comment", 889)
+    assert runner_capacity.rerun(fake, "troupe-run/troupe", ABANDONED_QUEUE_RUN, 1) == 0
+    assert [call[:3] for call in fake.writes] == [["pr", "comment", "889"]]
+
+
+@pytest.mark.parametrize("result", ["cancelled", "abandoned", "failure", "", "timed_out"])
+def test_no_results_sentence_reads_as_a_capacity_line_so_it_cant_make_a_check_a_follower(
+    result: str,
+) -> None:
+    """`delivery preview` writes its sentence as an annotation, which `classify` reads (D4)."""
+    assert runner_capacity.CAPACITY not in runner_capacity.result_problem("the legs'", result)

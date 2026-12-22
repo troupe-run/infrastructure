@@ -43,6 +43,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
+import runner_capacity  # noqa: E402  (beside this script: what each result means)
 import tofu_text  # noqa: E402  (beside this script)
 
 ORG = "troupe-run"
@@ -346,7 +347,8 @@ def changed_targets(delivery: Delivery, env: Mapping[str, str], fetch: Fetch = c
 
 def result_problem(previews: str, deliveries: str, targets: str) -> str | None:
     """Why `delivery preview` fails, or None when it passes. Any result not named here fails, so a
-    skip nobody asked for can't pass as one that was."""
+    skip nobody asked for can't pass as one that was; runner_capacity says why (know-abandoned-legs
+    design D2)."""
     if deliveries != "success":
         return (
             f"`deliveries` was {deliveries or 'not run'}, so nothing showed which targets the "
@@ -360,12 +362,12 @@ def result_problem(previews: str, deliveries: str, targets: str) -> str | None:
         return (
             f"the previews were skipped, but `deliveries` answered targets={targets or '(nothing)'}"
         )
-    if previews == "cancelled":
+    if previews == "success":
         return (
-            'a preview was cancelled: one named above as "no runner (GitHub capacity)" never got a '
-            "runner and isn't a failure (spec: runner-capacity); any other names what went wrong"
+            f"the previews passed, but `deliveries` answered targets={targets or '(nothing)'}, so "
+            "none should have run"
         )
-    return f"the previews' result is {previews or '(none)'}; each target's job names what failed"
+    return runner_capacity.result_problem("the previews'", previews)
 
 
 def as_json(delivery: Delivery) -> str:

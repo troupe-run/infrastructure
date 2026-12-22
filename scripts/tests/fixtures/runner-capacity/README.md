@@ -30,6 +30,7 @@ gh api repos/troupe-run/<repo>/check-runs/<job id>/annotations --jq '[.[]|{annot
 | `infrastructure-46762302993` | infra#453's merge-queue run. `guard tests (macos-latest, Python 3.13)` never got a runner (job 143053795588: "not acquired by Runner"), and `guard tests` failed for it (143062860489) |
 | `troupe-46865431013` | troupe#608's merge-queue run (`gh-readonly-queue/main/pr-608-…`). `check (macos-latest, Python 3.14)` never got a runner (143405431483), and `check` failed for it (143426897481) |
 | `infrastructure-44533777339` | a pull request run superseded by a newer push. Its macOS legs were cancelled with no runner, but carry "Canceling since a higher priority waiting request" (135593999561 and others). The Windows legs were cancelled after getting a runner |
+| `troupe-50935861235` | troupe#889's merge-queue run, read on 2026-12-22 (know-abandoned-legs, task 1.1). `check (macos-latest, Python 3.15)` never got a runner (157239459247), and `check` failed for it (157250631677) after GitHub gave it the legs' result `abandoned`. The leg's own job is `cancelled`, as in any other no-runner run |
 | `troupe-45962557872` | a push to main cancelled before its matrix expanded. `check (${{ matrix.os }}, …)` has no runner, no steps and no annotations (140383576014). `what does it need?` was cancelled by a newer run (140383557152) |
 
 The annotation of the job that never started reads, in full: "The job was not acquired by Runner of type hosted even

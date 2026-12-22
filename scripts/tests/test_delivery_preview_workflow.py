@@ -222,9 +222,13 @@ def test_the_check_passes(previews: str, deliveries: str, targets: str) -> None:
         ("skipped", "", "", "`deliveries` was not run"),
         ("skipped", "success", '["troupe"]', 'answered targets=["troupe"]'),
         ("skipped", "success", "", "answered targets=(nothing)"),
-        ("success", "success", "[]", "the previews' result is success"),
-        ("failure", "success", '["troupe"]', "each target's job names what failed"),
+        ("success", "success", "[]", "the previews passed, but `deliveries` answered targets=[]"),
+        ("success", "success", "", "passed, but `deliveries` answered targets=(nothing), so none"),
+        ("failure", "success", '["troupe"]', "each one's own check names what went wrong"),
         ("cancelled", "success", '["troupe"]', "no runner (GitHub capacity)"),
+        ("abandoned", "success", '["troupe"]', "is abandoned, GitHub's result when one of them"),
+        ("timed_out", "success", '["troupe"]', "`timed_out` isn't one GitHub is known to report"),
+        ("", "success", '["troupe"]', "the previews' result is empty"),
     ],
 )
 def test_the_check_fails_naming_why(
@@ -241,3 +245,14 @@ def test_the_result_command_exits_on_the_judgement(capfd: pytest.CaptureFixture[
     env = {"GITHUB_ACTIONS": "true"}
     assert delivery_preview.main(["result", "failure", "success", json.dumps(["troupe"])], env) == 1
     assert capfd.readouterr().out.startswith("::error::delivery preview: the previews' result")
+
+
+def test_abandoned_previews_are_named_as_no_runner_and_not_refused_as_unknown(
+    capfd: pytest.CaptureFixture[str],
+) -> None:
+    """GitHub gives `abandoned` when a matrix job never got a runner (#581)."""
+    assert delivery_preview.main(["result", "abandoned", "success", '["troupe"]'], {}) == 1
+    out = capfd.readouterr().out
+    assert out.startswith("delivery preview: the previews' result is abandoned, GitHub's result")
+    assert 'named above as "no runner (GitHub capacity)"' in out
+    assert "isn't one GitHub is known to report" not in out

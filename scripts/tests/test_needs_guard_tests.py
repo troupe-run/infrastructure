@@ -137,7 +137,9 @@ def test_the_result_passes_when_the_legs_passed_or_weren_t_needed(
         ("skipped", "failure", "", "was failure"),
         ("skipped", "skipped", "", "was skipped"),
         ("skipped", "success", "", "guard=(nothing)"),
-        ("", "success", "false", "is (none)"),
+        ("", "success", "false", "is empty"),
+        ("abandoned", "success", "true", "is abandoned, GitHub's result when one of them never"),
+        ("timed_out", "success", "true", "`timed_out` isn't one GitHub is known to report"),
     ],
 )
 def test_the_result_fails_and_says_why_otherwise(
@@ -169,4 +171,32 @@ def test_a_cancelled_leg_points_at_the_capacity_lines_not_only_at_the_legs_own_c
     problem = guard_tests_needed.result_problem("cancelled", "success", "true")
     assert problem is not None
     assert 'named above as "no runner (GitHub capacity)"' in problem
-    assert "isn't a test failure" in problem
+    assert "aren't test failures" in problem
+
+
+ABANDONED_ARGS = ("abandoned", "success", "true")
+
+
+def test_abandoned_legs_are_named_as_no_runner_and_not_refused_as_unknown() -> None:
+    """troupe#889's run 50935861235 gave its aggregate the legs' result `abandoned` (#581)."""
+    done = subprocess.run(
+        [sys.executable, str(SCRIPTS / "guard_tests_needed.py"), "--result", *ABANDONED_ARGS],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert done.returncode == 1
+    assert done.stderr == (
+        "guard tests: the legs' result is abandoned, GitHub's result when one of them never got a "
+        'runner: the jobs named above as "no runner (GitHub capacity)" never got a runner and '
+        "aren't test failures, and that line says what happens next (spec: runner-capacity); any "
+        "other's own check names what went wrong.\n"
+    )
+
+
+def test_a_result_github_isnt_known_to_report_is_refused_naming_it() -> None:
+    problem = guard_tests_needed.result_problem("timed_out", "success", "true")
+    assert problem == (
+        "the legs' result `timed_out` isn't one GitHub is known to report "
+        "(success, failure, cancelled, skipped, abandoned)"
+    )
