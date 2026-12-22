@@ -47,7 +47,7 @@
       "key": "0.7.0",
       "title": "0.8.0",
       "state": "open",
-      "description": "In parallel: flows fork into tasks that run at once, and join again"
+      "description": "Flow graph: each step is a task for a role, done by a person or an agent; approvals and escalation are routes between steps"
     },
     {
       "key": "0.8.0",
@@ -71,7 +71,7 @@
       "key": "0.11.0",
       "title": "0.12.0",
       "state": "open",
-      "description": "Loops: part of a flow repeats until a condition holds, such as a gate passing"
+      "description": "Checks: steps troupe decides itself, such as tests passing, so a loop repeats until one passes"
     },
     {
       "key": "0.12.0",
