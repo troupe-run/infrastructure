@@ -83,7 +83,7 @@ The completed step is the one that decides the required check, and its script is
 `test_claude_review_workflow.py`. Only the capacity steps before it read `runner_capacity.py`, which is checked out
 from the base, and they continue on error, "so neither can change what the step after them decides". Importing the
 file into the deciding step would break that. So the step names an `abandoned` job as `<job> (abandoned: GitHub's
-result when one of its jobs never got a runner)`. It's already refusing every value that isn't a pass, naming it.
+result when one of them never got a runner)`. It's already refusing every value that isn't a pass, naming it.
 A test reads the step's script and checks that it carries `runner_capacity`'s `ABANDONED` wording, so the words can't
 drift. The two capacity steps' condition gains `|| contains(needs.*.result, 'abandoned')`.
 

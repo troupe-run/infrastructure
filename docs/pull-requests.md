@@ -208,7 +208,10 @@ checks, the App judges every run of the dropped merge group itself, on its next 
 head again when each job that didn't pass is one of these:
 
 - **No runner:** the job never got a GitHub-hosted runner, by `runner_capacity.py`'s rule, or it's a check that
-  failed because of such a job. GitHub sometimes reports those legs as `abandoned`. At most 4 times per head.
+  failed because of such a job. At most 4 times per head. GitHub sometimes gives that check the legs' result
+  `abandoned`, which its docs don't list. The check says that means a leg never got a runner. It fails on any other
+  result GitHub isn't known to report, and names it. `runner_capacity.py` holds the known results and what each
+  means.
 - **A flaky leg:** a matrix leg ran and failed in the group, but the same-named job passed in the newest run of
   that workflow on the pull request's own head (which must have finished), and another leg of its job passed in the
   group. Its aggregate (such as `check`) counts with it. At most 2 times per head, since a failure caused by the pull
