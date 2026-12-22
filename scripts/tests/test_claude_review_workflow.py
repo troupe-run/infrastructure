@@ -394,7 +394,10 @@ COMPLETED_NEEDS = ["gate", "plan", "review", "follow-1", "review-2", "follow-2",
 COMPLETED_IF = "always() && github.event_name == 'pull_request'"
 COMPLETED_STEP_NAME = "Did the review of this head complete?"
 COMPLETED_PERMISSIONS = {"actions": "read", "checks": "read", "contents": "read"}
-CAPACITY_IF = "contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')"
+CAPACITY_IF = (
+    "contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || "
+    "contains(needs.*.result, 'abandoned')"
+)
 CAPACITY_CHECKOUT_NAME = "Check out the capacity script from the base"
 CAPACITY_CHECKOUT = {
     "if": CAPACITY_IF,
@@ -443,7 +446,7 @@ COMPLETED_STEP = {
         "NUMBER": "${{ github.event.pull_request.number }}",
     },
 }
-COMPLETED_SHA256 = "c5b014724714b783ae37d3f112e19c53ab0a86cafdfb03cc8235ab9f91adf0de"
+COMPLETED_SHA256 = "ed7c89b2a867075bcc218c98e348c4160b5021e92a356fec3b4c02d34b6f3a89"
 # Before the check decides, the head's result is written and uploaded for auto-merge to read (spec:
 # pr-review, "The review's result for the head is recorded for auto-merge"; auto-merge design D6).
 RESULT_STEP_NAME = "Record the review's result for the head"

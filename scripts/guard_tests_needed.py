@@ -27,6 +27,9 @@ supported Python (spec: python-pin).
 import sys
 from collections.abc import Iterable, Sequence
 
+# Beside this script, so first on the import path when it runs: what each result means.
+import runner_capacity
+
 # Directories (ending in /), file-name prefixes (ending in _) and files the guard's tests depend on.
 DEPENDS_ON = (
     # The guard's files, delivered to every governed repository (tofu/guard_delivery.tf).
@@ -104,7 +107,8 @@ def guard_tests_needed(paths: Iterable[str]) -> bool:
 
 def result_problem(legs: str, changes: str, guard: str) -> str | None:
     """Why the legs' result fails the `guard tests` check, or None when it passes. Any result not
-    named here fails, so a skip nobody asked for can't pass as one that was."""
+    named here fails, so a skip nobody asked for can't pass as one that was; runner_capacity says
+    why (know-abandoned-legs design D2)."""
     if legs == "success":
         return None
     if legs == "skipped" and changes == "success" and guard == "false":
@@ -114,13 +118,7 @@ def result_problem(legs: str, changes: str, guard: str) -> str | None:
             f"the legs were skipped, but `changes` was {changes or 'not run'} and answered "
             f"guard={guard or '(nothing)'}, so nothing said they weren't needed"
         )
-    if legs == "cancelled":
-        return (
-            'the legs\' result is cancelled: a leg named above as "no runner (GitHub capacity)" '
-            "never got a runner and isn't a test failure (spec: runner-capacity); any other leg's "
-            "own check names what went wrong"
-        )
-    return f"the legs' result is {legs or '(none)'}; each leg's own check names what went wrong"
+    return runner_capacity.result_problem("the legs'", legs)
 
 
 def main(argv: Sequence[str] | None = None) -> int:

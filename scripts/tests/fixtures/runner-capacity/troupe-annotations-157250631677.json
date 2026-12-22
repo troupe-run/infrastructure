@@ -1,0 +1,1 @@
+[{"annotation_level":"failure","message":"Process completed with exit code 1."},{"annotation_level":"failure","message":"check (macos-latest, Python 3.15): no runner (GitHub capacity), not a test failure; the merge queue drops this entry, and auto-merge re-queues #889; if it says it didn't, re-queue with gh pr merge 889 -R troupe-run/troupe --auto --rebase"}]
