@@ -56,6 +56,8 @@ DEPENDS_ON = (
     ".github/workflows/claude-review.yml",
     # The same, for the dispatcher that starts dependabot-issues (spec: dependency-updates).
     ".github/workflows/dependabot-dispatch.yml",
+    # The same, for the relay that brings it a `hold` label change (spec: dependency-updates).
+    ".github/workflows/hold-label.yml",
     # The same, for the runner-capacity re-run and the script aggregates call (spec:
     # runner-capacity).
     ".github/workflows/rerun-capacity.yml",

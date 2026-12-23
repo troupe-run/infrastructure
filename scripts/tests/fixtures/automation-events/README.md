@@ -9,10 +9,12 @@ from #590's measured window (2026-12-04 to 12-15) and read again on 2026-12-16 w
 .actor.login,triggering_actor: .triggering_actor.login}'`, with `repository` added. A `workflow_run` event carries
 the same run object as `github.event.workflow_run`. It covers CI, `guard` and the review on a pull request, a push and
 a merge group, each passing, failing, cancelled or skipped where that happened, plus two auto-merge runs replaced in
-their queue (no jobs) and a dependabot-dispatch run that failed at startup.
+their queue (no jobs) and a dependabot-dispatch run that failed at startup. The two "hold label" runs, a `hold`
+change's `success` and another label's `skipped`, are from the throwaway repository `troupe-run/infra-probe-hold-label`
+on 2026-12-23, read the same way (hold-label-relay, task 1.2): the relay had run nowhere else yet.
 
-`labels.json` holds the label changes that reach `pull_request_target` as `github.event.action` and
+`labels.json` holds the label changes that reach the "hold label" workflow as `github.event.action` and
 `github.event.label.name`. The `auto-merged` and `dependencies` rows are real issue events (`issue_event_id`, read
-with `gh api repos/troupe-run/<repo>/issues/events`). The two `hold` rows are written by hand, with null ids: no
-pull request in troupe, infrastructure or website has ever had `hold` added or removed (issue events read
-2026-12-16).
+with `gh api repos/troupe-run/<repo>/issues/events`). The two `hold` rows are real too, from the same probe on
+2026-12-23, since no pull request in troupe, infrastructure or website had ever had `hold` added or removed (issue
+events read 2026-12-16).

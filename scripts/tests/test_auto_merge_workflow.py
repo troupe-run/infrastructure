@@ -13,11 +13,9 @@ import pytest
 import yaml
 from automation_events import (
     CAN_CHANGE_A_VERDICT,
-    IS_HOLD,
-    LABELS,
+    RELAY,
     STARTS_THE_EVALUATOR,
     key,
-    label_context,
     run_context,
     spaced,
     verdict_runs,
@@ -32,18 +30,19 @@ pytestmark = pytest.mark.oob
 
 WORKFLOW = REPO / ".github" / "workflows" / "auto-merge.yml"
 INSTALLATIONS = REPO / "oob" / "app-installations.json"
+# A label change arrives as the "hold label" run it completes, not as pull_request_target, which
+# GitHub blocks on a public repository unless an Actions event policy allows it (#595;
+# hold-label-relay design D2).
 TRIGGERS = {
-    "workflow_run": {"workflows": ["CI", "guard", "claude review"], "types": ["completed"]},
-    "pull_request_target": {"types": ["labeled", "unlabeled"]},
+    "workflow_run": {"workflows": ["CI", "guard", "claude review", RELAY], "types": ["completed"]},
     "schedule": [{"cron": "7,22,37,52 * * * *"}],
     "workflow_dispatch": None,
 }
 COMMAND = "uv run --locked scripts/auto_merge.py run"
-# The schedule and workflow_dispatch always judge; a run or a label change only when it can change a
-# verdict (design D2, D3).
+# The schedule and workflow_dispatch always judge; a completed run, the relay's included, only when
+# it can change a verdict (quiet-automation design D2, D3).
 IF = (
-    "(github.event_name != 'workflow_run' && github.event_name != 'pull_request_target') || "
-    f"(github.event_name == 'pull_request_target' && {IS_HOLD}) || "
+    "github.event_name != 'workflow_run' || "
     f"(github.event_name == 'workflow_run' && {CAN_CHANGE_A_VERDICT})"
 )
 QUEUE = {"group": "auto-merge", "cancel-in-progress": False}
@@ -190,7 +189,15 @@ def command(w: dict[str, Any]) -> dict[str, Any]:
         (lambda w: judge(w).pop("concurrency"), "one queue of runs"),
         (lambda w: judge(w).update({"concurrency": {"group": "x"}}), "one queue of runs"),
         (lambda w: judge(w).pop("if"), "judge runs when"),
-        (lambda w: judge(w).update({"if": IF.replace(IS_HOLD, "true")}), "judge runs when"),
+        (
+            lambda w: judge(w).update({"if": IF.replace(CAN_CHANGE_A_VERDICT, "true")}),
+            "judge runs when",
+        ),
+        (
+            lambda w: w["on"].update({"pull_request_target": {"types": ["labeled"]}}),
+            "it runs on",
+        ),
+        (lambda w: w["on"]["workflow_run"]["workflows"].remove(RELAY), "it runs on"),
         (lambda w: judge(w).pop("environment"), "not auto-merge"),
         (lambda w: judge(w).update({"environment": "apply"}), "not auto-merge"),
         (lambda w: judge(w).update({"permissions": {"contents": "write"}}), "GITHUB_TOKEN"),
@@ -248,9 +255,12 @@ def test_a_completed_run_starts_the_evaluator_only_when_it_can_change_a_verdict(
     assert starts(run_context(run)) is STARTS_THE_EVALUATOR[key(run)]
 
 
-@pytest.mark.parametrize("label", LABELS, ids=lambda label: f"{label['action']} {label['label']}")
-def test_only_a_hold_label_change_starts_the_evaluator(label: dict[str, Any]) -> None:
-    assert starts(label_context(label)) is (label["label"] == "hold")
+@pytest.mark.parametrize("conclusion", ["success", "skipped"])
+def test_only_a_hold_label_change_s_run_starts_the_evaluator(conclusion: str) -> None:
+    """Spec: auto-merge, "A hold label change in infrastructure reaches the evaluator through an
+    unprivileged run": the relay's run succeeds for `hold`, and is skipped for `auto-merged`."""
+    (run,) = [r for r in verdict_runs() if r["name"] == RELAY and r["conclusion"] == conclusion]
+    assert starts(run_context(run)) is (conclusion == "success")
 
 
 @pytest.mark.parametrize("event", ["schedule", "workflow_dispatch"])

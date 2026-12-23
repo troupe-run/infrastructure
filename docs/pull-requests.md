@@ -178,8 +178,10 @@ is the break-glass.
 
 **When it runs.** Each run judges every open pull request in the four repositories. It runs when an event could
 change a verdict: CI, `guard` or the review passing or failing on a pull request or a push, a merge-queue run that
-doesn't pass or skip (that's how a drop reaches it), and `hold` being added or removed. A cancelled or skipped run, a
-merge-queue run that passed and any other label start no job (#590). It also runs on a 15-minute schedule, which
+doesn't pass or skip (that's how a drop reaches it), and `hold` being added or removed. A label change reaches it as
+the run of `hold-label.yml` ("hold label"), which succeeds only for `hold` and has no permissions or secrets: GitHub
+blocks `pull_request_target` on public repositories without an Actions event policy (#595). A cancelled or skipped
+run, a merge-queue run that passed and any other label start no job (#590). It also runs on a 15-minute schedule, which
 is best-effort: GitHub starts this org's schedules hours late, about twice a day. Resolving a conversation, or DCO's
 check finishing after CI, starts nothing. That pull request waits for the next event in any of the four repositories,
 usually minutes but hours when all four are quiet. To judge at once:

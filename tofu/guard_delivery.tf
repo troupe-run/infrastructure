@@ -48,6 +48,10 @@ locals {
     # Starts infrastructure's dependabot-issues when Dependabot acts there (spec:
     # dependency-updates; dependabot-issues-on-events design D2).
     ".github/workflows/dependabot-dispatch.yml",
+    # Relays a `hold` label change to the dispatcher as a run with no permissions or secrets, since
+    # GitHub blocks pull_request_target without an Actions event policy (spec: dependency-updates;
+    # hold-label-relay design D1).
+    ".github/workflows/hold-label.yml",
     # Re-runs a run whose only failures are jobs GitHub couldn't get a runner for, and the script
     # that tells such a job from a failure, which aggregate checks call too (spec:
     # runner-capacity; rerun-never-started-jobs design D7).

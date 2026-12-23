@@ -66,6 +66,13 @@ make a run succeed, which starts one evaluation that judges every open pull requ
 nothing from the event (spec: auto-merge, "The evaluator never runs a pull request's code"). A pull request can
 already do the same by naming a workflow "CI".
 
+A fork's pull request can start the relay, and the listeners hold a main-only environment's key, so the listeners
+trust nothing the run carries. They read only fields GitHub sets on the completed run (`event_name`, and the run's
+`path`, `conclusion` and `event`), take no pull request number, label, artifact or head ref from it, and run no code
+but main's: the dispatcher checks out nothing, and auto-merge checks out `main` without credentials. auto-merge then
+re-reads every open pull request's labels from the API itself. `scripts/tests/test_hold_label_workflow.py` pins this
+for both listeners (the owner's rule: an external pull request never leaks a credential).
+
 The `hold` decision stays in the relay's `if:`, so an `auto-merged` or `dependencies` label takes no runner. Only a
 `hold` change takes one, for a few seconds.
 
@@ -129,8 +136,8 @@ The relay's completed runs, as the API returns them, become fixtures in `scripts
 1. The pull request changes infrastructure's `hold-label.yml`, `auto-merge.yml` and `dependabot-dispatch.yml`. On
    merge, infrastructure's own label path moves to the relay at once (main's copies run).
 2. The owner approves the apply's plan. It delivers `hold-label.yml`, the changed `dependabot-dispatch.yml` and the
-   regenerated `.github/guard-delivery.json` to each of **troupe, website and claude-plugins**: three files per
-   target. Until then the targets fail at startup as they do today, so the delivery's timing risks nothing.
+   regenerated `.github/guard-delivery.json` and `.github/dependabot.yml` (which leaves delivered workflows out of
+   Dependabot's Actions updates) to each of **troupe, website and claude-plugins**: four files per target. Until then the targets fail at startup as they do today, so the delivery's timing risks nothing.
 3. After the delivery, a `hold` label is added to and removed from a pull request in a target, and the resulting
    relay, dispatcher and auto-merge runs are recorded on #595. A day's runs are then checked for `startup_failure`.
 

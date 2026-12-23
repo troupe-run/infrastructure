@@ -226,5 +226,29 @@
     "path": ".github/workflows/dependabot-dispatch.yml",
     "repository": "troupe-run/troupe",
     "triggering_actor": "troupe-run-release[bot]"
+  },
+  {
+    "actor": "martin-at-hpsgd",
+    "conclusion": "success",
+    "created_at": "2026-12-23T12:43:51Z",
+    "event": "pull_request",
+    "head_branch": "new",
+    "id": 51335228380,
+    "name": "hold label",
+    "path": ".github/workflows/hold-label.yml",
+    "repository": "troupe-run/infra-probe-hold-label",
+    "triggering_actor": "martin-at-hpsgd"
+  },
+  {
+    "actor": "martin-at-hpsgd",
+    "conclusion": "skipped",
+    "created_at": "2026-12-23T12:44:08Z",
+    "event": "pull_request",
+    "head_branch": "new",
+    "id": 51335283212,
+    "name": "hold label",
+    "path": ".github/workflows/hold-label.yml",
+    "repository": "troupe-run/infra-probe-hold-label",
+    "triggering_actor": "martin-at-hpsgd"
   }
 ]

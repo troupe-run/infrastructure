@@ -15,11 +15,9 @@ import pytest
 import yaml
 from automation_events import (
     CAN_CHANGE_A_VERDICT,
-    IS_HOLD,
-    LABELS,
+    RELAY,
     STARTS_THE_EVALUATOR,
     key,
-    label_context,
     run_context,
     verdict_runs,
 )
@@ -28,12 +26,14 @@ from test_tofu_merge_group import evaluate
 
 WORKFLOW = REPO / ".github" / "workflows" / "dependabot-dispatch.yml"
 FIXTURES = REPO / "scripts" / "tests" / "fixtures" / "dependabot-dispatch"
+# No pull_request_target: GitHub blocks it on a public repository with no Actions event policy, and
+# the targets hold none (#595). A label change arrives as the "hold label" run it completes
+# (hold-label-relay design D1, D2).
 TRIGGERS = {
     "workflow_run": {
-        "workflows": ["Dependabot Updates", "CI", "guard", "claude review"],
+        "workflows": ["Dependabot Updates", "CI", "guard", "claude review", RELAY],
         "types": ["completed"],
     },
-    "pull_request_target": {"types": ["labeled", "unlabeled"]},
 }
 # infrastructure holds the file as its source and is started directly (design D1); each job starts
 # on its own events only, read in its `if:`, the one place the event is read.
@@ -48,10 +48,9 @@ JOBS = {
     # The events auto-merge.yml's own job starts for, and no others (quiet-automation design D2,
     # D3): its conditions, written once in automation_events.
     "auto-merge": {
-        "if": "github.repository != 'troupe-run/infrastructure' && ((github.event_name == "
-        f"'pull_request_target' && {IS_HOLD}) || (github.event_name == 'workflow_run' && "
-        "github.event.workflow_run.path != 'dynamic/dependabot/dependabot-updates' && "
-        f"{CAN_CHANGE_A_VERDICT}))",
+        "if": "github.repository != 'troupe-run/infrastructure' && github.event_name == "
+        "'workflow_run' && github.event.workflow_run.path != "
+        f"'dynamic/dependabot/dependabot-updates' && {CAN_CHANGE_A_VERDICT}",
         "command": "gh workflow run auto-merge.yml -R troupe-run/infrastructure --ref main",
     },
 }
@@ -80,8 +79,8 @@ def problems(workflow: dict[str, Any]) -> list[str]:
     on = workflow.get("on") or {}
     if on != TRIGGERS:
         found.append(
-            f"it runs on {on!r}, not on Dependabot's, CI's, guard's and the review's runs and "
-            "label changes only"
+            f"it runs on {on!r}, not on Dependabot's, CI's, guard's, the review's and the hold "
+            "label's runs only"
         )
     if workflow.get("permissions") != {}:
         found.append(f"the default permissions are {workflow.get('permissions')!r}, not {{}}")
@@ -178,7 +177,10 @@ def command(jobs: dict[str, Any], run: str) -> None:
     ("change", "named"),
     [
         (lambda w: w["on"].update({"pull_request": None}), "not on Dependabot's, CI's"),
-        (lambda w: w["on"].pop("pull_request_target"), "not on Dependabot's, CI's"),
+        (
+            lambda w: w["on"].update({"pull_request_target": {"types": ["labeled"]}}),
+            "not on Dependabot's, CI's",
+        ),
         (lambda w: w["on"].update({"workflow_dispatch": None}), "not on Dependabot's, CI's"),
         (
             lambda w: w["on"]["workflow_run"].update({"workflows": ["CI"]}),
@@ -293,7 +295,7 @@ def command(jobs: dict[str, Any], run: str) -> None:
             "auto-merge's environment",
         ),
         (
-            lambda w: w["on"]["pull_request_target"].update({"types": ["opened"]}),
+            lambda w: w["on"]["workflow_run"]["workflows"].remove(RELAY),
             "not on Dependabot's, CI's",
         ),
     ],
@@ -312,17 +314,10 @@ DEPENDABOT_RUN = next(run for run in RUNS if run["event"] == "dynamic")
 OTHER_RUNS = [run for run in RUNS if run is not DEPENDABOT_RUN]
 
 
-def started(
-    repository: str,
-    event: str,
-    run: dict[str, Any] | None = None,
-    labels: dict[str, Any] | None = None,
-) -> set[str]:
+def started(repository: str, event: str, run: dict[str, Any] | None = None) -> set[str]:
     """The jobs that run for ``event`` in ``repository``, with the triggering run's fields from
-    ``run``, or the label change's from ``labels``."""
+    ``run``."""
     context = run_context(run, event) if run else {"github.event_name": event}
-    if labels:
-        context = label_context(labels)
     context["github.repository"] = repository
     return {name for name, job in dispatcher()["jobs"].items() if evaluate(job["if"], context)}
 
@@ -345,17 +340,20 @@ def test_ci_guard_and_the_review_start_auto_merge_only(run: dict[str, Any]) -> N
     assert started("troupe-run/troupe", "workflow_run", run) == {"auto-merge"}
 
 
-def test_a_hold_label_change_starts_auto_merge_only() -> None:
-    hold = next(label for label in LABELS if label["label"] == "hold")
-    assert started("troupe-run/website", "pull_request_target", labels=hold) == {"auto-merge"}
+def relay_run(conclusion: str) -> dict[str, Any]:
+    return next(r for r in verdict_runs() if r["name"] == RELAY and r["conclusion"] == conclusion)
 
 
-@pytest.mark.parametrize("label", LABELS, ids=lambda label: f"{label['action']} {label['label']}")
-def test_a_label_change_starts_a_job_only_for_hold(label: dict[str, Any]) -> None:
-    """Dependabot's own labels and the App's `auto-merged` were every label change in #590's
-    window; none needs auto-merge, and each was a run that failed at startup (#595)."""
-    wanted = {"auto-merge"} if label["label"] == "hold" else set()
-    assert started("troupe-run/troupe", "pull_request_target", labels=label) == wanted
+def test_a_hold_label_change_s_run_starts_auto_merge_only() -> None:
+    """Spec: dependency-updates, "A hold label change reaches the dispatcher through an
+    unprivileged run": the relay's run for `hold` succeeds."""
+    assert started("troupe-run/website", "workflow_run", relay_run("success")) == {"auto-merge"}
+
+
+def test_another_label_s_skipped_run_starts_no_job() -> None:
+    """Dependabot's `dependencies` and the App's `auto-merged` skip the relay's job, and then
+    both of the dispatcher's."""
+    assert started("troupe-run/troupe", "workflow_run", relay_run("skipped")) == set()
 
 
 @pytest.mark.parametrize("run", verdict_runs(), ids=lambda run: " ".join(key(run)))
@@ -368,8 +366,6 @@ def test_a_run_starts_auto_merge_exactly_when_auto_merge_would_judge_it(
     assert started("troupe-run/website", "workflow_run", run) == wanted
 
 
-@pytest.mark.parametrize("run", RUNS, ids=lambda run: str(run["name"]))
+@pytest.mark.parametrize("run", RUNS + verdict_runs(), ids=lambda run: " ".join(key(run)))
 def test_in_infrastructure_no_job_runs(run: dict[str, Any]) -> None:
     assert started("troupe-run/infrastructure", "workflow_run", run) == set()
-    for label in LABELS:
-        assert started("troupe-run/infrastructure", "pull_request_target", labels=label) == set()
