@@ -717,6 +717,24 @@ def test_every_force_is_judged_and_no_ordinary_push_is(
         assert (decision, granted) == (guard.ALLOW, False)
 
 
+# git's global options that take a value (read-command-flag-values design D5; #601): the value
+# isn't read as the subcommand, so the push is still judged.
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "git --namespace x push --force origin main",
+        "git --attr-source HEAD push -f origin main",
+        "git --shallow-file f --config-env user.name=N push --force origin main",
+    ],
+)
+def test_a_force_push_after_a_global_option_s_value_is_judged(
+    worker: Worker, github: GitHub, command: str
+) -> None:
+    refusal(command, worker.path)
+
+
 # The docs show the command the guard grants (task 3.2)
 
 

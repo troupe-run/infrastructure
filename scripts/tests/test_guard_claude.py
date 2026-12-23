@@ -72,6 +72,11 @@ def test_a_command_without_git_or_gh_isn_t_parsed_at_all() -> None:
         "git config --unset core.hooksPath",
         "GIT_X=1 /usr/bin/git commit --no-verify",
         "cd x && git commit --no-verify",
+        # A global option's value isn't the subcommand (read-command-flag-values D5, D6; #601).
+        "git --namespace x commit -n -m 'fix: x'",
+        "git --shallow-file f commit -n -m 'fix: x'",
+        "git --config-env core.hooksPath=HOOKS commit -m 'fix: x'",
+        "git --config-env=core.hookspath=HOOKS commit -m 'fix: x'",
     ],
 )
 def test_skipping_or_redirecting_the_git_hooks_is_refused(command: str) -> None:
@@ -92,9 +97,36 @@ def test_skipping_or_redirecting_the_git_hooks_is_refused(command: str) -> None:
         "git config --get core.hooksPath",
         "git log -n 3",
         "git -c core.hooksPath=.githooks commit -m 'fix: x'",
+        "git --config-env user.name=NAME status",
     ],
 )
 def test_ordinary_git_commands_are_allowed(command: str) -> None:
+    assert not any(d.refused for d in guard.shell_decisions(command, Path.cwd()))
+
+
+@pytest.mark.parametrize(
+    "command", ["git --frobnicate x status", "git -C=x status", "git --shallow-file=f status"]
+)
+def test_a_git_global_option_the_guard_doesn_t_know_is_unparseable(command: str) -> None:
+    # read-command-flag-values design D5: git exits on an unknown option, and a newer git's
+    # option may take a value the guard would read as the subcommand.
+    [decision] = [d for d in guard.shell_decisions(command, Path.cwd()) if d.refused]
+    assert decision.rule == "command-unparseable"
+    assert f"`{command.split()[1]}`" in decision.problem
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "git --no-pager log",
+        "git -C ../other --git-dir=.git status",
+        "git --exec-path=/x status",
+        "git -c user.name=x status",
+        "git --namespace=x --work-tree w --bare -P status",
+        "git --literal-pathspecs --no-optional-locks --no-advice status",
+    ],
+)
+def test_git_s_own_global_options_are_read(command: str) -> None:
     assert not any(d.refused for d in guard.shell_decisions(command, Path.cwd()))
 
 
@@ -124,6 +156,26 @@ def test_a_pr_body_referring_to_another_repository_s_issue_is_allowed() -> None:
 def test_a_pr_that_closes_no_issue_is_refused(command: str) -> None:
     rules = {d.rule for d in guard.shell_decisions(command, Path.cwd())}
     assert "pr-closes-issue" in rules
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "gh -R troupe-run/infrastructure pr create --body 'Mentions #22'",
+        "gh pr -R troupe-run/infrastructure create --body 'Mentions #22'",
+        "gh --repo=troupe-run/infrastructure pr create --body 'Mentions #22'",
+    ],
+)
+def test_a_pr_with_its_repository_before_the_group_is_still_checked(command: str) -> None:
+    # read-command-flag-values design D4 (#601): gh finds `pr create` past -R and its value.
+    rules = {d.rule for d in guard.shell_decisions(command, Path.cwd())}
+    assert "pr-closes-issue" in rules
+
+
+def test_a_pr_into_another_repository_named_before_the_group_isn_t_checked() -> None:
+    command = "gh -R someone/else pr create --body 'Mentions #22'"
+    rules = {d.rule for d in guard.shell_decisions(command, Path.cwd())}
+    assert "pr-closes-issue" not in rules
 
 
 def test_a_missing_body_file_says_so_and_how_to_fix_it(tmp_path: Path) -> None:
