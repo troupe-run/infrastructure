@@ -232,11 +232,16 @@ def _run_675(tape: dict[str, Any], run_id: int) -> dict[str, Any]:
     return run
 
 
-def test_troupe_675_as_recorded_fails_only_once_per_head(tape_675: dict[str, Any]) -> None:
-    """The recording replays in full: judging every condition reads nothing it doesn't hold."""
+def test_troupe_675_as_recorded_fails_once_per_head_and_on_claude_md(
+    tape_675: dict[str, Any],
+) -> None:
+    """The recording replays in full: judging every condition reads nothing it doesn't hold. It
+    changes CLAUDE.md, which steers later reviews, so it's protected too since #603."""
     verdict = am.judge_every(pr_675(tape_675))
     assert verdict.error is None, verdict.error
-    assert [check.name for check in verdict.checks if not check.ok] == ["queued once per head"]
+    failing = [check for check in verdict.checks if not check.ok]
+    assert [check.name for check in failing] == ["queued once per head", "protected"]
+    assert "CLAUDE.md" in failing[1].saw
 
 
 def test_a_check_only_a_superseded_run_reported_hasnt_reported(tape_675: dict[str, Any]) -> None:
@@ -537,6 +542,12 @@ def _file(tape: dict[str, Any], **fields: object) -> None:
         ("scripts/mutation_run.py", "modified"),  # delivered, named by guard-delivery.json
         ("plugins/runner-foo/pyproject.toml", "removed"),
         ("openspec/specs/runs/spec.md", "removed"),
+        # What steers a later review (#603).
+        (".gitattributes", "modified"),
+        ("packages/troupe/.gitattributes", "added"),
+        ("CLAUDE.md", "modified"),
+        (".ripgreprc", "added"),
+        (".mcp.json", "added"),
     ],
 )
 def test_a_protected_change_isnt_queued(tape: dict[str, Any], path: str, status: str) -> None:

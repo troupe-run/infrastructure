@@ -151,6 +151,9 @@ The protected list and the limits are in `auto-merge.toml`: 800 changed code lin
 included), a cyclomatic complexity of 15 for any function it adds or makes more complex, and a total rise of 40. A
 refactor that lowers complexity, or an edit that adds no branching, never counts. The protected list covers:
 - `.github/`, the guard and every delivered file;
+- what steers Claude's review of later pull requests: every `.gitattributes`, whose `generated-by` marks make the
+  review treat a file as data, and each path the review restores from the base before it starts (`CLAUDE.md`,
+  `CLAUDE.local.md`, `.claude/`, `.husky/`, `.mcp.json`, `.claude.json`, `.gitmodules`, `.ripgreprc`; #603);
 - the merge gates' config and release configuration;
 - what defines green: `scripts/check.py`, `scripts/check-paths.toml`, and the root `pyproject.toml` and `package.json`;
 - in this repository, `tofu/`, `oob/`, the delivered OpenSpec skills (`.agents/skills/`) and every script but its

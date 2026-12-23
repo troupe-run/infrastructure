@@ -41,7 +41,7 @@ workflow or imported by a protected script.
 | `dependabot_github.py` | yes | imported by `dependabot_issues.py`; write token |
 | `dependabot_issues.py` | yes | write token: the Dependabot App (issues, pull requests: write) |
 | `dependabot_tracking.py` | yes | imported by `dependabot_issues.py`; write token |
-| `generated_files.py` | no | run by hand; no workflow, token or secret. It writes `.gitattributes`, whose own protection is #603 |
+| `generated_files.py` | no | run by hand; no workflow, token or secret. What it writes, `.gitattributes`, stays protected by a default entry (`**/.gitattributes`, #603) |
 | `guard.py` | yes | delivered; a default entry |
 | `guard_claude.py` | yes | delivered; a default entry (`scripts/guard_*.py`) |
 | `guard_commits.py` | yes | delivered; a default entry (`scripts/guard_*.py`) |
