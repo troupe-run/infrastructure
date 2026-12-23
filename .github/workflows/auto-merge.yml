@@ -10,15 +10,20 @@ name: auto-merge
 #   judge   env auto-merge (main only)   scripts/auto_merge.py run, with the troupe-run-merge App's
 #                                        token for the four repositories
 #
-# Started here by this repository's CI, guard and review runs and label changes, from troupe,
-# website and claude-plugins by their delivered dependabot-dispatch.yml, and every 15 minutes as a
-# best-effort backstop (design D1). Every trigger runs main's copy of this file, and each run judges
-# every open pull request, so a run carries nothing from what started it. The one expression that
-# reads the event is the job's `if:`, which starts it only when the event can change a verdict
-# (quiet-automation design D2, D3): a CI, guard or review run that passed or failed outside the
-# merge queue, or didn't pass or skip in it, which is how a drop reaches the re-queue path; and a
-# `hold` label change, the one pull-request label the evaluator reads. A cancelled or skipped run,
-# or a merge-queue run that passed, changes nothing, and in 12 days was 30% of what started it.
+# Started here by this repository's CI, guard, review and hold-label runs, from troupe, website and
+# claude-plugins by their delivered dependabot-dispatch.yml, and every 15 minutes as a best-effort
+# backstop (design D1). Every trigger runs main's copy of this file, and each run judges every open
+# pull request, so a run carries nothing from what started it. The one expression that reads the
+# event is the job's `if:`, which starts it only when the event can change a verdict
+# (quiet-automation design D2, D3): a CI, guard, review or hold-label run that passed or failed
+# outside the merge queue, or didn't pass or skip in it, which is how a drop reaches the re-queue
+# path. A cancelled or skipped run, or a merge-queue run that passed, changes nothing, and in 12
+# days was 30% of what started it.
+#
+# A label change arrives as hold-label.yml's run, "hold label", which succeeds for `hold`, the one
+# pull-request label the evaluator reads, and is skipped for any other (hold-label-relay design D1,
+# D2). Not as pull_request_target, which GitHub blocks on a public repository unless an Actions
+# event policy allows it (#595): this repository's one policy is for tofu-pr-plan.yml.
 #
 # The backstop is for what starts no workflow: a person resolving the last conversation, and DCO's
 # check finishing after CI. GitHub starts this org's schedules hours late, and gave the 15-minute
@@ -28,10 +33,8 @@ name: auto-merge
 # `gh workflow run auto-merge.yml -R troupe-run/infrastructure --ref main`.
 on:
   workflow_run:
-    workflows: ["CI", "guard", "claude review"]
+    workflows: ["CI", "guard", "claude review", "hold label"]
     types: [completed]
-  pull_request_target:
-    types: [labeled, unlabeled]
   # Off the quarter hour, when GitHub's load peaks; schedules here start late, which the backstop
   # tolerates (scripts/watched-schedules.json reports one that stops).
   schedule:
@@ -44,8 +47,7 @@ jobs:
   judge:
     name: judge and queue
     if: >-
-      (github.event_name != 'workflow_run' && github.event_name != 'pull_request_target') ||
-      (github.event_name == 'pull_request_target' && github.event.label.name == 'hold') ||
+      github.event_name != 'workflow_run' ||
       (github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion != 'skipped' &&
       (github.event.workflow_run.conclusion != 'cancelled' ||

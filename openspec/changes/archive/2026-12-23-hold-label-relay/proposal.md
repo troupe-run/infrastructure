@@ -40,8 +40,8 @@ None.
 - `dependency-updates`: the dispatcher learns of a `hold` change from the "hold label" workflow's completed run, not
   from `pull_request_target`, and never triggers on that event.
 - `auto-merge`: in infrastructure, a `hold` label change reaches the evaluator the same way.
-- `ci-apply`: no workflow triggers on `pull_request_target` unless a declared event policy allows it, and no delivered
-  workflow does.
+- `guard-delivery`: no delivered workflow triggers on `pull_request_target`, and a workflow kept here does only when
+  a declared event policy allows it. (Placed here, not in ci-apply, whose spec is at its size limit.)
 
 ## Impact
 
@@ -51,7 +51,8 @@ None.
   test for the `pull_request_target` rule.
 - `tofu/guard_delivery.tf`: `hold-label.yml` joins the guard's files. The delivery reaches every target in
   `guard_targets`: **troupe, website and claude-plugins**. Each gets the new `hold-label.yml`, the changed
-  `dependabot-dispatch.yml` and its regenerated `.github/guard-delivery.json`, so the plan shows three changes per
-  target.
+  `dependabot-dispatch.yml`, its regenerated `.github/guard-delivery.json`, and its regenerated
+  `.github/dependabot.yml` (`tofu/dependabot/<repo>.yml`), whose Actions entry leaves delivered workflows out. So the
+  plan shows four changes per target.
 - Docs that describe the label path (workflow headers, README where it names `pull_request_target`).
 - No Actions policy is added or changed. infrastructure's "pull request plan" policy stays as declared.

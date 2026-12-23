@@ -20,19 +20,19 @@
   {
     "action": "labeled",
     "actor": "martin-at-hpsgd",
-    "created_at": null,
-    "issue_event_id": null,
+    "created_at": "2026-12-23T12:43:46Z",
+    "issue_event_id": 40426144719,
     "label": "hold",
-    "pull_request": null,
-    "repository": "troupe-run/troupe"
+    "pull_request": 1,
+    "repository": "troupe-run/infra-probe-hold-label"
   },
   {
     "action": "unlabeled",
     "actor": "martin-at-hpsgd",
-    "created_at": null,
-    "issue_event_id": null,
+    "created_at": "2026-12-23T12:46:15Z",
+    "issue_event_id": 40426440160,
     "label": "hold",
-    "pull_request": null,
-    "repository": "troupe-run/infrastructure"
+    "pull_request": 1,
+    "repository": "troupe-run/infra-probe-hold-label"
   }
 ]

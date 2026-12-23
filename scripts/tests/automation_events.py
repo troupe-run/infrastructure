@@ -1,9 +1,10 @@
 """The completed runs and label changes that start troupe-run's background automation, and which of
-them each workflow's job acts on (quiet-automation design D1-D3; specs: auto-merge, runner-capacity,
-dependency-updates).
+them each workflow's job acts on (quiet-automation design D1-D3; hold-label-relay design D1, D2;
+specs: auto-merge, runner-capacity, dependency-updates).
 
-The conditions are written once here, and auto-merge.yml and dependabot-dispatch.yml are each
-pinned to contain them, so the two can't drift apart. The events are real (fixtures README); the
+The conditions are written once here, and auto-merge.yml, dependabot-dispatch.yml and
+hold-label.yml are each pinned to contain theirs, so they can't drift apart. A label change reaches
+the first two only as the "hold label" run it completes. The events are real (fixtures README); the
 expectations are one table per question, keyed by (workflow, event, conclusion) or by label."""
 
 import json
@@ -25,10 +26,18 @@ CAN_CHANGE_A_VERDICT = (
     "(github.event.workflow_run.conclusion != 'success' || "
     "github.event.workflow_run.event != 'merge_group')"
 )
-# D3: `hold` is the one pull-request label the evaluator reads.
+# D3: `hold` is the one pull-request label the evaluator reads. hold-label.yml's job runs on it
+# alone, so its run succeeds for a `hold` change and is skipped for any other (hold-label-relay
+# design D1).
 IS_HOLD = "github.event.label.name == 'hold'"
 
-VERDICT_WORKFLOWS = ("CI", "guard", "claude review")
+# The relay a label change reaches the listeners through: GitHub blocks pull_request_target on a
+# public repository with no Actions event policy (#595).
+RELAY = "hold label"
+# The runs whose completion the listeners judge with CAN_CHANGE_A_VERDICT: the relay's run is a
+# pull_request run, so the same condition starts them for a `hold` change and skips another label's
+# (design D2).
+VERDICT_WORKFLOWS = ("CI", "guard", "claude review", RELAY)
 
 # Whether a completed run starts the evaluator (spec: auto-merge, "A completed run starts the
 # evaluator only when it can change a verdict"). Every CI, guard and review run in RUNS is here.
@@ -49,6 +58,8 @@ STARTS_THE_EVALUATOR = {
     ("CI", "merge_group", "success"): False,
     ("guard", "merge_group", "success"): False,
     ("claude review", "merge_group", "skipped"): False,
+    (RELAY, "pull_request", "success"): True,
+    (RELAY, "pull_request", "skipped"): False,
 }
 
 # Whether rerun-capacity's judge starts for a completed run (spec: runner-capacity). Every run in
@@ -81,9 +92,9 @@ def run_context(run: dict[str, Any], event_name: str = "workflow_run") -> dict[s
 
 
 def label_context(label: dict[str, Any]) -> dict[str, str]:
-    """What ``github.*`` holds for a pull_request_target label change."""
+    """What ``github.*`` holds when a label change starts hold-label.yml."""
     return {
-        "github.event_name": "pull_request_target",
+        "github.event_name": "pull_request",
         "github.event.action": str(label["action"]),
         "github.event.label.name": str(label["label"]),
     }
