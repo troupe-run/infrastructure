@@ -70,7 +70,11 @@ Alternative considered: patching each caller's own loop. Rejected: that's how th
 
 Before the group, the reader steps over:
 
-- `-R`, `--repo`, `-c`, `--codespace` and `--repo-owner`, and the word after each, as their value;
+- `-R`, `--repo`, `-c`, `--codespace` and `--repo-owner`, and the word after each, as their value. codespace's
+  three count only when the group is `codespace`; before any other group they're a refusal. gh hands them to the
+  subcommand, and there `-c` may be on/off (`pr view`, `pr review`, `pr status`, `issue view` and `repo create`
+  define `-c` as one), so their value would become the subcommand's argument. `-R` is a value wherever it's
+  defined;
 - `--help`: the command is a help request, and gh_decision allows it, as today. cobra checks `--help` before it runs a
   command, so whatever follows, gh prints help;
 - `--version`, with no value. It's kept in `rest`, so the command after it is judged. On its own it's allowed;
@@ -101,8 +105,10 @@ refusal, as part of the same decision (orchestrator, 2026-12-23).
 and `_gh_repository` sees `-R` written before the group, so a throwaway repository named there is exempt.
 
 `gh api` takes no `-R`, so gh refuses `gh -R x api …` ("unknown shorthand flag"). The guard still mustn't read the
-`-R` value as the endpoint. The api reader's value flags (`GH_API_VALUE_FLAGS`, used to find the endpoint) gain the
-five group flags, so `-R x` is stepped over there too.
+`-R` value as the endpoint. The api reader's value flags (`GH_API_VALUE_FLAGS`, used to find the endpoint) gain
+`-R` and `--repo`, so `-R x` is stepped over there too. codespace's flags don't join them: they never reach `api`
+(D2), and `-c` there would swallow `repo create`'s name, since `GH_REPO_VALUE_FLAGS` is built from the same set and
+`repo create -c` is `--clone`.
 
 ### D4. pr-closes-issue and the grant use the reader
 
@@ -132,6 +138,19 @@ came to hide the subcommand.
 `skip_hooks` already refuses `-c core.hooksPath=<elsewhere>`. It now also refuses `--config-env core.hooksPath=<var>`
 and `--config-env=core.hooksPath=<var>`, whatever the variable. The guard can't read the value, so it can't tell it's
 the repository's own hooks path. The key is matched case-insensitively, as for `-c`.
+
+### D7. A `guard-commands` capability holds how the guard reads commands
+
+The new requirements, synced into `development-workflow`, took its main spec from 102,624 to 108,381 bytes, past its
+`size.allow` ceiling of 103,424. The owner's direction is to split such a file, not raise its ceiling (2026-12-23,
+as for xrepo-blocked-by and openspec-2-4-1). A new `guard-commands` capability, named like `docs/guard-commands.md`,
+takes the five new requirements and, word for word, the two that already said how the guard reads commands: "The
+rules reach every command a shell line runs" and "A git or gh command the guard can't read is refused". After the
+sync, `development-workflow` is 94,956 bytes, and its ceiling is lowered to 95,232, the next KiB, in the archive
+commit. Before the archive the main spec is unchanged, so a lower ceiling would fail there.
+
+Alternative considered: only the five new requirements in `guard-commands`. Rejected by the owner (A+): two homes for
+how the guard reads a command, and no room freed in a file that already needs a ceiling.
 
 ## Risks / Trade-offs
 

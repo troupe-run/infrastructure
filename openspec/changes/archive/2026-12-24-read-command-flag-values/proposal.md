@@ -26,8 +26,8 @@ program that runs it, and allows what it would refuse if the same words were wri
 - **One reader for gh's command words**, used by the gh allow-list, pr-closes-issue and the grant. It finds the group
   and subcommand the way gh does (gh 2.108.0, cobra 1.10.2), and returns every other word, flags written before the
   group included, for the checks to judge.
-  - Before the group, or between the group and the subcommand, only `-R`/`--repo` and codespace's `-c`/`--codespace`
-    and `--repo-owner` take a separate value. `--flag=value` and `-Rvalue` carry their value in the word.
+  - Before the group, or between the group and the subcommand, only `-R`/`--repo`, and for `codespace` its
+    `-c`/`--codespace` and `--repo-owner`, take a separate value. `--flag=value` and `-Rvalue` carry their value in the word.
   - The on/off flags: `--help` and `--version` before the group, and `--help` between the group and the subcommand.
     gh defines these, and nothing else at those levels.
   - Any other flag written there with a separate value is refused under `gh-allow-list`, and the fix says to write it
@@ -54,19 +54,25 @@ program that runs it, and allows what it would refuse if the same words were wri
 
 ### New Capabilities
 
-None.
+- `guard-commands`: which git and gh commands the guard's Claude rules reach, and how it reads their words. It holds
+  the new requirements for flags before a gh subcommand, git's global options and `--config-env`. It also takes
+  `development-workflow`'s "The rules reach every command a shell line runs" and "A git or gh command the guard can't
+  read is refused", word for word, so how the guard reads commands has one home. Synced into
+  `development-workflow`, the new requirements took that spec past its size ceiling (owner, 2026-12-23: split, don't
+  raise).
 
 ### Modified Capabilities
 
-- `development-workflow`: new requirements for how the guard reads flags written before a gh command's subcommand,
-  and git's global options. "Git's checks cannot be skipped from a session" gains `--config-env`.
+- `development-workflow`: the two requirements above are removed, moved to `guard-commands`, and its `size.allow`
+  ceiling is lowered to match.
 
 ## Impact
 
 - `scripts/guard_gh_words.py` (the reader), `scripts/guard_gh.py` (`gh_decision`, `_gh_command_decision`),
   `scripts/guard_pr.py` (`pr_closes_issue`), `scripts/guard_claude.py` (the gh grant), `scripts/guard_shell.py`
   (`_git_subcommand`, `skip_hooks`, `shell_decisions`' git option check), and their tests under `scripts/tests/`.
-- `docs/development-workflow.md`.
+- `docs/development-workflow.md`, `docs/guard-commands.md` (the section on which commands the guard reads, moved),
+  `README.md` and `quality-gates.toml`.
 - The delivered guard modules in every `guard_targets` repository: troupe-run/troupe, troupe-run/website and
   troupe-run/claude-plugins (an apply after the merge). Their sessions read commands this way only once that apply has
   run.

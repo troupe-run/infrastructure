@@ -35,6 +35,7 @@ that closes the issue. Specs live in `openspec/specs/`.
 | `.agents/skills/`, `.claude/skills/` | OpenSpec's skills, as `openspec update` writes them at the version `guard.yml` pins. The files under `.agents/skills/` are delivered with the guard's, so every governed repository has the same skills; the `.claude/skills/` links are symlinks, which each repository keeps itself, and the guard's `skill-links` checks them. See "Moving the OpenSpec version" in [docs/tool-versions.md](docs/tool-versions.md#moving-the-openspec-version) |
 | `docs/development-workflow.md` | Every rule the guard enforces, and how an override works |
 | `docs/commit-checks.md` | What a commit runs before it's made, and what a pull request's CI scopes its check by |
+| `docs/guard-commands.md` | Which `git` and `gh` commands the guard's Claude rules reach, and how it reads their flags |
 | `docs/pull-requests.md` | From pull request to merge: working on a pull request, linking issues, the merge gates and auto-merge |
 | `docs/tool-versions.md` | Tool versions: the OpenSpec pin and its skills, the guard's Node, and the supported Python |
 | `docs/mutation-testing.md` | Mutation testing: the nightly run, the report on each ready pull request, and what each judges by |

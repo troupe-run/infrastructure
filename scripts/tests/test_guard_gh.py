@@ -80,13 +80,6 @@ def test_each_listed_read_is_allowed(command: str) -> None:
     assert rule(command) is None
 
 
-def test_a_flag_before_the_command_group_is_stepped_over_but_not_its_value() -> None:
-    # gh_decision steps over leading flags only, so a leading flag's value is read as the group,
-    # and an unknown group is refused. This pins that behaviour through the split-guard-modules
-    # refactor (design D6); the refusal is the safe side.
-    assert rule("gh -R troupe-run/troupe pr list") == "gh-allow-list"
-
-
 @pytest.mark.parametrize(
     "command",
     [
