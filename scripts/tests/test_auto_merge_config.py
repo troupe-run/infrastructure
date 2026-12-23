@@ -129,6 +129,43 @@ def test_release_pleases_config_is_protected_where_it_releases(repository: str) 
 
 
 @pytest.mark.auto_merge
+@pytest.mark.parametrize("repository", ["troupe", "infrastructure", "website", "claude-plugins"])
+def test_every_gitattributes_is_protected_everywhere(repository: str) -> None:
+    """The review reads `generated-by` from every .gitattributes in the base's tree, nested ones
+    too, so a merged one makes later reviews skip a file (spec: auto-merge-protected; #603, D2)."""
+    rules = am.read_config(REPO).repositories[repository]
+    for path in (".gitattributes", "src/.gitattributes", "packages/x/src/.gitattributes"):
+        assert rules.is_protected(path), path
+
+
+@pytest.mark.auto_merge
+@pytest.mark.parametrize("repository", ["troupe", "infrastructure", "website", "claude-plugins"])
+def test_every_path_the_review_restores_is_protected_everywhere(repository: str) -> None:
+    """The review session runs with these paths as the base has them, so a merged change to one
+    steers every later review. Each is protected as itself and as a directory, since the action
+    restores whatever is there (design D3, D4). Read from the workflow, so a newly restored path
+    fails here until auto-merge.toml protects it."""
+    from test_claude_review_workflow import restored, review
+
+    paths = restored(review())
+    assert paths is not None
+    assert {"CLAUDE.md", ".mcp.json", ".ripgreprc", ".claude"} <= paths, paths
+    rules = am.read_config(REPO).repositories[repository]
+    unprotected = [
+        path for p in sorted(paths) for path in (p, f"{p}/x") if not rules.is_protected(path)
+    ]
+    assert unprotected == []
+
+
+@pytest.mark.auto_merge
+def test_a_nested_claude_md_isnt_protected() -> None:
+    """The action restores the root paths only, and the review reads only the root CLAUDE.md
+    (design D5)."""
+    troupe = am.read_config(REPO).repositories["troupe"]
+    assert not troupe.is_protected("packages/troupe/CLAUDE.md")
+
+
+@pytest.mark.auto_merge
 def test_a_packages_own_manifest_isnt_the_root_one() -> None:
     troupe = am.read_config(REPO).repositories["troupe"]
     assert not troupe.is_protected("packages/troupe/pyproject.toml")

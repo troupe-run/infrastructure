@@ -39,7 +39,27 @@ rerunners = ["github-actions[bot]"]
 protected = [
   ".github/**",
   ".githooks/**",
+  # What steers Claude's review of every later pull request once it merges (owner, 2026-12-23, #603): any
+  # .gitattributes, whose generated-by marks make the review treat a file as data, and each path the review
+  # restores from the base before it starts (the plan step's RESTORED in claude-review.yml), as itself and as a
+  # directory, since the action restores whatever is there. A test reads RESTORED and fails on one left out.
+  "**/.gitattributes",
+  ".claude",
   ".claude/**",
+  ".husky",
+  ".husky/**",
+  "CLAUDE.md",
+  "CLAUDE.md/**",
+  "CLAUDE.local.md",
+  "CLAUDE.local.md/**",
+  ".mcp.json",
+  ".mcp.json/**",
+  ".claude.json",
+  ".claude.json/**",
+  ".gitmodules",
+  ".gitmodules/**",
+  ".ripgreprc",
+  ".ripgreprc/**",
   "scripts/guard.py",
   # The modules guard.py imports (#350; split-guard-modules), protected like guard.py wherever the rule runs, not
   # only where a delivered list names them.
