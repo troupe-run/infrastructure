@@ -101,8 +101,11 @@ the job is lost, with no log (#341, #345, each proved by a probe). So each mutan
 (the plugin mutmut loads), and the whole run goes through `run_contained`, the same in both workflows. It runs under
 `sudo systemd-run --scope` with `MemoryMax=12G`, no swap and `TasksMax=8192`, in its own PID namespace (`unshare`) and
 session (`setsid`), back as the runner's user with the step's environment (`setpriv`). Whatever a mutant does ends at
-most the run. The step then says "ran out of memory (MemoryMax 12G)", "killed by signal N" or "exited with status N",
-read from the kernel log.
+most the run. Each run's scope is named for the run, the job and a UUID, and is released when it ends, even failed,
+so no run takes another's name (#659). The step then says how the run ended, from that run's own evidence only: "never
+started:" and what `sudo`, `systemd-run` or the wrappers printed, when the command never began; "ran out
+of memory (MemoryMax 12G)" when a kernel line about OOM names this run's scope, whole (another scope whose name begins
+with this one's doesn't count); otherwise "killed by signal N" or "exited with status N".
 
 **Crashed mutants are named.** A mutant whose tests die (by a signal, or the tool's runtime error) is counted as caught,
 and the report names it as it names a survivor: its name, path, line, change and the tool's exit code. The scheduled run's
