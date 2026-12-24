@@ -1,6 +1,6 @@
 """ci.yml's delivery preview jobs: skipped on a draft, run on everything else, a matrix of the
 changed targets, and one required `delivery preview` check that reports on every run (spec:
-ci-apply, "The delivery preview is a required check that reports on every run"; delivery-preview
+ci-checks, "The delivery preview is a required check that reports on every run"; delivery-preview
 design D4). Each condition is pinned, and each test below breaks one and checks it's named."""
 
 import copy

@@ -5,7 +5,7 @@ Usage (in .github/workflows/ci.yml's `changes` job, on a push to main):
         --repository "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA" \
         >> "$GITHUB_OUTPUT"
 
-Prints the `changes` job's three answers (spec: ci-apply, "A commit the merge queue passed isn't
+Prints the `changes` job's three answers (spec: ci-checks, "A commit the merge queue passed isn't
 tested again on main"; ci-once-per-commit design D1-D4):
 - `scope=none`, `check-args=` and `guard=false` when CI's merge-queue run on this commit
   succeeded: the queue ran the full check and every leg on it, so `check` and the legs skip and

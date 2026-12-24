@@ -19,7 +19,7 @@ and GitHub SHALL appear in the plan.
 ### Requirement: Issue types and the org project are checked for drift
 The org's issue types and its project SHALL be declared in this repository, including the repositories the project
 is linked to. A check that only reads SHALL report any difference from GitHub, and SHALL run in CI whenever `main` is
-planned (spec: ci-apply) as well as by hand. What it can't read SHALL be an error, never a difference or "no
+planned (spec: oob-drift) as well as by hand. What it can't read SHALL be an error, never a difference or "no
 difference". Whatever OpenTofu can't manage SHALL be documented as outside OpenTofu's control, with the check named
 as its replacement.
 

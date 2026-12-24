@@ -1,7 +1,7 @@
 name: tofu (pull request)
 
-# Plans a pull request against the state on main, and posts the plan on it (spec: ci-apply;
-# plan-pr-members design D1-D4).
+# Plans a pull request against the state on main, and posts the plan on it (specs: ci-apply,
+# pr-plan-routes; plan-pr-members design D1-D4).
 #
 #   does it need a plan?   no environment, no secrets   routes the pull request with main's
 #                                                        scripts/plan_route.py, reading its merge

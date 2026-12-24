@@ -1,4 +1,4 @@
-"""The Actions event policy drift check (spec: ci-apply; plan-pr-members design D6): the policy
+"""The Actions event policy drift check (spec: oob-drift; plan-pr-members design D6): the policy
 that lets pull_request_target run tofu-pr-plan.yml, and that file only. Split from test_oob.py for
 size; it uses that file's fake GitHub."""
 

@@ -1,5 +1,5 @@
 """scripts/guard_tests_needed.py runs the guard's matrix when a pull request changes what the
-guard's tests depend on, and only then (spec: ci-apply; run-checks-by-path design D5).
+guard's tests depend on, and only then (spec: ci-checks; run-checks-by-path design D5).
 
 Named so it isn't one of the guard's own tests (test_guard_*.py), which the matrix runs."""
 

@@ -69,6 +69,10 @@ context: |
     scenarios, not in a sentence added to a MODIFIED one: strict validation of the change passes, and the main spec
     fails only after the archive syncs it. After the sync, run
     `openspec validate <capability> --type spec --strict` on the main spec too (#125).
+  - Put a new requirement in the capability its subject belongs to, not the one nearest to hand. When it would take
+    that spec past the size gate's `block_above` (quality-gates.toml), split the spec along its own seams, in this
+    change or after a split issue filed first, and move each requirement word for word. Never add a `[size.allow]`
+    ceiling for a spec (owner, 2026-12-13 and 2026-12-23; #654).
   - When a change brings docs or specs in line with work an open issue will finish, write only what stays true once
     that issue lands. Don't write "still to be built" or "for now" about it, and don't raise issues for what it
     covers. A dated record (tasks, an archived proposal) may name the issue; living docs and specs don't (#97).

@@ -5,7 +5,7 @@ scripts/ci_paths.py lists them, though any list of paths works):
     uv run --no-config --no-project --python 3.15 scripts/guard_tests_needed.py \
         < "$RUNNER_TEMP/paths"
 
-Prints `guard=true` or `guard=false`, for $GITHUB_OUTPUT. Spec: ci-apply; run-checks-by-path
+Prints `guard=true` or `guard=false`, for $GITHUB_OUTPUT. Spec: ci-checks; run-checks-by-path
 design D5.
 
 And in the `guard tests` job, which stands in for the legs as the required check (design D6):

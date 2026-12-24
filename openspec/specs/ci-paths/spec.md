@@ -4,7 +4,7 @@
 
 Which paths a pull request's CI scopes its check and the guard's legs by: the pull request's whole diff, or, for a
 push that changed only OpenSpec's files since a head CI passed, that push's own diff. What a scope runs is
-`ci-apply`'s ("A change runs the checks its paths need"), and the pre-commit check's equivalent is `commit-checks`.
+`ci-checks`'s ("A change runs the checks its paths need"), and the pre-commit check's equivalent is `commit-checks`.
 
 ## Requirements
 
