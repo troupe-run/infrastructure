@@ -28,6 +28,6 @@ A Dependabot run's completion starts no judge, so in a quiet repository its re-r
 
 ## auto-merge's net
 
-auto-merge runs when a CI, guard, review or hold-label run completes, in any of the four repositories
-([pull-requests.md](pull-requests.md#auto-merge)). Its 15-minute cron is the net for what starts no workflow, such
-as a person resolving the last conversation (#667).
+auto-merge runs when a CI, guard, review or hold-label run completes, or DCO's check suite completes, in any of the
+four repositories ([pull-requests.md](pull-requests.md#auto-merge)). Its 15-minute cron is the net for what starts no
+workflow: a person resolving the last conversation (#667).

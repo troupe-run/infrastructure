@@ -11,7 +11,7 @@
   Done (owner's go in this tab, 2026-12-24): the first `rerun-failed-jobs` on probe run 51574177469 was answered
   `201 Created`, the second, a second later, `403 Forbidden` with `"This workflow is already running"`. gh's stderr
   is `scripts/tests/fixtures/runner-capacity/rerun-already-running.stderr`, and the fixture README says so.
-- [ ] 1.2 Probe `check_suite` for DCO in the same repository:
+- [x] 1.2 Probe `check_suite` for DCO in the same repository:
   - add a workflow on `check_suite: types: [completed]` that only echoes `github.event.check_suite.app.slug`, through
     env;
   - open a pull request with a commit that has no sign-off;
@@ -22,6 +22,12 @@
   Verify: the run's id and log, or the evidence that no run started, recorded under D4 in design.md. If the event
   doesn't reach a workflow, mark group 3 dropped (D1), and file the follow-up from D7.3 with
   `gh issue create -R troupe-run/infrastructure --project "troupe roadmap"`.
+
+  Done: DCO wasn't on the probe at first. The owner added it to the DCO App's selection (owner decision,
+  2026-12-24, option A). A second unsigned commit (565e4cd0) on
+  [infra-probe-check-suite#1](https://github.com/troupe-run/infra-probe-check-suite/pull/1) got DCO's suite
+  (`action_required`), and the `check_suite` workflow ran (run 51577900935), logging `slug=dco`. Nothing refused
+  the event. Group 3 goes ahead; recorded in design D4.
 
 ## 2. The sweep rides on the judge (design D2, D3)
 
@@ -46,31 +52,42 @@
 
   Done: `uv run pytest scripts/tests/test_rerun_capacity_workflow.py` passed 67 tests on 2026-12-24, with a
   mutation for each new pin (the step's `if`, its command and env, the order, the checkout, the timeout).
-- [ ] 2.3 Document the two clocks: `docs/development-workflow.md`'s runner-capacity section, and the scheduled
+- [x] 2.3 Document the two clocks: `docs/development-workflow.md`'s runner-capacity section, and the scheduled
   workflows' lateness (6 to 8 hours; none may assume a time of day).
   Verify: `uv run scripts/check.py` passes its docs checks, and the section names both clocks and the hourly net.
 
   Done: `docs/development-workflow.md` gains "The sweep's clocks" under runner capacity and a "Scheduled
-  workflows" section; README's schedule watch paragraph names `min_runs_per_day` and links it. Ticked once the docs gates run
-  in 5.2's full check.
+  workflows" section; README's schedule watch paragraph names `min_runs_per_day` and links it. The new text moved to
+  `docs/scheduled-workflows.md` when development-workflow.md hit its size ceiling; the docs gates passed in
+  87084ce4's full check.
 
 ## 3. auto-merge on DCO's check suite (design D4; dropped if task 1.2 says so)
 
-- [ ] 3.1 Add `check_suite: types: [completed]` to `.github/workflows/auto-merge.yml`, and the slug clause to the
+- [x] 3.1 Add `check_suite: types: [completed]` to `.github/workflows/auto-merge.yml`, and the slug clause to the
   judge's `if:`. Add it to `scripts/tests/automation_events.py`'s condition, which both files share.
   Verify: tests in `scripts/tests/test_auto_merge_workflow.py` pass:
   - DCO's suite starts the judge;
   - another App's suite doesn't;
   - every existing `workflow_run` case is unchanged.
-- [ ] 3.2 Add the same trigger and clause to `.github/workflows/dependabot-dispatch.yml`'s auto-merge job.
+
+  Done: `uv run pytest scripts/tests/test_auto_merge_workflow.py` passed 57 tests on 2026-12-24, against the real
+  suites in `fixtures/automation-events/suites.json`, with a test that the job checks out main alone for a fork's
+  suite.
+- [x] 3.2 Add the same trigger and clause to `.github/workflows/dependabot-dispatch.yml`'s auto-merge job.
   Verify: tests in `scripts/tests/test_dependabot_dispatch_workflow.py` pass:
   - DCO's suite starts auto-merge;
   - another App's suite starts no job;
   - the dependabot-issues job doesn't start for a check suite;
   - nothing else in the event is read.
-- [ ] 3.3 Update `docs/pull-requests.md`, "Auto-merge": DCO is an event now, and the cron is the net for a resolved
+
+  Done: `uv run pytest scripts/tests/test_dependabot_dispatch_workflow.py` passed on 2026-12-24 (221 with the
+  other two workflow files), troupe and claude-plugins each.
+- [x] 3.3 Update `docs/pull-requests.md`, "Auto-merge": DCO is an event now, and the cron is the net for a resolved
   conversation.
   Verify: the docs checks pass.
+
+  Done: `docs/pull-requests.md` and `docs/scheduled-workflows.md`; the docs gates passed in this commit's full
+  check.
 
 ## 4. The watch (design D5, D6)
 
@@ -111,13 +128,20 @@
 
   Done: #667 (D7.1, a resolved conversation) and #668 (D7.2, a Dependabot capacity failure in a quiet
   repository), each in Todo on the troupe roadmap, checked on 2026-12-24.
-- [ ] 5.2 Run `openspec validate event-driven-backstops --strict` and the full `uv run scripts/check.py` (with the
+- [x] 5.2 Run `openspec validate event-driven-backstops --strict` and the full `uv run scripts/check.py` (with the
   slot).
   Verify: both pass. The size gates' lines are read and recorded here.
-- [ ] 5.3 The plan: the PR body names the expected plan, which is a delivery of `rerun-capacity.yml`,
+
+  Done: `openspec validate event-driven-backstops --strict` is valid, and c623d077's full check passed in 494s on
+  2026-12-24 (5,882+ tests). Size lines: README.md 48,110 bytes and docs/development-workflow.md 74,732 bytes, each
+  noted above the 32,768 warning; no added or grown file is above 49,152, and development-workflow.md is under its
+  74,752 ceiling.
+- [x] 5.3 The plan: the PR body names the expected plan, which is a delivery of `rerun-capacity.yml`,
   `runner_capacity_sweep.py` and (unless group 3 was dropped) `dependabot-dispatch.yml` to troupe, website and
   claude-plugins, one change per file per target, and nothing else.
   Verify: the PR body lists them, or the owner's local plan shows them.
+
+  Done: the PR body's "Expected plan" lists the three files for troupe, website and claude-plugins, 9 changes.
 
 ## Workflow follow-up
 

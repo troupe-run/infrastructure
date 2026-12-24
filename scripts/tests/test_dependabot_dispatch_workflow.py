@@ -15,10 +15,14 @@ import pytest
 import yaml
 from automation_events import (
     CAN_CHANGE_A_VERDICT,
+    IS_DCO,
     RELAY,
+    STARTS_ON_SUITE,
     STARTS_THE_EVALUATOR,
+    SUITES,
     key,
     run_context,
+    suite_context,
     verdict_runs,
 )
 from conftest import REPO
@@ -34,6 +38,8 @@ TRIGGERS = {
         "workflows": ["Dependabot Updates", "CI", "guard", "claude review", RELAY],
         "types": ["completed"],
     },
+    # DCO's check finishing (event-driven-backstops design D4).
+    "check_suite": {"types": ["completed"]},
 }
 # infrastructure holds the file as its source and is started directly (design D1); each job starts
 # on its own events only, read in its `if:`, the one place the event is read.
@@ -48,9 +54,10 @@ JOBS = {
     # The events auto-merge.yml's own job starts for, and no others (quiet-automation design D2,
     # D3): its conditions, written once in automation_events.
     "auto-merge": {
-        "if": "github.repository != 'troupe-run/infrastructure' && github.event_name == "
-        "'workflow_run' && github.event.workflow_run.path != "
-        f"'dynamic/dependabot/dependabot-updates' && {CAN_CHANGE_A_VERDICT}",
+        "if": "github.repository != 'troupe-run/infrastructure' && "
+        f"((github.event_name == 'check_suite' && {IS_DCO}) || "
+        "(github.event_name == 'workflow_run' && github.event.workflow_run.path != "
+        f"'dynamic/dependabot/dependabot-updates' && {CAN_CHANGE_A_VERDICT}))",
         "command": "gh workflow run auto-merge.yml -R troupe-run/infrastructure --ref main",
     },
 }
@@ -298,6 +305,13 @@ def command(jobs: dict[str, Any], run: str) -> None:
             lambda w: w["on"]["workflow_run"]["workflows"].remove(RELAY),
             "not on Dependabot's, CI's",
         ),
+        (lambda w: w["on"].pop("check_suite"), "not on Dependabot's, CI's"),
+        (
+            lambda w: w["jobs"]["auto-merge"].update(
+                {"if": w["jobs"]["auto-merge"]["if"].replace(IS_DCO, "true")}
+            ),
+            "auto-merge runs when",
+        ),
     ],
 )
 def test_each_way_the_workflow_can_go_wrong_is_named(change: Any, named: str) -> None:  # noqa: ANN401
@@ -369,3 +383,32 @@ def test_a_run_starts_auto_merge_exactly_when_auto_merge_would_judge_it(
 @pytest.mark.parametrize("run", RUNS + verdict_runs(), ids=lambda run: " ".join(key(run)))
 def test_in_infrastructure_no_job_runs(run: dict[str, Any]) -> None:
     assert started("troupe-run/infrastructure", "workflow_run", run) == set()
+
+
+def suite_started(repository: str, suite: dict[str, Any]) -> set[str]:
+    context = {**suite_context(suite), "github.repository": repository}
+    return {name for name, job in dispatcher()["jobs"].items() if evaluate(job["if"], context)}
+
+
+@pytest.mark.parametrize("repository", ["troupe-run/troupe", "troupe-run/claude-plugins"])
+@pytest.mark.parametrize("suite", SUITES, ids=lambda suite: f"{suite['app']} {suite['conclusion']}")
+def test_dco_s_check_suite_starts_auto_merge_only(repository: str, suite: dict[str, Any]) -> None:
+    """Spec: auto-merge, "DCO's check suite completing starts the evaluator", through the
+    dispatcher; another App's suite starts no job, and dependabot-issues never starts for one."""
+    wanted = {"auto-merge"} if STARTS_ON_SUITE[suite["app"]] else set()
+    assert suite_started(repository, suite) == wanted
+
+
+@pytest.mark.parametrize("suite", SUITES, ids=lambda suite: f"{suite['app']} {suite['conclusion']}")
+def test_in_infrastructure_no_job_runs_for_a_check_suite(suite: dict[str, Any]) -> None:
+    """auto-merge.yml takes infrastructure's DCO suites itself."""
+    assert suite_started("troupe-run/infrastructure", suite) == set()
+
+
+def test_a_check_suite_s_job_reaches_the_key_through_no_code() -> None:
+    """The key is in the main-only environment, which a check_suite run from the default branch
+    enters. No job checks anything out, runs any action but the token's, or reads the event outside
+    its `if:` (problems() pins each), so a fork's DCO suite only starts main's auto-merge."""
+    assert problems(dispatcher()) == []
+    for job in dispatcher()["jobs"].values():
+        assert not steps_using(job, "actions/checkout")

@@ -15,6 +15,7 @@ from conftest import REPO
 FIXTURES = REPO / "scripts" / "tests" / "fixtures" / "automation-events"
 RUNS: list[dict[str, Any]] = json.loads((FIXTURES / "runs.json").read_text(encoding="utf-8"))
 LABELS: list[dict[str, Any]] = json.loads((FIXTURES / "labels.json").read_text(encoding="utf-8"))
+SUITES: list[dict[str, Any]] = json.loads((FIXTURES / "suites.json").read_text(encoding="utf-8"))
 
 # D2: a completed CI, guard or review run that can change a verdict. Outside a merge group, a
 # cancelled run was replaced by a newer push's, and a skipped one changed nothing; in a merge group,
@@ -30,6 +31,13 @@ CAN_CHANGE_A_VERDICT = (
 # alone, so its run succeeds for a `hold` change and is skipped for any other (hold-label-relay
 # design D1).
 IS_HOLD = "github.event.label.name == 'hold'"
+# DCO's check suite completing, which no workflow_run reports: DCO is its own App, so its check
+# finishing after CI started no listener (event-driven-backstops design D4; the probe's run
+# 51577900935 logged this slug). Any other App's suite starts nothing.
+IS_DCO = "github.event.check_suite.app.slug == 'dco'"
+# Whether a completed check suite starts the evaluator, by the App that made it. Every suite in
+# SUITES is here.
+STARTS_ON_SUITE = {"dco": True, "github-actions": False}
 
 # The relay a label change reaches the listeners through: GitHub blocks pull_request_target on a
 # public repository with no Actions event policy (#595).
@@ -89,6 +97,17 @@ def run_context(run: dict[str, Any], event_name: str = "workflow_run") -> dict[s
         elif value is not None:
             context[f"github.event.workflow_run.{field}"] = str(value)
     return context
+
+
+def suite_context(suite: dict[str, Any]) -> dict[str, str]:
+    """What ``github.*`` holds when ``suite`` completes and starts a check_suite workflow."""
+    return {
+        "github.event_name": "check_suite",
+        "github.event.action": "completed",
+        "github.event.check_suite.app.slug": str(suite["app"]),
+        "github.event.check_suite.conclusion": str(suite["conclusion"]),
+        "github.event.check_suite.head_branch": str(suite["head_branch"]),
+    }
 
 
 def label_context(label: dict[str, Any]) -> dict[str, str]:

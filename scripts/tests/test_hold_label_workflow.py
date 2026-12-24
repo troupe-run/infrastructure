@@ -125,6 +125,9 @@ GITHUB_SET = {
     "github.event.workflow_run.path",
     "github.event.workflow_run.conclusion",
     "github.event.workflow_run.event",
+    # The App that made a completed check suite: GitHub sets it from the App's own identity, and
+    # nothing a pull request writes can change it (event-driven-backstops design D4).
+    "github.event.check_suite.app.slug",
 }
 
 
