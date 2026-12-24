@@ -32,7 +32,7 @@
   {
     "name": "cap:cues",
     "color": "1D76DB",
-    "description": "What a performance waits on: a time, an outside event or a request to a role, from gates and tools"
+    "description": "What a performance waits on: a time, an outside event or a request to a role, from tools or landings"
   },
   {
     "name": "cap:development",
@@ -62,7 +62,7 @@
   {
     "name": "cap:gates",
     "color": "1D76DB",
-    "description": "Points where work waits for a decision from the role that owns it"
+    "description": "The landing check: a flow's work applied all or nothing, or a conflict waiting to be settled"
   },
   {
     "name": "cap:guests",
@@ -132,7 +132,7 @@
   {
     "name": "cap:roles",
     "color": "1D76DB",
-    "description": "A theatre's declared roles and the people who hold them, and sending questions and gates to roles"
+    "description": "A theatre's declared roles and the people who hold them, and sending questions to roles"
   },
   {
     "name": "cap:runs",
