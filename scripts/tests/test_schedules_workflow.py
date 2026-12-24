@@ -61,6 +61,8 @@ def problems(workflow: dict[str, Any]) -> list[str]:
     crons = [entry.get("cron") for entry in on.get("schedule") or []]
     if len(crons) != 1 or not re.fullmatch(r"\d+ \d+ \* \* \*", str(crons[0])):
         found.append(f"its schedule is {crons}, not once a day")
+    elif str(crons[0]).split()[0] == "0":
+        found.append(f"its schedule {crons[0]!r} starts on the hour, GitHub's busiest minute")
     inputs = (on.get("workflow_dispatch") or {}).get("inputs") or {}
     if set(inputs) != {"extra-workflow"}:
         found.append(f"a hand-started run takes {sorted(inputs)}, not extra-workflow only")
@@ -148,6 +150,7 @@ def board_script(jobs: dict[str, Any]) -> dict[str, Any]:
     [
         (lambda w: w["on"].update({"pull_request": None}), "not a schedule and by hand only"),
         (lambda w: w["on"].update({"schedule": [{"cron": "0 * * * *"}]}), "not once a day"),
+        (lambda w: w["on"].update({"schedule": [{"cron": "0 12 * * *"}]}), "on the hour"),
         (
             lambda w: w["on"]["workflow_dispatch"]["inputs"].update({"other": {}}),
             "not extra-workflow only",

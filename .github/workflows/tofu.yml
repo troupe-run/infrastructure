@@ -5,7 +5,7 @@ name: tofu
 #
 #   CI green on main  --> plan      env plan-main (main only)      plan in the run summary, with the
 #   or a manual run                                                board's descriptions to set; a
-#   or daily at 06:00 UTC                                          daily or manual run waits for green
+#   or daily at 06:17 UTC                                          daily or manual run waits for green
 #                                                                  CI on main, and fails if it's red,
 #                                                                  or plans nothing if a newer merge
 #                                                                  cancelled that CI
@@ -40,9 +40,11 @@ on:
     branches: [main]
   workflow_dispatch:
   # GitHub pauses this after 60 days without activity in the repository; `gh workflow enable
-  # tofu.yml` turns it back on (README, "Running a plan").
+  # tofu.yml` turns it back on (README, "Running a plan"). The schedule watch reports one that stops
+  # (scripts/watched-schedules.json). Off the hour, when GitHub's load peaks; it starts hours late
+  # anyway, and nothing here depends on the time of day (event-driven-backstops design D6).
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "17 6 * * *"
 
 permissions:
   contents: read
