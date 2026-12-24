@@ -15,16 +15,20 @@ version = 1
 
 [defaults]
 max_lines = 800
+max_test_lines = 1600
 max_files = 30
 max_function_complexity = 15
 max_complexity_increase = 40
-generated = ["**/uv.lock"]
-prose = ["openspec/**"]
+generated = ["**/fixtures/**/*.json"]
+prose = ["openspec/**/*.md"]
 tests = ["**/tests/**"]
 complexity_exclude = ["**/tests/**"]
 languages = ["python"]
 protected = [".github/**"]
 rerunners = ["github-actions[bot]"]
+
+[defaults.lockfiles]
+"uv.lock" = "pyproject.toml"
 
 [dependabot]
 updates = ["minor", "patch"]
@@ -50,7 +54,7 @@ def test_the_committed_config_gives_every_repository_the_owners_limits() -> None
     config = am.read_config(REPO)
     assert set(config.repositories) == {"troupe", "infrastructure", "website", "claude-plugins"}
     for rules in config.repositories.values():
-        assert rules.limits == am.Limits(800, 30, 15, 40)
+        assert rules.limits == am.Limits(800, 1600, 30, 15, 40)
 
 
 @pytest.mark.auto_merge
@@ -186,11 +190,58 @@ def test_a_repositorys_limit_replaces_the_defaults_for_it_alone() -> None:
 
 def test_generated_and_prose_paths_are_told_apart() -> None:
     rules = am.parse_config(MINIMAL).repositories["website"]
-    assert rules.is_generated("uv.lock")
-    assert rules.is_generated("packages/a/uv.lock")
+    assert rules.is_generated("fixtures/a.json")
+    assert rules.is_generated("tests/fixtures/b/c.json")
     assert rules.is_prose("openspec/changes/x/design.md")
     assert not rules.is_generated("src/a.py")
     assert not rules.is_prose("src/a.py")
+    # A lock file is generated only beside its owner, which the size check asks git (D3).
+    assert not rules.is_generated("uv.lock")
+    assert (rules.lock_owner("uv.lock"), rules.lock_owner("a/uv.lock")) == ("pyproject.toml",) * 2
+    assert rules.lock_owner("uv.lock.py") is None
+
+
+@pytest.mark.parametrize("key", ["generated", "prose"])
+@pytest.mark.parametrize(
+    "glob", ["**/fixtures/**", "docs/*", "**/test_*", "*.*", "**", "openspec/**/*.[ch]"]
+)
+def test_an_exclusion_that_names_no_kind_fails(key: str, glob: str) -> None:
+    """A folder alone would take code out of the counts (owner, 2026-12-24, #649; D1)."""
+    old = {"generated": '["**/fixtures/**/*.json"]', "prose": '["openspec/**/*.md"]'}[key]
+    text = MINIMAL.replace(f"{key} = {old}", f'{key} = ["{glob}"]', 1)
+    assert text != MINIMAL
+    with pytest.raises(am.AutoMergeError, match=re.escape(f"`defaults.{key}` can't hold '{glob}'")):
+        am.parse_config(text)
+
+
+@pytest.mark.parametrize(
+    "glob", ["**/fixtures/**/*.json", "web/tsconfig*.json", "LICENSE", "*_test.py"]
+)
+def test_an_exclusion_that_names_a_kind_is_read(glob: str) -> None:
+    text = MINIMAL.replace('generated = ["**/fixtures/**/*.json"]', f'generated = ["{glob}"]', 1)
+    assert am.parse_config(text).repositories["troupe"].generated == (glob,)
+
+
+@pytest.mark.auto_merge
+def test_the_committed_exclusions_leave_out_data_and_prose_and_count_code() -> None:
+    """The spec's scenarios on the committed config: data and prose by kind, code anywhere."""
+    rules = am.read_config(REPO).repositories["troupe"]
+    for path in ("tests/fixtures/milestones.json", "plugins/r/fixtures/run/recording.jsonl",
+                 "fixtures/notes/a.md"):  # fmt: skip
+        assert rules.is_generated(path), path
+    for path in ("openspec/changes/x/design.md", "docs/guide.md", "openspec/config.yaml"):
+        assert rules.is_prose(path), path
+    code = ("fixtures/hooks/check.py", "openspec/changes/x/split_tests.py", "docs/build.py",
+            "fixtures/x/pyproject.toml", "fixtures/claude/stream-error", "uv.lock")  # fmt: skip
+    for path in code:
+        assert not rules.is_generated(path), path
+        assert not rules.is_prose(path), path
+    assert dict(rules.lockfiles) == {
+        "uv.lock": "pyproject.toml",
+        "package-lock.json": "package.json",
+        ".terraform.lock.hcl": "*.tf",
+        "terraform.tfstate": "*.tf",
+    }
 
 
 @pytest.mark.parametrize(
@@ -207,7 +258,21 @@ def test_generated_and_prose_paths_are_told_apart() -> None:
             "defaults.max_complexity_increase",
         ),
         (('languages = ["python"]', 'languages = ["cobol"]'), "defaults.languages"),
-        (('prose = ["openspec/**"]', 'prose = "openspec/**"'), "defaults.prose"),
+        (('prose = ["openspec/**/*.md"]', 'prose = "openspec/**/*.md"'), "defaults.prose"),
+        (("max_test_lines = 1600", "max_test_lines = -1"), "defaults.max_test_lines"),
+        (("max_test_lines = 1600\n", ""), "defaults.max_test_lines"),
+        (("max_lines = 100", "max_test_lines = 1.5"), "repositories.infrastructure.max_test_lines"),
+        (('[defaults.lockfiles]\n"uv.lock" = "pyproject.toml"\n', ""), "defaults.lockfiles"),
+        (
+            ('"uv.lock" = "pyproject.toml"', '"**/uv.lock" = "pyproject.toml"'),
+            "defaults.lockfiles.**/uv.lock",
+        ),
+        (
+            ('"uv.lock" = "pyproject.toml"', '"uv.lock" = "x/pyproject.toml"'),
+            "defaults.lockfiles.uv.lock",
+        ),
+        (('"uv.lock" = "pyproject.toml"', '"uv.lock" = 1'), "defaults.lockfiles.uv.lock"),
+        (('"uv.lock" = "pyproject.toml"', '"uv.lock" = "*"'), "defaults.lockfiles.uv.lock"),
         (("[repositories.website]\n", ""), "repositories.website"),
         (
             ("[repositories.website]\n", "[repositories.website]\n[repositories.dotgithub]\n"),

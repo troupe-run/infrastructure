@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import fnmatch
 import io
 import json
 import os
@@ -161,6 +162,8 @@ class GitData(Protocol):
     def merge_base(self, repository: str, number: int, head: str) -> str: ...
 
     def show(self, repository: str, revision: str, path: str) -> bytes | None: ...
+
+    def names(self, repository: str, revision: str, folder: str) -> list[str]: ...
 
 
 class PullRequest:
@@ -331,6 +334,11 @@ class PullRequest:
         if self.git is None:
             raise AutoMergeError("no way to read git data was given")
         return self.git.show(self.repository, revision, path)
+
+    def names(self, revision: str, folder: str) -> list[str]:
+        if self.git is None:
+            raise AutoMergeError("no way to read git data was given")
+        return self.git.names(self.repository, revision, folder)
 
     @cached_property
     def updates(self) -> list[Update]:
@@ -716,11 +724,23 @@ def _is_test(rules: Rules, file: Mapping[str, object]) -> bool:
     )
 
 
+def _generated(pr: PullRequest, file: Mapping[str, object]) -> bool:
+    """Generated data, or a lock or state file beside its owner where it's read: at the merge base
+    for a removed file, at the head otherwise (limits-exclude-by-kind D3). Only a lock file's
+    name needs git."""
+    path = _text(file.get("filename"), "filename")
+    owner = pr.rules.lock_owner(path)
+    if pr.rules.is_generated(path) or owner is None:
+        return pr.rules.is_generated(path)
+    base = pr.base  # which fetches the pull request, so its head can be read too
+    revision = base if file.get("status") == "removed" else pr.head
+    folder = path.rpartition("/")[0]
+    return any(fnmatch.fnmatchcase(name, owner) for name in pr.names(revision, folder))
+
+
 def size(pr: PullRequest) -> Check:
     limits = pr.rules.limits
-    counted = [
-        f for f in pr.files if not pr.rules.is_generated(_text(f.get("filename"), "filename"))
-    ]
+    counted = [f for f in pr.files if not _generated(pr, f)]
     lines = tests = 0
     for f in counted:
         if pr.rules.is_prose(_text(f.get("filename"), "filename")):
@@ -733,10 +753,12 @@ def size(pr: PullRequest) -> Check:
     problems = []
     if lines > limits.max_lines:
         problems.append(f"lines {lines} > {limits.max_lines}")
+    if tests > limits.max_test_lines:
+        problems.append(f"test lines {tests} > {limits.max_test_lines}")
     if len(counted) > limits.max_files:
         problems.append(f"files {len(counted)} > {limits.max_files}")
     saw = f"lines {lines}/{limits.max_lines}"
-    saw += f" (+{tests} test)" if tests else ""
+    saw += f" (+{tests}/{limits.max_test_lines} test)" if tests else ""
     saw += f", files {len(counted)}/{limits.max_files}"
     if pr.measure is None:
         raise AutoMergeError("no way to measure complexity was given")

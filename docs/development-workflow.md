@@ -96,17 +96,18 @@ that fails because the Claude token expired fails it too, until the token is ren
 **A passing review means the review read the code; it doesn't mean the code is right** (spec: pr-review;
 review-covers-the-diff design D2 to D4, #268; review-coverage-floor, #282; review-splits-large-prs, #279). Before
 Claude starts, the run's plan job lists every changed file and what must be read for it: an added file whole, a
-modified or renamed file whole and its diff, and a deleted file's diff. Lockfiles (`uv.lock`, `package-lock.json`,
-`.terraform.lock.hcl`), OpenTofu's state and binary files need nothing. Every other file has a kind:
+modified or renamed file whole and its diff, and a deleted file's diff. Binary files need nothing, and nor does a
+lockfile or OpenTofu's state beside its owner (`uv.lock` and `pyproject.toml`, `package-lock.json` and `package.json`,
+`.terraform.lock.hcl` or `terraform.tfstate` and a `*.tf`). Every other file has a kind, never from its folder alone:
 
 - **Source and test** must be read in full: every file the two kinds below don't name, including JSON that
   configures something (`package.json`, `tsconfig*.json`, `deno.json`, `composer.json`, and any file under
   `.github/` or `tofu/`).
-- **Prose** is asked for, and reported when it isn't read: Markdown and text, SVG, licence files and anything under
+- **Prose** is asked for, and reported when it isn't read: Markdown and text, SVG, `LICENSE` and YAML under
   `openspec/`.
 - **Data** is listed, and left to the code and tests that use it (decision #278): `.json`, `.jsonl`, `.ndjson`, `.csv`
-  and `.tsv` files, and suffixless files in `fixtures/`. Data no file outside `openspec/` but data names, by its name
-  or its folder's, is read as source and test, since nothing uses it. What the base's `.gitattributes` marks
+  and `.tsv` files. Data no file outside `openspec/` but data names, by its name or its folder's, is read as source
+  and test, since nothing uses it. What the base's `.gitattributes` marks
   `generated-by` is data.
 
 **A large pull request's reading is split across sessions** (review-splits-large-prs design D1 to D10). The source and

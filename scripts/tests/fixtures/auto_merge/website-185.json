@@ -537,5 +537,23 @@
     "title": "chore(deps): Bump fast-xml-parser from 5.12.0 to 5.12.1"
    }
   }
- }
+ },
+ "GIT names website 82e7b1c63abaeb63d3997da64240689453971d60 ": [
+  ".gitignore",
+  ".nvmrc",
+  ".prettierignore",
+  ".prettierrc.json",
+  "CLAUDE.md",
+  "LICENSE",
+  "LICENSE-CONTENT",
+  "README.md",
+  "astro.config.mjs",
+  "eslint.config.js",
+  "package-lock.json",
+  "package.json",
+  "playwright.config.ts",
+  "quality-gates.toml",
+  "tsconfig.json",
+  "vitest.config.ts"
+ ]
 }

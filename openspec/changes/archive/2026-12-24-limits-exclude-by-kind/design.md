@@ -73,7 +73,8 @@ The pairs are `uv.lock`: `pyproject.toml`, `package-lock.json`: `package.json`, 
 `terraform.tfstate`: `*.tf`. The owner is matched by name in the same folder. A file counts as beside its owner when
 the owner is there at the commit the file is read from: the head for an added or changed file, the base for a deleted
 one. So deleting a package's manifest and lock file together doesn't make the review read thousands of deleted lines.
-That reading of "in the head commit" is ours: the decision didn't cover deletions.
+Only a deleted lock file is judged at the base: one added or changed in a pull request that deletes its owner is read
+and counted (coordinator, 2026-12-24).
 
 - **Review:** `REVIEW_SKIP` becomes a dict from name to owner glob. The plan step lists the folder at the right
   revision with `git ls-tree --name-only -z <rev> -- <dir>/`, the merge commit `HEAD` or the base `HEAD^1`, and

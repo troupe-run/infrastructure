@@ -146,10 +146,11 @@ repository. It never runs a pull request's code. Claude sessions still can't mer
 - it changes nothing protected;
 - it's within the limits.
 
-The protected list and the limits are in `auto-merge.toml`: 800 changed code lines (lock files, fixtures,
-`openspec/`, `docs/`, Markdown and tests left out; test lines are reported but have no limit, #586), 30 files (tests
-included), a cyclomatic complexity of 15 for any function it adds or makes more complex, and a total rise of 40. A
-refactor that lowers complexity, or an edit that adds no branching, never counts. The protected list covers:
+The protected list and the limits are in `auto-merge.toml`: 800 changed code lines and 1,600 test lines (#651), 30
+files (tests included), a cyclomatic complexity of 15 for any function it adds or makes more complex, and a total rise of 40. A
+refactor that lowers complexity, or an edit that adds no branching, never counts. The counts leave out data and prose
+by kind, never by folder alone: fixtures' JSON and other data, Markdown, `openspec/`'s YAML, and a lock file or
+OpenTofu's state beside the file that owns it (#649, #650). Code counts wherever it is. The protected list covers:
 - `.github/`, the guard and every delivered file;
 - what steers Claude's review of later pull requests: every `.gitattributes`, whose `generated-by` marks make the
   review treat a file as data, and each path the review restores from the base before it starts (`CLAUDE.md`,
