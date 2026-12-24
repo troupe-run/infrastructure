@@ -482,6 +482,48 @@ def test_legs_in_the_merge_queue_says_to_re_queue(capsys: pytest.CaptureFixture[
     ) in out
 
 
+def test_leg_line_words_a_pull_requests_lost_leg_and_its_re_run() -> None:
+    leg = runner_capacity.Leg("troupe-run/troupe", TROUPE_QUEUE_RUN, 1, "pull_request", "a-change")
+    line = runner_capacity.leg_line(
+        "check (macos-latest, Python 3.14)", runner_capacity.next_step(leg, NOW)
+    )
+    assert line == (
+        "::error::check (macos-latest, Python 3.14): no runner (GitHub capacity), not a test "
+        "failure; re-run automatically as attempt 2 of 3 if nothing else failed"
+    )
+
+
+def test_leg_line_words_a_merge_groups_lost_leg_and_its_re_queue() -> None:
+    branch = "gh-readonly-queue/main/pr-608-5182972f32d87b777b76e53887aec0163c790bab"
+    leg = runner_capacity.Leg("troupe-run/troupe", TROUPE_QUEUE_RUN, 1, "merge_group", branch)
+    line = runner_capacity.leg_line(
+        "check (macos-latest, Python 3.14)", runner_capacity.next_step(leg, NOW)
+    )
+    assert line == (
+        "::error::check (macos-latest, Python 3.14): no runner (GitHub capacity), not a test "
+        "failure; the merge queue drops this entry, and auto-merge re-queues #608; if it says it "
+        "didn't, re-queue with gh pr merge 608 -R troupe-run/troupe --auto --rebase"
+    )
+
+
+def test_leg_line_escapes_the_name_and_the_next_step() -> None:
+    assert runner_capacity.leg_line("a\nb", "50% then\r") == (
+        "::error::a%0Ab: no runner (GitHub capacity), not a test failure; 50%25 then%0D"
+    )
+
+
+@pytest.mark.parametrize("event", ["pull_request", "merge_group"])
+def test_legs_prints_leg_line_of_the_next_step(
+    event: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    fake = FakeGh(TROUPE_QUEUE_RUN)
+    branch = fake.run["head_branch"]
+    out = legs_output(fake, capsys, event=event, head_branch=branch, now=NOW)
+    leg = runner_capacity.Leg("troupe-run/troupe", TROUPE_QUEUE_RUN, 1, event, branch)
+    then = runner_capacity.next_step(leg, NOW)
+    assert out == runner_capacity.leg_line("check (macos-latest, Python 3.14)", then) + "\n"
+
+
 def test_legs_says_nothing_when_no_job_lost_its_runner(capsys: pytest.CaptureFixture[str]) -> None:
     assert legs_output(FakeGh(SUPERSEDED_RUN), capsys) == ""
 

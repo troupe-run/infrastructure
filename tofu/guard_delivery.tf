@@ -30,6 +30,7 @@ locals {
     "scripts/guard_claude.py",
     "scripts/guard_range.py",
     "scripts/guard_github.py",
+    "scripts/guard_wording.py",
     # The pytest adapter for the guard's tag check (commit-check-paths design D9).
     "scripts/guard_pytest.py",
     # The merge gates' measures, so every repository measures alike (spec: quality-gates;

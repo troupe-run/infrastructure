@@ -55,6 +55,7 @@ workflow or imported by a protected script.
 | `guard_range.py` | yes | delivered; a default entry (`scripts/guard_*.py`) |
 | `guard_shell.py` | yes | delivered; a default entry (`scripts/guard_*.py`) |
 | `guard_tests_needed.py` | yes | decides green: whether `guard tests` runs; a default entry (`scripts/guard_*.py`) |
+| `guard_wording.py` | yes | delivered; a default entry (`scripts/guard_*.py`) |
 | `hook_modes.py` | yes | secrets (the plan job); write token (the apply job, contents: write) |
 | `main_ci.py` | yes | secrets (the plan job) |
 | `milestone_review.py` | yes | secrets and write token (the plan jobs, the infrastructure App) |

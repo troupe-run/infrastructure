@@ -37,6 +37,7 @@ that closes the issue. Specs live in `openspec/specs/`.
 | `docs/commit-checks.md` | What a commit runs before it's made, and what a pull request's CI scopes its check by |
 | `docs/guard-commands.md` | Which `git` and `gh` commands the guard's Claude rules reach, and how it reads their flags |
 | `docs/pull-requests.md` | From pull request to merge: working on a pull request, linking issues, the merge gates and auto-merge |
+| `docs/delivery-preview.md` | The delivery preview: what it runs in each target before a delivery, what to do when it fails, and how a target's tests check a delivered script without copying its wording |
 | `docs/tool-versions.md` | Tool versions: the OpenSpec pin and its skills, the guard's Node, and the supported Python |
 | `docs/scheduled-workflows.md` | Scheduled workflows: how late GitHub starts them, and the events that pace auto-merge and the capacity sweep |
 | `docs/mutation-testing.md` | Mutation testing: the nightly run, the report on each ready pull request, and what each judges by |
@@ -96,7 +97,7 @@ Claude Code session turns the hooks on too, and its hooks refuse the same shortc
   `GITHUB_REPOSITORY=troupe-run/troupe CLAUDE_PROJECT_DIR=$PWD uv run --no-project --python 3.15 <worktree>/scripts/guard.py ci --base <sha> --head HEAD --branch main`
   (add `--title` for a pull request). The clone has no hooks turned on, so commit there normally; don't set
   `core.hooksPath`. Delete it after, and never push from it. For a target's own checks, use the delivery preview's
-  replay (docs/development-workflow.md, "The delivery preview").
+  replay ([docs/delivery-preview.md](docs/delivery-preview.md)).
 
 ## Running a plan
 
@@ -448,7 +449,7 @@ condition:
 1. Change the guard's source here, on the change's branch, with its tests.
 2. **Merge it.** The pull request's `delivery preview` check has already run each changed target's own
    `scripts/check.py --delivery` on its `main` with the delivery written over it. The push to `main` runs it again
-   (docs/development-workflow.md, "The delivery preview"). The `tofu` workflow plans the delivery only after that
+   ([docs/delivery-preview.md](docs/delivery-preview.md)). The `tofu` workflow plans the delivery only after that
    run, CI on all three OSes and `guard` have passed for that commit.
 3. Read the plan, and approve the apply. Each changed file becomes one commit on each receiving repository's `main`,
    by the App, named `chore(guard): deliver <path> <content hash> from troupe-run/infrastructure`.

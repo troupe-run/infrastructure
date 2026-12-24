@@ -45,6 +45,7 @@ DEPENDS_ON = (
     "scripts/guard_claude.py",
     "scripts/guard_range.py",
     "scripts/guard_github.py",
+    "scripts/guard_wording.py",
     "scripts/guard_pytest.py",
     ".githooks/",
     ".claude/settings.json",

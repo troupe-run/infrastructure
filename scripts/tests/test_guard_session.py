@@ -25,6 +25,21 @@ def hooks_path(repo: Repo) -> str:
     return git(repo.path, "config", "--get", "core.hooksPath", check=False).stdout.strip()
 
 
+@pytest.mark.parametrize(
+    ("configured", "was"), [(None, "unset"), ("", "unset"), ("/somewhere/else", "/somewhere/else")]
+)
+def test_hooks_activated_words_the_notice(configured: str | None, was: str) -> None:
+    assert guard.hooks_activated(configured) == (
+        f"Activated the repository's git hooks (core.hooksPath was {was}; now .githooks)."
+    )
+
+
+def test_activate_hooks_gives_the_hooks_activated_notice(make_repo: Callable[[], Repo]) -> None:
+    repo = make_repo()
+    git(repo.path, "config", "core.hooksPath", "/somewhere/else")
+    assert guard.activate_hooks(repo.path) == guard.hooks_activated("/somewhere/else")
+
+
 def test_inactive_git_hooks_are_activated_and_the_session_is_told(
     make_repo: Callable[[], Repo],
 ) -> None:
