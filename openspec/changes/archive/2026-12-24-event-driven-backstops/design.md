@@ -85,7 +85,13 @@ running" refusal as a summary line and not a failure. Any other refusal still ex
 refusal, read from a real call on 2026-12-24 (task 1.1), is `403 Forbidden`, `"This workflow is already running"`,
 which gh reports as `This workflow is already running (HTTP 403)`.
 
-### D4: auto-merge on DCO's check suite (if the probe confirms it)
+### D4: auto-merge on DCO's check suite
+**The probe (2026-12-24, task 1.2) confirmed it.** On `troupe-run/infra-probe-check-suite`, once the owner had added
+the repository to the DCO App's selection, an unsigned commit to
+[infra-probe-check-suite#1](https://github.com/troupe-run/infra-probe-check-suite/pull/1) got DCO's suite
+(`action_required`). A workflow on `check_suite: types: [completed]` then ran (run 51577900935), and it logged
+`slug=dco`. No event policy refused the event. A plain push got no DCO suite, since DCO checks pull requests.
+
 - **infrastructure:** `auto-merge.yml` gains `check_suite: types: [completed]`. The judge's `if:` gains a clause for
   that event: `github.event.check_suite.app.slug == 'dco'`. Other events keep their current clauses. The slug is
   confirmed by the probe, and it's held in `scripts/tests/automation_events.py` with the other conditions.
@@ -130,7 +136,7 @@ owner's approval. A test pins each workflow's cron minute as non-zero.
 - [A sweep's API calls on each completion that doesn't pass] → bounded by REST and by the number of such runs. The
   job's summary shows each sweep's lines. If the rate limit ever bites, a throttle is the next step (D2).
 - [The judge job takes longer] → the sweep lists runs and reads each due run. It's under `timeout-minutes: 5`, and
-  task 2.3 raises that to 10 to match the scheduled sweep.
+  task 2.2 raises that to 10 to match the scheduled sweep.
 - [A judge job that fails because of the sweep] → the job's conclusion is red. That's this workflow's own run, which
   the judge skips, so nothing loops.
 - [`check_suite` fires for every App's suite] → the `if:` admits DCO's alone, so other Apps' suites start a run that

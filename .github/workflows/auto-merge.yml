@@ -25,15 +25,21 @@ name: auto-merge
 # D2). Not as pull_request_target, which GitHub blocks on a public repository unless an Actions
 # event policy allows it (#595): this repository's one policy is for tofu-pr-plan.yml.
 #
-# The backstop is for what starts no workflow: a person resolving the last conversation, and DCO's
-# check finishing after CI. GitHub starts this org's schedules hours late, and gave the 15-minute
-# cron about 2 runs a day (#590), so those wait for the next event in any of the four repositories,
-# or a scheduled run. The review's own resolutions are followed by its run, and a drop by its
-# merge-queue run, both of which start this (design D6). To judge at once:
+# DCO's check finishing after CI arrives as its check suite completing, here and through each
+# dispatcher (event-driven-backstops design D4). The backstop is for what starts no workflow: a
+# person resolving the last conversation (#667). GitHub starts this org's schedules hours late, and
+# gave the 15-minute cron about 2 runs a day (#590), so those wait for the next event in any of the
+# four repositories, or a scheduled run. The review's own resolutions are followed by its run, and a
+# drop by its merge-queue run, both of which start this (design D6). To judge at once:
 # `gh workflow run auto-merge.yml -R troupe-run/infrastructure --ref main`.
 on:
   workflow_run:
     workflows: ["CI", "guard", "claude review", "hold label"]
+    types: [completed]
+  # DCO's check finishing, which starts no workflow_run: DCO is its own App (event-driven-backstops
+  # design D4). Like workflow_run, it runs this file from the default branch, and the job checks
+  # out main alone, so a fork's pull request reaches no credential and runs none of its code.
+  check_suite:
     types: [completed]
   # Off the quarter hour, when GitHub's load peaks; schedules here start late, which the backstop
   # tolerates (scripts/watched-schedules.json reports one that stops).
@@ -47,7 +53,8 @@ jobs:
   judge:
     name: judge and queue
     if: >-
-      github.event_name != 'workflow_run' ||
+      (github.event_name != 'workflow_run' && github.event_name != 'check_suite') ||
+      (github.event_name == 'check_suite' && github.event.check_suite.app.slug == 'dco') ||
       (github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion != 'skipped' &&
       (github.event.workflow_run.conclusion != 'cancelled' ||

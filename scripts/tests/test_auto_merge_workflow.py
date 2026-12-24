@@ -13,11 +13,15 @@ import pytest
 import yaml
 from automation_events import (
     CAN_CHANGE_A_VERDICT,
+    IS_DCO,
     RELAY,
+    STARTS_ON_SUITE,
     STARTS_THE_EVALUATOR,
+    SUITES,
     key,
     run_context,
     spaced,
+    suite_context,
     verdict_runs,
 )
 from conftest import REPO
@@ -35,14 +39,17 @@ INSTALLATIONS = REPO / "oob" / "app-installations.json"
 # hold-label-relay design D2).
 TRIGGERS = {
     "workflow_run": {"workflows": ["CI", "guard", "claude review", RELAY], "types": ["completed"]},
+    "check_suite": {"types": ["completed"]},
     "schedule": [{"cron": "7,22,37,52 * * * *"}],
     "workflow_dispatch": None,
 }
 COMMAND = "uv run --locked scripts/auto_merge.py run"
 # The schedule and workflow_dispatch always judge; a completed run, the relay's included, only when
 # it can change a verdict (quiet-automation design D2, D3).
+# DCO's suite completing, which no workflow_run reports (event-driven-backstops design D4).
 IF = (
-    "github.event_name != 'workflow_run' || "
+    "(github.event_name != 'workflow_run' && github.event_name != 'check_suite') || "
+    f"(github.event_name == 'check_suite' && {IS_DCO}) || "
     f"(github.event_name == 'workflow_run' && {CAN_CHANGE_A_VERDICT})"
 )
 QUEUE = {"group": "auto-merge", "cancel-in-progress": False}
@@ -184,6 +191,9 @@ def command(w: dict[str, Any]) -> dict[str, Any]:
     [
         (lambda w: w["on"].update({"pull_request": None}), "it runs on"),
         (lambda w: w["on"].pop("schedule"), "it runs on"),
+        (lambda w: w["on"].pop("check_suite"), "it runs on"),
+        (lambda w: w["on"].update({"check_suite": {"types": ["requested"]}}), "it runs on"),
+        (lambda w: judge(w).update({"if": IF.replace(IS_DCO, "true")}), "judge runs when"),
         (lambda w: w.update({"permissions": {"contents": "write"}}), "default permissions"),
         (lambda w: w.update({"concurrency": QUEUE}), "a run whose job is skipped"),
         (lambda w: judge(w).pop("concurrency"), "one queue of runs"),
@@ -268,3 +278,26 @@ def test_the_schedule_and_a_dispatch_always_start_the_evaluator(event: str) -> N
     """The backstop, and the dispatchers in the other repositories, which choose before they
     dispatch."""
     assert starts({"github.event_name": event})
+
+
+def test_every_recorded_check_suite_has_an_expectation() -> None:
+    assert {suite["app"] for suite in SUITES} == set(STARTS_ON_SUITE)
+
+
+@pytest.mark.parametrize("suite", SUITES, ids=lambda suite: f"{suite['app']} {suite['conclusion']}")
+def test_only_dco_s_check_suite_starts_the_evaluator(suite: dict[str, Any]) -> None:
+    """Spec: auto-merge, "DCO's check suite completing starts the evaluator", against real suites:
+    the probe's unsigned commit (action_required) and an infrastructure pull request's head."""
+    assert starts(suite_context(suite)) is STARTS_ON_SUITE[suite["app"]]
+
+
+def test_a_fork_s_check_suite_reaches_no_pull_request_code() -> None:
+    """A check_suite runs this file from the default branch, like workflow_run. The job checks out
+    main alone and reads the event only in its `if:`, so a fork's DCO suite starts main's evaluator
+    and nothing of the fork's (event-driven-backstops design D4)."""
+    w = workflow()
+    assert problems(w) == []
+    (checkout,) = [s for s in judge(w)["steps"] if "actions/checkout" in str(s.get("uses", ""))]
+    assert checkout["with"] == {"ref": "main", "persist-credentials": False}
+    fork = {**suite_context(SUITES[0]), "github.event.check_suite.head_branch": "fork:unsigned"}
+    assert starts(fork)
