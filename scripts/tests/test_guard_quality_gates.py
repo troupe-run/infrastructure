@@ -616,6 +616,20 @@ def test_a_new_file_past_the_limit_fails(repo: Path) -> None:
     ]
 
 
+def test_size_result_words_its_problems_with_size_problem(repo: Path) -> None:
+    base = commit(repo, {"a.py": "x" * 90, "docs/big.md": "x" * 150})
+    (repo / "a.py").write_text("x" * 104, encoding="utf-8")
+    (repo / "docs" / "big.md").write_text("x" * 201, encoding="utf-8")
+    (repo / "b.md").write_text("x" * 120, encoding="utf-8")
+    assert sorted(size_problems(repo, base)) == sorted(
+        [
+            qg.size_problem("a.py", 90, 104, 100, False),
+            qg.size_problem("b.md", None, 120, 100, False),
+            qg.size_problem("docs/big.md", 150, 201, 200, True),
+        ]
+    )
+
+
 def test_a_file_already_past_the_limit_that_shrinks_passes(repo: Path) -> None:
     base = commit(repo, {"a.py": "x" * 150})
     (repo / "a.py").write_text("x" * 140, encoding="utf-8")

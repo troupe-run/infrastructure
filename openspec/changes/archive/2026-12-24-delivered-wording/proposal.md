@@ -26,11 +26,10 @@ so this will happen again soon.
   The rest are already reachable this way: `next_step`, `result_problem`, `check_paths` (its `CheckPathsError`),
   `tag_violations`, `openspec_strict` with the test's own runner, and `ci_paths.decide`.
 - **A new guard rule, `delivered-wording`,** flags a test file in a receiving repository that copies a delivered
-  script's sentence: a string literal sharing a run of at least 4 words with a string in a delivered `.py` file. It
+  script's sentence: a string literal sharing a run of at least 5 words with a string in a delivered `.py` file. It
   names what was copied, from which file, and the import to build it from. It ships warning, not refusing, until the
   three targets are clean; a later delivery turns it to refusing.
-- **docs/development-workflow.md** gains "Testing a delivered script in a target", and the rule's row in the rule
-  table.
+- **The docs**: a section, "Testing a delivered script in a target", and the rule's row in the rule table.
 - **Then, as their own pull requests, launched after this one's apply**: troupe, website and claude-plugins switch
   their pinning tests to the exports (tests aren't delivered). Three of troupe's tests also retype a delivered
   constant (`CAPACITY`, `NO_RUNNER`, `HOOKS_PATH`) and switch to importing it. A last delivery turns the rule to
@@ -45,21 +44,24 @@ None.
 ### Modified Capabilities
 
 - `guard-delivery`: a target's tests build delivered wording from the delivered script, and a delivered script
-  exports the sentences a target needs.
-- `development-workflow`: the `delivered-wording` rule, warning while targets migrate.
+  exports the sentences a target needs. It also gets the `delivered-wording` rule, which warns while the targets
+  migrate. The rule is a guard rule, but it judges only receiving repositories, and `development-workflow`'s spec is
+  at its size ceiling (`quality-gates.toml`).
 
 ## Impact
 
 - Delivered, to every target in `guard_targets` (troupe, website, claude-plugins):
   - `scripts/runner_capacity.py`: `leg_line`, which `legs` prints with.
-  - `scripts/guard.py`: `hooks_activated`, and the new rule run in the commit hook and the `guard` check.
+  - `scripts/guard.py`: the new rule, run in the commit hook, and re-exports of the new names.
+  - `scripts/guard_range.py`: the new rule, run in the `guard` check.
   - `scripts/guard_wording.py` (new): the rule. It's added to `guard_files` and `GUARD_MODULES`, so the plan shows
     one new file per target.
-  - `scripts/guard_facts.py`: `GUARD_MODULES` names the new module.
+  - `scripts/guard_facts.py`: `hooks_activated`, the rule's id, and the new module in `GUARD_MODULES`.
   - `scripts/quality_gates.py`: `size_problem`.
   - `scripts/guard_pytest.py`: `report_text`.
   - `tofu/guard_delivery.tf`: the new module in `guard_files`.
-- `docs/development-workflow.md`, and its rule table.
+- `docs/development-workflow.md`'s rule table. "The delivery preview" moves to a new `docs/delivery-preview.md`, with
+  the new section, so the page stays under its size ceiling, which is lowered to match.
 - No wording changes in this pull request, so each target's preview passes with its tests as they are. The rule
   only warns, so a target commit that touches a pinning test still lands.
 - Follow-ups, as their own tasks (tasks.md, groups 6-9): one pull request in each target, and the delivery that turns

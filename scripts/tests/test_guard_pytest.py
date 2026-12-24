@@ -15,6 +15,7 @@ import pytest
 from conftest import SCRIPTS
 
 import guard
+import guard_pytest
 
 DECLARATION = """\
 version = 1
@@ -80,6 +81,23 @@ def test_an_untagged_test_reading_a_scope_s_path_fails_naming_the_test_file_and_
     assert result.returncode != 0, result.stdout
     assert "test_reads.py::test_reads_docs reads docs/a.md" in result.stdout
     assert "`docs`" in result.stdout
+
+
+def test_report_text_gives_one_guard_line_per_violation() -> None:
+    assert guard_pytest.report_text(["a reads b.", "c reads d."]) == (
+        "guard: a reads b.\nguard: c reads d."
+    )
+
+
+def test_the_teardown_report_is_report_text_of_the_tests_violations(tmp_path: Path) -> None:
+    root = project(
+        tmp_path, 'def test_reads_docs():\n    assert (ROOT / "docs/a.md").read_text()\n'
+    )
+    result = run_pytest(root)
+    reads = guard.TestReads("test_reads.py::test_reads_docs", frozenset(), frozenset({"docs/a.md"}))
+    found = guard.tag_violations(reads, guard.check_paths(DECLARATION))
+    assert found
+    assert guard_pytest.report_text(found) in result.stdout
 
 
 def test_the_same_test_tagged_with_the_scope_passes(tmp_path: Path) -> None:

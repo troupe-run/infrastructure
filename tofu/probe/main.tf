@@ -290,6 +290,7 @@ locals {
     "scripts/guard_claude.py",
     "scripts/guard_range.py",
     "scripts/guard_github.py",
+    "scripts/guard_wording.py",
   ]
   probe_sources = var.probe_delivery ? merge(
     { for source in local.probe_guard_files : source => file("${path.module}/../../${source}") },

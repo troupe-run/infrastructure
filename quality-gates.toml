@@ -42,9 +42,10 @@ exclude = ["**/fixtures/**", "openspec/changes/archive/**", "uv.lock", "tofu/ter
 # Lowered when openspec-2-4-1 (#577) moved the tool-version sections to docs/tool-versions.md: its new size rounded
 # up to the next KiB (owner's direction to split rather than raise, 2026-12-13), and again when archive-in-last-commit
 # (#592) moved "What a commit runs" to docs/commit-checks.md, read-command-flag-values (#601) moved "Which
-# commands the guard reads" to docs/guard-commands.md, and review-keeps-reading (#633) moved the review's reading to
-# docs/review-reading.md. The rest of the split stays on #354.
-"docs/development-workflow.md" = 72704
+# commands the guard reads" to docs/guard-commands.md, review-keeps-reading (#633) moved the review's reading to
+# docs/review-reading.md, and delivered-wording (#658) moved "The delivery preview" to docs/delivery-preview.md.
+# The rest of the split stays on #354.
+"docs/development-workflow.md" = 69632
 "scripts/tests/test_guard_dependabot.py" = 77824
 "scripts/tests/test_dependabot_issues.py" = 74752
 "openspec/specs/pr-review/spec.md" = 67584
