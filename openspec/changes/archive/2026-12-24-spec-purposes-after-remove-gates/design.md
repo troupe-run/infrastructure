@@ -60,7 +60,8 @@ Asked of the owner through the coordinator on 2026-12-24 (recommended wording, e
 - `cap:cues` (100): `What a performance waits on: a time, an outside event or a request to a role, from tools or landings`
 - `cap:roles` (87): `A theatre's declared roles and the people who hold them, and sending questions to roles`
 
-The owner's answer: pending.
+The owner chose all three as recommended, keeping "a request to a role" in `cap:cues`, and no rename of
+`cap:gates` (2026-12-24, through the coordinator).
 
 ### D3. `cap:gates` keeps its name
 

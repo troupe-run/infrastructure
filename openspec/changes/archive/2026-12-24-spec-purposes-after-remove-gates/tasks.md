@@ -9,22 +9,24 @@
       sorted, matching the design's quotes; `gates` removed, `landing-check` added, `actors` replaced)
 - [x] 1.2 Re-read every spec on troupe's `main` through `purpose()` and compare each with its record. Verify that none
       differs (71 specs, none differs)
-- [ ] 1.3 Apply the owner's answers on `cap:gates`, `cap:cues` and `cap:roles` (design D2) to
+- [x] 1.3 Apply the owner's answers on `cap:gates`, `cap:cues` and `cap:roles` (design D2) to
       `tofu/labels/troupe.json`, and record them in design D2. Verify that the file still holds the same number of
       labels, that `git diff tofu/labels/` shows only what the owner chose, that any new description is at most 100
-      characters, and that `scripts/tests/test_labels.py` passes
+      characters, and that `scripts/tests/test_labels.py` passes (owner: all three as recommended; 36 labels, only
+      those three changed, at 92, 100 and 87 characters; 26 passed)
 - [x] 1.4 Check `cap:actors` and `cap:config` against `actors`' new Purpose (design D2) and leave them unchanged.
       Verify that `git diff tofu/labels/` doesn't change them (unchanged)
-- [ ] 1.5 Fast-forward onto `origin/main` and run `uv run scripts/oob.py`. Keep the output for the pull request.
+- [x] 1.5 Fast-forward onto `origin/main` and run `uv run scripts/oob.py`. Keep the output for the pull request.
       Verify that it reports nothing about troupe's specs or Purposes. The only other things of this change's it may
       report are the board's options for any label that 1.3 reworded. If it reports anything else of this change's,
-      stop and revise the change
+      stop and revise the change (0 behind `origin/main` 471cf2cd, troupe `main` 4e49268a: only the board's `gates`,
+      `cues` and `roles` options, "oob: 3 difference(s)")
 
 ## 2. Verify
 
-- [ ] 2.1 Run `openspec validate spec-purposes-after-remove-gates --strict` and verify that it passes
-- [ ] 2.2 Run `uv run scripts/check.py`, with the coordinator's slot, keeping its output in a scratch file. Verify that
-      every gate passes
+- [x] 2.1 Run `openspec validate spec-purposes-after-remove-gates --strict` and verify that it passes (valid)
+- [x] 2.2 Run `uv run scripts/check.py`, with the coordinator's slot, keeping its output in a scratch file. Verify that
+      every gate passes (the commit hook's full check on d38f1b35: all gates passed, size included, 238s)
 
 ## Workflow follow-up
 
