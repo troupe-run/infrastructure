@@ -5,6 +5,7 @@ workflows' other steps."""
 
 import io
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -49,11 +50,14 @@ def test_both_runs_mutate_in_their_own_namespace_and_cgroup() -> None:
     assert len(blocks) == 1, "the two workflows' containment blocks differ"
     [block] = blocks
     for part in (
-        'export -p > "$saved"',
+        'export -p > "$dir/environment"',
         "systemd-run --scope --quiet --expand-environment=no",
         "-p MemoryMax=",
         "-p MemorySwapMax=0",
         "-p TasksMax=",
+        # Released when it ends, even failed, so a run that ran out of memory holds no name (#659).
+        "-p CollectMode=inactive-or-failed",
+        "/proc/sys/kernel/random/uuid",
         "unshare --pid --fork --mount-proc --kill-child",
         "setsid --wait",
         "setpriv --reuid=",
@@ -62,6 +66,10 @@ def test_both_runs_mutate_in_their_own_namespace_and_cgroup() -> None:
         "journalctl -k",
     ):
         assert part in block, part
+    # Two tests in one job drew the same $RANDOM (#659), and a substring found another scope's
+    # lines.
+    assert "$RANDOM" not in block
+    assert "grep -F" not in block
     for (path, step), lines in RUNS.items():
         script = step_script(path, "mutate", step)
         for line in lines:
@@ -248,7 +256,7 @@ def test_a_stat_line_with_no_closing_paren_is_an_error_not_reaped() -> None:
 def test_the_runs_init_waits_for_the_command_rather_than_becoming_it() -> None:
     """The restoring bash stays pid 1 of the namespace, so it reaps orphans (#347, design D1)."""
     block = containment_block(SCHEDULED, "Mutate")
-    assert """bash -c 'source "$1"; shift; "$@"; exit $?' restore""" in block
+    assert """bash -c 'source "$1"; : > "$2"; shift 2; "$@"; exit $?' restore""" in block
     assert 'exec "$@"' not in block
 
 
@@ -338,3 +346,148 @@ def test_a_run_that_kills_its_own_group_fails_the_step_and_spares_its_shell(
     assert done.returncode == 137, (done.returncode, done.stdout, done.stderr)
     # The step's own shell lived to run its exit trap: the readings' summary.
     assert "resources: lowest mem_available_mb=1500 at 09:00:00" in done.stdout
+
+
+# The verdict is the run's own (#659): on every OS, with a stand-in sudo whose systemd-run fails
+# to start, or runs the init bash unprivileged, and whose journalctl prints lines for the recorded
+# unit.
+
+FAKE_SUDO = """#!/bin/sh
+here=$(dirname "$0")
+case "$1" in
+  systemd-run)
+    for arg; do case "$arg" in --unit=*) echo "${arg#--unit=}" > "$here/unit";; esac; done
+    if [ -e "$here/start-error" ]; then cat "$here/start-error" >&2; exit 1; fi
+    while [ "$1" != "--" ]; do shift; done
+    shift
+    exec "$@";;
+  journalctl) sed "s/UNIT/$(cat "$here/unit")/g" "$here/journal";;
+esac
+"""
+
+UUID = "0f1e2d3c-4b5a-4697-8877-665544332211"
+
+OOM_KILL = (
+    "Dec 24 09:00:00 runner kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=/,"
+    "mems_allowed=0,oom_memcg=/system.slice/{scope},task_memcg=/system.slice/{scope},task=python3,"
+    "pid=4321,uid=1001\n"
+)
+
+
+def run_with_stand_in_sudo(
+    tmp_path: Path, command: str, journal: str = "", start_error: str | None = None
+) -> tuple[subprocess.CompletedProcess[str], str]:
+    """The block with the stand-in sudo, as job `check` of run 659; also the unit it asked for."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "sudo").write_text(FAKE_SUDO, encoding="utf-8")
+    (bin_dir / "sudo").chmod(0o755)
+    (bin_dir / "journal").write_text(journal, encoding="utf-8")
+    if start_error is not None:
+        (bin_dir / "start-error").write_text(start_error, encoding="utf-8")
+    (tmp_path / "uuid").write_text(UUID + "\n", encoding="utf-8")
+    done = run_contained(
+        tmp_path, f"run_contained {command}",
+        PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}", GITHUB_RUN_ID="659",
+        GITHUB_JOB="check", MUTATION_UUID_SOURCE=str(tmp_path / "uuid"),
+    )  # fmt: skip
+    unit = bin_dir / "unit"
+    return done, unit.read_text(encoding="utf-8").strip() if unit.exists() else ""
+
+
+def test_the_unit_is_named_for_the_run_the_job_and_a_uuid(tmp_path: Path) -> None:
+    done, unit = run_with_stand_in_sudo(tmp_path, "sh -c 'echo inside'")
+    assert done.returncode == 0, (done.stdout, done.stderr)
+    assert "inside" in done.stdout
+    assert unit == f"mutation-659-check-{UUID}"
+
+
+def test_a_run_that_never_started_says_so_with_systemd_runs_error_not_out_of_memory(
+    tmp_path: Path,
+) -> None:
+    """#659 itself: the scope's name was taken, and the kernel's log held out-of-memory lines for
+    that very name, from the run that had it first."""
+    error = (
+        f"Failed to start transient scope unit: Unit mutation-659-check-{UUID}.scope was already "
+        "loaded or has a fragment file.\n"
+    )
+    done, _ = run_with_stand_in_sudo(
+        tmp_path, "sh -c 'echo inside'", OOM_KILL.format(scope="UNIT.scope"), error
+    )
+    assert done.returncode == 1, (done.stdout, done.stderr)
+    assert f"::error::the mutation run never started: {error.strip()}\n" in done.stdout
+    assert "inside" not in done.stdout
+    assert "out of memory" not in done.stdout
+    assert error.strip() in done.stderr, "systemd-run's error no longer reaches the log"
+
+
+def test_a_start_failure_that_prints_nothing_still_says_it_never_started(tmp_path: Path) -> None:
+    done, _ = run_with_stand_in_sudo(tmp_path, "true", OOM_KILL.format(scope="UNIT.scope"), "")
+    assert done.returncode == 1, (done.stdout, done.stderr)
+    assert "::error::the mutation run never started: nothing was printed to say why" in done.stdout
+
+
+@pytest.mark.parametrize(
+    ("journal", "verdict"),
+    [
+        (OOM_KILL.format(scope="UNIT.scope"), "ran out of memory (MemoryMax 12G)"),
+        # Another run's scope whose name begins with this one's: a prefix matched before (#659).
+        (OOM_KILL.format(scope="UNIT9.scope"), "exited with status 3"),
+        (OOM_KILL.format(scope="other-UNIT.scope"), "exited with status 3"),
+        ("Dec 24 runner kernel: Memory cgroup stats for /system.slice/UNIT.scope:\n",
+         "exited with status 3"),
+        ("", "exited with status 3"),
+    ],
+)  # fmt: skip
+def test_a_started_run_is_judged_out_of_memory_by_its_own_scopes_lines_only(
+    tmp_path: Path, journal: str, verdict: str
+) -> None:
+    done, _ = run_with_stand_in_sudo(tmp_path, "sh -c 'exit 3'", journal)
+    assert done.returncode == 3, (done.stdout, done.stderr)
+    assert [line for line in done.stdout.splitlines() if line.startswith("::error::")] == [
+        f"::error::the mutation run {verdict}"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("scope", "matches"),
+    [
+        ("mutation-1-check-6129.scope", True),
+        ("mutation-1-check-612.scope", False),
+        ("mutation-1-check-6129", False),
+        # A name's characters are compared, never read as a pattern.
+        ("mutation-1-check-61.9.scope", False),
+    ],
+)
+def test_the_out_of_memory_check_compares_the_scopes_whole_name(
+    tmp_path: Path, scope: str, matches: bool
+) -> None:
+    journal = tmp_path / "journal"
+    journal.write_text(OOM_KILL.format(scope="mutation-1-check-6129.scope"), encoding="utf-8")
+    done = run_contained(tmp_path, f"scope_ran_out_of_memory '{scope}' < '{journal}'")
+    assert (done.returncode == 0) is matches, (done.returncode, done.stderr)
+
+
+@CONTAINED
+def test_two_runs_in_one_job_after_one_ran_out_of_memory_both_start_in_scopes_of_their_own(
+    tmp_path: Path,
+) -> None:
+    """#659: the out-of-memory test's scope stayed loaded, failed, and the next test that drew
+    its name couldn't start. Here every run is the same run id and job, as on CI."""
+    done = run_contained(
+        tmp_path,
+        "run_contained python3 -c 'b = bytearray(512 * 1024 * 1024)' || true\n"
+        "run_contained cat /proc/self/cgroup\n"
+        "run_contained cat /proc/self/cgroup\n",
+        MUTATION_MEMORY_MAX="64M", GITHUB_RUN_ID="659", GITHUB_JOB="check",
+    )  # fmt: skip
+    assert done.returncode == 0, (done.returncode, done.stdout, done.stderr)
+    assert "::error::the mutation run ran out of memory (MemoryMax 64M)" in done.stdout
+    assert "never started" not in done.stdout
+    scopes = [
+        line.rsplit("/", 1)[1] for line in done.stdout.splitlines() if line.startswith("0::")
+    ]  # fmt: skip
+    assert len(scopes) == 2, done.stdout
+    assert len(set(scopes)) == 2, scopes
+    for scope in scopes:
+        assert re.fullmatch(r"mutation-659-check-[0-9a-f-]{36}\.scope", scope), scope
