@@ -90,14 +90,18 @@ def test_the_docs_say_what_a_passing_review_means() -> None:
     """review-covers-the-diff (#268), review-splits-large-prs (#279): "Claude's review" says what a
     passing check means, which files are which kind, how a large pull request's reading is split,
     what it doesn't mean, what isn't listed, what a warning means, and what to do when it fails for
-    coverage, naming the check as its workflow does."""
+    coverage, naming the check as its workflow does. The split and the check's judgment are in
+    docs/review-reading.md, which the section links (review-keeps-reading design D5)."""
     workflow = yaml.safe_load(
         (REPO / ".github" / "workflows" / "claude-review.yml").read_text(encoding="utf-8")
     )
     name = workflow["jobs"]["completed"]["name"]
     text = DOC.read_text(encoding="utf-8")
     section = text[text.index("## Claude's review") :]
-    section = " ".join(section[: section.index("\n## ", 1)].split())
+    section = section[: section.index("\n## ", 1)]
+    assert "[review-reading.md](review-reading.md)" in section
+    reading = (REPO / "docs" / "review-reading.md").read_text(encoding="utf-8")
+    section = " ".join((section + "\n" + reading).split())
     assert "A passing review means the review read the code; it doesn't mean the code is right" in (
         section
     )
@@ -128,3 +132,9 @@ def test_the_docs_say_what_a_passing_review_means() -> None:
     # A lock file is skipped only beside its owner (limits-exclude-by-kind D3).
     assert "beside its owner (`uv.lock` and `pyproject.toml`, `package-lock.json` and" in section
     assert "When the check fails for coverage, the pull request hasn't been reviewed" in section
+    # The lead, the passes and what a re-run repeats (review-keeps-reading design D1 to D4, D6).
+    assert "When the code needs more than one part, the lead holds none of it" in section
+    assert "A session that stops early keeps reading in its own job" in section
+    assert "A re-run reads only what's left" in section
+    assert "`--failed` repeats only the check" in section
+    assert "A new push is a new run, which restores nothing and reads everything" in section

@@ -45,15 +45,16 @@ attempts 1 to 4) and troupe#908 (run 51509179959, attempts 1 and 2) show this:
 
 ### New Capabilities
 
-None.
+- `pr-review-reading`, split from `pr-review` at the archive so that `pr-review` stays under its size ceiling:
+  - When the review is split, the first part holds the prose and the whole-pull-request checks and no source or test
+    files.
+  - A session that stops early keeps reading in its own job, each later pass with its own token.
+  - A re-run reads only what earlier attempts of the same run left unread.
 
 ### Modified Capabilities
 
 - `pr-review`:
-  - When the review is split, the first part holds the prose and the whole-pull-request checks and no source or test
-    files.
-  - A session that stops early keeps reading in its own job.
-  - A re-run reads only what earlier attempts of the same run left unread.
+  - The split into parts counts code parts after the lead.
   - The coverage failure's message names the re-run as the route that reads what's left.
 
 ## Impact
@@ -70,7 +71,8 @@ None.
 - New tests in new files (`scripts/tests/test_claude_review_keeps_reading.py`,
   `scripts/tests/test_claude_review_rerun.py`), plus the pinned hashes and step lists in
   `scripts/tests/test_claude_review_workflow.py`.
-- Docs: `docs/development-workflow.md` and a new page for the review's reading, plus `openspec/specs/pr-review`.
+- Docs: `docs/development-workflow.md` and a new page for the review's reading, plus `openspec/specs/pr-review` and
+  the new `openspec/specs/pr-review-reading`.
 - No new secret, token or permission. The cache is written only by our own steps, in jobs that don't check out the
   pull request. Forks' and bots' pull requests are still skipped and get no secrets. The environment approval on pull
   request plans is untouched.

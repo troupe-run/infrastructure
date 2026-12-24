@@ -29,7 +29,11 @@ def test_a_coverage_failure_names_the_owner_s_route_with_the_pull_request_filled
     assert done.returncode == 1
     errors = warnings_and_errors(done.stdout)
     assert len(errors) == 1, done.stdout
-    assert "Re-run it with `gh run rerun 41258918187`" in errors[0]
+    # A re-run reads only what earlier attempts left (review-keeps-reading design D4, D6).
+    assert (
+        "Re-run it with `gh run rerun 41258918187`, which reads only the source and test files "
+        "still unread" in errors[0]
+    )
     assert errors[0].endswith(OWNER_ROUTE), errors[0]
 
 
