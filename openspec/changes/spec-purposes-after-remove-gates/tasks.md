@@ -2,18 +2,19 @@
 
 ## 1. Record the Purposes and the descriptions
 
-- [ ] 1.1 Read the `actors` and `landing-check` Purposes through `scripts/oob.py`'s `purpose()` from troupe's `main`,
+- [x] 1.1 Read the `actors` and `landing-check` Purposes through `scripts/oob.py`'s `purpose()` from troupe's `main`,
       and update `oob/troupe-spec-purposes.json` where design D1 says: remove `gates`, add `landing-check`, replace
       `actors`. Verify that the file has 71 entries, that its keys stay sorted, that the entries match the design's
-      quotes, and that `git diff` shows only those three entries changed
-- [ ] 1.2 Re-read every spec on troupe's `main` through `purpose()` and compare each with its record. Verify that none
-      differs
+      quotes, and that `git diff` shows only those three entries changed (troupe `main` 19fff414: 71 entries,
+      sorted, matching the design's quotes; `gates` removed, `landing-check` added, `actors` replaced)
+- [x] 1.2 Re-read every spec on troupe's `main` through `purpose()` and compare each with its record. Verify that none
+      differs (71 specs, none differs)
 - [ ] 1.3 Apply the owner's answers on `cap:gates`, `cap:cues` and `cap:roles` (design D2) to
       `tofu/labels/troupe.json`, and record them in design D2. Verify that the file still holds the same number of
       labels, that `git diff tofu/labels/` shows only what the owner chose, that any new description is at most 100
       characters, and that `scripts/tests/test_labels.py` passes
-- [ ] 1.4 Check `cap:actors` and `cap:config` against `actors`' new Purpose (design D2) and leave them unchanged.
-      Verify that `git diff tofu/labels/` doesn't change them
+- [x] 1.4 Check `cap:actors` and `cap:config` against `actors`' new Purpose (design D2) and leave them unchanged.
+      Verify that `git diff tofu/labels/` doesn't change them (unchanged)
 - [ ] 1.5 Fast-forward onto `origin/main` and run `uv run scripts/oob.py`. Keep the output for the pull request.
       Verify that it reports nothing about troupe's specs or Purposes. The only other things of this change's it may
       report are the board's options for any label that 1.3 reworded. If it reports anything else of this change's,
