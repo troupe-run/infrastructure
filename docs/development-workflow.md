@@ -302,7 +302,8 @@ rule, and is delivered with the guard.
   started by whoever pushed (`rerunners` in `auto-merge.toml`). A check that failed without naming the job, such
   as an aggregate that doesn't call `legs` yet, blocks the re-run, so the run stays red as before.
 - **Then once an hour, for a day.** An outage can outlast three attempts (12 hours on 2026-12-23, #655), so the
-  workflow's hourly sweep (`scripts/runner_capacity_sweep.py`, delivered) re-runs, at any attempt, a run whose
+  workflow's sweep (`scripts/runner_capacity_sweep.py`, delivered; [after each judge, and hourly](scheduled-workflows.md))
+  re-runs, at any attempt, a run whose
   latest attempt's only failures never started, when that attempt finished 30 minutes ago or more, no newer run
   exists for the branch, a pull request's run is still its open head, and attempt 1 was under 24 hours ago. After
   that, the checks and summary give `gh run rerun <id> -R <repo> --failed`. It re-runs Dependabot's runs too, which

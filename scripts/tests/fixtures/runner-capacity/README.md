@@ -37,3 +37,9 @@ gh api repos/troupe-run/<repo>/check-runs/<job id>/annotations --jq '[.[]|{annot
 
 The annotation of the job that never started reads, in full: "The job was not acquired by Runner of type hosted even
 after multiple attempts".
+
+`rerun-already-running.stderr` is what `gh` printed to stderr, exiting 1, for the second of two
+`gh api -X POST repos/troupe-run/infra-probe-check-suite/actions/runs/51574177469/rerun-failed-jobs` calls a second
+apart, on 2026-12-24 (event-driven-backstops, task 1.1). The first was answered `201 Created`; the second
+`403 Forbidden`, with the body `{"message":"This workflow is already running", ...}`. Two sweeps can make exactly
+that pair of calls when two completions start them seconds apart.
