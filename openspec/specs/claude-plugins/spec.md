@@ -64,7 +64,7 @@ per clone.
 ### Requirement: The settings' sources plan only on the owner's route
 A pull request SHALL plan only after the owner's approval when it changes a target's generated settings
 (`tofu/claude-settings/`) or the plugin policy (`tofu/claude-plugins.json`), though they are data under `tofu/`: they
-are delivered to other repositories and run there (spec: ci-apply, member route). The plan's summary SHALL name each
+are delivered to other repositories and run there (spec: pr-plan-routes, member route). The plan's summary SHALL name each
 such file.
 
 #### Scenario: A member changes a target's generated settings

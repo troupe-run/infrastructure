@@ -1,5 +1,5 @@
 """A push to main skips the tests only when the merge queue passed that exact commit, and a read
-that fails runs everything without failing the job (spec: ci-apply; ci-once-per-commit design
+that fails runs everything without failing the job (spec: ci-checks; ci-once-per-commit design
 D1-D4).
 
 GitHub's runs come from a fake `gh`, and time from a fake clock, so nothing waits for real."""

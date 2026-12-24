@@ -1,5 +1,5 @@
 """scripts/plan_route.py routes a pull request's plan: no plan, the member route with no approval,
-or the owner's route (spec: ci-apply; plan-pr-members design D2, D3)."""
+or the owner's route (spec: pr-plan-routes; plan-pr-members design D2, D3)."""
 
 import json
 import subprocess

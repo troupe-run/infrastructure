@@ -1,7 +1,7 @@
-"""tofu-pr-plan.yml plans pull requests from main's copy of itself (spec: ci-apply; plan-pr-members
-design D1-D4): one trigger, pull_request_target; a routing job with no environment or secrets that
-runs only main's code; and `plan (pull request)` in the routed environment, falling back to the one
-the owner approves, on the commit the route read.
+"""tofu-pr-plan.yml plans pull requests from main's copy of itself (spec: pr-plan-routes;
+plan-pr-members design D1-D4): one trigger, pull_request_target; a routing job with no environment
+or secrets that runs only main's code; and `plan (pull request)` in the routed environment, falling
+back to the one the owner approves, on the commit the route read.
 
 Each check is a function returning the problems it finds, so the tests can also show that each one
 fails when its property is broken."""

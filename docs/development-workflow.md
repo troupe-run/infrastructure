@@ -144,7 +144,7 @@ variable, declared once in `tofu/review.tf`.
 pull request opens as a draft and is marked ready once its review is clean"). Open it with `gh pr create --draft`.
 Claude's review runs on a draft as on any pull request, but CI's `check` and guard-tests legs don't, and neither does
 the plan: both wait for the pull request to be marked ready, so they don't run on code the review is about to change
-(spec: ci-apply). Act on the review's findings, and once the review of the last push has completed (its
+(spec: ci-checks). Act on the review's findings, and once the review of the last push has completed (its
 `claude review completed` check passed) and leaves no must-fix or decision open, mark it ready with `gh pr ready <n>`. That runs the legs and the plan, which may wait for the owner (README). It starts no
 review: that head was reviewed when it was pushed. It's a documented step, not a guard rule. Marking ready early only
 costs runs, because a draft can't merge or join the queue, and the ruleset refuses a merge while any conversation is
@@ -591,8 +591,8 @@ Only Dependabot can write to its branches, you included. To bring one up to date
 `@dependabot rebase`; GitHub's "Update branch" is refused by the ruleset. An open pull request is judged by the guard
 on its own branch, so it picks up a change to these rules only once Dependabot rebases it.
 
-Here, a Dependabot pull request isn't planned, and doesn't wait for your `plan-pr` approval (spec: `ci-apply`; #464).
-GitHub gives the runs Dependabot starts no secrets, so an approved `plan (pull request)` found no state passphrase and
+Here, a Dependabot pull request isn't planned, and doesn't wait for your `plan-pr` approval (spec: `pr-plan-routes`;
+#464). GitHub gives the runs Dependabot starts no secrets, so an approved `plan (pull request)` found no state passphrase and
 planned nothing. The `tofu (pull request)` workflow's `does it need a plan?` job says "no plan" when the pull
 request's author is `dependabot[bot]`, with a notice saying why, and the required check passes as skipped, as it does for a pull request
 that changes nothing OpenTofu reads. It reads the author from the pull request, so a re-run by a person is skipped

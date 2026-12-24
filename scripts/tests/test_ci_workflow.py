@@ -1,5 +1,5 @@
 """ci.yml runs what a pull request's paths need, nothing on a draft, nothing again on a commit the
-merge queue passed, and everything otherwise (spec: ci-apply; run-checks-by-path design D4, D6, D7;
+merge queue passed, and everything otherwise (spec: ci-checks; run-checks-by-path design D4, D6, D7;
 ci-once-per-commit design D2-D4).
 
 GitHub evaluates these conditions, so the tests pin the conditions themselves: each one's failure
@@ -304,8 +304,8 @@ def test_a_push_the_queue_did_not_pass_runs_the_full_check_and_every_leg() -> No
     assert evaluate(condition(jobs["guard-tests"]), answered)
 
 
-# The coverage leg (spec: ci-apply, "One CI leg runs the coverage and audit gates"; quality-gates
-# design D5)
+# The coverage leg (spec: ci-checks, "The check job runs the coverage and audit gates";
+# quality-gates design D5)
 
 
 def check_step(workflow: dict[str, Any]) -> dict[str, Any]:
@@ -346,7 +346,7 @@ def guard_legs(matrix: dict[str, Any]) -> set[tuple[str, str]]:
 
 def test_the_guard_legs_are_macos_and_windows_on_the_supported_python_alone() -> None:
     """Outside a transition: the check job covers Linux, so no guard leg runs there, and nothing
-    older than the supported Python runs anywhere (spec: python-pin, ci-apply)."""
+    older than the supported Python runs anywhere (spec: python-pin, ci-checks)."""
     import python_pin
 
     supported = python_pin.supported(REPO)
@@ -356,7 +356,7 @@ def test_the_guard_legs_are_macos_and_windows_on_the_supported_python_alone() ->
 
 def test_the_matrix_excludes_only_linux_on_its_newest_version() -> None:
     """The check job covers Linux on the newest, so that one leg, and nothing else, is left out
-    (spec: ci-apply)."""
+    (spec: ci-checks)."""
     matrix = ci()["jobs"]["guard-tests"]["strategy"]["matrix"]
     assert matrix["os"] == ["ubuntu-latest", "macos-latest", "windows-latest"]
     assert matrix["exclude"] == [{"os": "ubuntu-latest", "python": matrix["python"][-1]}]

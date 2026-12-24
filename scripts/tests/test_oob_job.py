@@ -1,6 +1,6 @@
 """tofu.yml's oob job checks what OpenTofu can't manage whenever main is planned, with a token that
 only reads, and the Actions policies with a second token that holds Administration write on
-infrastructure alone (spec: ci-apply; run-oob-check-daily design D1, D2; drift-policy-token design
+infrastructure alone (spec: oob-drift; run-oob-check-daily design D1, D2; drift-policy-token design
 D1, D4).
 
 GitHub evaluates the workflow, so these tests pin what it's given: when the job runs, the

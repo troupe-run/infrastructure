@@ -1,8 +1,8 @@
-"""tofu.yml on a merge queue's commit (spec: ci-apply; merge-queue design D5): `plan (pull request)`
-reports as skipped, so the queue needs no second approval, nothing else runs, and the run never
-shares main's concurrency group, where it would wait behind an apply awaiting approval. tofu.yml
-plans no pull request: `plan (pull request)` is a job that never runs, holding no environment or
-secret (drop-old-plan-job design D1); tofu-pr-plan.yml plans pull requests.
+"""tofu.yml on a merge queue's commit (spec: ci-checks; merge-queue design D5):
+`plan (pull request)` reports as skipped, so the queue needs no second approval, nothing else runs,
+and the run never shares main's concurrency group, where it would wait behind an apply awaiting
+approval. tofu.yml plans no pull request: `plan (pull request)` is a job that never runs, holding no
+environment or secret (drop-old-plan-job design D1); tofu-pr-plan.yml plans pull requests.
 
 GitHub evaluates the conditions, so the tests evaluate them the same way, for the context a
 merge_group run has: the expressions here use only &&, ||, !, ==, !=, !cancelled(), format(), the

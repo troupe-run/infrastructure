@@ -319,7 +319,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-  # What OpenTofu can't manage, checked with scripts/oob.py whenever main is planned (spec: ci-apply;
+  # What OpenTofu can't manage, checked with scripts/oob.py whenever main is planned (spec: oob-drift;
   # run-oob-check-daily design D1-D5). Neither this nor the plan waits for the other. A difference, or
   # a check it couldn't read, fails this job: that failed run is how drift outside OpenTofu reaches
   # the owner. It runs every check a hand run does, and its summary lists them.

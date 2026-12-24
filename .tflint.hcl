@@ -1,4 +1,4 @@
-# TFLint's rules for tofu/ (spec: ci-apply; lint-mutation design D1). scripts/check.py runs
+# TFLint's rules for tofu/ (spec: ci-checks; lint-mutation design D1). scripts/check.py runs
 # `tflint --chdir=tofu --recursive` with this file, locally when tflint is installed and always in CI.
 #
 # tflint v0.66.0

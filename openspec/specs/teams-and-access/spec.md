@@ -11,7 +11,7 @@ each may do and how its repositories are chosen); teams join it when the org has
 For each GitHub App installed in the org (today DCO, `troupe-run-infrastructure`, `troupe-run-release` and
 `troupe-run-board`), its permissions and its repository selection (all repositories, or selected ones) SHALL be
 declared here. A difference from GitHub SHALL be reported by a drift check that only reads. The check SHALL run in CI
-whenever `main` is planned, daily included (spec: ci-apply), as well as by hand.
+whenever `main` is planned, daily included (spec: oob-drift), as well as by hand.
 
 #### Scenario: An App given a new permission is reported
 - **WHEN** an App's installation gains a permission on GitHub without the declaration changing

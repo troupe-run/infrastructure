@@ -143,7 +143,7 @@ on `none`, runs `check.py` with the scopes it's given, and runs the full check w
 changes what they depend on (the guard's files, its tests, the declaration, the Python project or `ci.yml`). One
 `guard tests` job reports for those legs, run or skipped. A draft runs neither until it's marked ready. A merge queue
 runs everything on the commit it tests, and a push to `main` runs everything again only when the queue didn't pass
-that exact commit (`scripts/queue_passed.py`; spec: ci-apply).
+that exact commit (`scripts/queue_passed.py`; spec: ci-checks).
 
 ## A scope is a test tag
 

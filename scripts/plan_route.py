@@ -6,8 +6,8 @@ request's merge commit fetched as git objects only):
         --event "$GITHUB_EVENT_PATH" --repository "$GITHUB_REPOSITORY" --merge "$SHA" \
         --summary "$GITHUB_STEP_SUMMARY" >> "$GITHUB_OUTPUT"
 
-Prints `plan`, `environment`, `sha` and `reasons` for $GITHUB_OUTPUT. Spec: ci-apply; design D2, D3
-of plan-pr-members.
+Prints `plan`, `environment`, `sha` and `reasons` for $GITHUB_OUTPUT. Spec: pr-plan-routes; design
+D2, D3 of plan-pr-members.
 
 The member route (`plan-pr-member`, main-only, no approval) is for an org member's pull request from
 a branch of this repository whose every change OpenTofu reads is a data file under tofu/ (`*.json`

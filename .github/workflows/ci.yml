@@ -16,7 +16,7 @@ name: CI
 # - not the App's state commit after an apply: it changes only the state file, and tofu.yml's
 #   plan skips it too.
 #
-# A pull request runs what its paths need (#78, run-checks-by-path; spec: ci-apply):
+# A pull request runs what its paths need (#78, run-checks-by-path; spec: ci-checks):
 #
 #   changes      what the changed paths need: scripts/ci_paths.py lists them (the whole pull
 #                request, or only an openspec/-only push since a head CI passed), guard.py
@@ -138,7 +138,7 @@ jobs:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          # The coverage leg: Linux with the newest supported Python (spec: quality-gates, ci-apply;
+          # The coverage leg: Linux with the newest supported Python (spec: quality-gates, ci-checks;
           # owner, #321). The guard's legs below test Linux on any supported version this doesn't
           # (spec: python-pin).
           python-version: "3.15"
@@ -147,7 +147,7 @@ jobs:
         with:
           tofu_version: 1.13.1
           tofu_wrapper: false
-      # The check's tflint gate (spec: ci-apply; lint-mutation design D1, D2). The version is the
+      # The check's tflint gate (spec: ci-checks; lint-mutation design D1, D2). The version is the
       # one .tflint.hcl names; a test holds the two together.
       - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
         with:
@@ -304,7 +304,7 @@ jobs:
   delivery-preview-result:
     name: delivery preview
     # The required check for the previews. always(): it reports on every run but a draft's, so a
-    # pull request that changes no delivered file passes it (spec: ci-apply).
+    # pull request that changes no delivered file passes it (spec: ci-checks).
     needs: [deliveries, delivery-preview]
     if: ${{ always() && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest

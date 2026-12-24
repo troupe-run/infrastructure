@@ -246,7 +246,7 @@ UI. With every check green that queues it straight away, and a reply of `autoMer
 
 A probe pull request runs diagnostics in a governed repository's own CI, to reproduce a failure CI can show but a
 local machine can't, such as a test that fails only on Windows. It's never merged. CI runs no legs on a draft
-(spec: ci-apply), so a probe is marked ready at once, and that is its one exception to "marked ready once its review
+(spec: ci-checks), so a probe is marked ready at once, and that is its one exception to "marked ready once its review
 is clean" (see [Claude's review](development-workflow.md#claudes-review)): nothing in it is meant to land (owner,
 2026-12-13, #559; spec: pull-requests, "A probe pull request is marked ready at once and never merged").
 

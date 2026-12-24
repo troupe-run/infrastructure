@@ -551,7 +551,7 @@ API = "https://api.github.com/"
 ACTIONS_POLICIES_VERSION = ["-H", "X-GitHub-Api-Version: 2026-03-10"]
 # The Actions event policies that apply to infrastructure, its own and any set at the org level
 # (has_parents). The one declared lets pull_request_target run tofu-pr-plan.yml, and that file only
-# (spec: ci-apply; plan-pr-members design D6). The list answers each policy's name and link but
+# (spec: oob-drift; plan-pr-members design D6). The list answers each policy's name and link but
 # null conditions and rules, so each is then read by its link.
 ACTIONS_POLICIES_GH_ARGS = [
     "api",
