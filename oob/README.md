@@ -58,7 +58,7 @@ requests.
 owner on 2026-10-18) are what let CI read the org's issue types and projects. Nothing else uses them. They're
 declared in `app-installations.json`.
 
-**CI runs it too,** in `tofu.yml`'s `drift (out of band)` job, whenever `main` is planned: daily at 06:00 UTC, after CI
+**CI runs it too,** in `tofu.yml`'s `drift (out of band)` job, whenever `main` is planned: daily at 06:17 UTC, after CI
 passes on a merge, and on `gh workflow run tofu.yml --ref main`. The job runs `uv run scripts/oob.py --ci` in the
 `plan-main` environment, with an installation token of the infrastructure App that can only read (spec: oob-drift). The
 Actions policies are the exception: GitHub lets only Administration write read a repository's policies, so the job mints

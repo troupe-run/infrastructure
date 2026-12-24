@@ -431,3 +431,161 @@ def test_outside_actions_it_only_reports(
     out = capsys.readouterr().out
     assert "website/links-weekly.yml" in out
     assert "would open" in out
+
+
+# A sub-daily net's rate (spec: "A thinned net is a problem"; event-driven-backstops design D5)
+
+AUTO_MERGE = ws.Watched("infrastructure", "auto-merge.yml", 1, 2)
+# runs-count.json was read at 2026-12-24T11:22:58Z, counting from a day before.
+COUNTED_AT = datetime(2026, 12, 24, 11, 22, 58, tzinfo=UTC)
+
+
+def counted(total: Any) -> dict[str, Any]:  # noqa: ANN401
+    loaded = fixture("runs-count.json")
+    loaded["total_count"] = total
+    return dict(loaded)
+
+
+def counting_gh(page: Any, seen: list[str] | None = None) -> ws.Gh:  # noqa: ANN401
+    def gh(args: list[str]) -> ws.GhResult:
+        if seen is not None:
+            seen.append(args[1])
+        return ws.GhResult(0, json.dumps(page), "")
+
+    return gh
+
+
+@pytest.mark.parametrize("repository", ["infrastructure", "troupe", "website", "claude-plugins"])
+def test_each_rerun_capacity_net_is_watched_for_2_scheduled_runs_a_day(repository: str) -> None:
+    text = (REPO / "scripts" / "watched-schedules.json").read_text(encoding="utf-8")
+    assert ws.Watched(repository, "rerun-capacity.yml", 1, 2) in ws.load_declaration(text)
+
+
+def test_auto_merge_s_net_is_watched_for_2_scheduled_runs_a_day() -> None:
+    text = (REPO / "scripts" / "watched-schedules.json").read_text(encoding="utf-8")
+    assert AUTO_MERGE in ws.load_declaration(text)
+
+
+def test_the_daily_drift_plan_is_watched_for_2_days() -> None:
+    """tofu.yml's daily plan of main finds drift; unwatched, GitHub could turn it off unseen."""
+    text = (REPO / "scripts" / "watched-schedules.json").read_text(encoding="utf-8")
+    assert ws.Watched("infrastructure", "tofu.yml", 2) in ws.load_declaration(text)
+
+
+@pytest.mark.parametrize("minimum", [0, -1, "2", 2.5, True, None])
+def test_a_malformed_minimum_is_refused_naming_the_entry_and_field(minimum: Any) -> None:  # noqa: ANN401
+    entry = {"repository": "x", "workflow": "x.yml", "max_age_days": 1, "min_runs_per_day": minimum}
+    with pytest.raises(ws.DeclarationError, match=r"entry 1.*min_runs_per_day"):
+        ws.load_declaration(json.dumps([entry]))
+
+
+def test_an_entry_without_a_minimum_has_none() -> None:
+    entry = {"repository": "x", "workflow": "x.yml", "max_age_days": 8}
+    assert ws.load_declaration(json.dumps([entry])) == [ws.Watched("x", "x.yml", 8, None)]
+
+
+def test_the_count_reads_scheduled_runs_created_in_the_last_day() -> None:
+    seen: list[str] = []
+    assert ws.scheduled_since(AUTO_MERGE, counting_gh(counted(5), seen), COUNTED_AT) == 5
+    assert seen == [
+        "repos/troupe-run/infrastructure/actions/workflows/auto-merge.yml/runs?event=schedule"
+        "&created=%3E%3D2026-12-23T11%3A22%3A58Z&per_page=1"
+    ]
+
+
+@pytest.mark.parametrize("total", [None, "5", -1, True])
+def test_a_count_of_another_shape_raises_rather_than_reports_all_clear(total: Any) -> None:  # noqa: ANN401
+    with pytest.raises(ws.ReadError, match=r"auto-merge\.yml.*total_count"):
+        ws.scheduled_since(AUTO_MERGE, counting_gh(counted(total)), COUNTED_AT)
+
+
+def test_a_failed_count_raises_naming_the_workflow() -> None:
+    def gh(args: list[str]) -> ws.GhResult:
+        return ws.GhResult(1, "", "gh: Server Error (HTTP 502)")
+
+    with pytest.raises(ws.ReadError, match=r"auto-merge\.yml.*502"):
+        ws.scheduled_since(AUTO_MERGE, gh, COUNTED_AT)
+
+
+def test_one_scheduled_run_under_a_minimum_of_2_is_a_problem() -> None:
+    found = ws.thinned(AUTO_MERGE, 1)
+    assert found is not None
+    assert found.kind == "thinned"
+    assert "1 run(s) in the last 24 hours, fewer than its minimum of 2" in found.detail
+    assert "events still run it" in found.detail
+    assert "min_runs_per_day" in found.fix
+
+
+@pytest.mark.parametrize("count", [2, 3])
+def test_a_net_at_or_over_its_minimum_is_fine(count: int) -> None:
+    assert ws.thinned(AUTO_MERGE, count) is None
+
+
+def test_no_scheduled_run_while_events_run_it_is_a_problem() -> None:
+    """Only schedule runs are counted (the read asks for event=schedule), so 40 judge runs on
+    completions can't hide a cron that stopped."""
+    assert ws.thinned(ws.Watched("website", "rerun-capacity.yml", 1, 2), 0) is not None
+
+
+def test_an_entry_with_no_minimum_is_never_thinned() -> None:
+    assert ws.thinned(WEBSITE, 0) is None
+
+
+class CountingGh(FakeGh):
+    """FakeGh, with the last day's count of scheduled runs."""
+
+    def __init__(self, total: int) -> None:
+        super().__init__()
+        self.total = total
+
+    def __call__(self, args: list[str]) -> ws.GhResult:
+        if args[0] == "api" and "created=" in args[1]:
+            return ws.GhResult(0, json.dumps(counted(self.total)), "")
+        if args[0] == "api" and args[1].endswith("per_page=1"):
+            return ws.GhResult(0, json.dumps(runs(COUNTED_AT - timedelta(hours=1))), "")
+        return super().__call__(args)
+
+
+def net(tmp_path: Path) -> Path:
+    path = tmp_path / "watched.json"
+    entry = {
+        "repository": "infrastructure",
+        "workflow": "auto-merge.yml",
+        "max_age_days": 1,
+        "min_runs_per_day": 2,
+    }
+    path.write_text(json.dumps([entry]), encoding="utf-8")
+    return path
+
+
+def test_a_thinned_net_opens_the_issue_and_fails_the_run(tmp_path: Path) -> None:
+    gh = CountingGh(total=1)
+    code = ws.run(net(tmp_path), "", actions_env(tmp_path), gh, now=COUNTED_AT)
+    assert code == 1
+    assert [write[:2] for write in gh.writes] == [["issue", "create"]]
+    assert "auto-merge.yml:thinned" in gh.writes[0][-1]
+
+
+def test_outside_actions_a_net_s_count_is_printed(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    gh = CountingGh(total=5)
+    assert ws.run(net(tmp_path), "", {}, gh, now=COUNTED_AT) == 0
+    assert gh.writes == []
+    assert "5 scheduled run(s) in the last 24 hours" in capsys.readouterr().out
+
+
+def test_a_net_that_stopped_is_reported_once_as_too_old(tmp_path: Path) -> None:
+    """A schedule past its age limit isn't counted as well: one problem per workflow."""
+
+    class Stopped(CountingGh):
+        def __call__(self, args: list[str]) -> ws.GhResult:
+            if args[0] == "api" and "created=" in args[1]:
+                raise AssertionError("counted a workflow that's already a problem")
+            if args[0] == "api" and args[1].endswith("per_page=1"):
+                return ws.GhResult(0, json.dumps(runs(COUNTED_AT - timedelta(days=2))), "")
+            return super().__call__(args)
+
+    gh = Stopped(total=0)
+    assert ws.run(net(tmp_path), "", actions_env(tmp_path), gh, now=COUNTED_AT) == 1
+    assert "auto-merge.yml:too-old" in gh.writes[0][-1]

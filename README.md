@@ -125,7 +125,7 @@ applied. If only state commits are ahead, `git merge --ff-only origin/main`.
 again when they're back, rather than looping. After two timeouts, or when the owner is on remote control (the approval
 doesn't reach a remote session), ask them to run the command in their own terminal.
 
-CI also plans `main` every day at 06:00 UTC, so drift (a change made on GitHub rather than declared here) shows within
+CI also plans `main` every day at 06:17 UTC, so drift (a change made on GitHub rather than declared here) shows within
 a day. A plan with changes waits for your approval like any plan of `main`; one with none asks nothing. Beside each
 plan of `main`, the `drift (out of band)` job runs `scripts/oob.py --ci`, and fails on any difference in what OpenTofu
 can't manage ([oob/README.md](oob/README.md)). It reads with a token that can only read, except infrastructure's
@@ -133,7 +133,7 @@ Actions policies, which only Administration write may read: those alone go with 
 on infrastructure alone. GitHub pauses a public repository's scheduled workflows after 60 days without activity in it.
 `gh workflow enable tofu.yml` turns the daily plan and that check back on.
 
-GitHub starts scheduled runs late here, often by hours (the 06:00 plan has started around 12:00 to 15:00). Before
+GitHub starts scheduled runs late here, often by hours (the 06:17 plan has started around 11:30 to 16:45). Before
 saying no scheduled run fell in a window, list the runs
 (`gh run list -R troupe-run/infrastructure --workflow tofu.yml --branch main --json createdAt,databaseId`). To correct
 an issue comment, post a new one: editing a comment through `gh api` is refused.
@@ -166,12 +166,13 @@ there first, such as a daily run while CI is still going, the merge's own run pl
 shows no changes and asks for nothing. When state has been committed after a later merge, the earlier merge's run
 plans nothing, and the later one's run plans both. Each run's summary names the commit it planned and why.
 
-The schedule watch (`schedules.yml`, daily at 12:00 UTC) notices when that happens to a watched workflow in another
+The schedule watch (`schedules.yml`, daily at 12:11 UTC) notices when that happens to a watched workflow in another
 repository, such as website's weekly link check: it opens an issue here, on the board, that names the workflow and the
 command that turns it back on. It can't notice this repository going quiet, since it's paused with it. GitHub doesn't
 say what counts as activity; commits are assumed to, so merges and the state commits after each apply should keep
-this repository active. Run `uv run scripts/watch_schedules.py` to see what it would report; outside CI it changes
-nothing.
+this repository active. For a sub-daily net (auto-merge's, and each repository's capacity sweep), it also reports a
+schedule that started fewer than its `min_runs_per_day` in the last 24 hours
+([development-workflow.md](docs/development-workflow.md#scheduled-workflows)). Run `uv run scripts/watch_schedules.py` to see what it would report; outside CI it changes nothing.
 
 ## Changing the org
 

@@ -23,6 +23,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, NamedTuple
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 DECLARATION = ROOT / "scripts" / "watched-schedules.json"
@@ -38,7 +39,11 @@ MARKER = re.compile(r"<!-- schedule-watch: (.*?) -->")
 REPOSITORY = re.compile(r"[A-Za-z0-9._-]+")
 WORKFLOW = re.compile(r"[A-Za-z0-9._-]+\.ya?ml")
 EXTRA = re.compile(r"troupe-run/([A-Za-z0-9._-]+)/([A-Za-z0-9._-]+\.ya?ml)")
-FIELDS = {"repository", "workflow", "max_age_days"}
+REQUIRED = {"repository", "workflow", "max_age_days"}
+# A sub-daily net's floor of scheduled runs in the last day (event-driven-backstops design D5).
+OPTIONAL = {"min_runs_per_day"}
+FIELDS = REQUIRED | OPTIONAL
+RATE_WINDOW = timedelta(days=1)
 
 
 class DeclarationError(Exception):
@@ -63,6 +68,7 @@ class Watched:
     repository: str  # inside troupe-run
     workflow: str  # the file name under .github/workflows/
     max_age_days: int
+    min_runs_per_day: int | None = None  # scheduled runs in the last day, when it's a sub-daily net
 
     @property
     def name(self) -> str:
@@ -73,7 +79,8 @@ class Watched:
 class Problem:
     repository: str
     workflow: str
-    kind: str  # not-found, not-active, never-ran or too-old (design D3)
+    kind: str  # not-found, not-active, never-ran, too-old (design D3) or thinned (D5 of
+    # event-driven-backstops)
     detail: str
     fix: str
 
@@ -95,7 +102,7 @@ def load_declaration(text: str) -> list[Watched]:
             raise DeclarationError(
                 f"{where} has the field {field!r}, which isn't one of {sorted(FIELDS)}"
             )
-        for field in sorted(FIELDS - set(entry)):
+        for field in sorted(REQUIRED - set(entry)):
             raise DeclarationError(f"{where} has no {field!r}")
         repository, workflow, age = entry["repository"], entry["workflow"], entry["max_age_days"]
         if not isinstance(repository, str) or not REPOSITORY.fullmatch(repository):
@@ -106,7 +113,14 @@ def load_declaration(text: str) -> list[Watched]:
             )
         if isinstance(age, bool) or not isinstance(age, int) or age < 1:
             raise DeclarationError(f"{where}'s max_age_days {age!r} isn't a positive whole number")
-        watched.append(Watched(repository, workflow, age))
+        minimum = entry.get("min_runs_per_day")
+        if "min_runs_per_day" in entry and (
+            isinstance(minimum, bool) or not isinstance(minimum, int) or minimum < 1
+        ):
+            raise DeclarationError(
+                f"{where}'s min_runs_per_day {minimum!r} isn't a positive whole number"
+            )
+        watched.append(Watched(repository, workflow, age, minimum))
     return watched
 
 
@@ -142,6 +156,39 @@ def read(watched: Watched, gh: Gh) -> tuple[Any, Any]:
             return None, None
         raise
     return found, gh_json(watched, gh, f"{path}/runs?event=schedule&per_page=1")
+
+
+def scheduled_since(watched: Watched, gh: Gh, now: datetime) -> int:
+    """How many runs the schedule started in the last RATE_WINDOW (event-driven-backstops D5)."""
+    since = quote(f">={(now - RATE_WINDOW):%Y-%m-%dT%H:%M:%SZ}", safe="")
+    path = (
+        f"repos/{ORG}/{watched.repository}/actions/workflows/{watched.workflow}"
+        f"/runs?event=schedule&created={since}&per_page=1"
+    )
+    page = gh_json(watched, gh, path)
+    total = page.get("total_count") if isinstance(page, dict) else None
+    if isinstance(total, bool) or not isinstance(total, int) or total < 0:
+        raise ReadError(f"{watched.name}: the runs page has no total_count")
+    return total
+
+
+def thinned(watched: Watched, count: int) -> Problem | None:
+    """A sub-daily net GitHub has thinned below its floor, if it has (event-driven-backstops D5).
+    Its events still run it, so this says the net is failing, not the workflow."""
+    if watched.min_runs_per_day is None or count >= watched.min_runs_per_day:
+        return None
+    enable = f"`gh workflow enable {watched.workflow} -R {ORG}/{watched.repository}`"
+    return Problem(
+        watched.repository,
+        watched.workflow,
+        "thinned",
+        f"its schedule started {count} run(s) in the last 24 hours, fewer than its minimum of "
+        f"{watched.min_runs_per_day}; its events still run it, but the schedule is its net for a "
+        "quiet repository",
+        "Check GitHub's status. If the schedule has stopped, turning it off and on again "
+        f"(`gh workflow disable`, then {enable}) restarts it; if GitHub thins it for days, tune "
+        "`min_runs_per_day` in `scripts/watched-schedules.json`.",
+    )
 
 
 def problem_for(watched: Watched, found: Any, page: Any, now: datetime) -> Problem | None:  # noqa: ANN401
@@ -197,6 +244,20 @@ def problem_for(watched: Watched, found: Any, page: Any, now: datetime) -> Probl
             f"(`gh workflow disable`, then {enable}) restarts the schedule.",
         )
     return None
+
+
+def judge(watched: Watched, gh: Gh, now: datetime) -> Problem | None:
+    """One workflow's problem, if it has one, after printing its result. A sub-daily net that's
+    already stopped isn't counted as well: one problem a workflow (event-driven-backstops D5)."""
+    found, page = read(watched, gh)
+    problem = problem_for(watched, found, page, now)
+    fine = "running on its schedule"
+    if problem is None and watched.min_runs_per_day is not None:
+        count = scheduled_since(watched, gh, now)
+        problem = thinned(watched, count)
+        fine += f", {count} scheduled run(s) in the last 24 hours"
+    print(f"{watched.name}: {problem.detail if problem else fine}")
+    return problem
 
 
 def fingerprint(problems: list[Problem]) -> str:
@@ -271,14 +332,8 @@ def run(
     except DeclarationError as error:
         print(f"watch: {error}. Fix it; nothing was read.", file=sys.stderr)
         return 2
-    problems = []
     try:
-        for each in watched:
-            found, page = read(each, gh)
-            problem = problem_for(each, found, page, now)
-            print(f"{each.name}: {problem.detail if problem else 'running on its schedule'}")
-            if problem:
-                problems.append(problem)
+        problems = [problem for each in watched if (problem := judge(each, gh, now))]
     except ReadError as error:
         print(
             f"watch: couldn't read {error}. Nothing is known about it, so the tracking issue is "
