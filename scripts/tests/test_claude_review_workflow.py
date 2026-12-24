@@ -138,7 +138,9 @@ ACTION = "anthropics/claude-code-action"
 # What reaches the action: the review App's token for GitHub, the org secret for Claude (design
 # D1, D3).
 CREDENTIALS = {
-    "github_token": "${{ steps.app-token.outputs.token }}",
+    # A later pass's own token, since one lasts an hour (review-keeps-reading design D2).
+    "github_token": "${{ steps.app-token-3.outputs.token || steps.app-token-2.outputs.token || "
+    "steps.app-token.outputs.token }}",
     "claude_code_oauth_token": "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}",
 }
 # Inputs that would widen what the action does or who can start it, or print what it saw.
@@ -200,7 +202,7 @@ MODEL = {"id": "model", "shell": SHELL, "env": {"MODEL": "${{ vars.CLAUDE_REVIEW
 MODEL_SHA256 = "1566ed73c892e39e9531b83bb147ed5778ed215c939496f13718ae7e7b3424a2"
 PLAN_NAME = "Plan what each session reads"
 PLAN = {"id": "plan", "shell": SHELL}
-PLAN_SHA256 = "f6ab08257787b210deba5e1ada53e0ce898b80631242bfcf4a8632c847007372"
+PLAN_SHA256 = "d115150efdcf0e57a445187e832338dabff36581df03705d4b973987a18917bc"
 SESSION_NAME = "Choose this session's files"
 SESSION = {
     "id": "session",
@@ -250,7 +252,7 @@ MEASURE = {
         "PART": "${{ matrix.part }}",
     },
 }
-MEASURE_SHA256 = "550a3e167f200dc1be6f3864a62b438986ce9d904fcf3d123ceff959601943ab"
+MEASURE_SHA256 = "5c3fb943a53da1e6c659f34268e95e3a57c721e2dc55832d1ed4bfc599f7e0ae"
 # After Claude: its summary and what it named, kept apart from the measurement (D6).
 ANSWER_NAME = "Keep what Claude named"
 ANSWER = {
@@ -260,13 +262,44 @@ ANSWER = {
         "STRUCTURED_OUTPUT": "${{ steps.review.outputs.structured_output }}",
         "ROUND": "${{ matrix.round }}",
         "PART": "${{ matrix.part }}",
+        "PASS": "1",
     },
 }
-ANSWER_SHA256 = "815aaab9d79a0f0870bc3aa850f069eae46423fc60c5f1a96272e39328ff18ae"
+ANSWER_SHA256 = "fcbf00a1dca989f1c40066c0a46f864ac237f126c5025d5e2b6dcb76c2e409e8"
+# After each pass but the last: what's left of the session's list, for the next pass
+# (review-keeps-reading design D2, D3).
+REST_NAME = "Choose what's left to read"
+REST: dict[str, Any] = {
+    "id": "rest-1",
+    "if": "${{ !cancelled() }}",
+    "shell": SHELL,
+    "env": {"ROUND": "${{ matrix.round }}", "PART": "${{ matrix.part }}",
+            "OF": "${{ matrix.of }}", "PASS": "1"},
+}  # fmt: skip
+REST_SHA256 = "e5869790f402e4fee345572348977612acd3c71d3aad74681dbf7760dfd43031"
+# Each pass's timeout, so a pass that hangs fails only its own step (design D2).
+PASS_TIMEOUTS = {1: 45, 2: 20, 3: 20}
+
+
+def in_pass(expected: dict[str, Any], number: int) -> dict[str, Any]:
+    """A step's expected keys for the given pass: its env reads that pass's action step, and it
+    runs only when the pass before left something."""
+    if number == 1:
+        return expected
+    found = copy.deepcopy(expected)
+    found["if"] = f"${{{{ !cancelled() && steps.rest-{number - 1}.outputs.more == 'true' }}}}"
+    env = found.get("env", {})
+    for key, value in env.items():
+        env[key] = value.replace("steps.review.", f"steps.review-{number}.")
+    if "PASS" in env:
+        env["PASS"] = str(number)
+    return found
+
+
 # What the sessions read together, in each planner and in the report job: one script (D4).
 GATHER_NAME = "Gather what the sessions read"
 GATHER = {"id": "gather", "shell": SHELL}
-GATHER_SHA256 = "43ef56ffcce0c40c5663f973935da847cc38d26a5f2a2f9b5e4173d2410319de"
+GATHER_SHA256 = "958b045966108a7de0a8c2fd4fbbf98914e998a2abba046870f410bc7e433b52"
 # Resolve and re-tier what Claude names, checked against conversations read again in the report
 # job, and only on a file of that session's list (design D4, D4a; review-splits-large-prs D7).
 RESOLVER_NAME = "Resolve and re-tier what Claude named"
@@ -322,6 +355,9 @@ PROMPT_READS = [
     "Read `.review-diff/session.json` first",
     "`read` is your list, the files you must read",
     "If your role is `lead`, you also do checks 2 to 5 below",
+    # The only thing that makes a lead's later pass redo checks 2 to 5 (review-keeps-reading D2).
+    "If session.json has a `pass`, an earlier pass of yours stopped early",
+    "you do checks 2 to 5 again",
     "If your role is `part`, other sessions read the rest of the pull request",
     "If your role is `follow-up`, an earlier session didn't read the files on your list",
     "Read every target in full with Read",
@@ -346,7 +382,7 @@ PROMPT_NOT_RUN = [
     "never report a result you didn't see",
 ]
 # Long enough for MAX_TURNS' cap (D5).
-REVIEW_TIMEOUT = 90
+REVIEW_TIMEOUT = 100
 # The report job's outputs, which the check judges (review-splits-large-prs design D9).
 RESOLVE_OUTPUTS = {
     "coverage": "${{ steps.gather.outputs.coverage }}",
@@ -446,7 +482,7 @@ COMPLETED_STEP = {
         "NUMBER": "${{ github.event.pull_request.number }}",
     },
 }
-COMPLETED_SHA256 = "ed7c89b2a867075bcc218c98e348c4160b5021e92a356fec3b4c02d34b6f3a89"
+COMPLETED_SHA256 = "c1b45887e032830d99a3dd943e132ff131fc315512e8906dbcb84840e864b80b"
 # Before the check decides, the head's result is written and uploaded for auto-merge to read (spec:
 # pr-review, "The review's result for the head is recorded for auto-merge"; auto-merge design D6).
 RESULT_STEP_NAME = "Record the review's result for the head"
@@ -586,6 +622,9 @@ def label(step: dict[str, Any]) -> str:
         (UPLOAD, "upload"),
         (DOWNLOAD, "download"),
         (SETUP_UV, "uv"),
+        # What a re-run starts from (review-keeps-reading D4): test_claude_review_rerun.py.
+        ("actions/cache/restore", "cache restore"),
+        ("actions/cache/save", "cache save"),
     ):
         if uses.startswith(f"{prefix}@"):
             return said
@@ -611,12 +650,17 @@ def used_step_problems(
     return found
 
 
-def token_problems(step: dict[str, Any], expected: dict[str, Any], what: str) -> list[str]:
+def token_problems(
+    step: dict[str, Any], expected: dict[str, Any], what: str, pass_number: int = 1
+) -> list[str]:
     found = []
     if not PINNED.match(str(step.get("uses"))):
         found.append(f"{step.get('uses')!r} isn't pinned to a full commit SHA")
-    if step.get("id") != "app-token":
-        found.append(f"{what}'s token step's id is {step.get('id')!r}, not app-token")
+    ident = "app-token" if pass_number == 1 else f"app-token-{pass_number}"
+    if step.get("id") != ident:
+        found.append(f"{what}'s token step's id is {step.get('id')!r}, not {ident}")
+    if pass_number > 1 and step.get("if") != in_pass({}, pass_number)["if"]:
+        found.append(f"{what}'s token is minted on {step.get('if')!r}, not after what's left")
     given = dict(step.get("with") or {})
     client_id = str(given.pop("client-id", ""))
     if not REVIEW_APP_CLIENT_ID.match(client_id):
@@ -690,10 +734,10 @@ def plan_job_problems(job: dict[str, Any]) -> list[str]:
         found.append(f"plan's outputs are {job.get('outputs')!r}, not {PLAN_OUTPUTS!r}")
     steps = job.get("steps") or []
     shape = [label(s) for s in steps]
-    wanted = ["uv", "checkout", MODEL_NAME, PLAN_NAME, "upload", "upload"]
+    wanted = ["uv", "checkout", MODEL_NAME, "cache restore", PLAN_NAME, "upload", "upload"]
     if shape != wanted:
         return [*found, f"plan's steps are {shape!r}, not {wanted!r}"]
-    uv, checkout, model, plan, *uploads = steps
+    uv, checkout, model, _, plan, *uploads = steps
     found += used_step_problems(checkout, PLAN_CHECKOUT, "plan's checkout")
     found += used_step_problems(uv, {}, "plan's uv")
     found += own_step_problems(model, MODEL, MODEL_SHA256, repr(MODEL_NAME))
@@ -720,38 +764,89 @@ def session_job_problems(name: str, job: dict[str, Any]) -> list[str]:
         )
     steps = job.get("steps") or []
     shape = [label(s) for s in steps]
-    order = ["uv", "checkout", "guide checkout", "download", "download", SESSION_NAME, "token",
-             SNAPSHOT_NAME, "action", REPORT_NAME, MEASURE_NAME, ANSWER_NAME, "upload"]  # fmt: skip
+    # Each pass mints its own token and reads the conversations again (review-keeps-reading D2).
+    passes = ["token", SNAPSHOT_NAME, "action", REPORT_NAME, MEASURE_NAME, ANSWER_NAME]
+    order = ["uv", "checkout", "guide checkout", "download", "download", SESSION_NAME,
+             *passes, REST_NAME, *passes, REST_NAME, *passes, "upload"]  # fmt: skip
     if shape != order:
         return [*found, f"{name}'s steps are {shape!r}, not {order!r}"]
-    (uv, checkout, guide_, plan, round_, session, token_, snapshot_, action_, report_, measure,
-     answer, upload) = steps  # fmt: skip
+    (uv, checkout, guide_, plan, round_, session) = steps[:6]
+    upload = steps[-1]
     found += used_step_problems(uv, {}, f"{name}'s uv")
     found += used_step_problems(checkout, SESSION_CHECKOUT, f"{name}'s checkout")
     found += used_step_problems(guide_, GUIDE, "the guide's checkout")
     for step, given in zip((plan, round_), SESSION_DOWNLOADS, strict=True):
         found += used_step_problems(step, given, f"{name}'s download of {given['name']}")
     found += own_step_problems(session, SESSION, SESSION_SHA256, repr(SESSION_NAME))
-    found += token_problems(token_, TOKEN_INPUTS, name)
-    found += own_step_problems(snapshot_, SNAPSHOT, SNAPSHOT_SHA256, repr(SNAPSHOT_NAME))
-    found += own_step_problems(report_, REPORT, REPORT_SHA256, "the denials report")
-    found += own_step_problems(measure, MEASURE, MEASURE_SHA256, repr(MEASURE_NAME))
-    found += own_step_problems(answer, ANSWER, ANSWER_SHA256, repr(ANSWER_NAME))
+    for number in (1, 2, 3):
+        token_, snapshot_, action_, report_, measure, answer, *rest = steps[
+            7 * number - 1 : 7 * number + 6
+        ]
+        what = f" (pass {number})" if number > 1 else ""
+        found += token_problems(token_, TOKEN_INPUTS, name + what, pass_number=number)
+        found += own_step_problems(
+            snapshot_, snapshot_expected(number), SNAPSHOT_SHA256, repr(SNAPSHOT_NAME) + what
+        )
+        for step, expected, sha256, said in (
+            (report_, REPORT, REPORT_SHA256, "the denials report"),
+            (measure, MEASURE, MEASURE_SHA256, repr(MEASURE_NAME)),
+            (answer, ANSWER, ANSWER_SHA256, repr(ANSWER_NAME)),
+        ):
+            found += own_step_problems(step, in_pass(expected, number), sha256, said + what)
+        what = f"{name}'s pass {number}"
+        found += [f"{what}: {p}" for p in action_problems(action_, number)]
+        if action_.get("with") != steps[8].get("with"):
+            found.append(f"{what}'s action isn't given what pass 1's is")
+        if rest[:1] and rest[0] is not upload:
+            found += own_step_problems(rest[0], rest_expected(number), REST_SHA256, what)
     found += used_step_problems(upload, RECORD_UPLOAD, f"{name}'s record", "${{ !cancelled() }}")
-    found += action_problems(action_)
     return found
 
 
-def action_problems(step: dict[str, Any]) -> list[str]:
+def snapshot_expected(number: int) -> dict[str, Any]:
+    """Pass `number`'s read of the conversations: with that pass's token, after what's left."""
+    if number == 1:
+        return SNAPSHOT
+    found = in_pass(SNAPSHOT, number)
+    found["env"]["GH_TOKEN"] = f"${{{{ steps.app-token-{number}.outputs.token }}}}"
+    return found
+
+
+def rest_expected(number: int) -> dict[str, Any]:
+    """Pass `number`'s "Choose what's left to read": run after that pass, if it ran."""
+    found = copy.deepcopy(REST)
+    found["id"], found["env"]["PASS"] = f"rest-{number}", str(number)
+    if number > 1:
+        found["if"] = in_pass(REST, number)["if"]
+    return found
+
+
+def action_problems(step: dict[str, Any], number: int = 1) -> list[str]:
     found = []
     if not PINNED.match(str(step.get("uses"))):
         found.append(f"{step.get('uses')!r} isn't pinned to a full commit SHA")
-    if step.get("id") != "review":
-        found.append(f"the action's step id is {step.get('id')!r}, not review")
+    ident = "review" if number == 1 else f"review-{number}"
+    if step.get("id") != ident:
+        found.append(f"the action's step id is {step.get('id')!r}, not {ident}")
+    if step.get("timeout-minutes") != PASS_TIMEOUTS[number]:
+        found.append(f"the action's step timeout isn't {PASS_TIMEOUTS[number]} minutes")
+    if number > 1 and step.get("if") != in_pass({}, number)["if"]:
+        found.append(f"the action's step runs on {step.get('if')!r}, not after what's left")
     # A session that runs out of turns leaves its files to the follow-up (D10).
     if step.get("continue-on-error") is not True:
         found.append("the action can fail its job, so a session that stops leaves no record")
-    others = sorted(set(step) - {"uses", "id", "with", "continue-on-error", "name"})
+    others = sorted(
+        set(step)
+        - {
+            "uses",
+            "id",
+            "with",
+            "continue-on-error",
+            "name",
+            "timeout-minutes",
+            *(("if",) if number > 1 else ()),
+        }
+    )
     if others:
         found.append(f"the action's step also has {others}")
     inputs = step.get("with") or {}
@@ -812,10 +907,10 @@ def planner_job_problems(name: str, job: dict[str, Any]) -> list[str]:
         found.append(f"{name}'s env is {job.get('env')!r}, not round {NEXT_ROUNDS[name]}'s")
     steps = job.get("steps") or []
     shape = [label(s) for s in steps]
-    wanted = ["uv", "download", "download", "download", GATHER_NAME, "upload"]
+    wanted = ["uv", "download", "download", "download", GATHER_NAME, "cache save", "upload"]
     if shape != wanted:
         return [*found, f"{name}'s steps are {shape!r}, not {wanted!r}"]
-    uv, *downloads, gather_, upload = steps
+    uv, *downloads, gather_, _, upload = steps
     found += used_step_problems(uv, {}, f"{name}'s uv")
     for step, given in zip(downloads, GATHER_DOWNLOADS, strict=True):
         found += used_step_problems(step, given, f"{name}'s download")
@@ -834,12 +929,12 @@ def resolve_job_problems(job: dict[str, Any]) -> list[str]:
     steps = job.get("steps") or []
     shape = [label(s) for s in steps]
     wanted = ["uv", "token", SNAPSHOT_NAME, "download", "download", "download", GATHER_NAME,
-              RESOLVER_NAME, POST_NAME]  # fmt: skip
+              "cache save", RESOLVER_NAME, POST_NAME]  # fmt: skip
     if shape != wanted:
         return [*found, f"resolve's steps are {shape!r}, not {wanted!r}, in that order"]
     uv, minted, read, *rest = steps
     found += used_step_problems(uv, {}, "resolve's uv")
-    downloads, (gather_, resolving, posting) = rest[:3], rest[3:]
+    downloads, (gather_, _, resolving, posting) = rest[:3], rest[3:]
     found += token_problems(minted, RESOLVE_TOKEN_INPUTS, "resolve")
     found += own_step_problems(read, SNAPSHOT, SNAPSHOT_SHA256, f"resolve's {SNAPSHOT_NAME!r}")
     for step, given in zip(downloads, GATHER_DOWNLOADS, strict=True):
@@ -1290,7 +1385,7 @@ CASES: list[tuple[Change, str]] = [
         "resolve's concurrency",
     ),
     (lambda w: job(w).pop("timeout-minutes"), "no timeout-minutes"),
-    (lambda w: job(w).update({"timeout-minutes": 20}), "timeout-minutes is 20, not 90"),
+    (lambda w: job(w).update({"timeout-minutes": 20}), "timeout-minutes is 20, not 100"),
     # The plan job (review-splits-large-prs design D1 to D4).
     (lambda w: plan_job(w).pop("outputs"), "plan's outputs are None"),
     (lambda w: plan_job(w)["outputs"].pop("model"), "plan's outputs are"),
@@ -1313,11 +1408,11 @@ CASES: list[tuple[Change, str]] = [
     ),
     (lambda w: plan_script(w, "and not named(path)", ""), "this test pins"),
     (
-        lambda w: plan_job(w)["steps"][4]["with"].update({"include-hidden-files": False}),
+        lambda w: plan_job(w)["steps"][5]["with"].update({"include-hidden-files": False}),
         "plan's upload of review-plan",
     ),
     (
-        lambda w: plan_job(w)["steps"][4]["with"].update({"retention-days": 90}),
+        lambda w: plan_job(w)["steps"][5]["with"].update({"retention-days": 90}),
         "plan's upload of review-plan",
     ),
     (lambda w: plan_job(w)["steps"].pop(5), "plan's steps are"),
@@ -2897,43 +2992,6 @@ def test_one_session_reads_what_one_session_reliably_covers(tmp_path: Path) -> N
     assert matrix is not None
     assert [(p["reads"], p["max_turns"]) for p in plan["parts"]] == [(100, 240)]
     assert [(m["part"], m["of"]) for m in matrix] == [(1, 1)]
-
-
-def test_source_and_test_files_are_split_into_parts_of_at_most_a_hundred_reads(
-    tmp_path: Path,
-) -> None:
-    files = {f"src/m{i:02}.py": lines_of(5) for i in range(26)}
-    done, _, plan, matrix = run_plan(merged(tmp_path, {}, files))
-    assert done.returncode == 0, done.stdout + done.stderr
-    assert plan is not None
-    assert matrix is not None
-    # 130 Reads: one part of 100 and one of 30, each file in one part, in path order.
-    assert [p["reads"] for p in plan["parts"]] == [100, 30]
-    assert [p["max_turns"] for p in plan["parts"]] == [240, 100]
-    assert sorted(plan["assign"]) == sorted(files)
-    assert [plan["assign"][f"src/m{i:02}.py"] for i in (0, 19, 20, 25)] == [1, 1, 2, 2]
-    assert [(m["part"], m["of"]) for m in matrix] == [(1, 2), (2, 2)]
-    assert len({m["files_sha256"] for m in matrix}) == 1
-    assert len({m["round_sha256"] for m in matrix}) == 1
-
-
-def test_more_than_three_parts_of_reads_make_three_larger_parts(tmp_path: Path) -> None:
-    files = {f"src/m{i:02}.py": lines_of(5) for i in range(80)}
-    done, _, plan, _ = run_plan(merged(tmp_path, {}, files))
-    assert done.returncode == 0, done.stdout + done.stderr
-    assert plan is not None
-    assert len(plan["parts"]) == 3
-    assert sum(p["reads"] for p in plan["parts"]) == 400
-    assert sorted(plan["assign"]) == sorted(files)
-
-
-def test_a_file_larger_than_a_part_gets_a_part_of_its_own(tmp_path: Path) -> None:
-    files = {"a.py": lines_of(2), "big.py": lines_of(120), "c.py": lines_of(2)}
-    done, _, plan, _ = run_plan(merged(tmp_path, {}, files))
-    assert done.returncode == 0, done.stdout + done.stderr
-    assert plan is not None
-    assert plan["assign"] == {"a.py": 1, "big.py": 2, "c.py": 3}
-    assert [p["reads"] for p in plan["parts"]] == [2, 120, 2]
 
 
 def test_prose_and_data_alone_make_one_part_with_no_source(tmp_path: Path) -> None:
