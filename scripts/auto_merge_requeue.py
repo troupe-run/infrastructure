@@ -1,12 +1,13 @@
 """Re-queueing a pull request the merge queue dropped for a reason that isn't its fault (spec:
-auto-merge; auto-requeue-capacity design D1-D8, requeue-not-at-fault design D1-D6). Split from
-auto_merge.py to keep each file one review's read.
+auto-merge; auto-requeue-capacity design D1-D8, requeue-not-at-fault design D1-D6,
+pace-capacity-retries design D6). Split from auto_merge.py to keep each file one review's read.
 
 The merge queue removes an entry as soon as a required check in its group fails, and a job GitHub
 couldn't get a runner for fails its check as if a test had. When every job of the dropped group
 that didn't pass either never got a runner (runner_capacity.py's one definition) or is a flaky leg
 (auto_merge_flaky.py), judged from GitHub's API and never from a comment, the same head is queued
-again, at most its cause's cap in CAPS, and one comment per head says what was done and why.
+again, at most its cause's cap in CAPS (then, for no runner, hourly for a day: PACED), and one
+comment per head says what was done and why.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 
 import auto_merge_flaky
@@ -31,6 +33,10 @@ if TYPE_CHECKING:  # auto_merge imports this module, so its types are read for c
 NO_RUNNER = "no-runner"
 FLAKY = "flaky"
 CAPS = {NO_RUNNER: 4, FLAKY: 2}
+# Past its cap, a no-runner drop is re-queued once an hour until a day after the head's first
+# re-queue (owner, 2026-12-24, #655; pace-capacity-retries design D6). A flaky leg isn't paced.
+PACED = frozenset({NO_RUNNER})
+HOURLY = timedelta(hours=1)
 CAUSE_NAMES = {NO_RUNNER: "no runner", FLAKY: "flaky leg"}
 QUEUE_BOT = "github-merge-queue"
 DROPPED_FOR = "failed_checks"
@@ -276,6 +282,10 @@ def _blocked(pr: PullRequest) -> str | None:
 class Record:
     comment: int | None
     rows: list[str]
+    # The comment's creation, at the head's first re-queue, and its last update, at its latest
+    # row. None when GitHub gave none, which reads as past the hourly re-queues (the safe side).
+    created: datetime | None = None
+    updated: datetime | None = None
 
     def kinds(self) -> list[tuple[str, str, str]]:
         """Each row's (group, kind, cause). A cause the App doesn't write is an error, never a
@@ -304,8 +314,28 @@ def read_record(pr: PullRequest) -> Record:
     ident = pr.record("requeue", pr.head)
     if ident is None:
         return Record(None, [])
-    body = next((str(c.get("body") or "") for c in pr.comments if c.get("id") == ident), "")
-    return Record(ident, [line for line in body.splitlines() if ROW.search(line)])
+    comment = next((c for c in pr.comments if c.get("id") == ident), {})
+    body = str(comment.get("body") or "")
+    return Record(
+        ident,
+        [line for line in body.splitlines() if ROW.search(line)],
+        runner_capacity.timestamp(comment.get("created_at")),
+        runner_capacity.timestamp(comment.get("updated_at")),
+    )
+
+
+def pace(record: Record, cause: str, now: datetime) -> tuple[str, datetime | None]:
+    """For a drop past its cause's cap: "cap" (the owner's), "wait" until a time, or "due" with
+    the end of the hourly re-queues (design D6)."""
+    if cause not in PACED or record.created is None:
+        return "cap", None
+    until = record.created + runner_capacity.HOURLY_FOR
+    if now >= until:
+        return "cap", None
+    previous = record.updated or record.created
+    if now - previous < HOURLY:
+        return "wait", previous + HOURLY
+    return "due", until
 
 
 def requeued(pr: PullRequest) -> bool:
@@ -340,7 +370,8 @@ def body(pr: PullRequest, rows: Sequence[str], last: str) -> str:
         f"**Not this pull request's fault: auto-merge re-queues this** at `{pr.head}`. The merge "
         "queue dropped it for a reason that isn't the change's, so the same head is queued again:\n"
         f"- **no runner**: jobs never got a GitHub-hosted runner (GitHub may call the legs "
-        f"`abandoned`), at most {CAPS[NO_RUNNER]} times;\n"
+        f"`abandoned`), at once up to {CAPS[NO_RUNNER]} times, then once an hour until a day "
+        "after the first;\n"
         "- **flaky leg**: a matrix leg failed here, passed on this head in its own run, and "
         f"another leg of its job passed here, at most {CAPS[FLAKY]} times.\n\n"
         "| Drop | Merge group and its runs | What auto-merge did |\n|---|---|---|\n"
@@ -372,7 +403,7 @@ class Outcome:
     line: str
 
 
-def requeue(pr: PullRequest, mode: str) -> Outcome:
+def requeue(pr: PullRequest, mode: str, now: datetime | None = None) -> Outcome:
     """Re-queue a pull request the merge queue dropped for a reason that isn't its fault, as the
     repository's switch says. Raises AutoMergeError when GitHub refuses, after recording it."""
     try:
@@ -398,12 +429,20 @@ def requeue(pr: PullRequest, mode: str) -> Outcome:
     name = CAUSE_NAMES[cause]
     number = len(record.rows) + 1
     done = record.counted(cause)
-    if done >= cap:
+    step, at = pace(record, cause, now or datetime.now(UTC)) if done >= cap else ("", None)
+    if step == "wait" and at is not None:
+        # No row: the drop stays unhandled, so a later run judges it again (design D6).
+        return Outcome(
+            True,
+            f"dropped again ({groups.why()}); past the {name} cap of {cap}, it's re-queued "
+            f"hourly: after {runner_capacity.when(at)}",
+        )
+    if step == "cap":
         did = f"{name} cap of {cap} reached: the owner re-queues ({groups.why()})"
         record.rows.append(row(number, drop.group, "cap", groups.runs, did, cause))
         _save(pr, record, "cap")
         return Outcome(True, f"dropped again ({groups.why()}); the {name} cap of {cap} is reached")
-    nth = f"{done + 1} of {cap}"
+    nth = f"{done + 1} of {cap}" if at is None else f"hourly, until {runner_capacity.when(at)}"
     if mode == "dry-run":
         did = f"would have re-queued ({nth}; {groups.why()}); dry-run, so nothing was"
         record.rows.append(row(number, drop.group, "dry-run", groups.runs, did, cause))

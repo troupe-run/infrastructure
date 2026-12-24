@@ -57,6 +57,9 @@ locals {
     # runner-capacity; rerun-never-started-jobs design D7).
     ".github/workflows/rerun-capacity.yml",
     "scripts/runner_capacity.py",
+    # Its hourly sweep, which re-runs such a run until 24 hours after its first attempt, and
+    # Dependabot's runs too (spec: runner-capacity; pace-capacity-retries design D2).
+    "scripts/runner_capacity_sweep.py",
     # Which paths a pull request's CI scopes by: an OpenSpec-only push since a head CI passed
     # runs only what it changed (spec: ci-paths; archive-in-last-commit design D4).
     "scripts/ci_paths.py",

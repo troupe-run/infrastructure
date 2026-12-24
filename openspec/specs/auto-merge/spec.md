@@ -522,15 +522,21 @@ summary SHALL say so.
 - **THEN** it isn't re-queued
 
 ### Requirement: A head is re-queued at most its cause's cap
-The evaluator SHALL re-queue a given head at most 4 times for no runner and at most 2 times for a flaky leg, counted
-apart, and SHALL act on each dropped merge group at most once. A group with a flaky leg counts as flaky. Past a
-cause's cap it SHALL NOT re-queue for that cause, and re-queueing is the owner's. The safe-PR rule SHALL NOT queue a
-head that has a re-queue record.
+The evaluator SHALL re-queue a given head at most 4 times at once for no runner, then hourly as below, and at most 2
+times for a flaky leg, counted apart, and SHALL act on each dropped merge group at most once. A group with a flaky leg
+counts as flaky. Past a cause's cap it SHALL NOT re-queue for that cause, and re-queueing is the owner's. The safe-PR
+rule SHALL NOT queue a head that has a re-queue record.
 
 #### Scenario: A fifth capacity drop
-- **WHEN** a head the App re-queued 4 times for no runner is dropped for no runner again
+- **WHEN** a head the App re-queued 4 times for no runner is dropped for no runner again, 24 hours or more after its
+  first re-queue
 - **THEN** it isn't re-queued, and the comment says the cap is reached and gives
   `gh pr merge <n> -R <repo> --auto --rebase`
+
+#### Scenario: A fifth capacity drop within 24 hours
+- **WHEN** a head the App re-queued 4 times for no runner is dropped for no runner again, an hour after its previous
+  re-queue and 3 hours after its first
+- **THEN** it's re-queued
 
 #### Scenario: A third drop
 - **WHEN** troupe#789's head, re-queued twice for no runner, is dropped for no runner a third and a fourth time in
@@ -712,3 +718,26 @@ change's run SHALL start the evaluator, and another label's skipped run SHALL NO
 #### Scenario: The App adds auto-merged in infrastructure
 - **WHEN** the App adds `auto-merged` to an infrastructure pull request
 - **THEN** the "hold label" run's job is skipped, and the evaluator doesn't run for its completion
+
+### Requirement: A no-runner drop past 4 re-queues is re-queued hourly for 24 hours
+Once a head has had its 4 immediate re-queues for no runner, the evaluator SHALL re-queue it after a later drop for no
+runner only, at least 60 minutes after its previous re-queue and less than 24 hours after its first re-queue. Until
+a drop is due, the evaluator SHALL write no record row for it, and a later run SHALL judge it again.
+
+#### Scenario: A fifth drop in a long outage
+- **WHEN** troupe#908's head, first re-queued for no runner at 01:25 and for the 4th time at 02:00, is dropped
+  for no runner again at 02:40
+- **THEN** it isn't re-queued on that run, no row is written, and the run's line says it's re-queued after 03:00
+
+#### Scenario: The drop falls due
+- **WHEN** the evaluator runs at 03:07 and nothing else about that head has changed
+- **THEN** it's re-queued, and the record's row says it's an hourly re-queue, and until when
+
+#### Scenario: A pull request past 24 hours
+- **WHEN** a head first re-queued for no runner 24 hours ago is dropped for no runner again
+- **THEN** it isn't re-queued, and the comment says the cap is reached and gives
+  `gh pr merge <n> -R <repo> --auto --rebase`
+
+#### Scenario: A real failure while waiting
+- **WHEN** a head waiting for its next hourly re-queue gets a group whose test failed, or a new push, or `hold`
+- **THEN** it isn't re-queued, as for any drop

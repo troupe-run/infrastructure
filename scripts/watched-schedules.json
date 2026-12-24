@@ -7,5 +7,9 @@
   {"repository": "infrastructure", "workflow": "auto-merge.yml", "max_age_days": 1},
   {"repository": "infrastructure", "workflow": "openspec-pin.yml", "max_age_days": 8},
   {"repository": "infrastructure", "workflow": "dependency-report.yml", "max_age_days": 8},
-  {"repository": "troupe", "workflow": "dependency-report.yml", "max_age_days": 8}
+  {"repository": "troupe", "workflow": "dependency-report.yml", "max_age_days": 8},
+  {"repository": "infrastructure", "workflow": "rerun-capacity.yml", "max_age_days": 1},
+  {"repository": "troupe", "workflow": "rerun-capacity.yml", "max_age_days": 1},
+  {"repository": "website", "workflow": "rerun-capacity.yml", "max_age_days": 1},
+  {"repository": "claude-plugins", "workflow": "rerun-capacity.yml", "max_age_days": 1}
 ]

@@ -34,8 +34,8 @@ every OS.
   head's first re-queue. Then the record's cap row hands the head to the owner with the command, as today. A drop
   that isn't due yet is waited on with no row written, so a later run still judges it. The flaky-leg cap of 2 is
   unchanged.
-- **What the aggregates say next** changes to match: past attempt 3, "re-run hourly until <time>, then by hand",
-  and in a merge group, "re-queued, hourly after 4 times".
+- **What the aggregates say next** changes to match: past attempt 3, "re-run hourly while it's the newest run,
+  until <time>, then by hand". A merge group's wording is unchanged (design D5).
 - No fallback to another runner type (owner, 2026-12-24: no Intel fallback, and no follow-up issue).
 
 ## Capabilities

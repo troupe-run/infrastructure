@@ -19,11 +19,15 @@ RELATIVE = (
 STAMP = "stamps a record with the time; nothing measures an age from it"
 
 CLOCK_READS = {
+    ("auto_merge_requeue.py", "requeue"): PASSED_IN,
     ("dependabot_issues.py", "run"): PASSED_IN,
     ("guard_claude.py", "_use_override"): STAMP,
     ("guard_claude.py", "grant_override"): STAMP,
     ("mutation_run.py", "harvest"): RELATIVE,
     ("mutation_run.py", "state_run"): RELATIVE,
+    ("runner_capacity.py", "legs"): PASSED_IN,
+    ("runner_capacity.py", "rerun"): PASSED_IN,
+    ("runner_capacity_sweep.py", "main"): PASSED_IN,
     ("watch_schedules.py", "run"): PASSED_IN,
 }
 """(file in scripts/, enclosing function) -> how the tests keep their dates from ageing."""

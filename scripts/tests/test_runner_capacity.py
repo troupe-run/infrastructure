@@ -1,6 +1,7 @@
-"""A job that never got a runner is told from one that ran and failed, its run is re-run up to the
-third attempt, a merge-queue drop is reported on its pull request, and an aggregate names it as
-capacity (spec: runner-capacity; rerun-never-started-jobs design D1-D6).
+"""A job that never got a runner is told from one that ran and failed, its run is re-run at once
+up to the third attempt and then names the hourly re-runs, a merge-queue drop is reported on its
+pull request, and an aggregate names it as capacity (spec: runner-capacity;
+rerun-never-started-jobs design D1-D6, pace-capacity-retries design D4, D5).
 
 GitHub's answers are real payloads recorded in fixtures/runner-capacity (its README says how),
 served by a fake `gh` that records every call. A test that needs another value changes that one
@@ -8,6 +9,7 @@ field."""
 
 import json
 import re
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +24,9 @@ INFRA_QUEUE_RUN = 46762302993  # infra#453's queue run: one macOS leg never got 
 TROUPE_QUEUE_RUN = 46865431013  # troupe#608's queue run: the same
 SUPERSEDED_RUN = 44533777339  # a pull request run cancelled by a newer push
 UNEXPANDED_RUN = 45962557872  # a push to main cancelled before its matrix expanded
+
+# A moment within a day of every recorded run's creation, and one past it.
+NOW = datetime(2026, 12, 2, 12, 0, tzinfo=UTC)
 
 LEGS_LINE = (
     "guard tests (macos-latest, Python 3.13): no runner (GitHub capacity), not a test failure; "
@@ -49,6 +54,7 @@ class FakeGh:
         self.annotations: dict[int, Any] = {}
         self.newer: list[int] = [self.run["run_number"]]
         self.failing: set[str] = set()
+        self.failing_exactly: set[str] = set()  # whole paths, after the repository
         self.calls: list[list[str]] = []
 
     def annotate(self, job_name: str, messages: list[str]) -> None:
@@ -60,7 +66,8 @@ class FakeGh:
     def __call__(self, args: list[str]) -> str:
         self.calls.append(args)
         path = args[-1] if args[0] == "api" else ""
-        if any(part in path for part in self.failing):
+        exact = path.removeprefix(f"repos/troupe-run/{self.repo}/") in self.failing_exactly
+        if exact or any(part in path for part in self.failing):
             raise runner_capacity.ReadError(f"HTTP 500 for {path}")
         if args[0] != "api" or "-X" in args:
             return ""
@@ -202,7 +209,7 @@ def test_a_real_failure_beside_a_never_started_leg_isnt_re_run_and_is_named() ->
     leg["conclusion"] = "failure"
     fake.annotate("check", ["Process completed with exit code 1."])  # the recorded aggregates' own
     found = classified(fake)
-    decision = decide(run_of(fake), found, 0, "troupe-run/infrastructure")
+    decision = decide(run_of(fake), found, 0, "troupe-run/infrastructure", NOW)
     assert decision.action == "none"
     assert "`check` didn't pass for another reason" in decision.why
     runner_capacity.rerun(fake, "troupe-run/infrastructure", INFRA_QUEUE_RUN, 1)
@@ -211,7 +218,7 @@ def test_a_real_failure_beside_a_never_started_leg_isnt_re_run_and_is_named() ->
 
 def test_the_third_attempt_isnt_re_run_and_gives_the_command_to_do_it_by_hand() -> None:
     fake = pull_request_run(run_attempt=3)
-    decision = decide(run_of(fake), classified(fake), 0, "troupe-run/infrastructure")
+    decision = decide(run_of(fake), classified(fake), 0, "troupe-run/infrastructure", NOW)
     assert decision.action == "none"
     assert f"`gh run rerun {INFRA_QUEUE_RUN} -R troupe-run/infrastructure --failed`" in decision.why
     runner_capacity.rerun(fake, "troupe-run/infrastructure", INFRA_QUEUE_RUN, 3)
@@ -224,10 +231,66 @@ def test_attempt_2_is_still_re_run() -> None:
     assert len(fake.writes) == 1
 
 
+def test_attempt_2_is_re_run_as_the_last_immediate_attempt_3_of_3() -> None:
+    fake = pull_request_run(run_attempt=2)
+    decision = decide(run_of(fake), classified(fake), 0, "troupe-run/infrastructure", NOW)
+    assert decision.action == "rerun"
+    assert "attempt 3 of 3" in decision.why
+
+
+def test_the_third_attempt_says_the_hourly_re_runs_take_over_until_a_day_after_attempt_1() -> None:
+    # The run was created at 2026-12-01 22:41:01, so the hourly re-runs end a day later.
+    fake = pull_request_run(run_attempt=3)
+    decision = decide(run_of(fake), classified(fake), 0, "troupe-run/infrastructure", NOW)
+    assert decision.action == "none"
+    assert decision.why.endswith(
+        "re-run hourly while it's the newest run, until 2026-12-02 22:41 UTC, then by hand with "
+        f"`gh run rerun {INFRA_QUEUE_RUN} -R troupe-run/infrastructure --failed`"
+    )
+
+
+def test_a_superseded_run_on_its_third_attempt_is_told_so_and_promised_no_hourly_re_run() -> None:
+    fake = pull_request_run(run_attempt=3)
+    newer = fake.run["run_number"] + 1
+    decision = decide(run_of(fake), classified(fake), newer, "troupe-run/infrastructure", NOW)
+    assert decision.action == "none"
+    assert "a newer run" in decision.why
+    assert "hourly" not in decision.why
+
+
+def test_past_a_day_after_attempt_1_only_the_hand_re_run_is_named() -> None:
+    fake = pull_request_run(run_attempt=5)
+    later = datetime(2026, 12, 2, 23, 41, tzinfo=UTC)  # 25 hours after attempt 1
+    decision = decide(run_of(fake), classified(fake), 0, "troupe-run/infrastructure", later)
+    assert decision.action == "none"
+    assert "hourly until" not in decision.why
+    assert decision.why.endswith(
+        "the hourly re-runs have ended: re-run by hand with "
+        f"`gh run rerun {INFRA_QUEUE_RUN} -R troupe-run/infrastructure --failed`"
+    )
+
+
+def test_a_run_github_gave_no_creation_time_names_the_hand_re_run_the_safe_side() -> None:
+    fake = pull_request_run(run_attempt=3, created_at=None)
+    decision = decide(run_of(fake), classified(fake), 0, "troupe-run/infrastructure", NOW)
+    assert "the hourly re-runs have ended: re-run by hand" in decision.why
+
+
+@pytest.mark.parametrize("raw", [None, "", "yesterday", "2026-12-01T22:41:01", 1764628861])
+def test_a_missing_malformed_or_zoneless_timestamp_reads_as_none(raw: object) -> None:
+    assert runner_capacity.timestamp(raw) is None
+
+
+def test_githubs_utc_timestamp_is_read_as_utc() -> None:
+    assert runner_capacity.timestamp("2026-12-01T22:41:01Z") == datetime(
+        2026, 12, 1, 22, 41, 1, tzinfo=UTC
+    )
+
+
 def test_a_superseded_run_isnt_re_run() -> None:
     fake = pull_request_run()
     fake.newer = [fake.run["run_number"] + 1, fake.run["run_number"]]
-    decision = decide(run_of(fake), classified(fake), fake.run["run_number"] + 1, "r")
+    decision = decide(run_of(fake), classified(fake), fake.run["run_number"] + 1, "r", NOW)
     assert decision.action == "none"
     assert "a newer run" in decision.why
     runner_capacity.rerun(fake, "troupe-run/infrastructure", INFRA_QUEUE_RUN, 1)
@@ -325,7 +388,7 @@ def test_a_queue_run_with_a_real_failure_posts_nothing() -> None:
 def test_a_queue_branch_that_names_no_pull_request_posts_nothing_and_says_why() -> None:
     fake = queue_run()
     fake.run["head_branch"] = "gh-readonly-queue/main/odd"
-    decision = decide(run_of(fake), classified(fake), 0, "troupe-run/troupe")
+    decision = decide(run_of(fake), classified(fake), 0, "troupe-run/troupe", NOW)
     assert decision.action == "none"
     assert "names no pull request" in decision.why
 
@@ -368,11 +431,45 @@ def test_legs_names_a_never_started_leg_and_its_automatic_re_run(
     assert out == f"::error::{LEGS_LINE}\n"
 
 
-def test_legs_at_the_third_attempt_gives_the_manual_command(
+def test_legs_at_the_third_attempt_names_the_hourly_re_runs_and_then_the_hand_command(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    out = legs_output(FakeGh(INFRA_QUEUE_RUN), capsys, attempt=3)
-    assert "attempts used up: re-run by hand with gh run rerun" in out
+    out = legs_output(FakeGh(INFRA_QUEUE_RUN), capsys, attempt=3, now=NOW)
+    assert out.endswith(
+        "; re-run hourly while it's the newest run, until 2026-12-02 22:41 UTC, then by hand with "
+        f"gh run rerun {INFRA_QUEUE_RUN} -R troupe-run/infrastructure --failed\n"
+    )
+
+
+def test_legs_past_a_day_after_attempt_1_gives_only_the_hand_command(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    later = datetime(2026, 12, 2, 23, 41, tzinfo=UTC)
+    out = legs_output(FakeGh(INFRA_QUEUE_RUN), capsys, attempt=4, now=later)
+    assert out.endswith(
+        "; the hourly re-runs have ended: re-run by hand with "
+        f"gh run rerun {INFRA_QUEUE_RUN} -R troupe-run/infrastructure --failed\n"
+    )
+
+
+def test_legs_reads_the_run_only_past_the_immediate_attempts(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    fake = FakeGh(INFRA_QUEUE_RUN)
+    legs_output(fake, capsys, now=NOW)
+    assert [f"repos/troupe-run/infrastructure/actions/runs/{INFRA_QUEUE_RUN}"] not in [
+        call[1:] for call in fake.calls
+    ]
+
+
+def test_legs_that_cant_read_the_run_warns_names_the_hand_re_run_and_exits_0(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    fake = FakeGh(INFRA_QUEUE_RUN)
+    fake.failing_exactly.add(f"actions/runs/{INFRA_QUEUE_RUN}")
+    out = legs_output(fake, capsys, attempt=3, now=NOW)
+    assert f"::warning::runner capacity: couldn't read when run {INFRA_QUEUE_RUN} began" in out
+    assert "the hourly re-runs have ended: re-run by hand with gh run rerun" in out
 
 
 def test_legs_in_the_merge_queue_says_to_re_queue(capsys: pytest.CaptureFixture[str]) -> None:
@@ -517,7 +614,7 @@ def test_an_abandoned_runs_leg_is_never_started_and_its_check_a_follower() -> No
 def test_an_abandoned_queue_run_takes_the_no_runner_path_and_tells_its_pull_request() -> None:
     fake = abandoned_queue_run()
     found = classified(fake)
-    decision = decide(run_of(fake), found, 0, "troupe-run/troupe")
+    decision = decide(run_of(fake), found, 0, "troupe-run/troupe", NOW)
     assert (decision.action, decision.pull_request) == ("comment", 889)
     assert runner_capacity.rerun(fake, "troupe-run/troupe", ABANDONED_QUEUE_RUN, 1) == 0
     assert [call[:3] for call in fake.writes] == [["pr", "comment", "889"]]

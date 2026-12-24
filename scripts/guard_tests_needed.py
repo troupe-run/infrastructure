@@ -62,6 +62,8 @@ DEPENDS_ON = (
     # runner-capacity).
     ".github/workflows/rerun-capacity.yml",
     "scripts/runner_capacity.py",
+    # Its hourly sweep (pace-capacity-retries design D2).
+    "scripts/runner_capacity_sweep.py",
     # The same, for the script that picks the paths CI scopes by (spec: ci-paths).
     "scripts/ci_paths.py",
     # The merge gates' measures, delivered too and run in troupe's check on every OS (spec:
