@@ -45,6 +45,8 @@ class FakeGh:
         self.newest: dict[int, int] = {}
         self.pulls: list[dict[str, Any]] = [{"number": 908, "head": {"sha": HEAD}}]
         self.failing: set[str] = set()
+        # A path part, and the stderr gh prints when GitHub refuses that call.
+        self.refusals: dict[str, str] = {}
         self.calls: list[list[str]] = []
 
     @property
@@ -57,6 +59,9 @@ class FakeGh:
         path = args[-1]
         if any(part in path for part in self.failing):
             raise runner_capacity.ReadError(f"HTTP 500 for {path}")
+        for part, stderr in self.refusals.items():
+            if part in path:
+                raise runner_capacity.ReadError(stderr.strip())
         if "-X" in args:
             return ""
         return json.dumps(self.read(path.removeprefix(f"repos/{REPO}/")))
@@ -361,6 +366,42 @@ def test_a_re_run_github_refuses_exits_1_after_judging_the_rest(
     assert status == 1
     assert f"Re-running run {RUN} failed: HTTP 500" in out
     assert fake.calls[-1] == ["api", "-X", "POST", f"repos/{REPO}/actions/runs/2/rerun-failed-jobs"]
+
+
+ALREADY_RUNNING = (FIXTURES / "rerun-already-running.stderr").read_text(encoding="utf-8")
+
+
+def test_a_run_another_sweep_re_ran_first_is_a_line_not_a_failure(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Two completions start two sweeps seconds apart, and both find troupe run 51329846292 due:
+    GitHub refuses the second re-run with the probe's real answer (design D3)."""
+    fake = FakeGh()
+    fake.refusals[f"runs/{RUN}/rerun-failed-jobs"] = ALREADY_RUNNING
+    status, out = swept(fake, capsys)
+    assert status == 0
+    assert f"Run {RUN} is already re-running: another sweep re-ran it first." in out
+    assert "Re-running run" not in out
+
+
+def test_any_other_refusal_still_exits_1_after_judging_the_rest(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    fake = FakeGh()
+    second = {**copy.deepcopy(fake.run), "id": 2}
+    fake.jobs[2] = fake.jobs[RUN]
+    fake.runs["failure"].append(second)
+    fake.refusals[f"runs/{RUN}/rerun-failed-jobs"] = (
+        "gh: Resource not accessible by integration (HTTP 403)"
+    )
+    status, out = swept(fake, capsys)
+    assert status == 1
+    assert f"Re-running run {RUN} failed: gh: Resource not accessible" in out
+    assert fake.calls[-1] == ["api", "-X", "POST", f"repos/{REPO}/actions/runs/2/rerun-failed-jobs"]
+
+
+def test_the_refusal_this_reads_is_the_one_github_gave() -> None:
+    assert runner_capacity_sweep.ALREADY_RUNNING in ALREADY_RUNNING
 
 
 def test_main_sweeps_its_repository(capsys: pytest.CaptureFixture[str]) -> None:

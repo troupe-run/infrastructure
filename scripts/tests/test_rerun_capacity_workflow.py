@@ -1,7 +1,8 @@
 """rerun-capacity.yml judges every other workflow's run that didn't pass with
 scripts/runner_capacity.py, from the default branch's copy, with only the permissions that needs
-(spec: runner-capacity; rerun-never-started-jobs design D3). Hourly, its sweep re-runs what lost a
-job to capacity with scripts/runner_capacity_sweep.py (pace-capacity-retries design D2, D7). The
+(spec: runner-capacity; rerun-never-started-jobs design D3). After each judge, in the judge's job,
+and hourly, its sweep re-runs what lost a job to capacity with scripts/runner_capacity_sweep.py
+(pace-capacity-retries design D2, D7; event-driven-backstops design D2). The
 judge skips, before its job starts, an auto-merge run and a run that failed at startup, neither of
 which can have a job that never got a runner (quiet-automation design D1).
 
@@ -50,6 +51,7 @@ COMMAND = (
     '--repository "$GITHUB_REPOSITORY" --run-id "$RUN_ID" --attempt "$ATTEMPT"'
 )
 SWEEP_IF = "github.event_name == 'schedule'"
+JUDGE_SWEEP_IF = "${{ !cancelled() }}"
 SWEEP_PERMISSIONS = {
     "actions": "write",
     "checks": "read",
@@ -130,6 +132,8 @@ def job_problems(job: dict[str, Any]) -> list[str]:
         issues.append(f"judge runs when {job.get('if')!r}, not {IF!r}")
     if job.get("permissions") != PERMISSIONS:
         issues.append(f"judge's GITHUB_TOKEN permissions are {job.get('permissions')!r}")
+    if job.get("timeout-minutes") != 10:
+        issues.append(f"judge's timeout is {job.get('timeout-minutes')!r} minutes, not 10")
     steps = job.get("steps") or []
     uses = [str(step["uses"]) for step in steps if "uses" in step]
     actions = [use.split("@")[0] for use in uses]
@@ -144,10 +148,32 @@ def job_problems(job: dict[str, Any]) -> list[str]:
             issues.append(f"judge checks out {checkout!r}, not the default branch")
         if checkout.get("persist-credentials") is not False:
             issues.append("judge's checkout keeps its credentials")
+        if checkout != SWEEP_CHECKOUT:
+            issues.append("judge's checkout isn't the two scripts alone")
     runs = [step for step in steps if "run" in step]
-    if len(runs) != 1:
-        return [*issues, f"judge runs {len(runs)} commands, not the one script"]
-    step = runs[0]
+    if len(runs) != 2:
+        return [*issues, f"judge runs {len(runs)} commands, not the judge and the sweep"]
+    issues += judge_step_problems(runs[0])
+    return issues + judge_sweep_problems(runs[1])
+
+
+def judge_sweep_problems(step: dict[str, Any]) -> list[str]:
+    """The sweep's step in the judge's job runs after the judge whatever it decided, as the
+    scheduled sweep does, and reads nothing from the event (event-driven-backstops design D2)."""
+    issues = []
+    if " ".join(str(step.get("if", "")).split()) != JUDGE_SWEEP_IF:
+        issues.append(f"the judge's sweep runs when {step.get('if')!r}, not {JUDGE_SWEEP_IF!r}")
+    if " ".join(str(step["run"]).split()) != SWEEP_COMMAND:
+        issues.append(f"the judge's sweep runs {step['run']!r}, not {SWEEP_COMMAND!r}")
+    if (step.get("env") or {}) != SWEEP_ENV:
+        issues.append(f"the judge's sweep runs with {step.get('env')!r}, not {SWEEP_ENV!r}")
+    if re.search(r"\$\{\{", str(step["run"])):
+        issues.append("an expression is written into the judge's sweep command")
+    return issues
+
+
+def judge_step_problems(step: dict[str, Any]) -> list[str]:
+    issues = []
     if " ".join(str(step["run"]).split()) != COMMAND:
         issues.append(f"judge runs {step['run']!r}, not {COMMAND!r}")
     if (step.get("env") or {}) != ENV:
@@ -171,6 +197,10 @@ def judge(found: dict[str, Any]) -> dict[str, Any]:
 
 def script(found: dict[str, Any]) -> dict[str, Any]:
     return next(step for step in judge(found)["steps"] if "run" in step)
+
+
+def judge_sweep(found: dict[str, Any]) -> dict[str, Any]:
+    return [step for step in judge(found)["steps"] if "run" in step][1]  # type: ignore[no-any-return]
 
 
 def sweep(found: dict[str, Any]) -> dict[str, Any]:
@@ -302,7 +332,31 @@ def checkout(found: dict[str, Any]) -> dict[str, Any]:
             ),
             "not {",
         ),
-        (lambda w: judge(w)["steps"].append({"run": "echo hi"}), "not the one script"),
+        (lambda w: judge(w)["steps"].append({"run": "echo hi"}), "not the judge and the sweep"),
+        (lambda w: judge(w)["steps"].pop(), "not the judge and the sweep"),
+        (lambda w: judge_sweep(w).update({"if": "success()"}), "the judge's sweep runs when"),
+        (lambda w: judge_sweep(w).pop("if"), "the judge's sweep runs when"),
+        (
+            lambda w: judge_sweep(w).update(
+                {"run": judge_sweep(w)["run"] + " --run ${{ github.event.workflow_run.id }}"}
+            ),
+            "the judge's sweep runs 'uv",
+        ),
+        (
+            lambda w: judge_sweep(w)["env"].update(
+                {"RUN_ID": "${{ github.event.workflow_run.id }}"}
+            ),
+            "the judge's sweep runs with",
+        ),
+        (lambda w: judge(w).update({"timeout-minutes": 5}), "judge's timeout"),
+        (
+            lambda w: checkout(w).update({"sparse-checkout": "scripts/runner_capacity.py"}),
+            "two scripts alone",
+        ),
+        (
+            lambda w: judge(w)["steps"].insert(2, judge(w)["steps"].pop()),
+            "judge runs 'uv",
+        ),
     ],
 )
 def test_each_departure_is_named(change: Any, named: str) -> None:  # noqa: ANN401 (a lambda)

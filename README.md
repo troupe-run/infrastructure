@@ -38,6 +38,7 @@ that closes the issue. Specs live in `openspec/specs/`.
 | `docs/guard-commands.md` | Which `git` and `gh` commands the guard's Claude rules reach, and how it reads their flags |
 | `docs/pull-requests.md` | From pull request to merge: working on a pull request, linking issues, the merge gates and auto-merge |
 | `docs/tool-versions.md` | Tool versions: the OpenSpec pin and its skills, the guard's Node, and the supported Python |
+| `docs/scheduled-workflows.md` | Scheduled workflows: how late GitHub starts them, and the events that pace auto-merge and the capacity sweep |
 | `docs/mutation-testing.md` | Mutation testing: the nightly run, the report on each ready pull request, and what each judges by |
 | `oob/` | What OpenTofu can't manage, and `scripts/oob.py`'s declarations |
 | `.github/workflows/schedules.yml`, `scripts/watch_schedules.py`, `scripts/watched-schedules.json` | The schedule watch: daily, it checks each scheduled workflow listed in `watched-schedules.json` (scheduled workflows in website, troupe and this repository) is still on and has run on its schedule, and keeps one "Scheduled workflows stopped running" issue on the board while one isn't (spec: schedule-watch, #60). A new scheduled workflow is watched by adding it to the list |
@@ -169,10 +170,11 @@ plans nothing, and the later one's run plans both. Each run's summary names the 
 The schedule watch (`schedules.yml`, daily at 12:11 UTC) notices when that happens to a watched workflow in another
 repository, such as website's weekly link check: it opens an issue here, on the board, that names the workflow and the
 command that turns it back on. It can't notice this repository going quiet, since it's paused with it. GitHub doesn't
-say what counts as activity; commits are assumed to, so merges and the state commits after each apply should keep
-this repository active. For a sub-daily net (auto-merge's, and each repository's capacity sweep), it also reports a
-schedule that started fewer than its `min_runs_per_day` in the last 24 hours
-([development-workflow.md](docs/development-workflow.md#scheduled-workflows)). Run `uv run scripts/watch_schedules.py` to see what it would report; outside CI it changes nothing.
+say what counts as activity; commits are assumed to, so merges and the state commits after each apply should keep this
+repository active. For a sub-daily net (auto-merge's, and each repository's capacity sweep), it also reports a schedule
+that started fewer than its `min_runs_per_day` in the last 24 hours
+([docs/scheduled-workflows.md](docs/scheduled-workflows.md)). Run `uv run scripts/watch_schedules.py` to see what it
+would report; outside CI it changes nothing.
 
 ## Changing the org
 

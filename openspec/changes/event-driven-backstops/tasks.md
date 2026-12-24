@@ -2,11 +2,15 @@
 
 ## 1. Probes (design D3, D4)
 
-- [ ] 1.1 Find GitHub's refusal of a re-run of a run that's already running. In `troupe-run/infra-probe-check-suite`
+- [x] 1.1 Find GitHub's refusal of a re-run of a run that's already running. In `troupe-run/infra-probe-check-suite`
   (created with `gh repo create troupe-run/infra-probe-check-suite --public --add-readme`), add a workflow with a job
   that fails. Once it has failed, call `rerun-failed-jobs` on it twice, a second apart. Record the second call's status
   and message as a fixture for task 2.1.
   Verify: the fixture file holds the real response, and the fixture README names the run and the date.
+
+  Done (owner's go in this tab, 2026-12-24): the first `rerun-failed-jobs` on probe run 51574177469 was answered
+  `201 Created`, the second, a second later, `403 Forbidden` with `"This workflow is already running"`. gh's stderr
+  is `scripts/tests/fixtures/runner-capacity/rerun-already-running.stderr`, and the fixture README says so.
 - [ ] 1.2 Probe `check_suite` for DCO in the same repository:
   - add a workflow on `check_suite: types: [completed]` that only echoes `github.event.check_suite.app.slug`, through
     env;
@@ -21,12 +25,15 @@
 
 ## 2. The sweep rides on the judge (design D2, D3)
 
-- [ ] 2.1 In `scripts/runner_capacity_sweep.py`, treat the "already running" refusal from task 1.1 as a summary
+- [x] 2.1 In `scripts/runner_capacity_sweep.py`, treat the "already running" refusal from task 1.1 as a summary
   line, not a failed re-run. Update the docstring to say the sweep runs after the judge and hourly.
   Verify: new tests in `scripts/tests/test_runner_capacity_sweep.py` pass:
   - the fixture's refusal gives an "already re-running" line and exit 0;
   - any other refusal still exits 1, after the rest are judged.
-- [ ] 2.2 In `.github/workflows/rerun-capacity.yml`, add the sweep step to `judge`, after "Judge the run", with
+
+  Done: `uv run pytest scripts/tests/test_runner_capacity_sweep.py` passed 34 tests on 2026-12-24, three of them
+  new: the fixture's refusal, another 403, and the constant read against the fixture.
+- [x] 2.2 In `.github/workflows/rerun-capacity.yml`, add the sweep step to `judge`, after "Judge the run", with
   `if: ${{ !cancelled() }}`. Add `scripts/runner_capacity_sweep.py` to its sparse checkout. Raise its
   `timeout-minutes` to 10. Update the header comment.
   Verify: `scripts/tests/test_rerun_capacity_workflow.py` pins all of these, and passes:
@@ -36,9 +43,16 @@
   - that the triggers, the scheduled `sweep` job and the judge's permissions are unchanged.
 
   A test mutating each pin fails.
+
+  Done: `uv run pytest scripts/tests/test_rerun_capacity_workflow.py` passed 67 tests on 2026-12-24, with a
+  mutation for each new pin (the step's `if`, its command and env, the order, the checkout, the timeout).
 - [ ] 2.3 Document the two clocks: `docs/development-workflow.md`'s runner-capacity section, and the scheduled
   workflows' lateness (6 to 8 hours; none may assume a time of day).
   Verify: `uv run scripts/check.py` passes its docs checks, and the section names both clocks and the hourly net.
+
+  Done: `docs/development-workflow.md` gains "The sweep's clocks" under runner capacity and a "Scheduled
+  workflows" section; README's schedule watch paragraph names `min_runs_per_day` and links it. Ticked once the docs gates run
+  in 5.2's full check.
 
 ## 3. auto-merge on DCO's check suite (design D4; dropped if task 1.2 says so)
 
@@ -60,7 +74,7 @@
 
 ## 4. The watch (design D5, D6)
 
-- [ ] 4.1 In `scripts/watch_schedules.py`, read the optional `min_runs_per_day`, and report a problem when the
+- [x] 4.1 In `scripts/watch_schedules.py`, read the optional `min_runs_per_day`, and report a problem when the
   scheduled runs created in the last 24 hours are below it.
   Verify: tests in `scripts/tests/test_watch_schedules.py` pass, for each scenario of "A thinned net is a problem":
   - 1 run under a minimum of 2;
@@ -69,20 +83,34 @@
   - no minimum set;
   - a malformed minimum (0, `"2"`, 2.5) fails before reading GitHub;
   - a failed count read is a ReadError.
-- [ ] 4.2 In `scripts/watched-schedules.json`, set `min_runs_per_day: 2` on `auto-merge.yml` and on each
+
+  Done: `uv run pytest scripts/tests/test_watch_schedules.py` passed 90 tests on 2026-12-24. The count's
+  fixture, `runs-count.json`, is auto-merge's real answer read that day (fixture README).
+- [x] 4.2 In `scripts/watched-schedules.json`, set `min_runs_per_day: 2` on `auto-merge.yml` and on each
   `rerun-capacity.yml`, and add infrastructure's `tofu.yml` with `max_age_days: 2`.
   Verify: the declaration test pins the entries. A local run,
   `uv run --no-config --no-project --python 3.15 scripts/watch_schedules.py`, prints each entry's result, including
   the counts, and changes nothing.
-- [ ] 4.3 Move `tofu.yml`'s cron to `17 6 * * *` and `schedules.yml`'s to `11 12 * * *`. Update `tofu.yml`'s
+
+  Done: the declaration tests pass (same run). The local run on 2026-12-24 printed
+  `infrastructure/auto-merge.yml: running on its schedule, 5 scheduled run(s) in the last 24 hours`, and "never
+  run on its schedule" for `rerun-capacity.yml` in all four repositories, about 5 hours after its delivery. It
+  wrote nothing.
+- [x] 4.3 Move `tofu.yml`'s cron to `17 6 * * *` and `schedules.yml`'s to `11 12 * * *`. Update `tofu.yml`'s
   comment, and README's "Running a plan" if it names 06:00.
   Verify: `scripts/tests/test_schedules_workflow.py` pins a non-zero minute. A new test pins a non-zero minute for
   every workflow in `.github/workflows/` that has a schedule, and fails on a mutated `0 6 * * *`.
 
+  Done: `uv run pytest scripts/tests/test_cron_minutes.py scripts/tests/test_schedules_workflow.py` passed
+  42 tests on 2026-12-24. The new test is `scripts/tests/test_cron_minutes.py`. README's two times are updated.
+
 ## 5. Follow-ups and evidence
 
-- [ ] 5.1 File the follow-ups from design D7.1 and D7.2, each on the board, each saying it arose from #664.
+- [x] 5.1 File the follow-ups from design D7.1 and D7.2, each on the board, each saying it arose from #664.
   Verify: `gh issue view <n> -R troupe-run/infrastructure --json projectItems` shows each on the troupe roadmap.
+
+  Done: #667 (D7.1, a resolved conversation) and #668 (D7.2, a Dependabot capacity failure in a quiet
+  repository), each in Todo on the troupe roadmap, checked on 2026-12-24.
 - [ ] 5.2 Run `openspec validate event-driven-backstops --strict` and the full `uv run scripts/check.py` (with the
   slot).
   Verify: both pass. The size gates' lines are read and recorded here.

@@ -44,7 +44,7 @@ Facts that shape the approach:
 **Non-Goals:**
 - An external clock or a long-running dispatcher (options B and C, which COORDINATOR turned down on 2026-12-24,
   since each needs the owner). They are revisited only if the watch keeps finding thinned nets after this change.
-- A trigger for a resolved conversation. No Actions event reports one. It's left as a follow-up (D7).
+- A trigger for a resolved conversation. No Actions event reports one. It's left as a follow-up (D7, #667).
 - Changing any daily or weekly workflow's behaviour.
 
 ## Decisions
@@ -81,8 +81,9 @@ Alternatives:
 ### D3: "Already running" is not a failed re-run
 Two judge jobs can finish seconds apart, and their sweeps can both find the same run due. The second
 `rerun-failed-jobs` call is refused while the first one's attempt is queued. The sweep treats GitHub's "already
-running" refusal as a summary line and not a failure. Any other refusal still exits 1 (spec: runner-capacity). Task
-1.1 reads the exact refusal text from a real call and keeps it as a fixture.
+running" refusal as a summary line and not a failure. Any other refusal still exits 1 (spec: runner-capacity). The
+refusal, read from a real call on 2026-12-24 (task 1.1), is `403 Forbidden`, `"This workflow is already running"`,
+which gh reports as `This workflow is already running (HTTP 403)`.
 
 ### D4: auto-merge on DCO's check suite (if the probe confirms it)
 - **infrastructure:** `auto-merge.yml` gains `check_suite: types: [completed]`. The judge's `if:` gains a clause for
@@ -117,11 +118,11 @@ owner's approval. A test pins each workflow's cron minute as non-zero.
 ### D7: What stays on the cron (follow-up issues)
 1. **A resolved conversation.** Resolving a review thread starts no workflow, and no Actions event reports it. The
    pull request waits for the next event in any of the four repositories, or for the cron. Follow-up: whether the
-   review's own completion, or another source of events, can cover it.
+   review's own completion, or another source of events, can cover it (#667).
 2. **A Dependabot capacity failure in a quiet repository.** The judge skips Dependabot's runs, since its token is
    read-only for them, so no event-started sweep runs for them. They wait for the cron, or for another run in the
    same repository that doesn't pass. Follow-up: whether a Dependabot run's completion may start the sweep alone,
-   whose writes need a token the judge doesn't get.
+   whose writes need a token the judge doesn't get (#668).
 3. **If the probe drops `check_suite`**, a third: DCO finishing after CI waits for the next event or the cron.
 
 ## Risks / Trade-offs

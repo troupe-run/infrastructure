@@ -81,7 +81,7 @@ workflow or imported by a protected script.
 | `quality_gates.py` | yes | delivered; a default entry |
 | `queue_passed.py` | yes | decides green: a push to `main` skips the checks the merge queue passed |
 | `runner_capacity.py` | yes | delivered; write token (actions: write, it re-runs) |
-| `runner_capacity_sweep.py` | yes | delivered; write token (actions: write, it re-runs hourly) |
+| `runner_capacity_sweep.py` | yes | delivered; write token (actions: write, it re-runs after each judge and hourly) |
 | `tofu.py` | yes | secrets: 1Password and the OpenTofu secrets |
 | `tofu_text.py` | yes | imported by `check.py` and `delivery_preview.py` |
 | `watch_schedules.py` | yes | write token: `GITHUB_TOKEN` with issues: write |
