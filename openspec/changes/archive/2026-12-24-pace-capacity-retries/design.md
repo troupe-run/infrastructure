@@ -109,10 +109,13 @@ The constants live in `runner_capacity.py` (`IMMEDIATE_ATTEMPTS = 3`, `HOURLY_FO
 ### D5: What an aggregate says next
 `legs` reads the run, one more API call, for its `created_at`. It then says one of these:
 - attempt below 3: "re-run automatically as attempt <k+1> of 3 if nothing else failed", as now;
-- within 24 hours of `created_at`: "re-run hourly until <created_at + 24h, UTC>, then by hand with
-  `gh run rerun <id> -R <repo> --failed`";
+- within 24 hours of `created_at`: "re-run hourly while it's the newest run, until <created_at + 24h, UTC>, then
+  by hand with `gh run rerun <id> -R <repo> --failed`". The judge says a superseded run is superseded first, since
+  nothing re-runs it (review of #656);
 - past it: "re-run by hand with `gh run rerun <id> -R <repo> --failed`";
-- in a merge group: "auto-merge re-queues #n, hourly after 4 times, for 24 hours", plus the command.
+- in a merge group: as before, "auto-merge re-queues #n", plus the command. troupe's tests pin that wording, and
+  auto-merge's own comment on the pull request gives the pace. The delivery preview of #656's first ready push
+  failed on that pin with a version that named the pace here.
 
 If reading the run fails, it falls back to the hand re-run wording, with a warning. That's the safe side: it
 overstates what's needed and never claims a re-run that won't happen. It still exits 0, so nothing in `legs` can turn
@@ -163,6 +166,8 @@ only delays a re-queue: the safe side.
   delivery task: the sweep's summary on the first Dependabot capacity miss after delivery.
 - **The schedule turns off after 60 days without activity.** `scripts/watched-schedules.json` gets
   `rerun-capacity.yml` for infrastructure, troupe, website and claude-plugins, so a stopped schedule is reported.
+  Until the delivery is applied, a target has no schedule, and the watch may report it as never having run. The
+  watch's issue closes itself after a clean run.
 
 ## Migration Plan
 

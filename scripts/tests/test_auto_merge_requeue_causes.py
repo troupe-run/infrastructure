@@ -382,7 +382,7 @@ def test_troupe_786s_flaky_drop_is_requeued_and_says_why() -> None:
     assert "**Not this pull request's fault: auto-merge re-queues this**" in text
     assert f"<!-- requeue-group {T786.group} requeued flaky -->" in text
     assert f"re-queued (1 of 2); {FLAKY_786}" in text
-    assert "at most 4 times" in text
+    assert "at once up to 4 times, then once an hour until a day after the first" in text
     assert "at most 2 times" in text
     assert enqueue["graphql"] == "enqueuePullRequest"
     assert enqueue["variables"] == {"id": pr.data["id"], "head": T786.head}

@@ -1,0 +1,1 @@
+[{"annotation_level":"failure","message":"Process completed with exit code 1."},{"annotation_level":"failure","message":"check (macos-latest, Python 3.15): no runner (GitHub capacity), not a test failure; attempts used up: re-run by hand with gh run rerun 51329846292 -R troupe-run/troupe --failed"}]

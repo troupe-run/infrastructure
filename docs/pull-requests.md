@@ -213,7 +213,8 @@ checks, the App judges every run of the dropped merge group itself, on its next 
 head again when each job that didn't pass is one of these:
 
 - **No runner:** the job never got a GitHub-hosted runner, by `runner_capacity.py`'s rule, or it's a check that
-  failed because of such a job. At most 4 times per head. GitHub sometimes gives that check the legs' result
+  failed because of such a job. At once up to 4 times per head, then once an hour, until a day after the head's
+  first re-queue. In between, the App waits, and writes nothing. GitHub sometimes gives that check the legs' result
   `abandoned`, which its docs don't list. The check says that means a leg never got a runner. It fails on any other
   result GitHub isn't known to report, and names it. `runner_capacity.py` holds the known results and what each
   means.
@@ -227,8 +228,8 @@ with a flaky leg counts toward the flaky limit. It re-queues whoever queued it, 
 exact head that was queued: nothing force-pushed since, and the pull request's commits and changes the same as the
 group's. Changes are compared by their added and removed lines, so main moving the lines around them doesn't matter.
 Never one with `hold`, a draft, or a conflict. It follows `AUTO_MERGE`: in dry-run it says it would have. Past a
-limit, or when GitHub refuses, re-queueing is the owner's, and the safe-PR rule doesn't queue that head either. A new
-push starts the count again.
+limit (for no runner, past the day of hourly re-queues), or when GitHub refuses, re-queueing is the owner's, and the
+safe-PR rule doesn't queue that head either. A new push starts the count again.
 
 **Queueing by hand arms rebase, never squash.** `main` allows only rebase merges. Auto-merge armed as a squash
 (GitHub's UI default; `gh pr merge` or the merge button on a pull request blocked by an open conversation; sometimes

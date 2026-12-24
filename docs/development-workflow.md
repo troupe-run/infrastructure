@@ -292,17 +292,20 @@ rule, and is delivered with the guard.
   `guard tests`). The check prints "<job>: no runner (GitHub capacity), not a test failure", and says what happens
   next. It still fails, because the job wasn't tested.
 - **The run is re-run automatically.** `.github/workflows/rerun-capacity.yml`, also delivered, judges every other
-  workflow's run that didn't pass. It re-runs the failed jobs when all of these hold:
+  workflow's run that didn't pass. It re-runs the failed jobs at once when all of these hold:
   - every failure in the run is a job that never started, or a check that named one;
-  - the run is on attempt 1 or 2. That makes 3 attempts in all, so a third failure needs
-    `gh run rerun <id> -R <repo> --failed` by hand;
+  - the run is on attempt 1 or 2, so at most 3 attempts this way;
   - no newer run of that workflow exists for the branch.
 
   Its job summary says what it decided, and why. Its re-run isn't a push: auto-merge still counts the run as
-  started by whoever pushed (`rerunners` in `auto-merge.toml`). A run Dependabot started is skipped: GitHub gives
-  this workflow a read-only token for one, so it's re-run by hand, and auto-merge then leaves that pull request to
-  the owner. A check that failed without naming the job, such as an aggregate
-  that doesn't call `legs` yet, blocks the re-run, so the run stays red as before.
+  started by whoever pushed (`rerunners` in `auto-merge.toml`). A check that failed without naming the job, such
+  as an aggregate that doesn't call `legs` yet, blocks the re-run, so the run stays red as before.
+- **Then once an hour, for a day.** An outage can outlast three attempts (12 hours on 2026-12-23, #655), so the
+  workflow's hourly sweep (`scripts/runner_capacity_sweep.py`, delivered) re-runs, at any attempt, a run whose
+  latest attempt's only failures never started, when that attempt finished 30 minutes ago or more, no newer run
+  exists for the branch, a pull request's run is still its open head, and attempt 1 was under 24 hours ago. After
+  that, the checks and summary give `gh run rerun <id> -R <repo> --failed`. It re-runs Dependabot's runs too, which
+  the judge's read-only token can't. A job that never got a runner never counts as a pass.
 - **The merge queue isn't re-run.** By the time a merge-queue run fails, GitHub has already removed the pull request
   from the queue, and re-running the run doesn't put it back. When a queue run's only failures are jobs that never
   started, the pull request gets a comment saying so, and auto-merge re-queues it
