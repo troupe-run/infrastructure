@@ -602,5 +602,23 @@
     "title": "chore(deps): Bump @astrojs/starlight from 0.42.11 to 0.43.1"
    }
   }
- }
+ },
+ "GIT names website d76073b29af4ed7d91949feff96233469057506c ": [
+  ".gitignore",
+  ".nvmrc",
+  ".prettierignore",
+  ".prettierrc.json",
+  "CLAUDE.md",
+  "LICENSE",
+  "LICENSE-CONTENT",
+  "README.md",
+  "astro.config.mjs",
+  "eslint.config.js",
+  "package-lock.json",
+  "package.json",
+  "playwright.config.ts",
+  "quality-gates.toml",
+  "tsconfig.json",
+  "vitest.config.ts"
+ ]
 }

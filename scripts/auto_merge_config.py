@@ -19,7 +19,13 @@ from quality_gates import LANGUAGES, excluded
 CONFIG_NAME = "auto-merge.toml"
 REPOSITORIES = ("troupe", "infrastructure", "website", "claude-plugins")
 """The governed repositories auto-merge judges, each needing its own table in the config."""
-LIMIT_KEYS = ("max_lines", "max_files", "max_function_complexity", "max_complexity_increase")
+LIMIT_KEYS = (
+    "max_lines",
+    "max_test_lines",
+    "max_files",
+    "max_function_complexity",
+    "max_complexity_increase",
+)
 LIST_KEYS = (
     "generated",
     "prose",
@@ -32,6 +38,11 @@ LIST_KEYS = (
 GLOB = re.compile(r"[*?\[]")
 """A pattern character: an `unprotected` entry without one is a literal path (design D3)."""
 DEPENDABOT_KEYS = ("updates", "manifests", "lockfiles", "pushers", "actions")
+TYPED_KEYS = ("generated", "prose")
+"""Exclusions, each of which must name a kind of file (limits-exclude-by-kind D1)."""
+KIND = re.compile(r"[^/*?\[\]]+|.*[*?\]][^/*?\[\]]*\.[A-Za-z0-9]+")
+"""A glob's last segment that names a kind: a file name with no pattern character, or a suffix
+after its last one (`*.json`, `tsconfig*.json`). Never `**`, `*`, `test_*` or `*.*`."""
 
 
 # --- Config (design D4) ---------------------------------------------------------------------------
@@ -40,6 +51,7 @@ DEPENDABOT_KEYS = ("updates", "manifests", "lockfiles", "pushers", "actions")
 @dataclass(frozen=True)
 class Limits:
     max_lines: int
+    max_test_lines: int
     max_files: int
     max_function_complexity: int
     max_complexity_increase: int
@@ -65,6 +77,9 @@ class Rules:
     """Test files, whose lines don't count toward `max_lines` (merge-app-tests-and-scripts D1)."""
     unprotected: tuple[str, ...] = ()
     """Paths the repository's own entries don't protect; a default entry still does (D3)."""
+    lockfiles: tuple[tuple[str, str], ...] = ()
+    """Each lock or state file's name and the glob its owner's name matches: generated only beside
+    its owner (limits-exclude-by-kind D3)."""
 
     @property
     def default_protected(self) -> tuple[str, ...]:
@@ -73,6 +88,11 @@ class Rules:
 
     def is_generated(self, path: str) -> bool:
         return excluded(path, self.generated)
+
+    def lock_owner(self, path: str) -> str | None:
+        """The glob a lock or state file's owner matches, or None for any other file."""
+        name = path.rsplit("/", 1)[-1]
+        return next((owner for lock, owner in self.lockfiles if lock == name), None)
 
     def is_prose(self, path: str) -> bool:
         return excluded(path, self.prose)
@@ -140,6 +160,34 @@ def _strings(
     return tuple(value)
 
 
+def _typed(table: Mapping[str, object], where: str, key: str) -> tuple[str, ...]:
+    """An exclusion list, each glob naming a kind of file, never a bare folder (D1)."""
+    globs = _strings(table, where, key)
+    for glob in globs:
+        if not KIND.fullmatch(glob.rsplit("/", 1)[-1]):
+            raise AutoMergeError(
+                f"{CONFIG_NAME}: `{_where(where, key)}` can't hold {glob!r}: an exclusion names a "
+                "suffix or a file name in its last part, such as `**/fixtures/**/*.json`, so code "
+                "in a folder it names still counts."
+            )
+    return globs
+
+
+def _lockfiles(defaults: Mapping[str, object]) -> tuple[tuple[str, str], ...]:
+    """`[defaults.lockfiles]`: each lock or state file's name, and its owner's, both kinds (D3)."""
+    table = _table(defaults, "defaults", "lockfiles")
+    for name, owner in table.items():
+        where = f"defaults.lockfiles.{name}"
+        if GLOB.search(name) or "/" in name or not isinstance(owner, str) or "/" in owner:
+            raise AutoMergeError(
+                f"{CONFIG_NAME}: `{where}` must be a file name, given its owner's name or glob "
+                f"in the same folder, not {owner!r}."
+            )
+        if not KIND.fullmatch(owner):
+            raise AutoMergeError(f"{CONFIG_NAME}: `{where}`'s owner {owner!r} names no kind.")
+    return tuple((name, str(owner)) for name, owner in table.items())
+
+
 def _table(table: Mapping[str, object], where: str, key: str) -> Mapping[str, object]:
     value = table[key]
     if not isinstance(value, dict):
@@ -159,9 +207,12 @@ def parse_config(text: str) -> Config:
         raise AutoMergeError(f"{CONFIG_NAME}: `version` must be 1, not {data['version']!r}.")
 
     defaults = _table(data, "", "defaults")
-    _keys(defaults, "defaults", (*LIMIT_KEYS, *LIST_KEYS), (*LIMIT_KEYS, *LIST_KEYS))
+    every = (*LIMIT_KEYS, *LIST_KEYS, "lockfiles")
+    _keys(defaults, "defaults", every, every)
     base_limits = {key: _limit(defaults, "defaults", key) for key in LIMIT_KEYS}
     languages = _strings(defaults, "defaults", "languages", tuple(LANGUAGES))
+    generated, prose = (_typed(defaults, "defaults", key) for key in TYPED_KEYS)
+    lockfiles = _lockfiles(defaults)
 
     bot = _table(data, "", "dependabot")
     _keys(bot, "dependabot", DEPENDABOT_KEYS, DEPENDABOT_KEYS)
@@ -197,8 +248,8 @@ def parse_config(text: str) -> Config:
         lifted = _unprotected(own, where, _strings(defaults, "defaults", "protected"))
         rules[name] = Rules(
             limits=Limits(**limits),
-            generated=_strings(defaults, "defaults", "generated"),
-            prose=_strings(defaults, "defaults", "prose"),
+            generated=generated,
+            prose=prose,
             complexity_exclude=_strings(defaults, "defaults", "complexity_exclude"),
             languages=languages,
             protected=(*_strings(defaults, "defaults", "protected"), *extra),
@@ -207,6 +258,7 @@ def parse_config(text: str) -> Config:
             rerunners=_strings(defaults, "defaults", "rerunners"),
             tests=_strings(defaults, "defaults", "tests"),
             unprotected=lifted,
+            lockfiles=lockfiles,
         )
     return Config(rules, dependabot)
 

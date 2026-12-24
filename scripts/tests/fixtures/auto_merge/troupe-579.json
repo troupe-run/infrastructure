@@ -828,5 +828,18 @@
     "title": "chore(deps): Bump pydantic from 2.14.3 to 2.14.4"
    }
   }
- }
+ },
+ "GIT names troupe 5ea718d79885724878eedd4e2fc08fc99ed75039 ": [
+  ".gitattributes",
+  ".gitignore",
+  ".python-version",
+  ".release-please-manifest.json",
+  "CLAUDE.md",
+  "LICENSE",
+  "README.md",
+  "pyproject.toml",
+  "quality-gates.toml",
+  "release-please-config.json",
+  "uv.lock"
+ ]
 }

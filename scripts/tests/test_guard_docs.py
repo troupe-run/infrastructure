@@ -125,5 +125,6 @@ def test_the_docs_say_what_a_passing_review_means() -> None:
     assert "make the pull request smaller" not in section
     assert "When the check passes with a warning, it has passed" in section
     assert "It doesn't mean the code has no bugs, that the review checked the callers" in section
-    assert "`uv.lock`, `package-lock.json`, `.terraform.lock.hcl`" in section
+    # A lock file is skipped only beside its owner (limits-exclude-by-kind D3).
+    assert "beside its owner (`uv.lock` and `pyproject.toml`, `package-lock.json` and" in section
     assert "When the check fails for coverage, the pull request hasn't been reviewed" in section

@@ -196,6 +196,8 @@ class _Git(Protocol):
 
     def show(self, repository: str, revision: str, path: str) -> bytes | None: ...
 
+    def names(self, repository: str, revision: str, folder: str) -> list[str]: ...
+
 
 def _git_key(kind: str, *parts: object) -> str:
     return f"GIT {kind} " + " ".join(str(part) for part in parts)
@@ -221,6 +223,11 @@ class GitTape:
         )
         return answer
 
+    def names(self, repository: str, revision: str, folder: str) -> list[str]:
+        answer = self.inner.names(repository, revision, folder)
+        self.reads[_git_key("names", repository, revision, folder)] = answer
+        return answer
+
 
 class ReplayGit:
     """Git data answered from a tape; a read it doesn't hold fails."""
@@ -241,6 +248,12 @@ class ReplayGit:
         if answer is None:
             return None
         return base64.b64decode(_text(_dict(answer, path).get("__base64__"), path))
+
+    def names(self, repository: str, revision: str, folder: str) -> list[str]:
+        answer = self._answer(_git_key("names", repository, revision, folder))
+        if not isinstance(answer, list) or not all(isinstance(name, str) for name in answer):
+            raise AutoMergeError(f"the tape's names in {folder or '.'} aren't a list of names")
+        return list(answer)
 
 
 def _dict(value: object, what: str) -> Mapping[str, object]:

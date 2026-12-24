@@ -3,8 +3,9 @@ every other file the kind it gave before (spec: pr-review; review-skips-generate
 D3, D5, D6).
 
 The differential tests run main's plan step from before the change, kept as a fixture, beside the
-current one, over a pull request that changes every path this repository tracks, and compare what
-each lists."""
+step as it was before the next change to the list (limits-exclude-by-kind, whose own differential
+test is in test_claude_review_kinds.py), over a pull request that changes every path this
+repository tracks, and compare what each lists."""
 
 import hashlib
 import json
@@ -23,6 +24,8 @@ import generated_files
 # The plan step at main 51143748, before generated-by: the old behaviour the invariant is checked
 # against (design D6).
 BEFORE = Path(__file__).parent / "fixtures" / "claude_review" / "plan-before-542.txt"
+# The plan step at main 4beda3c9: generated-by, before limits-exclude-by-kind changed the list.
+AFTER = Path(__file__).parent / "fixtures" / "claude_review" / "plan-before-649.txt"
 # Paths that exercise the list's edges, beside the tracked ones.
 EDGES = [
     "tofu/review.tf",
@@ -101,7 +104,7 @@ def every_path(tmp_path: Path, attributes: bytes | None) -> Path:
 def before_and_after(tmp_path: Path, attributes: bytes | None) -> tuple[dict[str, Any], ...]:
     workspace = every_path(tmp_path, attributes)
     old = plan(workspace, BEFORE.read_text(encoding="utf-8"))
-    new = plan(workspace, str(plan_step(review())["run"]))
+    new = plan(workspace, AFTER.read_text(encoding="utf-8"))
     return old, new
 
 
@@ -117,7 +120,7 @@ def test_the_fixture_is_main_s_plan_step_from_before_generated_by() -> None:
 def test_the_declared_list_gives_every_tracked_path_the_kind_it_gave_before() -> None:
     """The list itself is unchanged: generated-by is read beside it, never folded into it."""
     old = definitions(BEFORE.read_text(encoding="utf-8"))["listed_kind"]
-    new = definitions(str(plan_step(review())["run"]))["listed_kind"]
+    new = definitions(AFTER.read_text(encoding="utf-8"))["listed_kind"]
     paths = tracked() + EDGES
     assert len(paths) > 1000
     assert [p for p in paths if old(p) != new(p)] == []

@@ -17,7 +17,7 @@ import auto_merge as am
 
 LIZARD = shutil.which("lizard", path=str(Path(sys.executable).parent)) or "lizard"
 RULES = am.Rules(
-    limits=am.Limits(800, 30, 15, 40),
+    limits=am.Limits(800, 1600, 30, 15, 40),
     generated=("**/uv.lock",),
     prose=("**/*.md",),
     complexity_exclude=("**/tests/**",),

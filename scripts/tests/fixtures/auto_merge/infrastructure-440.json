@@ -915,5 +915,16 @@
     "title": "chore(deps-dev): Bump coverage from 7.17.3 to 7.17.5"
    }
   }
- }
+ },
+ "GIT names infrastructure 2fbf02dbd688e0ce8066d9d49a55101ca03be20a ": [
+  ".gitignore",
+  ".tflint.hcl",
+  "CLAUDE.md",
+  "LICENSE",
+  "README.md",
+  "auto-merge.toml",
+  "pyproject.toml",
+  "quality-gates.toml",
+  "uv.lock"
+ ]
 }

@@ -107,6 +107,7 @@ class Clones:
         self.root = root
         self.lizard = lizard
         self.fetched: set[tuple[str, int]] = set()
+        self.listed: dict[tuple[str, str, str], list[str]] = {}
 
     def clone(self, repository: str) -> Path:
         where = self.root / f"{repository}.git"
@@ -160,3 +161,22 @@ class Clones:
         where = self.fetch(pr.repository, pr.number)
         base = self.merge_base(pr.repository, pr.number, pr.head)
         return complexity(where, base, pr.head, pr.rules, self.lizard)
+
+    def names(self, repository: str, revision: str, folder: str) -> list[str]:
+        """The names of the files directly in ``folder`` (``""``: the root) at ``revision``, read
+        from its tree, so no blob is fetched (limits-exclude-by-kind D3). A folder that isn't
+        there has none; a revision fetch() hasn't fetched is an error. Each folder is listed once
+        per revision, however many lock files it holds."""
+        key = (repository, revision, folder)
+        if key in self.listed:
+            return list(self.listed[key])
+        where = self.clone(repository)
+        _git(where, "cat-file", "-e", f"{revision}^{{commit}}")
+        listing = _git(where, "ls-tree", "-z", revision, "--", *([f"{folder}/"] if folder else []))
+        names = []
+        for entry in listing.split("\0"):
+            info, _, path = entry.partition("\t")
+            if info.split(" ")[1:2] == ["blob"]:
+                names.append(path.rsplit("/", 1)[-1])
+        self.listed[key] = names
+        return list(names)

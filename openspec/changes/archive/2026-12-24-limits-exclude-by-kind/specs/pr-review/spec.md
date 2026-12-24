@@ -124,3 +124,7 @@ file). Elsewhere it SHALL be listed like any other file. The pairs SHALL be thos
 #### Scenario: A deleted lock file and its owner
 - **WHEN** a pull request deletes a package's `package.json` and its `package-lock.json`
 - **THEN** the list needs nothing read for the lock file, since its owner was beside it at the base
+
+#### Scenario: A lock file changed while its owner is deleted
+- **WHEN** a pull request deletes `a/pyproject.toml` and changes `a/uv.lock`
+- **THEN** the list names the lock file to be read, since its owner isn't beside it at the checked-out commit

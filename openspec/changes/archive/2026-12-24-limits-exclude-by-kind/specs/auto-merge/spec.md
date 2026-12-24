@@ -37,6 +37,10 @@ be measured on non-test source files in the config's languages.
 - **WHEN** a pull request deletes a package's `pyproject.toml` and its 3,000-line `uv.lock`
 - **THEN** the lock file is left out, since its owner was beside it at the base
 
+#### Scenario: A lock file changed while its owner is deleted
+- **WHEN** a pull request deletes `packages/a/pyproject.toml` and changes 900 lines of `packages/a/uv.lock`
+- **THEN** the lock file counts, since its owner isn't beside it at the head, and it isn't queued
+
 ### Requirement: The rule's settings live in one config file
 The protected list, the line and file exclusions, the lock files and their owners, the five limits and the Dependabot
 path's settings SHALL be read from `auto-merge.toml` in infrastructure, per repository where they vary, and from

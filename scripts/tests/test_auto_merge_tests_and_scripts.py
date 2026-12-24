@@ -87,7 +87,7 @@ def test_troupe_735_only_tests_past_the_old_limit_is_queued() -> None:
     assert verdict.error is None, verdict.error
     assert verdict.qualified, verdict.line()
     (size,) = [c for c in verdict.checks if c.name == "size"]
-    assert size.saw.startswith("lines 0/800 (+1442 test), files 10/30")
+    assert size.saw.startswith("lines 0/800 (+1442/1600 test), files 10/30")
 
 
 def test_troupe_735_was_refused_on_lines_before_this_change() -> None:
@@ -146,7 +146,7 @@ def test_a_test_renamed_within_tests_counts_as_a_test() -> None:
     )
     check = size_of(with_files(opened("troupe", 735), 735, [moved]), 735)
     assert check.ok, check.saw
-    assert check.saw.startswith("lines 0/800 (+900 test)")
+    assert check.saw.startswith("lines 0/800 (+900/1600 test)")
 
 
 def test_a_pull_request_with_no_tests_reports_no_test_lines() -> None:

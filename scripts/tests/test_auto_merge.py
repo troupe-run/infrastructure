@@ -100,11 +100,27 @@ def pull(tape: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+class Folders:
+    """Git data that answers only which files are in a folder, at any revision (D3)."""
+
+    def __init__(self, names: Mapping[str, list[str]]) -> None:
+        self.listing = names
+
+    def merge_base(self, repository: str, number: int, head: str) -> str:
+        return "base"
+
+    def show(self, repository: str, revision: str, path: str) -> bytes | None:
+        raise AssertionError("no file is read")
+
+    def names(self, repository: str, revision: str, folder: str) -> list[str]:
+        return self.listing.get(folder, [])
+
+
 def judged(
-    tape: Mapping[str, object], measure: tuple[int, int] = (0, 0)
+    tape: Mapping[str, object], measure: tuple[int, int] = (0, 0), git: Folders | None = None
 ) -> tuple[am.Verdict, am.Replay]:
     replay = am.Replay(tape)
-    pr = am.PullRequest(replay, "troupe", NUMBER, RULES, lambda _: measure)
+    pr = am.PullRequest(replay, "troupe", NUMBER, RULES, lambda _: measure, git)
     return am.judge(pr), replay
 
 
@@ -574,19 +590,21 @@ def test_lock_files_fixtures_and_prose_dont_count_toward_lines(tape: dict[str, A
     _file(tape, filename="uv.lock", additions=3000)
     _file(tape, filename="plugins/x/fixtures/run/recording.jsonl", additions=5000)
     _file(tape, filename="openspec/changes/x/design.md", additions=600)
-    verdict, _ = judged(tape)
+    verdict, _ = judged(tape, git=Folders({"": ["pyproject.toml"]}))
     assert verdict.qualified, verdict.line()
-    assert verdict.checks[-2].saw.startswith("lines 0/800 (+36 test), files 6/30")
+    assert verdict.checks[-2].saw.startswith("lines 0/800 (+36/1600 test), files 6/30")
 
 
 def test_too_many_files_isnt_queued_but_generated_files_dont_count(tape: dict[str, Any]) -> None:
+    owners = Folders({f"plugins/p{index}": ["pyproject.toml"] for index in range(40)})
     for index in range(40):
         _file(tape, filename=f"plugins/p{index}/uv.lock")
-    verdict, _ = judged(tape)
+    verdict, _ = judged(tape, git=owners)
     assert verdict.qualified, verdict.line()
     for index in range(26):
         _file(tape, filename=f"docs/page{index}.md")
-    assert "files 31 > 30" in failed(tape).saw
+    verdict, _ = judged(tape, git=owners)
+    assert "files 31 > 30" in verdict.checks[-1].saw
 
 
 def test_one_complex_function_isnt_queued(tape: dict[str, Any]) -> None:
@@ -709,7 +727,7 @@ def test_the_record_says_what_each_condition_saw(tape: dict[str, Any]) -> None:
     assert "| required checks | all 4 green on d61dfd0: [check](https://github.com/" in body
     for line in (
         "| closed issues | no Decision, no needs:owner, nothing blocked: troupe-run/troupe#442 |",
-        "| size | lines 0/800 (+36 test), files 5/30, max complexity 0/15, increase 0/40 |",
+        "| size | lines 0/800 (+36/1600 test), files 5/30, max complexity 0/15, increase 0/40 |",
         "| review | coverage complete on d61dfd0 |",
     ):
         assert line in body

@@ -5,17 +5,29 @@
 version = 1
 
 [defaults]
-# Changed lines, leaving out `generated`, `prose` and `tests`; changed files, leaving out `generated` only.
+# Changed lines, leaving out `generated`, `prose` and `tests`; changed files, leaving out `generated` only. Test lines
+# have their own limit (owner, 2026-12-24, #651, revisiting #586's "no cap" of 2026-12-17).
 max_lines = 800
+max_test_lines = 1600
 max_files = 30
 # Cyclomatic complexity (lizard) of any function the change adds or makes more complex, and the sum of those rises (a
 # new function's whole complexity). A refactor that lowers it, or an edit that adds no branching, counts for nothing.
 max_function_complexity = 15
 max_complexity_increase = 40
-generated = ["**/uv.lock", "**/package-lock.json", "**/fixtures/**"]
-prose = ["openspec/**", "docs/**", "**/*.md"]
-# Test files, in each repository's layout. Their lines are reported, never limited, and they still count toward
-# max_files; a file renamed from source into a test path counts as source (owner, 2026-12-17, #586: no cap).
+# Each exclusion names a kind of file, never only a folder, so code counts wherever it is: the run refuses a glob whose
+# last part names no suffix or file name (owner, 2026-12-24, #649; limits-exclude-by-kind D1).
+generated = [
+  "**/fixtures/**/*.json",
+  "**/fixtures/**/*.jsonl",
+  "**/fixtures/**/*.ndjson",
+  "**/fixtures/**/*.csv",
+  "**/fixtures/**/*.tsv",
+  "**/fixtures/**/*.txt",
+  "**/fixtures/**/*.md",
+]
+prose = ["**/*.md", "**/*.mdx", "openspec/**/*.yaml"]
+# Test files, in each repository's layout. Their lines count toward max_test_lines, not max_lines, and they still count
+# toward max_files; a file renamed from source into a test path counts as source (#586).
 tests = [
   "**/tests/**",
   "**/test_*.py",
@@ -77,6 +89,15 @@ protected = [
   "pyproject.toml",
   "package.json",
 ]
+
+# A lock or state file is generated only beside its owner, in its folder at the head (the merge base, for one
+# removed), and counts anywhere else (owner, 2026-12-24, #650; limits-exclude-by-kind D3). The review's skip list holds
+# the same pairs: REVIEW_SKIP in .github/workflows/claude-review.yml, which a test holds to this table.
+[defaults.lockfiles]
+"uv.lock" = "pyproject.toml"
+"package-lock.json" = "package.json"
+".terraform.lock.hcl" = "*.tf"
+"terraform.tfstate" = "*.tf"
 
 # The Dependabot path (spec: auto-merge-dependabot; dependabot-auto-merge design, #447). A pull request whose author is
 # Dependabot's account, read from the API, is judged on it: every commit Dependabot's and signed by GitHub, every run

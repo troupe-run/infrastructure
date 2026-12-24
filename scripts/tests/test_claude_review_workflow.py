@@ -200,7 +200,7 @@ MODEL = {"id": "model", "shell": SHELL, "env": {"MODEL": "${{ vars.CLAUDE_REVIEW
 MODEL_SHA256 = "1566ed73c892e39e9531b83bb147ed5778ed215c939496f13718ae7e7b3424a2"
 PLAN_NAME = "Plan what each session reads"
 PLAN = {"id": "plan", "shell": SHELL}
-PLAN_SHA256 = "b8662186200f6c57ff562ea8036ada444647b665eb475bf2b80839456f45221c"
+PLAN_SHA256 = "f6ab08257787b210deba5e1ada53e0ce898b80631242bfcf4a8632c847007372"
 SESSION_NAME = "Choose this session's files"
 SESSION = {
     "id": "session",
@@ -1303,7 +1303,7 @@ CASES: list[tuple[Change, str]] = [
     (lambda w: move(w, plan_step(w), 0, "plan"), "plan's steps are"),
     (lambda w: plan_step(w).update({"id": "files"}), f"{PLAN_NAME!r} is given"),
     (lambda w: plan_step(w).update({"env": {"T": "${{ secrets.GITHUB_TOKEN }}"}}), "also has"),
-    (lambda w: plan_script(w, '"uv.lock", ', '"uv.lock", "x.py", '), "this test pins"),
+    (lambda w: plan_script(w, '"uv.lock": ', '"x.py": "*", "uv.lock": '), "this test pins"),
     (lambda w: plan_script(w, "MAX_TURNS = 400", "MAX_TURNS = 9999"), "this test pins"),
     (lambda w: plan_script(w, "READ_CHUNK_BYTES = 20_000", "READ_CHUNK_BYTES = 10**9"), "pins"),
     (lambda w: plan_script(w, "PART_READS = 100", "PART_READS = 4000"), "this test pins"),
@@ -2668,22 +2668,6 @@ def test_a_target_s_lines_are_counted_as_read_numbers_them(tmp_path: Path) -> No
     assert counts == {"three.txt": 3, "no_newline.txt": 2}
 
 
-def test_a_lockfile_and_a_binary_file_need_nothing_read(tmp_path: Path) -> None:
-    workspace = merged(
-        tmp_path,
-        {"uv.lock": b"a\n", "tofu/terraform.tfstate": b"{}\n"},
-        {"uv.lock": b"b\n", "tofu/terraform.tfstate": b'{"v": 2}\n', "blob.bin": bytes(range(256))},
-    )
-    done, data, _ = run_diff(workspace)
-    assert done.returncode == 0, done.stdout + done.stderr
-    assert data is not None
-    assert {f["path"]: (f["targets"], f.get("skipped")) for f in data["files"]} == {
-        "uv.lock": ([], "on the skip list"),
-        "tofu/terraform.tfstate": ([], "on the skip list"),
-        "blob.bin": ([], "binary"),
-    }
-
-
 @pytest.mark.parametrize(
     "attributes", [b"*.py -diff\n", b"*.py binary\n", b'*.py diff=hide\n[diff "hide"]\n']
 )
@@ -2763,7 +2747,9 @@ def test_a_deleted_binary_file_needs_nothing_read(tmp_path: Path) -> None:
 
 
 def test_nothing_to_read_gets_the_base_turns(tmp_path: Path) -> None:
-    done, data, outputs = run_diff(merged(tmp_path, {"uv.lock": b"a\n"}, {"uv.lock": b"b\n"}))
+    done, data, outputs = run_diff(
+        merged(tmp_path, {"uv.lock": b"a\n", "pyproject.toml": b""}, {"uv.lock": b"b\n"})
+    )
     assert done.returncode == 0, done.stdout + done.stderr
     assert data is not None
     assert (reads(data), outputs) == (0, "max_turns=40\n")
@@ -2840,65 +2826,6 @@ def test_a_checkout_with_no_base_fails_saying_so(tmp_path: Path) -> None:
 # design D1 to D3).
 def kinds(data: dict[str, Any]) -> dict[str, str | None]:
     return {f["path"]: f.get("kind") for f in data["files"]}
-
-
-USES = b"open('replies.json'); open('events.json'); open('stream-error'); load('run.jsonl')\n"
-
-
-@pytest.mark.parametrize(
-    ("path", "kind"),
-    [
-        ("src/runner/conversation.py", "source and test"),
-        ("tests/test_conversation.py", "source and test"),
-        (".github/workflows/ci.yml", "source and test"),
-        ("src/pages/index.astro", "source and test"),
-        ("pyproject.toml", "source and test"),
-        ("README.md.py", "source and test"),
-        ("fixtures.py", "source and test"),
-        # Code in a fixtures folder is code.
-        ("tests/fixtures/conftest.py", "source and test"),
-        # JSON that configures something (owner, 2026-11-11).
-        ("package.json", "source and test"),
-        ("web/tsconfig.base.json", "source and test"),
-        ("tofu/required-checks.json", "source and test"),
-        (".github/dependabot.json", "source and test"),
-        # Prose.
-        ("README.md", "prose"),
-        ("contributing/runners.md", "prose"),
-        ("docs/page.mdx", "prose"),
-        ("notes.txt", "prose"),
-        ("public/logo.svg", "prose"),
-        ("LICENSE", "prose"),
-        ("plugins/runner-openai/LICENSE-CONTENT", "prose"),
-        ("openspec/changes/x/.openspec.yaml", "prose"),
-        ("openspec/specs/pr-review/spec.md", "prose"),
-        # Data that a test names.
-        ("fixtures/responses/refusal/replies.json", "data"),
-        ("plugins/r/fixtures/ollama/thinking/events.json", "data"),
-        ("plugins/r/fixtures/claude/stream-error", "data"),
-        ("streams/run.jsonl", "data"),
-    ],
-)
-def test_each_file_s_kind_comes_from_the_declared_list(
-    tmp_path: Path, path: str, kind: str
-) -> None:
-    workspace = merged(tmp_path, {}, {path: b"a\nb\n", "tests/test_uses.py": USES})
-    done, data, _ = run_diff(workspace)
-    assert done.returncode == 0, done.stdout + done.stderr
-    assert data is not None
-    assert kinds(data)[path] == kind
-
-
-def test_files_with_nothing_to_read_have_no_kind(tmp_path: Path) -> None:
-    workspace = merged(
-        tmp_path,
-        {"uv.lock": b"a\n"},
-        {"uv.lock": b"b\n", "logo.png": b"\x89PNG\r\n\x1a\n\0\xff\xfe", "pkg/__init__.py": b""},
-    )
-    done, data, _ = run_diff(workspace)
-    assert done.returncode == 0, done.stdout + done.stderr
-    assert data is not None
-    assert kinds(data) == {"uv.lock": None, "logo.png": None, "pkg/__init__.py": None}
 
 
 @pytest.mark.parametrize(
@@ -3024,7 +2951,9 @@ def test_prose_and_data_alone_make_one_part_with_no_source(tmp_path: Path) -> No
 
 
 def test_nothing_to_read_still_gets_one_session(tmp_path: Path) -> None:
-    done, _, plan, matrix = run_plan(merged(tmp_path, {"uv.lock": b"a\n"}, {"uv.lock": b"b\n"}))
+    done, _, plan, matrix = run_plan(
+        merged(tmp_path, {"uv.lock": b"a\n", "pyproject.toml": b""}, {"uv.lock": b"b\n"})
+    )
     assert done.returncode == 0, done.stdout + done.stderr
     assert plan is not None
     assert matrix is not None
@@ -4286,7 +4215,9 @@ def test_the_review_result_is_what_auto_merge_reads(
     )
     # The review condition reads no setting; these keep the test off auto-merge.toml.
     off = auto_merge.DependabotRules(updates=(), manifests=(), lockfiles=(), pushers=())
-    rules = auto_merge.Rules(auto_merge.Limits(800, 30, 15, 40), (), (), (), ("python",), (), off)
+    rules = auto_merge.Rules(
+        auto_merge.Limits(800, 1600, 30, 15, 40), (), (), (), ("python",), (), off
+    )
     pr = auto_merge.PullRequest(replay, "infrastructure", 1, rules)
     pr.data = {"headRefOid": sha}
     check = auto_merge.review(pr)
