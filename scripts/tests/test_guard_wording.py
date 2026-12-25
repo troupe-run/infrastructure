@@ -1,5 +1,5 @@
 """The delivered-wording rule finds a target's test copying a delivered sentence (spec:
-development-workflow; delivered-wording design D3, D4)."""
+guard-delivery; delivered-wording design D3, D4)."""
 
 from collections.abc import Callable, Iterable
 
@@ -78,11 +78,14 @@ def test_the_flag_names_the_file_line_words_source_and_import() -> None:
     )
 
 
-def test_while_it_warns_the_text_says_warning() -> None:
+def test_the_rule_refuses_by_default() -> None:
+    assert gw.WORDING_REFUSES is True
+
+
+def test_the_warning_text_says_warning() -> None:
     found = gw.wording_decision(find(MERGE_GROUP_TEST))
     warning = gw.wording_warning(found)
     assert warning.startswith("guard: delivered-wording (warning): tests/test_x.py:3 ")
-    assert gw.WORDING_REFUSES is False
 
 
 def test_an_expectation_built_from_the_script_is_not_flagged() -> None:

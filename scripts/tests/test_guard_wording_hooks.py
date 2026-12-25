@@ -1,6 +1,6 @@
-"""The delivered-wording rule in the commit hook and the guard's GitHub check: it warns and lets
-the commit or check pass, until it refuses (spec: development-workflow; delivered-wording design
-D5, D6)."""
+"""The delivered-wording rule in the commit hook and the guard's GitHub check: it refuses, and
+with WORDING_REFUSES False it warns and lets the commit or check pass (spec: guard-delivery;
+delivered-wording design D5, D6; delivered-wording-refuses design D1, D2)."""
 
 import json
 from collections.abc import Callable
@@ -40,11 +40,38 @@ def receiving(repo: Repo) -> None:
     git(repo.path, "commit", "-q", "--no-verify", "-m", "docs(openspec): plan add-thing")
 
 
-def test_a_staged_copying_test_is_committed_with_the_warning(
+def warning_only(repo: Repo) -> None:
+    """The repository's copy of the guard with the rule turned back to warning."""
+    path = "scripts/guard_wording.py"
+    text = (repo.path / path).read_text(encoding="utf-8")
+    assert "\nWORDING_REFUSES = True\n" in text
+    repo.write(path, text.replace("\nWORDING_REFUSES = True\n", "\nWORDING_REFUSES = False\n"))
+    git(repo.path, "add", path)
+    git(repo.path, "commit", "-q", "--no-verify", "-m", "chore(guard): warn only")
+
+
+def test_a_staged_copying_test_is_refused_under_delivered_wording(
     make_repo: Callable[[], Repo],
 ) -> None:
     repo = make_repo()
     repo.hooks_on()
+    receiving(repo)
+    before = repo.head()
+    repo.write(TEST, COPYING)
+    result = repo.commit("test(capacity): check the merge group")
+    assert result.returncode != 0
+    assert repo.head() == before
+    assert f"guard: delivered-wording: {TEST}:2 copies" in result.stderr
+    assert "(warning)" not in result.stderr
+    assert "`from runner_capacity import next_step`" in result.stderr
+
+
+def test_with_the_switch_off_a_staged_copying_test_is_committed_with_the_warning(
+    make_repo: Callable[[], Repo],
+) -> None:
+    repo = make_repo()
+    repo.hooks_on()
+    warning_only(repo)
     receiving(repo)
     before = repo.head()
     repo.write(TEST, COPYING)
@@ -82,9 +109,12 @@ def test_a_commit_with_no_test_file_reads_no_delivered_file(tmp_path: Path) -> N
     assert read == []
 
 
-def test_the_check_warns_on_a_copying_test_and_passes(
-    make_repo: Callable[[], Repo], capsys: pytest.CaptureFixture[str]
+def test_with_the_switch_off_the_check_warns_on_a_copying_test_and_passes(
+    make_repo: Callable[[], Repo],
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    monkeypatch.setattr(guard_wording, "WORDING_REFUSES", False)
     repo = make_repo()
     receiving(repo)
     base = repo.head()
@@ -98,10 +128,9 @@ def test_the_check_warns_on_a_copying_test_and_passes(
     assert out.count("\n") == 1
 
 
-def test_once_it_refuses_the_check_fails_under_delivered_wording(
-    make_repo: Callable[[], Repo], monkeypatch: pytest.MonkeyPatch
+def test_the_check_fails_under_delivered_wording_on_a_copying_test(
+    make_repo: Callable[[], Repo], capsys: pytest.CaptureFixture[str]
 ) -> None:
-    monkeypatch.setattr(guard_wording, "WORDING_REFUSES", True)
     repo = make_repo()
     receiving(repo)
     base = repo.head()
@@ -111,6 +140,7 @@ def test_once_it_refuses_the_check_fails_under_delivered_wording(
     [refusal] = guard.run_ci(repo.path, base, repo.head(), "add-thing")
     assert refusal.rule == "delivered-wording"
     assert f"{TEST}:2 copies" in refusal.problem
+    assert "::warning::" not in capsys.readouterr().out
 
 
 def test_the_source_repository_gets_no_warning(
