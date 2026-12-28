@@ -1,5 +1,7 @@
 """scripts/tofu_text.py reads values from the OpenTofu configuration's text."""
 
+import re
+
 import pytest
 
 import tofu_text
@@ -55,3 +57,53 @@ def test_the_configurations_guard_targets_are_troupe_website_and_claude_plugins(
         tofu_text.REPOSITORIES_TF.read_text(encoding="utf-8"),
     )
     assert targets == ["claude-plugins", "troupe", "website"]
+
+
+def module(name: str, *settings: str) -> str:
+    lines = "".join(f"  {setting}\n" for setting in settings)
+    return f'module "repo_{name}" {{\n  source = "./x"\n  name   = "{name}"\n{lines}}}\n'
+
+
+def test_a_repository_is_protected_unless_its_main_ruleset_is_none() -> None:
+    text = (
+        module("a")
+        + module("b", 'main_ruleset  = "app-only"')
+        + module("c", 'main_ruleset = "none"')
+        + module("d", 'main_ruleset = "pull-request"')
+    )
+    assert tofu_text.protected_repositories(text) == {"a", "b", "d"}
+    assert tofu_text.unprotected_repositories(text) == {"c"}
+
+
+def test_a_commented_out_main_ruleset_is_not_read() -> None:
+    text = module("a", '# main_ruleset = "none" until its first push')
+    assert tofu_text.protected_repositories(text) == {"a"}
+
+
+@pytest.mark.parametrize("value", ['"none "', "var.ruleset", '"open"', "none"])
+def test_a_main_ruleset_it_does_not_know_is_named(value: str) -> None:
+    with pytest.raises(tofu_text.ShapeError, match="repo_a's main_ruleset is"):
+        tofu_text.main_rulesets(module("a", f"main_ruleset = {value}"))
+
+
+def test_a_module_with_no_quoted_name_is_named() -> None:
+    with pytest.raises(tofu_text.ShapeError, match="repo_a has no quoted name"):
+        tofu_text.main_rulesets('module "repo_a" {\n  name = local.x\n}\n')
+
+
+def test_no_repository_modules_is_an_error_not_an_empty_answer() -> None:
+    with pytest.raises(tofu_text.ShapeError, match="no module"):
+        tofu_text.main_rulesets("locals {}\n")
+
+
+@pytest.mark.tofu
+def test_the_rulesets_it_knows_are_the_modules() -> None:
+    text = (tofu_text.REPO / "tofu" / "modules" / "repository" / "variables.tf").read_text("utf-8")
+    block = re.search(r'variable "main_ruleset" \{(.*?)\n\}', text, re.S)
+    assert block is not None
+    default = re.search(r'default\s*=\s*"([^"]+)"', block.group(1))
+    allowed = re.search(r"contains\(\[(.*?)\]", block.group(1))
+    assert default is not None
+    assert allowed is not None
+    assert default.group(1) == tofu_text.DEFAULT_RULESET
+    assert re.findall(r'"([^"]+)"', allowed.group(1)) == list(tofu_text.RULESETS)

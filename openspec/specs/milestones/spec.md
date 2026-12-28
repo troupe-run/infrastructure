@@ -33,12 +33,16 @@ description and state.
 - **THEN** the plan shows it created in every listed repository, and no other milestone changes
 
 ### Requirement: The milestones go to every managed repository
-The repositories that get the milestones SHALL be exactly the managed repositories, and `scripts/check.py` SHALL fail
-when the two differ, naming each repository that is in one and not the other.
+The repositories that get the milestones SHALL be exactly the managed repositories whose `main` is protected, and
+`scripts/check.py` SHALL fail when the two differ, naming each repository that is in one and not the other.
 
 #### Scenario: A new managed repository
-- **WHEN** a managed repository is added and the milestone repository list isn't updated
+- **WHEN** a managed repository with a ruleset on `main` is added and the milestone repository list isn't updated
 - **THEN** `scripts/check.py` fails, naming the repository and the file to add it to
+
+#### Scenario: A repository that isn't protected yet
+- **WHEN** a managed repository has no ruleset on `main` and the milestone repository list names it
+- **THEN** `scripts/check.py` fails, naming the repository
 
 ### Requirement: The milestone declaration is well formed
 `scripts/check.py` SHALL fail when two declared milestones share a key or a title, or when a declared state is

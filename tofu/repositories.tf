@@ -200,3 +200,28 @@ module "repo_claude_plugins" {
   # limits, as website's: no macOS legs wait behind troupe's (design D4).
   merge_queue = true
 }
+
+# The folder the orchestrator session starts in, published as a skeleton: the setup files, with the
+# repository clones it holds ignored (#695). OpenTofu creates it, the first repository here that
+# isn't imported (owner, 2026-12-28; create-workspace-repo design D1).
+module "repo_workspace" {
+  source      = "./modules/repository"
+  name        = "workspace"
+  description = "The folder the troupe-run orchestrator works from: its settings, and a script that clones the org's repositories"
+  topics      = ["claude-code", "workspace"]
+  # No ruleset until its first commit is pushed, which a ruleset would refuse. Removing this line
+  # protects main, and scripts/check.py then names every list that must gain it (design D1, D2).
+  main_ruleset = "none"
+  # It receives nothing from here, by the owner's choice (2026-12-28), and runs no workflow, so one
+  # added by hand would never run. scripts/tests/test_workspace_repo.py holds both (design D4, D5).
+  actions_enabled = false
+  # The org's roadmap (project 1) is linked here once it's protected, and turning projects off would
+  # hide it from the repository (design D4).
+  has_projects = true
+  labels = concat(
+    local.github_default_labels,
+    local.workflow_labels,
+    local.kind_labels,
+    local.dependabot_labels["workspace"],
+  )
+}

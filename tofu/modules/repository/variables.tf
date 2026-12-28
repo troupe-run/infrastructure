@@ -79,7 +79,7 @@ variable "actions_enabled" {
 # Which ruleset covers main (spec: rulesets; required-checks design D4):
 #   pull-request  changes arrive by pull request, merged by rebase once the required checks pass
 #   app-only      only the App in app_bypass_id changes main (.github)
-#   none          no ruleset (the probe, or a repository not protected yet)
+#   none          no ruleset (the probe, or a repository not protected yet, which every plan reports)
 variable "main_ruleset" {
   type    = string
   default = "pull-request"

@@ -5,11 +5,13 @@ Usage (in .github/workflows/tofu.yml):
     uv run --no-config --no-project --python 3.15 scripts/plan_checks.py \
         --plan-json plan.json --summary checks.md
 
-Spec: dns ("A record added outside OpenTofu is reported", "An inactive zone is reported");
-design: manage-dns-as-code D5. A failing check block is only a warning, so it never stops a plan,
-and `tofu show` of a saved plan leaves it out. This prints a `::warning::` annotation for each one,
-which GitHub shows on the run, and writes a Markdown section for the posted plan and the step
-summary. A status this doesn't know is an error rather than ignored.
+Spec: dns ("A record added outside OpenTofu is reported", "An inactive zone is reported") and
+repositories ("Every plan reports an unprotected repository"); design: manage-dns-as-code D5.
+
+A failing check block is only a warning, so it never stops a plan, and `tofu show` of a saved plan
+leaves it out. This prints a `::warning::` annotation for each one, which GitHub shows on the run,
+and writes a Markdown section for the posted plan and the step summary.
+A status this doesn't know is an error rather than ignored.
 """
 
 import argparse
@@ -53,7 +55,7 @@ def annotation(name: str, message: str) -> str:
 def summary(found: list[tuple[str, str]]) -> str:
     if not found:
         return ""
-    lines = ["**Check warnings** (a plan doesn't fix these; see spec dns):", ""]
+    lines = ["**Check warnings** (applying the plan doesn't fix these):", ""]
     lines += [f"- `{name}`: {message}" for name, message in found]
     return "\n".join(lines) + "\n"
 

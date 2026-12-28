@@ -18,7 +18,8 @@ creating one takes two changes. This is the first (#696).
   protected, the same tests require it in each.
 - Every plan warns about an unprotected repository, so the second change can't be forgotten.
 - workspace receives no delivered file and no Dependabot configuration, and a test holds that (owner, 2026-12-28).
-- The README's "Adding a repository" describes both routes: imported, or created by OpenTofu.
+- A new page, `docs/adding-a-repository.md`, moved out of the README, describes both routes: imported, or created by
+  OpenTofu.
 
 Out of scope, for the second change: the ruleset, DCO, the merge queue, the milestones, the board link, the
 out-of-band records, the contributing guide's row and the licence requirement. The workspace's own files change in
