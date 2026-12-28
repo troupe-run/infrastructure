@@ -90,6 +90,8 @@ def test_each_target_gets_its_own_generated_claude_settings(
     }
     assert "troupe-decisions@troupe-run" in plugins["troupe"]
     assert "troupe-decisions@troupe-run" not in plugins["website"]
+    for name, enabled in plugins.items():
+        assert "troupe-rules@troupe-run" in enabled, name
 
 
 def test_a_target_with_no_generated_claude_settings_fails_naming_the_file(tmp_path: Path) -> None:

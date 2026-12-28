@@ -4,10 +4,11 @@
     "repo": "troupe-run/claude-plugins",
     "autoUpdate": true
   },
+  "required": ["troupe-rules"],
   "repositories": {
-    "claude-plugins": ["troupe-coordination"],
-    "infrastructure": ["troupe-coordination"],
-    "troupe": ["troupe-coordination", "troupe-decisions"],
-    "website": ["troupe-coordination"]
+    "claude-plugins": ["troupe-coordination", "troupe-rules"],
+    "infrastructure": ["troupe-coordination", "troupe-rules"],
+    "troupe": ["troupe-coordination", "troupe-decisions", "troupe-rules"],
+    "website": ["troupe-coordination", "troupe-rules"]
   }
 }
