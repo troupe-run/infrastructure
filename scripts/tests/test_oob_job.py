@@ -15,7 +15,9 @@ from typing import Any
 import pytest
 import yaml
 from conftest import REPO
-from test_app_token_inputs import granted
+from test_app_token_inputs import granted, token_steps, workflows
+
+import tofu_text
 
 TOFU = REPO / ".github" / "workflows" / "tofu.yml"
 
@@ -282,3 +284,28 @@ def test_the_token_reaches_every_repository_oob_reads() -> None:
         *milestones["repositories"],
     }
     assert read <= granted, sorted(read - granted)
+
+
+def tokens_for_several_repositories() -> dict[str, list[str]]:
+    """Each App-token step of the two workflows that plan the org which names more than one
+    repository, and the ones it names. The rest name one, or take theirs from the plan."""
+    return {
+        f"{name} ({where})": repositories
+        for name in ("tofu.yml", "tofu-pr-plan.yml")
+        for where, step in token_steps(workflows()[name])
+        if len(repositories := str(step["with"].get("repositories", "")).split(",")) > 1
+    }
+
+
+@pytest.mark.tofu
+def test_each_token_for_several_repositories_names_exactly_the_protected_ones() -> None:
+    """GitHub refuses a token that names a repository that doesn't exist, and one with no ruleset
+    on main may not yet (create-workspace-repo design D2)."""
+    found = tokens_for_several_repositories()
+    jobs = sorted(where.split(":")[0] for where in found)
+    assert jobs == ["tofu-pr-plan.yml (plan", "tofu.yml (oob", "tofu.yml (plan"]
+    text = tofu_text.REPOSITORIES_TF.read_text(encoding="utf-8")
+    protected = sorted(tofu_text.protected_repositories(text))
+    assert {where: sorted(named) for where, named in found.items()} == dict.fromkeys(
+        found, protected
+    )

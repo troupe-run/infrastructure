@@ -12,6 +12,11 @@ REPO = Path(__file__).resolve().parent.parent
 GUARD_DELIVERY_TF = REPO / "tofu" / "guard_delivery.tf"
 REPOSITORIES_TF = REPO / "tofu" / "repositories.tf"
 
+# What the repository module accepts as main_ruleset, and its default (tofu/modules/repository/
+# variables.tf; a test holds these to it).
+DEFAULT_RULESET = "pull-request"
+RULESETS = (DEFAULT_RULESET, "app-only", "none")
+
 
 class ShapeError(Exception):
     """The configuration's text isn't the shape a reader expects."""
@@ -48,6 +53,39 @@ def module_names(repositories_tf: str) -> dict[str, str]:
     return dict(
         re.findall(r'module "(repo_\w+)" \{.*?\n  name\s+= "([^"]+)"', repositories_tf, re.S)
     )
+
+
+def main_rulesets(repositories_tf: str) -> dict[str, str]:
+    """Each managed repository's name mapped to its module's `main_ruleset`, or the module's
+    default where it sets none."""
+    rulesets = {}
+    for key, body in re.findall(r'^module "(repo_\w+)" \{\n(.*?)^\}', repositories_tf, re.S | re.M):
+        name = re.search(r'^  name\s*=\s*"([^"]+)"', body, re.M)
+        if name is None:
+            raise ShapeError(f"{key} has no quoted name in tofu/repositories.tf")
+        setting = re.search(r"^\s*main_ruleset\s*=\s*(.+?)\s*$", body, re.M)
+        value = setting.group(1) if setting else f'"{DEFAULT_RULESET}"'
+        if value not in {f'"{ruleset}"' for ruleset in RULESETS}:
+            raise ShapeError(
+                f"{key}'s main_ruleset is {value} in tofu/repositories.tf; "
+                f"use one of {', '.join(RULESETS)}, quoted"
+            )
+        rulesets[name.group(1)] = value.strip('"')
+    if not rulesets:
+        raise ShapeError('no module "repo_*" in tofu/repositories.tf')
+    return rulesets
+
+
+def protected_repositories(repositories_tf: str) -> set[str]:
+    """The managed repositories with a ruleset on main. The lists that need a repository to exist
+    on GitHub name exactly these (spec: repositories, "A repository OpenTofu creates is protected by
+    a second change"; create-workspace-repo design D2)."""
+    return {name for name, ruleset in main_rulesets(repositories_tf).items() if ruleset != "none"}
+
+
+def unprotected_repositories(repositories_tf: str) -> set[str]:
+    """The managed repositories with no ruleset on main yet: OpenTofu may not have created them."""
+    return {name for name, ruleset in main_rulesets(repositories_tf).items() if ruleset == "none"}
 
 
 def guard_targets(guard_delivery_tf: str, repositories_tf: str) -> list[str]:

@@ -221,6 +221,17 @@ resource "github_repository_ruleset" "main" {
   }
 }
 
+# A repository OpenTofu creates starts with no ruleset, so its first commit can be pushed, and a
+# second change protects it (docs/adding-a-repository.md). Until then every plan warns
+# (scripts/plan_checks.py): a check never stops a plan (spec: repositories; create-workspace-repo
+# design D3).
+check "main_protected" {
+  assert {
+    condition     = var.main_ruleset != "none"
+    error_message = "${var.name}'s main has no ruleset, so anyone who can write to it can push to main. Once its first commit is pushed, remove main_ruleset = \"none\" from its module in tofu/repositories.tf (docs/adding-a-repository.md)."
+  }
+}
+
 # Only the App changes main: no push, no pull request merge, no force-push or deletion, by anyone
 # else, org owners included. The owner's break-glass is editing the ruleset on GitHub
 # (required-checks design D4).

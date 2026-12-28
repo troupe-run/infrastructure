@@ -14,6 +14,7 @@ from test_mutation_workflows import PR, fake_gh, load, step_script
 from test_tofu_merge_group import evaluate
 
 import mutation_pr as pr
+import tofu_text
 
 pytestmark = [pytest.mark.mutation, pytest.mark.oob, pytest.mark.tofu, pytest.mark.schedules]
 
@@ -148,7 +149,9 @@ def test_the_mutate_label_is_declared_with_the_workflows_labels_in_every_reposit
     assert len(label["description"]) <= 100  # GitHub's limit
     tf = (REPO / "tofu" / "repositories.tf").read_text(encoding="utf-8")
     blocks = re.split(r'\nmodule "', tf)[1:]
-    assert len(blocks) == 5, [block.split('"')[0] for block in blocks]
+    assert len(blocks) == len(tofu_text.main_rulesets(tf)), [
+        block.split('"')[0] for block in blocks
+    ]
     for block in blocks:
         assert "local.workflow_labels," in block, block.split('"')[0]
     # The workflow takes off the label it's declared as.

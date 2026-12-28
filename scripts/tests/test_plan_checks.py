@@ -47,6 +47,51 @@ REAL_CHECKS: list[dict[str, Any]] = [
 ]
 
 
+# The same, copied from `tofu show -json` of a saved plan (OpenTofu 1.13.13, 2026-12-28; spec:
+# repositories). The plan was of a throwaway configuration, not tofu/: two calls of one module with
+# no provider, whose check has the repository module's name, failing for one and passing for the
+# other.
+REAL_MODULE_CHECKS: list[dict[str, Any]] = [
+    {
+        "address": {
+            "kind": "check",
+            "module": "module.repo_a",
+            "name": "main_protected",
+            "to_display": "module.repo_a.check.main_protected",
+        },
+        "status": "pass",
+        "instances": [
+            {
+                "address": {
+                    "module": "module.repo_a",
+                    "to_display": "module.repo_a.check.main_protected",
+                },
+                "status": "pass",
+            }
+        ],
+    },
+    {
+        "address": {
+            "kind": "check",
+            "module": "module.repo_workspace",
+            "name": "main_protected",
+            "to_display": "module.repo_workspace.check.main_protected",
+        },
+        "status": "fail",
+        "instances": [
+            {
+                "address": {
+                    "module": "module.repo_workspace",
+                    "to_display": "module.repo_workspace.check.main_protected",
+                },
+                "status": "fail",
+                "problems": [{"message": "workspace has no ruleset."}],
+            }
+        ],
+    },
+]
+
+
 def check(name: str, status: str, message: str | None = None) -> dict[str, Any]:
     instance: dict[str, Any] = {"address": {"to_display": f"check.{name}"}, "status": status}
     if message is not None:
@@ -60,6 +105,12 @@ def check(name: str, status: str, message: str | None = None) -> dict[str, Any]:
 
 def test_a_failed_check_is_one_warning_naming_it() -> None:
     assert plan_checks.warnings({"checks": REAL_CHECKS}) == [("check.undeclared_records", MESSAGE)]
+
+
+def test_a_failed_check_in_a_module_names_the_module() -> None:
+    assert plan_checks.warnings({"checks": REAL_MODULE_CHECKS}) == [
+        ("module.repo_workspace.check.main_protected", "workspace has no ruleset.")
+    ]
 
 
 def test_a_plan_with_no_checks_has_no_warnings() -> None:

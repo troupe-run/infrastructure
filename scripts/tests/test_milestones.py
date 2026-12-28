@@ -14,6 +14,8 @@ from typing import Any, TypeGuard
 import pytest
 from conftest import REPO
 
+import tofu_text
+
 pytestmark = [pytest.mark.milestones, pytest.mark.tofu]
 
 TOFU = REPO / "tofu"
@@ -49,29 +51,19 @@ def read_declaration(text: str) -> object:
     return json.loads(text, parse_constant=refuse_constant)
 
 
-def managed_repositories(repositories_tf: str) -> set[str]:
-    """The name given to each top-level `module "repo_*"` call. A text reading, not HCL."""
-    names = set()
-    for block in re.split(r'^(?=module ")', repositories_tf, flags=re.MULTILINE)[1:]:
-        if not block.startswith('module "repo_'):
-            continue
-        name = re.search(r'^  name\s*=\s*"([^"]+)"', block, re.MULTILINE)
-        if name:
-            names.add(name.group(1))
-    return names
-
-
-def repository_problems(listed: list[str], managed: set[str]) -> list[str]:
-    """Each repository that's managed and not listed, or listed and not managed."""
+def repository_problems(listed: list[str], protected: set[str]) -> list[str]:
+    """Each repository that's protected and not listed, or listed and not protected: one with no
+    ruleset on main may not exist on GitHub yet (create-workspace-repo design D2)."""
     found = [
-        f"{name}: managed in tofu/repositories.tf but has no milestones; "
+        f"{name}: managed and protected in tofu/repositories.tf but has no milestones; "
         "add it to tofu/milestones.json's repositories"
-        for name in sorted(managed - set(listed))
+        for name in sorted(protected - set(listed))
     ]
     found += [
-        f"{name}: in tofu/milestones.json's repositories but not managed in tofu/repositories.tf; "
+        f"{name}: in tofu/milestones.json's repositories but not managed and protected in "
+        "tofu/repositories.tf; "
         "remove it from tofu/milestones.json"
-        for name in sorted(set(listed) - managed)
+        for name in sorted(set(listed) - protected)
     ]
     return found
 
@@ -189,26 +181,34 @@ def milestone(
     return {"key": key, "title": title or key, "state": state, "description": "x", **extra}
 
 
-def test_every_managed_repository_gets_the_milestones_and_no_other() -> None:
+def test_every_protected_repository_gets_the_milestones_and_no_other() -> None:
     declared = json.loads(MILESTONES.read_text(encoding="utf-8"))
-    managed = managed_repositories(REPOSITORIES_TF.read_text(encoding="utf-8"))
-    assert managed, "no managed repositories found in tofu/repositories.tf"
-    assert repository_problems(declared["repositories"], managed) == []
+    protected = tofu_text.protected_repositories(REPOSITORIES_TF.read_text(encoding="utf-8"))
+    assert repository_problems(declared["repositories"], protected) == []
 
 
-def test_a_managed_repository_missing_from_the_list_is_named_with_the_file() -> None:
-    managed = managed_repositories(REPOSITORIES_TF.read_text(encoding="utf-8"))
-    listed = sorted(managed - {"website"})
-    assert repository_problems(listed, managed) == [
-        "website: managed in tofu/repositories.tf but has no milestones; "
+def test_a_protected_repository_missing_from_the_list_is_named_with_the_file() -> None:
+    protected = tofu_text.protected_repositories(REPOSITORIES_TF.read_text(encoding="utf-8"))
+    listed = sorted(protected - {"website"})
+    assert repository_problems(listed, protected) == [
+        "website: managed and protected in tofu/repositories.tf but has no milestones; "
         "add it to tofu/milestones.json's repositories"
     ]
 
 
+def test_a_listed_repository_with_no_ruleset_yet_is_named() -> None:
+    text = (
+        'module "repo_a" {\n  name = "a"\n}\n'
+        'module "repo_new" {\n  name         = "new"\n  main_ruleset = "none"\n}\n'
+    )
+    [problem] = repository_problems(["a", "new"], tofu_text.protected_repositories(text))
+    assert problem.startswith("new: in tofu/milestones.json's repositories but not managed and")
+
+
 def test_a_listed_repository_that_is_not_managed_is_named() -> None:
     assert repository_problems(["troupe", "gone"], {"troupe"}) == [
-        "gone: in tofu/milestones.json's repositories but not managed in tofu/repositories.tf; "
-        "remove it from tofu/milestones.json"
+        "gone: in tofu/milestones.json's repositories but not managed and protected in "
+        "tofu/repositories.tf; remove it from tofu/milestones.json"
     ]
 
 

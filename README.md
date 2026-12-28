@@ -28,7 +28,7 @@ that closes the issue. Specs live in `openspec/specs/`.
 | `tofu/board.tf` | What the org's automated runs need to write to the troupe roadmap board, to put an issue they opened on it (website's weekly link check, and the schedule watch and `dependabot-issues` here) or to set its `Capability` options' descriptions after an approved apply: a `board` environment on website and on infrastructure, each limited to `main`, and the board App's client ID in each. The App and its key are set up by hand ([oob/README.md](oob/README.md#the-board-app-set-up-by-hand)) |
 | `tofu/docs.tf` | What troupe's release workflow and infrastructure's milestones notice need to start the website's build: a `docs` environment on troupe and on infrastructure, each limited to `main`, and the docs App's client ID in both. The App and its key are set up by hand ([oob/README.md](oob/README.md#the-docs-app-set-up-by-hand)) |
 | `tofu/dependabot_issues.tf`, `tofu/dependabot_dispatch.tf` | What the Dependabot issues workflow needs. `dependabot_issues.tf` holds the `dependabot-issues` environment on infrastructure, limited to `main`, and the `troupe-run-dependabot` App's client ID. `dependabot_dispatch.tf` holds a `dependabot-dispatch` environment on troupe, website and claude-plugins, each limited to `main`, and the `troupe-run-dispatch` App's client ID in both. Their dispatcher uses it to start the workflow when Dependabot acts there. The Apps and their keys are set up by hand ([oob/README.md](oob/README.md#the-dispatch-app-set-up-by-hand)) |
-| `tofu/milestones.json`, `tofu/milestones.tf` | The release milestones (0.1.0 to 0.20.0, and 1.0.0; each a planned troupe release described by what a user gets), the same in every managed repository so the roadmap board groups them by title. A finished release is closed by setting its state, never removed, and a milestone's key never changes, so a rename happens in place. A key and a title can differ: the title is the version, so anything that reads the file uses the title. GitHub refuses two milestones with one title, so titles that move between milestones take two applies: each first gets an `interim_title`, such as `0.2.0 (renumbering)`, applied instead of its title, and a later change removes it. Between that change's merge and its apply, the interim titles are on GitHub but no longer declared, so the drift job is red until the apply; say so before the owner approves |
+| `tofu/milestones.json`, `tofu/milestones.tf` | The release milestones (0.1.0 to 0.20.0, and 1.0.0; each a planned troupe release described by what a user gets), the same in every managed repository whose `main` is protected, so the roadmap board groups them by title. A finished release is closed by setting its state, never removed, and a milestone's key never changes, so a rename happens in place. A key and a title can differ: the title is the version, so anything that reads the file uses the title. GitHub refuses two milestones with one title, so titles that move between milestones take two applies: each first gets an `interim_title`, such as `0.2.0 (renumbering)`, applied instead of its title, and a later change removes it. Between that change's merge and its apply, the interim titles are on GitHub but no longer declared, so the drift job is red until the apply; say so before the owner approves |
 | `tofu/dns.json`, `tofu/dns.tf` | troupe.run's DNS records in Cloudflare: the site's, the org's and Pages' domain verification, the mail lockdown and the CAA policy, and the zone's Universal SSL setting, declared off so Cloudflare adds no CAA records of its own. No record is proxied, TTLs are automatic, and a record's key never changes, so an edit happens in place. The zone, the token and the nameservers at Gandi are set up by hand ([oob/README.md](oob/README.md#trouperuns-dns-set-up-by-hand)) |
 | `org-profile/` | The source of `troupe-run/.github`'s files, byte for byte |
 | `scripts/guard.py` and its `scripts/guard_*.py` modules, `scripts/guard_pytest.py`, `.githooks/`, `.claude/settings.json`, `.github/workflows/guard.yml` | The guard: this repo's own, and the source of every delivered copy |
@@ -38,6 +38,7 @@ that closes the issue. Specs live in `openspec/specs/`.
 | `docs/guard-commands.md` | Which `git` and `gh` commands the guard's Claude rules reach, and how it reads their flags |
 | `docs/pull-requests.md` | From pull request to merge: working on a pull request, linking issues, the merge gates and auto-merge |
 | `docs/delivery-preview.md` | The delivery preview: what it runs in each target before a delivery, what to do when it fails, and how a target's tests check a delivered script without copying its wording |
+| `docs/adding-a-repository.md` | How a repository comes to be managed here: imported, or created by OpenTofu in two changes |
 | `docs/tool-versions.md` | Tool versions: the OpenSpec pin and its skills, the guard's Node, and the supported Python |
 | `docs/scheduled-workflows.md` | Scheduled workflows: how late GitHub starts them, and the events that pace auto-merge and the capacity sweep |
 | `docs/mutation-testing.md` | Mutation testing: the nightly run, the report on each ready pull request, and what each judges by |
@@ -350,12 +351,8 @@ removed {
 }
 ```
 
-**Adding a repository:** add it to the `troupe-run-infrastructure` App's installation first, and update the list in
-`oob/README.md`. Without the App, OpenTofu sees only the repository's public view. A new repository gets the "protect
-main" ruleset unless its `module` block sets `main_ruleset` to `app-only` or `none`. It gets Dependabot alerts and
-security updates, secret scanning and push protection from the module too. Its dependency graph, which Dependabot
-needs, is turned on by the org's code security configuration: add the repository to `oob/code-security.json` and
-have the owner attach the configuration to it (`oob/README.md`).
+**Adding a repository** is done by importing one that exists, or by letting OpenTofu create it, which takes two changes:
+[docs/adding-a-repository.md](docs/adding-a-repository.md).
 
 ## How main is protected
 
@@ -363,7 +360,8 @@ have the owner attach the configuration to it (`oob/README.md`).
 not by merging a pull request, and the owner has no bypass. Its files are written from `org-profile/` here, so change
 them there. The break-glass is the same as below: edit or disable the ruleset on GitHub, and the next plan restores it.
 
-Every other managed repository has a ruleset named "protect main" on its default branch:
+Every other managed repository has a ruleset named "protect main" on its default branch, except one OpenTofu has just
+created ([docs/adding-a-repository.md](docs/adding-a-repository.md)):
 - **Changes reach `main` only through a pull request,** merged with a rebase. No approval is required. A direct push,
   a force-push, a merge commit and a squash are all refused, for the owner too. GitHub refuses to delete a default
   branch anyway.
