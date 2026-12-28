@@ -9,6 +9,9 @@ The hooks are edited by hand in this repository's .claude/settings.json. This sc
 `extraKnownMarketplaces` and `enabledPlugins` keys: it writes them back from the policy, and writes
 each guard target's whole file to tofu/claude-settings/<repository>.json, which OpenTofu delivers
 (tofu/guard_delivery.tf). A test fails while any of them differs from what this writes.
+
+The policy's `required` list names the plugins every governed repository must enable; it refuses
+an entry that leaves one out, and any top-level key it doesn't know (enable-troupe-rules).
 """
 
 import json
@@ -32,6 +35,9 @@ generated-by this script (spec: pr-review; review-skips-generated-copies design 
 # The keys this script writes; every other key is the hand-edited source's.
 OWNED = ("extraKnownMarketplaces", "enabledPlugins")
 MARKETPLACE_KEYS = {"name", "repo", "autoUpdate"}
+POLICY_KEYS = {"marketplace", "repositories", "required"}
+"""The policy's top-level keys. Any other is an error, so a misspelt `required` can't read as
+"nothing required" (enable-troupe-rules design D2)."""
 WHERE = "tofu/claude-plugins.json"
 
 
@@ -40,11 +46,17 @@ class PolicyError(Exception):
 
 
 def problems(policy: dict[str, Any], targets: list[str]) -> list[str]:
-    """Each way the policy is wrong for these guard targets, named."""
-    found: list[str] = []
+    """Each way the policy is wrong for these guard targets, named.
+
+    `required`, when present, lists by bare name the plugins every governed repository's entry
+    must list too (enable-troupe-rules design D1); when absent, nothing is required."""
+    found: list[str] = [
+        f"{WHERE}: unknown policy key `{key}`" for key in sorted(set(policy) - POLICY_KEYS)
+    ]
+    required = required_plugins(policy, found)
     marketplace = policy.get("marketplace")
     if not isinstance(marketplace, dict):
-        return [f"{WHERE}: `marketplace` must be an object with `name` and `repo`"]
+        return [*found, f"{WHERE}: `marketplace` must be an object with `name` and `repo`"]
     for key in sorted(set(marketplace) - MARKETPLACE_KEYS):
         found.append(f"{WHERE}: unknown marketplace key `{key}`")
     for key in ("name", "repo"):
@@ -72,7 +84,27 @@ def problems(policy: dict[str, Any], targets: list[str]) -> list[str]:
                 )
         if len(set(plugins)) != len(plugins):
             found.append(f"{WHERE}: {name} lists a plugin twice")
+        if name in governed:
+            for plugin in required:
+                if plugin not in plugins:
+                    found.append(f"{WHERE}: {name} must enable {plugin}, which `required` lists")
     return found
+
+
+def required_plugins(policy: dict[str, Any], found: list[str]) -> list[str]:
+    """The bare names the policy requires everywhere; each problem with them goes into `found`."""
+    if "required" not in policy:
+        return []
+    required = policy["required"]
+    if not isinstance(required, list) or not all(isinstance(p, str) and p for p in required):
+        found.append(f"{WHERE}: `required` must be a list of plugin names")
+        return []
+    for plugin in required:
+        if "@" in plugin:
+            found.append(f"{WHERE}: `required` names {plugin}; list the plugin's bare name")
+    if len(set(required)) != len(required):
+        found.append(f"{WHERE}: `required` lists a plugin twice")
+    return [plugin for plugin in dict.fromkeys(required) if "@" not in plugin]
 
 
 def settings_for(base: dict[str, Any], policy: dict[str, Any], repository: str) -> dict[str, Any]:

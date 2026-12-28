@@ -14,8 +14,8 @@ governed repository SHALL have an entry, and each enabled plugin SHALL be named 
 
 #### Scenario: Each repository's plugins
 - **WHEN** the policy is read
-- **THEN** `troupe-coordination` is enabled for troupe, infrastructure, website and claude-plugins, and
-  `troupe-decisions` for troupe only
+- **THEN** `troupe-coordination` and `troupe-rules` are enabled for troupe, infrastructure, website and
+  claude-plugins, and `troupe-decisions` for troupe only
 
 #### Scenario: A plugin from another marketplace
 - **WHEN** the policy enables a plugin named for a marketplace other than `troupe-run`
@@ -38,11 +38,18 @@ hooks produce, naming the file and the command that regenerates it.
 #### Scenario: troupe's settings
 - **WHEN** the settings generated for troupe are read
 - **THEN** they hold the guard's hooks, the `troupe-run` marketplace from `troupe-run/claude-plugins`, and
-  `troupe-coordination@troupe-run` and `troupe-decisions@troupe-run` enabled, and nothing else enabled
+  `troupe-coordination@troupe-run`, `troupe-decisions@troupe-run` and `troupe-rules@troupe-run` enabled, and nothing
+  else enabled
+
+#### Scenario: website's and claude-plugins' settings
+- **WHEN** the settings generated for website or claude-plugins are read
+- **THEN** they hold the guard's hooks, the `troupe-run` marketplace, and `troupe-coordination@troupe-run` and
+  `troupe-rules@troupe-run` enabled, and nothing else enabled
 
 #### Scenario: This repository's own settings
 - **WHEN** this repository's `.claude/settings.json` is read
-- **THEN** it holds the guard's hooks, the `troupe-run` marketplace and `troupe-coordination@troupe-run` enabled
+- **THEN** it holds the guard's hooks, the `troupe-run` marketplace, and `troupe-coordination@troupe-run` and
+  `troupe-rules@troupe-run` enabled, and nothing else enabled
 
 #### Scenario: A hook changed without regenerating
 - **WHEN** a hook in this repository's `.claude/settings.json` changes and a target's generated settings don't
@@ -97,3 +104,25 @@ marketplace after a session starts and updates each installed troupe-run plugin 
 - **WHEN** this repository's docs about the plugins are read
 - **THEN** they say an installed plugin is updated after a session starts once a release changes its version, and
   that the new version loads after `/reload-plugins` or at the next launch
+
+### Requirement: The policy names the plugins every governed repository enables
+The policy SHALL list the plugins that every governed repository must enable, by bare name, and SHALL list
+`troupe-rules` there: its rule files are the only copy of the org's working rules. The check SHALL fail while a
+governed repository's entry leaves a required plugin out, naming the repository and the plugin. A policy key the
+check doesn't know SHALL be an error, not ignored.
+
+#### Scenario: Every repository enables the org's rules
+- **WHEN** the policy is read
+- **THEN** `troupe-rules` is a required plugin, and every governed repository's entry lists it
+
+#### Scenario: A repository that leaves a required plugin out
+- **WHEN** a governed repository's entry doesn't list `troupe-rules`
+- **THEN** `scripts/check.py` fails, naming the repository and `troupe-rules`
+
+#### Scenario: A required plugin named for a marketplace
+- **WHEN** the required list names a plugin with `@` in it, such as `troupe-rules@troupe-run`
+- **THEN** `scripts/check.py` fails, saying to list the bare name
+
+#### Scenario: A misspelt policy key
+- **WHEN** the policy has a top-level key other than `marketplace`, `repositories` and `required`, such as `requried`
+- **THEN** `scripts/check.py` fails, naming the key
