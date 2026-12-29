@@ -75,6 +75,29 @@ def test_a_repository_is_protected_unless_its_main_ruleset_is_none() -> None:
     assert tofu_text.unprotected_repositories(text) == {"c"}
 
 
+def test_only_a_pull_request_ruleset_takes_pull_requests() -> None:
+    text = (
+        module("a")
+        + module("b", 'main_ruleset = "app-only"')
+        + module("c", 'main_ruleset = "none"')
+        + module("d", 'main_ruleset = "pull-request"')
+    )
+    assert tofu_text.pull_request_repositories(text) == {"a", "d"}
+
+
+def test_module_settings_reads_each_argument_as_written_and_leaves_out_what_isnt_set() -> None:
+    text = module("a", "has_projects    = true", 'homepage = "https://x"', "# merge_queue = true")
+    assert tofu_text.module_settings(text + module("b")) == {
+        "a": {
+            "source": '"./x"',
+            "name": '"a"',
+            "has_projects": "true",
+            "homepage": '"https://x"',
+        },
+        "b": {"source": '"./x"', "name": '"b"'},
+    }
+
+
 def test_a_commented_out_main_ruleset_is_not_read() -> None:
     text = module("a", '# main_ruleset = "none" until its first push')
     assert tofu_text.protected_repositories(text) == {"a"}

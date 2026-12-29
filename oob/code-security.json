@@ -58,6 +58,12 @@
       "configuration": "troupe-run baseline",
       "status": "attached",
       "dependency_graph": "on"
+    },
+    {
+      "repository": "workspace",
+      "configuration": "troupe-run baseline",
+      "status": "attached",
+      "dependency_graph": "on"
     }
   ]
 }

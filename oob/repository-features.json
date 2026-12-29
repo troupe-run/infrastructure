@@ -23,5 +23,10 @@
     "repository": "claude-plugins",
     "hasPullRequestsEnabled": true,
     "hasSponsorshipsEnabled": false
+  },
+  {
+    "repository": "workspace",
+    "hasPullRequestsEnabled": true,
+    "hasSponsorshipsEnabled": false
   }
 ]

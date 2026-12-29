@@ -16,6 +16,7 @@ repositories. Some of those lists have no test, so a forgotten one would go unse
   table of Apps and the contributing guide's licence and sign-off table.
 - New tests fail when a protected repository is left out of a list that had no test: the board's links, the table of
   Apps, the required checks and the merge queue.
+- The contributing guide says workspace takes a plain pull request, with no OpenSpec change and no Claude review.
 - workspace's licence, Apache-2.0, is written down as a requirement.
 
 Out of scope: anything delivered to workspace, and Actions, which stays off.
@@ -32,6 +33,7 @@ None.
   conversations; a repository that takes pull requests must declare its checks and its queue.
 - `repositories`: workspace is licensed Apache-2.0; the roadmap board is linked to every protected repository that has
   projects on.
+- `org-profile`: the guide says how a pull request into workspace differs.
 - `teams-and-access`: the table of Apps is checked against the repositories that need each one.
 
 ## Impact

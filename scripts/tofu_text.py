@@ -55,24 +55,38 @@ def module_names(repositories_tf: str) -> dict[str, str]:
     )
 
 
+def _modules(repositories_tf: str) -> list[tuple[str, str, dict[str, str]]]:
+    """Each module "repo_*" block's key, its repository's name, and the arguments it sets."""
+    modules = []
+    for key, body in re.findall(r'^module "(repo_\w+)" \{\n(.*?)^\}', repositories_tf, re.S | re.M):
+        arguments = dict(re.findall(r"^  (\w+)[ \t]*=[ \t]*(.+?)[ \t]*$", body, re.M))
+        name = re.fullmatch(r'"([^"]+)"', arguments.get("name", ""))
+        if name is None:
+            raise ShapeError(f"{key} has no quoted name in tofu/repositories.tf")
+        modules.append((key, name.group(1), arguments))
+    if not modules:
+        raise ShapeError('no module "repo_*" in tofu/repositories.tf')
+    return modules
+
+
+def module_settings(repositories_tf: str) -> dict[str, dict[str, str]]:
+    """Each managed repository's name mapped to the arguments its module sets, each as written: a
+    string keeps its quotes, and a value over several lines is only its first."""
+    return {name: arguments for _, name, arguments in _modules(repositories_tf)}
+
+
 def main_rulesets(repositories_tf: str) -> dict[str, str]:
     """Each managed repository's name mapped to its module's `main_ruleset`, or the module's
     default where it sets none."""
     rulesets = {}
-    for key, body in re.findall(r'^module "(repo_\w+)" \{\n(.*?)^\}', repositories_tf, re.S | re.M):
-        name = re.search(r'^  name\s*=\s*"([^"]+)"', body, re.M)
-        if name is None:
-            raise ShapeError(f"{key} has no quoted name in tofu/repositories.tf")
-        setting = re.search(r"^\s*main_ruleset\s*=\s*(.+?)\s*$", body, re.M)
-        value = setting.group(1) if setting else f'"{DEFAULT_RULESET}"'
+    for key, name, arguments in _modules(repositories_tf):
+        value = arguments.get("main_ruleset", f'"{DEFAULT_RULESET}"')
         if value not in {f'"{ruleset}"' for ruleset in RULESETS}:
             raise ShapeError(
                 f"{key}'s main_ruleset is {value} in tofu/repositories.tf; "
                 f"use one of {', '.join(RULESETS)}, quoted"
             )
-        rulesets[name.group(1)] = value.strip('"')
-    if not rulesets:
-        raise ShapeError('no module "repo_*" in tofu/repositories.tf')
+        rulesets[name] = value.strip('"')
     return rulesets
 
 
@@ -81,6 +95,13 @@ def protected_repositories(repositories_tf: str) -> set[str]:
     on GitHub name exactly these (spec: repositories, "A repository OpenTofu creates is protected by
     a second change"; create-workspace-repo design D2)."""
     return {name for name, ruleset in main_rulesets(repositories_tf).items() if ruleset != "none"}
+
+
+def pull_request_repositories(repositories_tf: str) -> set[str]:
+    """The managed repositories whose main takes pull requests: not .github, whose main only the
+    App changes, nor one with no ruleset yet."""
+    rulesets = main_rulesets(repositories_tf)
+    return {name for name, ruleset in rulesets.items() if ruleset == DEFAULT_RULESET}
 
 
 def unprotected_repositories(repositories_tf: str) -> set[str]:

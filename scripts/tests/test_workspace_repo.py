@@ -1,9 +1,9 @@
-"""workspace, the orchestrator's workspace skeleton, is created by OpenTofu and receives nothing
-from here (spec: repositories; create-workspace-repo design D1, D4, D5). These read the HCL as text,
-as the other declaration tests do: a plan needs the App's key."""
+"""workspace, the orchestrator's workspace skeleton, is created by OpenTofu, receives nothing from
+here, and takes signed-off pull requests (specs: repositories, rulesets; create-workspace-repo
+design D1, D4, D5; protect-workspace-repo design D1, D2, D4). These read the HCL as text, as the
+other declaration tests do: a plan needs the App's key."""
 
 import json
-import re
 from typing import Any
 
 import pytest
@@ -22,10 +22,8 @@ WHY = "workspace receives nothing this repository delivers (owner, 2026-12-28; #
 
 def settings() -> dict[str, str]:
     """workspace's module arguments, as written."""
-    text = (TOFU / "repositories.tf").read_text(encoding="utf-8")
-    found = re.search(r'^module "repo_workspace" \{\n(.*?)^\}', text, re.S | re.M)
-    assert found, "tofu/repositories.tf doesn't declare repo_workspace"
-    return dict(re.findall(r"^  (\w+)\s*=\s*(.+?)\s*$", found.group(1), re.M))
+    text = tofu_text.REPOSITORIES_TF.read_text(encoding="utf-8")
+    return tofu_text.module_settings(text)["workspace"]
 
 
 def test_its_features_are_the_owners_choice() -> None:
@@ -36,6 +34,39 @@ def test_its_features_are_the_owners_choice() -> None:
     # The module's defaults: issues on, discussions off.
     assert declared.get("has_issues", "true") == "true"
     assert declared.get("has_discussions", "false") == "false"
+
+
+def test_its_main_takes_pull_requests_through_a_queue_with_the_default_limits() -> None:
+    text = tofu_text.REPOSITORIES_TF.read_text(encoding="utf-8")
+    assert "workspace" in tofu_text.pull_request_repositories(text)
+    declared = settings()
+    assert declared["merge_queue"] == "true"
+    assert "merge_queue_builds" not in declared
+    assert "merge_queue_check_timeout_minutes" not in declared
+
+
+def test_it_requires_dco_alone() -> None:
+    """Actions is off, so a check that a workflow posts could never report there."""
+    assert settings()["required_checks"] == 'local.checks_for["workspace"]'
+    checks = json.loads((TOFU / "required-checks.json").read_text(encoding="utf-8"))
+    assert checks["workspace"] == [{"context": "DCO", "app": "dco"}]
+
+
+def test_the_contributing_guide_gives_its_licence_and_sign_off() -> None:
+    guide = (REPO / "org-profile" / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    rows = [line for line in guide.splitlines() if line.startswith("| [workspace](")]
+    assert rows == [
+        "| [workspace](https://github.com/troupe-run/workspace) | Apache-2.0 | DCO |",
+    ]
+
+
+def test_the_guide_says_it_has_no_openspec_changes_and_no_review() -> None:
+    guide = (REPO / "org-profile" / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    section = guide.split("## How work flows\n", 1)[1].split("\n## ", 1)[0]
+    assert (
+        "takes a plain pull request: it has no OpenSpec changes and no Claude review, "
+        "and its one required check is DCO."
+    ) in " ".join(section.split())
 
 
 def test_the_app_cant_push_to_its_main() -> None:
