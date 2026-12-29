@@ -38,8 +38,18 @@ claude-plugins. All three have Actions on, so that doesn't show what happens wit
 1. A signed-off pull request passes DCO, queues, gets DCO on the merge group, and lands.
 2. A pull request with no sign-off fails DCO, and GitHub refuses to queue it.
 
-The results are recorded here before the queue is declared. If DCO doesn't report on the merge group, the choice
-between no queue and Actions on goes to the owner.
+If DCO hadn't reported on the merge group, the choice between no queue and Actions on would have gone to the owner.
+
+**Results (2026-12-29).** Actions was off throughout, and the repository had no workflow run:
+
+- Before the DCO App was installed on it, GitHub refused the ruleset with a 422, "Invalid integration ids". After, it
+  accepted it.
+- The signed-off pull request passed `DCO` and was queued. The `dco` App posted `DCO`, success, on
+  `gh-readonly-queue/main/pr-1-…`, and that commit (`d4ea1df`) became `main`'s head.
+- The one with no sign-off got `DCO` "action required" and was blocked. A merge through the REST API still landed it,
+  because the login is an org owner's and the ruleset lets owners bypass on pull requests, as the spec says.
+- With the bypass taken out of the ruleset, the same merge of a second unsigned pull request was refused with a 405,
+  naming `DCO`. `gh pr merge` only turned on auto-merge: it stayed out of the queue, and `main` didn't move.
 
 The limits are the module's defaults (5 builds, 60 minutes), as website's and claude-plugins's. The lower ones on
 troupe and infrastructure exist for macOS runners, and workspace uses no runner.
@@ -72,6 +82,12 @@ way.
 
 The licence file is in workspace, which `scripts/check.py` can't read offline. The requirement is checked against
 GitHub once, in this change. `test_workspace_repo.py` holds the guide's row to Apache-2.0 and DCO.
+
+### D5. The guide's workflow has a case for workspace
+
+The guide applies to every repository, and its workflow asks for an OpenSpec change and Claude's review. workspace has
+neither, so "How work flows" says so in one sentence (coordinator, 2026-12-29, from the owner's choice to deliver
+nothing). Without it, a contributor would wait for a review that never comes.
 
 ## Risks / Trade-offs
 

@@ -4,7 +4,8 @@
     "infrastructure",
     "website",
     ".github",
-    "claude-plugins"
+    "claude-plugins",
+    "workspace"
   ],
   "milestones": [
     {

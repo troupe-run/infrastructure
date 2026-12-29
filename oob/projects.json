@@ -9,7 +9,8 @@
       "claude-plugins",
       "infrastructure",
       "troupe",
-      "website"
+      "website",
+      "workspace"
     ]
   }
 ]

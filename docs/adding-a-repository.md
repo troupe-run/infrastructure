@@ -11,8 +11,11 @@ How a repository in the org comes to be managed here (spec: repositories). There
   1. Declare its module with `main_ruleset = "none"` and no `import` block, and give it an entry in
      `tofu/labels/dependabot.json`. `scripts/check.py` keeps it out of the milestones, the `oob/` records and the
      App-token steps for now, and every plan warns that its `main` isn't protected.
-  2. After the apply, push its first commit. Then, in the second change, remove `main_ruleset = "none"` and add the
-     repository to every list `scripts/check.py` names.
+  2. After the apply, push its first commit. Then, in the second change, remove `main_ruleset = "none"`, declare its
+     required checks and its merge queue, and add the repository to every list `scripts/check.py` names. Before that
+     change merges, the owner adds the repository to the installation of each App whose check it requires, such as
+     `dco`: until then GitHub refuses the ruleset, and the apply fails part way. The owner also links the roadmap board
+     to it (`projects.json` in `oob/README.md`), or the drift job reports the missing link.
 
   If the first apply creates the repository and then fails with a 403 or 404, the App can't reach it: add it to the
   App's installation and re-run the plan. If that plan wants to replace the repository, `prevent_destroy` refuses it.

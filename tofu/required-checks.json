@@ -78,5 +78,11 @@
       "context": "DCO",
       "app": "dco"
     }
+  ],
+  "workspace": [
+    {
+      "context": "DCO",
+      "app": "dco"
+    }
   ]
 }

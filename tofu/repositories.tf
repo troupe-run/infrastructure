@@ -39,7 +39,8 @@ locals {
   # receiving the guard requires its `guard` check, which is tested too. website requires no DCO:
   # it takes no sign-off (owner, 2026-10-16; govern-website D3). claude-plugins requires its CI's
   # `check`, read from its ci.yml (troupe-run/claude-plugins#2), with the guard, the review and DCO
-  # (owner, 2026-12-06; govern-claude-plugins design D3).
+  # (owner, 2026-12-06; govern-claude-plugins design D3). workspace requires DCO alone
+  # (protect-workspace-repo design D1).
   required_checks = jsondecode(file("${path.module}/required-checks.json"))
 
   # The App that posts each check, so a status of the same name from anything else doesn't count.
@@ -209,15 +210,18 @@ module "repo_workspace" {
   name        = "workspace"
   description = "The folder the troupe-run orchestrator works from: its settings, and a script that clones the org's repositories"
   topics      = ["claude-code", "workspace"]
-  # No ruleset until its first commit is pushed, which a ruleset would refuse. Removing this line
-  # protects main, and scripts/check.py then names every list that must gain it (design D1, D2).
-  main_ruleset = "none"
   # It receives nothing from here, by the owner's choice (2026-12-28), and runs no workflow, so one
   # added by hand would never run. scripts/tests/test_workspace_repo.py holds both (design D4, D5).
   actions_enabled = false
-  # The org's roadmap (project 1) is linked here once it's protected, and turning projects off would
-  # hide it from the repository (design D4).
+  # The org's roadmap (project 1) is linked here too, and turning projects off would hide it from the
+  # repository (design D4).
   has_projects = true
+  # DCO alone: it runs no workflow, so a check from one could never report. No app_bypass_id, since
+  # nothing is delivered here (spec: rulesets; protect-workspace-repo design D1).
+  required_checks = local.checks_for["workspace"]
+  # DCO is an App, so it reports on merge groups with Actions off, as a probe showed. The module's
+  # default limits: no runner to wait for (protect-workspace-repo design D2).
+  merge_queue = true
   labels = concat(
     local.github_default_labels,
     local.workflow_labels,

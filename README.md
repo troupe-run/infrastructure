@@ -384,7 +384,8 @@ created ([docs/adding-a-repository.md](docs/adding-a-repository.md)):
   `gh api repos/troupe-run/<repo>/rules/branches/<a real branch name>` lists its rules.
 - **Where a repository's merge queue is on, a pull request lands through it** (`merge_queue` in
   `tofu/repositories.tf`; on in infrastructure, website and troupe, each turned on once its CI ran on the queue, and in
-  claude-plugins from its adoption, since every check it requires reports on the queue). Merging adds
+  claude-plugins and workspace from their first ruleset, since every check they require reports on the queue; workspace
+  requires `DCO` alone, which an App posts, so it needs no Actions). Merging adds
   it to the queue, which tests it on top of `main` and the pull requests ahead of it, then lands exactly the commit it
   tested, by rebase. Every required check must report on that commit, so each workflow behind one runs on
   `merge_group`; `plan (pull request)` reports there as skipped, without a second approval, since `main` is planned

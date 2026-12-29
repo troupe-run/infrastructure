@@ -15,6 +15,7 @@ commit:
 | [infrastructure](https://github.com/troupe-run/infrastructure) | Apache-2.0 | DCO |
 | [website](https://github.com/troupe-run/website) | MIT for code, CC BY 4.0 for content | None: no DCO, no CLA |
 | [claude-plugins](https://github.com/troupe-run/claude-plugins) | Apache-2.0 | DCO |
+| [workspace](https://github.com/troupe-run/workspace) | Apache-2.0 | DCO |
 
 You keep the copyright in your work. There's no separate agreement to sign.
 
@@ -83,6 +84,9 @@ status; OpenSpec holds what the system does and how each change will do it.
 6. **After the merge,** the issue gets a comment linking the PR and the change, and is closed.
 
 Small fixes follow the same path. A bug fix adds the scenario that reproduces the bug to the spec.
+
+[workspace](https://github.com/troupe-run/workspace) takes a plain pull request: it has no OpenSpec changes and no
+Claude review, and its one required check is DCO.
 
 Commit messages are [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(cli): ...`,
 `fix(docs): ...` or `ci: ...`.
